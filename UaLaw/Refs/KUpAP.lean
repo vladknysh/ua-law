@@ -303,20 +303,23 @@ def ok_KUpAP_0 : List Ref := [
   { src := ⟨166, 27⟩, line := 19, tgt := { art := ⟨166, 27⟩, part := ⟨1, 0⟩ } },
   { src := ⟨166, 28⟩, line := 5, tgt := { art := ⟨166, 28⟩, part := ⟨1, 0⟩ } },
   { src := ⟨171, 2⟩, line := 5, tgt := { art := ⟨171, 2⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨172, 102⟩, line := 5, tgt := { art := ⟨172, 102⟩, part := ⟨1, 0⟩ } },
   { src := ⟨172, 5⟩, line := 5, tgt := { art := ⟨172, 5⟩, part := ⟨1, 0⟩ } },
   { src := ⟨172, 6⟩, line := 7, tgt := { art := ⟨172, 6⟩, part := ⟨1, 0⟩ } },
   { src := ⟨172, 6⟩, line := 7, tgt := { art := ⟨172, 6⟩, part := ⟨2, 0⟩ } },
   { src := ⟨172, 6⟩, line := 11, tgt := { art := ⟨172, 6⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨172, 6⟩, line := 11, tgt := { art := ⟨172, 6⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨172, 6⟩, line := 12, tgt := { art := ⟨172, 6⟩, part := ⟨2, 0⟩ } }
+  { src := ⟨172, 6⟩, line := 11, tgt := { art := ⟨172, 6⟩, part := ⟨3, 0⟩ } }
 ]
 
 theorem ok_KUpAP_0_resolve : allResolve KUpAP.act ok_KUpAP_0 = true := by decide +kernel
 
 /-- References from KUpAP to KUpAP that resolve (chunk 1). -/
 def ok_KUpAP_1 : List Ref := [
+  { src := ⟨172, 6⟩, line := 12, tgt := { art := ⟨172, 6⟩, part := ⟨2, 0⟩ } },
   { src := ⟨172, 6⟩, line := 12, tgt := { art := ⟨172, 6⟩, part := ⟨3, 0⟩ } },
   { src := ⟨172, 8⟩, line := 7, tgt := { art := ⟨172, 8⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨172, 901⟩, line := 5, tgt := { art := ⟨172, 901⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨172, 902⟩, line := 5, tgt := { art := ⟨172, 902⟩, part := ⟨1, 0⟩ } },
   { src := ⟨172, 10⟩, line := 5, tgt := { art := ⟨172, 10⟩, part := ⟨1, 0⟩ } },
   { src := ⟨172, 11⟩, line := 5, tgt := { art := ⟨172, 11⟩, part := ⟨1, 0⟩ } },
   { src := ⟨172, 11⟩, line := 9, tgt := { art := ⟨172, 11⟩, part := ⟨1, 0⟩ } },
@@ -331,9 +334,6 @@ def ok_KUpAP_1 : List Ref := [
   { src := ⟨172, 19⟩, line := 5, tgt := { art := ⟨172, 19⟩, part := ⟨1, 0⟩ } },
   { src := ⟨172, 20⟩, line := 7, tgt := { art := ⟨172, 20⟩, part := ⟨1, 0⟩ } },
   { src := ⟨172, 20⟩, line := 7, tgt := { art := ⟨172, 20⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨172, 102⟩, line := 5, tgt := { art := ⟨172, 102⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨172, 901⟩, line := 5, tgt := { art := ⟨172, 901⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨172, 902⟩, line := 5, tgt := { art := ⟨172, 902⟩, part := ⟨1, 0⟩ } },
   { src := ⟨173, 2⟩, line := 5, tgt := { art := ⟨173, 2⟩, part := ⟨1, 0⟩ } },
   { src := ⟨173, 2⟩, line := 7, tgt := { art := ⟨173, 2⟩, part := ⟨1, 0⟩ } },
   { src := ⟨173, 2⟩, line := 7, tgt := { art := ⟨173, 2⟩, part := ⟨2, 0⟩ } },
@@ -379,6 +379,8 @@ def ok_KUpAP_1 : List Ref := [
   { src := ⟨188, 39⟩, line := 7, tgt := { art := ⟨188, 39⟩, part := ⟨1, 0⟩ } },
   { src := ⟨188, 39⟩, line := 7, tgt := { art := ⟨188, 39⟩, part := ⟨2, 0⟩ } },
   { src := ⟨188, 39⟩, line := 11, tgt := { art := ⟨188, 39⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨188, 4601⟩, line := 5, tgt := { art := ⟨188, 4601⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨188, 4602⟩, line := 5, tgt := { art := ⟨188, 4602⟩, part := ⟨1, 0⟩ } },
   { src := ⟨188, 47⟩, line := 5, tgt := { art := ⟨188, 47⟩, part := ⟨1, 0⟩ } },
   { src := ⟨188, 51⟩, line := 5, tgt := { art := ⟨188, 51⟩, part := ⟨1, 0⟩ } },
   { src := ⟨188, 52⟩, line := 9, tgt := { art := ⟨188, 52⟩, part := ⟨1, 0⟩ } },
@@ -390,8 +392,6 @@ def ok_KUpAP_1 : List Ref := [
   { src := ⟨188, 52⟩, line := 11, tgt := { art := ⟨188, 52⟩, part := ⟨4, 0⟩ } },
   { src := ⟨188, 54⟩, line := 7, tgt := { art := ⟨188, 54⟩, part := ⟨1, 0⟩ } },
   { src := ⟨188, 54⟩, line := 7, tgt := { art := ⟨188, 54⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨188, 4601⟩, line := 5, tgt := { art := ⟨188, 4601⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨188, 4602⟩, line := 5, tgt := { art := ⟨188, 4602⟩, part := ⟨1, 0⟩ } },
   { src := ⟨189, 3⟩, line := 5, tgt := { art := ⟨189, 3⟩, part := ⟨1, 0⟩ } },
   { src := ⟨190, 0⟩, line := 5, tgt := { art := ⟨190, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨191, 0⟩, line := 5, tgt := { art := ⟨191, 0⟩, part := ⟨1, 0⟩ } },
@@ -552,6 +552,7 @@ def ok_KUpAP_1 : List Ref := [
   { src := ⟨250, 0⟩, line := 4, tgt := { art := ⟨172, 6⟩ } },
   { src := ⟨250, 0⟩, line := 4, tgt := { art := ⟨172, 7⟩ } },
   { src := ⟨250, 0⟩, line := 4, tgt := { art := ⟨172, 8⟩ } },
+  { src := ⟨250, 0⟩, line := 4, tgt := { art := ⟨172, 801⟩ } },
   { src := ⟨250, 0⟩, line := 4, tgt := { art := ⟨172, 9⟩ } },
   { src := ⟨250, 0⟩, line := 4, tgt := { art := ⟨172, 902⟩ } },
   { src := ⟨251, 0⟩, line := 4, tgt := { art := ⟨255, 0⟩ } },
@@ -613,14 +614,14 @@ def ok_KUpAP_1 : List Ref := [
   { src := ⟨258, 0⟩, line := 5, tgt := { art := ⟨120, 0⟩ } },
   { src := ⟨258, 0⟩, line := 5, tgt := { art := ⟨175, 0⟩ } },
   { src := ⟨258, 0⟩, line := 5, tgt := { art := ⟨175, 2⟩ } },
-  { src := ⟨258, 0⟩, line := 5, tgt := { art := ⟨175, 3⟩ } },
-  { src := ⟨258, 0⟩, line := 5, tgt := { art := ⟨188, 8⟩ } }
+  { src := ⟨258, 0⟩, line := 5, tgt := { art := ⟨175, 3⟩ } }
 ]
 
 theorem ok_KUpAP_1_resolve : allResolve KUpAP.act ok_KUpAP_1 = true := by decide +kernel
 
 /-- References from KUpAP to KUpAP that resolve (chunk 2). -/
 def ok_KUpAP_2 : List Ref := [
+  { src := ⟨258, 0⟩, line := 5, tgt := { art := ⟨188, 8⟩ } },
   { src := ⟨258, 0⟩, line := 7, tgt := { art := ⟨258, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨258, 0⟩, line := 7, tgt := { art := ⟨258, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨258, 0⟩, line := 7, tgt := { art := ⟨258, 0⟩, part := ⟨3, 0⟩ } },

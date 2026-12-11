@@ -3,7 +3,7 @@
 // Article headings are decoded as the strictly increasing sequence with the smallest jumps (see decodeHeadings).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { type Act, type Art, norm, parseArticle, parseNo, showNo } from "./corpus.ts";
+import { type Act, type Art, norm, ord, parseArticle, parseNo, showNo } from "./corpus.ts";
 import { readArchived } from "./html.ts";
 import { decodeSeq as decodeHeadings } from "./flat.ts";
 
@@ -62,6 +62,12 @@ export function parseLines(id: string, src: { text: string; where: Where }[], ti
     const x = l.text.match(EXCL_NOTE);
     if (x) events.push({ at: i, raw: x[1]!, rest: "", note: l.text });
   });
+  // An act's article numbers never go down. The first heading below its predecessor starts another act's text
+  // (a law quoted whole inside an amending law): stop there.
+  const key = (raw: string) => ord(parseNo(raw));
+  const drop = flat ? -1 : events.findIndex((e, i) => i > 0 && !e.note && !events[i - 1]!.note && key(e.raw) < key(events[i - 1]!.raw));
+  const stopAt = drop > 0 ? events[drop]!.at : lines.length;
+  if (drop > 0) events.splice(drop);
   const decoded = flat ? decodeHeadings(events.map((h) => h.raw)) : events.map((e) => parseNo(e.raw));
   const heads = events.filter((e) => !e.note);
   const nos = decoded.flatMap((no, k) => (events[k]!.note ? [] : [events[k]!.extra ? { n: no.n, s: no.s * 100 + events[k]!.extra! } : no]));
@@ -69,7 +75,7 @@ export function parseLines(id: string, src: { text: string; where: Where }[], ti
   const whereOf = new Map<string, Where[]>();
   const arts: Art[] = heads.map((h, k) => {
     const no = nos[k]!;
-    const end = heads[k + 1]?.at ?? lines.length;
+    const end = heads[k + 1]?.at ?? stopAt;
     const body: string[] = [];
     const here = lines[h.at]!.where;
     // origin[i] is where synthetic line i+1 came from: heading, [empty title], then body lines.
@@ -96,7 +102,7 @@ export function parseLines(id: string, src: { text: string; where: Where }[], ti
   }
   // Same number twice (it happens: Law 448/96-ВР has a repealed and a live article 12): the live one first,
   // so lookups (here and in Lean's `find?`) resolve to it. gen.ts reports the duplicate.
-  arts.sort((a, b) => a.no.n - b.no.n || a.no.s - b.no.s || Number(a.excluded) - Number(b.excluded));
+  arts.sort((a, b) => ord(a.no) - ord(b.no) || Number(a.excluded) - Number(b.excluded));
   return { act: { id, dir: id, arts }, whereOf };
 }
 

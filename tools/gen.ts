@@ -3,7 +3,7 @@
 // Writes UaLaw/Acts/<Id>.lean (structure), UaLaw/Refs/<Id>.lean (reference proofs), UaLaw.lean (root).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { type Art, type No, sameNo, showNo } from "./corpus.ts";
+import { type Art, type No, ord, sameNo, showNo } from "./corpus.ts";
 import { type Found, scanArticle } from "./refs.ts";
 import { ACTS, laws, type ActSpec } from "./acts.ts";
 import { readArchived } from "./html.ts";
@@ -34,7 +34,7 @@ function check(arts: Art[], t: One): Fault | null {
 const FINAL = /Прикінцев|Перехідн/i;
 const DECIMAL = /^\d+(?:\^\d+)?\.\d+\.?\s/;
 
-const key = (x: No) => x.n * 100000 + x.s;
+const key = ord;
 
 /**
  * Turn a reference with ranges into concrete targets. A range "258-258^5" covers every article that

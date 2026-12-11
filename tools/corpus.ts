@@ -22,6 +22,8 @@ export const parseNo = (raw: string): No => {
 };
 export const showNo = (x: No) => (x.s >= 100 ? `${x.n}-${Math.floor(x.s / 100)}-${x.s % 100}` : x.s ? `${x.n}-${x.s}` : `${x.n}`);
 export const sameNo = (a: No, b: No) => a.n === b.n && a.s === b.s;
+/** Sort key in reading order: 96 < 96¹ < 96¹⁰ < 96¹⁰⁻¹ < 96¹¹ (s = 1001 for 96¹⁰⁻¹ must not sort after 11). */
+export const ord = (x: No) => x.n * 1e6 + (x.s >= 100 ? Math.floor(x.s / 100) * 100 + (x.s % 100) : x.s * 100);
 
 /** Apostrophes vary in the source ('’ʼ) and some notes use a Latin "C" in "Cтаттю": normalise both. */
 export const norm = (s: string) => s.replace(/[’ʼ`]/g, "'").replace(/\bC(?=[а-яіїє])/g, "С");
