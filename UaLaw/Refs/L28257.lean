@@ -17,6 +17,7 @@ def ok_L28257_0 : List Ref := [
   { src := ⟨1, 0⟩, line := 22, tgt := { art := ⟨13, 0⟩ } },
   { src := ⟨1, 0⟩, line := 25, tgt := { art := ⟨12, 0⟩, part := ⟨12, 0⟩ } },
   { src := ⟨1, 0⟩, line := 36, tgt := { art := ⟨26, 0⟩ } },
+  { src := ⟨5, 0⟩, line := 6, tgt := { art := ⟨5, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨5, 0⟩, line := 29, tgt := { art := ⟨5, 0⟩, part := ⟨6, 0⟩, point := some ⟨6, 0⟩ } },
   { src := ⟨7, 0⟩, line := 25, tgt := { art := ⟨7, 0⟩, part := ⟨7, 0⟩ } },
   { src := ⟨7, 0⟩, line := 25, tgt := { art := ⟨7, 0⟩, part := ⟨10, 0⟩ } },
@@ -156,7 +157,6 @@ theorem ok_L28257_0_resolve : allResolve L28257.act ok_L28257_0 = true := by dec
 
 /-- References from L28257 to L28257 that provably fail, each with its fault. -/
 def broken_L28257 : List (Ref × Fault) := [
-  ({ src := ⟨5, 0⟩, line := 6, tgt := { art := ⟨5, 0⟩, part := ⟨2, 0⟩ } }, .partRepealed),
   ({ src := ⟨38, 0⟩, line := 3, tgt := { art := ⟨5, 0⟩, part := ⟨11, 0⟩ } }, .noPart)
 ]
 

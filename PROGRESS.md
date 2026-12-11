@@ -108,3 +108,6 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
     at an anchor the target no longer has; spot checks: restated paragraphs, amendment instructions. Report note.
 29. [x] (16:14 UTC) tools/rlinks.ts + gen: the Rada's own hyperlinks grade act resolution: 655 of 656 numbered links
     agree (1 miss: a 1991 law's "Земельного кодексу" means the 1990 code 561-12). In the report's critique answer.
+30. [x] Audit 6 (independent agent, random 40 of 121 law findings): 38 confirmed (95%). Fixed both misreads ("кодексу
+    УРСР/УСРР" is the Soviet code; a numbered part re-added after its repeal note replaces the stub). tools/art.ts now
+    refuses ids outside the archive (an unknown id used to fall through to a live fetch). Laws: 118 broken refs.

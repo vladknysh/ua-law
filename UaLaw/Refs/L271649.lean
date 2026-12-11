@@ -1,5 +1,4 @@
 import UaLaw.Acts.L271649
-import UaLaw.Acts.ZhK
 import UaLaw.Acts.TsK
 
 set_option maxRecDepth 100000
@@ -7,17 +6,6 @@ set_option maxRecDepth 100000
 /-! Cross-references found in Закон України "Про забезпечення реалізації житлових прав мешканців гуртожитків". -/
 namespace UaLaw.Refs.L271649
 open UaLaw
-
-/-- References from L271649 to ZhK that resolve (chunk 0). -/
-def ok_ZhK_0 : List Ref := [
-  { src := ⟨1, 1⟩, line := 12, tgt := { art := ⟨129, 0⟩ } },
-  { src := ⟨1, 1⟩, line := 18, tgt := { art := ⟨34, 0⟩ } },
-  { src := ⟨1, 1⟩, line := 20, tgt := { art := ⟨129, 0⟩ } },
-  { src := ⟨1, 1⟩, line := 22, tgt := { art := ⟨129, 0⟩ } },
-  { src := ⟨1, 1⟩, line := 23, tgt := { art := ⟨129, 0⟩ } }
-]
-
-theorem ok_ZhK_0_resolve : allResolve ZhK.act ok_ZhK_0 = true := by decide +kernel
 
 /-- References from L271649 to TsK that resolve (chunk 0). -/
 def ok_TsK_0 : List Ref := [

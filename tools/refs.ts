@@ -77,7 +77,8 @@ const startsWords = (t: Tok[], i: number, ws: string[]) => ws.every((w, k) => t[
 /** Which act the words at i name. `self` is this act's own "цього Кодексу/Закону". */
 function tail(t: Tok[], i: number, selfWords: string[][], quoted: string[], titles: Map<string, string>): { act: string | "self" | "external" | null; label?: string } {
   if (selfWords.some((ws) => startsWords(t, i, ws))) return { act: "self" };
-  for (const [ws, id] of NAMED) if (startsWords(t, i, ws)) return { act: id };
+  // "Кримінального кодексу УРСР 1960 року", "Цивільного кодексу Української РСР": the Soviet-era code of that name.
+  for (const [ws, id] of NAMED) if (startsWords(t, i, ws)) return /^(урср|усрр|рсфср|української)$/.test(t[i + ws.length]?.v ?? "") ? { act: "external", label: "кодексу урср" } : { act: id };
   // Закону України "Про відпустки": a law named by its quoted title.
   const q = startsWords(t, i, ["закону", "україни"]) ? t[i + 2] : startsWords(t, i, ["закону"]) ? t[i + 1] : undefined;
   const qi = q?.k === "word" ? q.v.match(/^qtitle(\d+)$/)?.[1] : undefined;

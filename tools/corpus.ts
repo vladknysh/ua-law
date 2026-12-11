@@ -160,6 +160,10 @@ export function parseArticle(file: string, text: string, flat = false): Art {
       const pn = l.match(PART_NUM);
       if (pn) {
         const pno = parseNo(pn[1]!);
+        // A part re-added under the number of one repealed earlier ("{Частину другу … виключено}" then "2. …",
+        // Law 330-XIV art. 5): the live part replaces the stub.
+        const stub = parts.findIndex((p) => p.excluded && !p.points.length && sameNo(p.no, pno));
+        if (stub >= 0 && !struck) parts.splice(stub, 1);
         parts.push({ no: pno, excluded: !!struck, points: [], lists: [], gone: [], lines: [lineNo], raw: /[-^]/.test(pn[1]!) ? undefined : pn[1], note: struck });
         if (!pno.s) pos = pno.n;
       } else parts.at(-1)?.lines.push(lineNo);

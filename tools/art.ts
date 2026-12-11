@@ -1,9 +1,12 @@
 // Prints one article as parsed (parts, points) next to its source paragraphs, to check a finding by hand.
 //   node tools/art.ts <nreg> <article, e.g. 28 or 35^1>
 import { loadAct } from "./rada.ts";
+import { textIndex } from "./html.ts";
 import { parseNo, sameNo, showNo } from "./corpus.ts";
 
 const [nreg, raw] = process.argv.slice(2);
+// Only acts in the local archive: an unknown id would otherwise fall through to a live fetch from the Rada.
+if (!textIndex().has(nreg!)) throw new Error(`${nreg} is not in build/ogd/texts.csv (usage: node tools/art.ts <nreg> <article>)`);
 const { act, whereOf } = await loadAct("x", nreg!, true);
 const no = parseNo(raw!);
 const a = act.arts.find((x) => sameNo(x.no, no));
