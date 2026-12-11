@@ -1,0 +1,61 @@
+// Overnight fetcher for secondary legislation (Cabinet resolutions first).
+// Reads build/all/doc.txt (cards of every document) and build/all/links.csv (the Rada's own link graph),
+// picks Cabinet of Ministers resolutions in force, most cited first, and saves each act's HTML to build/sec/<nreg>.html.
+// Resumable: skips files already saved. One request every 6 s with User-Agent "OpenData", as the portal asks.
+//   node tools/secfetch.ts [limit]
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+
+const ROOT = new URL("../", import.meta.url).pathname;
+const ALL = `${ROOT}build/all/`;
+const OUT = `${ROOT}build/sec/`;
+const dec = new TextDecoder("windows-1251");
+
+type Card = { dokid: string; nreg: string; status: number; types: string[]; organ: string };
+/** Every document card: dokid, register number, status, types, first issuer. */
+export function cards(): Card[] {
+  return dec.decode(readFileSync(`${ALL}doc.txt`)).split("\n").filter(Boolean).map((l) => {
+    const f = l.split("\t");
+    return { dokid: f[0]!, nreg: f[1]!, status: Number(f[3]), types: f[4]!.split("|"), organ: f[5]!.split(":")[0]! };
+  });
+}
+
+/** In-degree per dokid in the Rada's link graph. */
+export function inDegree(): Map<string, number> {
+  const deg = new Map<string, number>();
+  for (const l of readFileSync(`${ALL}links.csv`, "latin1").split("\n").slice(1)) {
+    const to = l.split(",")[1];
+    if (to) deg.set(to, (deg.get(to) ?? 0) + 1);
+  }
+  return deg;
+}
+
+const inForce = (s: number) => s === 5 || s === 8 || s === 9;
+export const fileOf = (nreg: string) => `${OUT}${nreg.replace(/\//g, "_")}.html`;
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const limit = Number(process.argv[2] ?? 1e9);
+  const deg = inDegree();
+  const todo = cards()
+    .filter((c) => inForce(c.status) && c.organ === "2" && c.types.includes("2"))
+    .sort((a, b) => (deg.get(b.dokid) ?? 0) - (deg.get(a.dokid) ?? 0))
+    .slice(0, limit)
+    .filter((c) => !existsSync(fileOf(c.nreg)));
+  console.log(`${todo.length} to fetch`);
+  let n = 0, fails = 0;
+  for (const c of todo) {
+    try {
+      const res = await fetch(`https://data.rada.gov.ua/laws/show/${encodeURIComponent(c.nreg)}`, { headers: { "User-Agent": "OpenData" } });
+      const html = await res.text();
+      if (!res.ok || html.includes("Human Verification")) throw new Error(`HTTP ${res.status}`);
+      writeFileSync(fileOf(c.nreg), html);
+      n++;
+    } catch (e) {
+      fails++;
+      console.log(`fail ${c.nreg}: ${(e as Error).message}`);
+      if (fails > 20 && fails > n / 10) { console.log("too many failures, stopping"); break; }
+    }
+    if (n % 100 === 0) console.log(`${new Date().toISOString()} ${n} saved, ${fails} failed`);
+    await new Promise((r) => setTimeout(r, 6000));
+  }
+  console.log(`done: ${n} saved, ${fails} failed`);
+}
