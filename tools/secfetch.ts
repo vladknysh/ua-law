@@ -3,7 +3,8 @@
 // picks Cabinet of Ministers resolutions in force, most cited first, and saves each act's HTML to build/sec/<nreg>.html.
 // Resumable: skips files already saved. One request every 6 s with User-Agent "OpenData", as the portal asks.
 //   node tools/secfetch.ts [limit]
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, renameSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { htmlToLines, type Line } from "./html.ts";
 
 const ROOT = new URL("../", import.meta.url).pathname;
@@ -62,10 +63,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const c of todo) {
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
-        const res = await fetch(`https://data.rada.gov.ua/laws/show/${encodeURIComponent(c.nreg)}`, { headers: { "User-Agent": "OpenData" }, signal: AbortSignal.timeout(60_000) });
-        const html = await res.text();
-        if (!res.ok || html.includes("Human Verification")) throw new Error(`HTTP ${res.status}`);
-        writeFileSync(fileOf(c.nreg), html);
+        // curl, not fetch: Node's fetch failed on about one request in five here (reused sockets the portal had closed).
+        const tmp = `${fileOf(c.nreg)}.part`;
+        const r = spawnSync("curl", ["-sS", "-A", "OpenData", "--max-time", "90", "-o", tmp, "-w", "%{http_code}", `https://data.rada.gov.ua/laws/show/${encodeURIComponent(c.nreg)}`], { encoding: "utf8" });
+        const html = existsSync(tmp) ? readFileSync(tmp, "utf8") : "";
+        if (r.status !== 0 || r.stdout !== "200" || html.includes("Human Verification")) throw new Error(`curl ${r.status} HTTP ${r.stdout} ${r.stderr.trim()}`);
+        renameSync(tmp, fileOf(c.nreg));
         n++;
         break;
       } catch (e) {
