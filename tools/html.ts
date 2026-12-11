@@ -74,7 +74,9 @@ const utf8 = (buf: Uint8Array) => { try { new TextDecoder("utf-8", { fatal: true
 export function readArchivedOld(nreg: string): { lines: Line[]; datred: string } | undefined {
   const row = textIndex().get(nreg);
   if (!row || row.format !== "1" || !existsSync(`${OGD}texts/${row.file}`)) return undefined;
-  return { lines: brLines(new TextDecoder("windows-1251").decode(readFileSync(`${OGD}texts/${row.file}`))), datred: row.datred };
+  // And the reverse: a few format-1 files are UTF-8 (Law 2278-VI).
+  const buf = readFileSync(`${OGD}texts/${row.file}`);
+  return { lines: brLines(new TextDecoder(utf8(buf) ? "utf-8" : "windows-1251").decode(buf)), datred: row.datred };
 }
 
 function brLines(raw: string): Line[] {

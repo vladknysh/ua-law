@@ -66,5 +66,7 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
     that is checked. Now 2,477 of 2,477 (was 646): 2,452 laws + 23 codes in gen, 2 decimal acts in tax.ts. 627 cp1251
     files labelled UTF-8 had silently dropped out; ratifications were filtered. 32 new broken refs hand-checked: 30 real.
     Parity table in the report's X section.
-18. [ ] Lexifina's ukraine-law corpus vs the Rada archive: which editorial notes their corpus drops (we saw
+18. [x] tools/lexdiff.ts: their text is faithful (33 of 133,639 lines missing); notes missing only in KPK, KK, KZpP
+    (all), TsK (395/723) and the Constitution (77/159), 0 of 11,801 in laws. Draft in a private draft, not sent.
+    Side find: 32 archive files labelled cp1251 are UTF-8; fixed, +157 articles. Was: Lexifina's ukraine-law corpus vs the Rada archive: which editorial notes their corpus drops (we saw
     KPK 219 part 2). Count by kind; a short note they could use. Nothing is sent without Vlad.

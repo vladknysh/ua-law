@@ -164,8 +164,12 @@ async function main() {
         // A text last edited before the act it names was adopted meant that act's predecessor: the 2006
         // budget's "Митного кодексу" is the 2002 Customs Code. Not checkable here. (Adoption dates alone are
         // not enough: the 2004 Civil Procedure Code cites the 2012 Criminal Procedure Code via amendments.)
+        // A law for one year ("Про Державний бюджет України на 2008 рік") is only amended during that year, so it
+        // can't mean an act adopted later: the 2008 and 2010 budgets cite the 2001 Budget Code, not the 2010 one.
         const edition = acts.get(spec.id)!.edition;
-        if (edition && edition < (dates.get(target.spec.rada) ?? "")) { predecessor++; continue; }
+        const year = spec.title.match(/на (\d{4}) рік/)?.[1];
+        const tDate = dates.get(target.spec.rada) ?? "";
+        if ((edition && edition < tDate) || (year && `${year}1231` < tDate)) { predecessor++; continue; }
         for (const f of concrete(target.arts, f0)) {
           total++;
           const slot = byTarget.get(f.act) ?? { ok: [], bad: [] };
@@ -194,7 +198,7 @@ async function main() {
   writeFileSync(join(ROOT, "build/refs.json"), JSON.stringify(index));
   const inForce = ACTS.length + allLaws.length;
   writeFileSync(join(ROOT, "build/coverage.json"), JSON.stringify({ inForce, checked: acts.size, decimal, skipped }, null, 1));
-  console.log(`references to an act adopted after the citing law (meant its predecessor, skipped): ${predecessor}`);
+  console.log(`references to an act adopted after the citing text (meant its predecessor, skipped): ${predecessor}`);
   console.log(`coverage: ${acts.size} + ${decimal.length} decimal (tools/tax.ts) of ${inForce} acts in force; not checked: ${skipped.length}`);
   writeFileSync(join(ROOT, "build/findings.json"), JSON.stringify({ stats, numbering, broken, decimal }, null, 1));
   console.table(stats.map(({ external: _e, ...s }) => s));
