@@ -7,6 +7,7 @@ import { type Art, type No, norm, ord, sameNo, showNo } from "./corpus.ts";
 import { type Found, scanArticle } from "./refs.ts";
 import { ACTS, adopted, laws, type ActSpec } from "./acts.ts";
 import { readArchived, readArchivedOld } from "./html.ts";
+import { linksByAnchor, type RLink } from "./rlinks.ts";
 import { loadAct, type Where } from "./rada.ts";
 
 const ROOT = new URL("../", import.meta.url).pathname;
@@ -137,6 +138,20 @@ async function main() {
   }
   const titles = new Map(lawSpecs.filter((l) => acts.has(l.id)).map((l) => [l.titleKey, l.id]));
   for (const d of ["UaLaw/Acts", "UaLaw/Refs", "build"]) mkdirSync(join(ROOT, d), { recursive: true });
+  // Ground truth for act resolution: the Rada's own hyperlink on the same reference (tools/rlinks.ts). Only links
+  // whose text carries a number count: "частиною другою" alone matches several references in one paragraph.
+  const linkCache = new Map<string, Map<string, RLink[]>>();
+  const linkEval = { linked: 0, agree: 0, disagree: [] as Record<string, string>[] };
+  const evalLink = (spec: ActSpec, f: Found, rada: string, where: string | undefined) => {
+    if (!where) return;
+    if (!linkCache.has(spec.rada)) linkCache.set(spec.rada, linksByAnchor(spec.rada));
+    const q = f.quote.toLowerCase().replace(/\^/g, "");
+    const l = linkCache.get(spec.rada)!.get(where)?.find((x) => /\d/.test(x.text) && q.startsWith(x.text.toLowerCase()) && !/^[\d^]/.test(q.slice(x.text.length)));
+    if (!l) return;
+    linkEval.linked++;
+    if (l.nreg.toLowerCase() === rada.toLowerCase()) linkEval.agree++;
+    else linkEval.disagree.push({ from: spec.rada, where, quote: f.quote.slice(0, 120), ours: rada, rada: l.nreg });
+  };
   const dates = adopted();
   let predecessor = 0, otherNreg = 0;
   const broken: Record<string, unknown>[] = [];
@@ -186,6 +201,7 @@ async function main() {
         // not enough: the 2004 Civil Procedure Code cites the 2012 Criminal Procedure Code via amendments.)
         // A law for one year ("Про Державний бюджет України на 2008 рік") is only amended during that year, so it
         // can't mean an act adopted later: the 2008 and 2010 budgets cite the 2001 Budget Code, not the 2010 one.
+        evalLink(spec, f0, target.spec.rada, whereAt(spec.id, f0.srcArt, f0.line));
         const edition = acts.get(spec.id)!.edition;
         const year = spec.title.match(/на (\d{4}) рік/)?.[1];
         const tDate = [dates.get(target.spec.rada) ?? "", restated(target.spec.rada)].sort().at(-1)!;
@@ -218,6 +234,8 @@ async function main() {
   writeFileSync(join(ROOT, "build/refs.json"), JSON.stringify(index));
   const inForce = ACTS.length + allLaws.length;
   writeFileSync(join(ROOT, "build/coverage.json"), JSON.stringify({ inForce, checked: acts.size, decimal, skipped }, null, 1));
+  writeFileSync(join(ROOT, "build/linkeval.json"), JSON.stringify(linkEval, null, 1));
+  console.log(`act resolution vs the Rada's own links: ${linkEval.agree} of ${linkEval.linked} agree`);
   console.log(`references to an act adopted after the citing text (meant its predecessor, skipped): ${predecessor}`);
   console.log(`references whose bracketed register number names another act (skipped): ${otherNreg}`);
   console.log(`coverage: ${acts.size} + ${decimal.length} decimal (tools/tax.ts) of ${inForce} acts in force; not checked: ${skipped.length}`);
