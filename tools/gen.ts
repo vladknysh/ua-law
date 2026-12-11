@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Art, type No, ord, sameNo, showNo } from "./corpus.ts";
 import { type Found, scanArticle } from "./refs.ts";
-import { ACTS, laws, type ActSpec } from "./acts.ts";
+import { ACTS, adopted, laws, type ActSpec } from "./acts.ts";
 import { readArchived, readArchivedOld } from "./html.ts";
 import { loadAct, type Where } from "./rada.ts";
 
@@ -33,7 +33,7 @@ function check(arts: Art[], t: One): Fault | null {
 
 // Only an article that is the final provisions, not one about them ("Прикінцеві положення нормативно-правового акта").
 const FINAL = /^(Прикінцеві|Перехідні|Прикінцеві та перехідні|Перехідні та прикінцеві) положення\.?$/i;
-const DECIMAL = /^\d+(?:\^\d+)?\.\d+\.?\s/;
+const TAX_MODEL = ["2755-17", "1877-15"];
 
 const key = ord;
 
@@ -109,16 +109,24 @@ async function main() {
   const acts = new Map<string, { spec: ActSpec; arts: Art[]; whereOf: Map<string, Where[]>; source: string; edition?: string }>();
   // Codes always; laws only when the archive has them as HTML (54 old-format laws would need the flattened TXT).
   const decimal: string[] = [];
-  const lawSpecs = laws().filter((l) => readArchived(l.rada) || readArchivedOld(l.rada));
+  // Coverage: every law in force in the register is either checked here, checked by tools/tax.ts
+  // (decimal numbering), or listed with the reason it is not.
+  const allLaws = laws();
+  const skipped: { rada: string; reason: string }[] = allLaws.filter((l) => !readArchived(l.rada) && !readArchivedOld(l.rada)).map((l) => ({ rada: l.rada, reason: "no text in archive" }));
+  const lawSpecs = allLaws.filter((l) => readArchived(l.rada) || readArchivedOld(l.rada));
   for (const spec of [...ACTS, ...lawSpecs]) {
     const { act, whereOf, source, edition } = await loadAct(spec.id, spec.rada, spec.titled);
-    if (!act.arts.length) continue; // an act with no articles (a single text) has nothing to reference
+    if (!act.arts.length) { skipped.push({ rada: spec.rada, reason: "empty text" }); continue; }
     // The Tax Code and some laws number provisions decimally ("пункт 14.1.54"): a different model, not yet built.
-    if (act.arts.filter((a) => a.lines.some((l) => DECIMAL.test(l))).length > act.arts.length * 0.1) { decimal.push(spec.rada); continue; }
+    // tools/tax.ts models the two acts whose references cite decimal paths; other decimal-numbered laws
+    // (state programmes with sections "1.1.") stay here: their references cite articles of other acts.
+    if (TAX_MODEL.includes(spec.rada)) { decimal.push(spec.rada); continue; }
     acts.set(spec.id, { spec, arts: act.arts, whereOf, source, edition });
   }
   const titles = new Map(lawSpecs.filter((l) => acts.has(l.id)).map((l) => [l.titleKey, l.id]));
   for (const d of ["UaLaw/Acts", "UaLaw/Refs", "build"]) mkdirSync(join(ROOT, d), { recursive: true });
+  const dates = adopted();
+  let predecessor = 0;
   const broken: Record<string, unknown>[] = [];
   const index: string[][] = [];
   const numbering: Record<string, unknown>[] = [];
@@ -153,6 +161,11 @@ async function main() {
       for (const f0 of scan.found) {
         const target = acts.get(f0.act);
         if (!target) continue;
+        // A text last edited before the act it names was adopted meant that act's predecessor: the 2006
+        // budget's "Митного кодексу" is the 2002 Customs Code. Not checkable here. (Adoption dates alone are
+        // not enough: the 2004 Civil Procedure Code cites the 2012 Criminal Procedure Code via amendments.)
+        const edition = acts.get(spec.id)!.edition;
+        if (edition && edition < (dates.get(target.spec.rada) ?? "")) { predecessor++; continue; }
         for (const f of concrete(target.arts, f0)) {
           total++;
           const slot = byTarget.get(f.act) ?? { ok: [], bad: [] };
@@ -179,6 +192,10 @@ async function main() {
   writeFileSync(join(ROOT, "UaLaw.lean"), roots.map((r) => `import ${r}`).join("\n") + "\n");
   // Every reference as [from nreg, from art, anchor, to nreg, art, part, point]: the "who cites this" index.
   writeFileSync(join(ROOT, "build/refs.json"), JSON.stringify(index));
+  const inForce = ACTS.length + allLaws.length;
+  writeFileSync(join(ROOT, "build/coverage.json"), JSON.stringify({ inForce, checked: acts.size, decimal, skipped }, null, 1));
+  console.log(`references to an act adopted after the citing law (meant its predecessor, skipped): ${predecessor}`);
+  console.log(`coverage: ${acts.size} + ${decimal.length} decimal (tools/tax.ts) of ${inForce} acts in force; not checked: ${skipped.length}`);
   writeFileSync(join(ROOT, "build/findings.json"), JSON.stringify({ stats, numbering, broken, decimal }, null, 1));
   console.table(stats.map(({ external: _e, ...s }) => s));
   console.log(`numbering faults: ${numbering.length}, broken refs: ${broken.length}, skipped (decimal numbering): ${decimal.length}`);

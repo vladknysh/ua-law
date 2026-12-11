@@ -9,8 +9,8 @@ def act : Act := [
   { no := ⟨1, 0⟩, parts := [{ no := ⟨1, 0⟩ }] },
   { no := ⟨2, 0⟩, parts := [] },
   { no := ⟨3, 0⟩, parts := [{ no := ⟨1, 0⟩ }] },
-  { no := ⟨4, 0⟩, parts := [] },
-  { no := ⟨5, 0⟩, parts := [] }
+  { no := ⟨4, 0⟩, parts := [{ no := ⟨1, 0⟩ }] },
+  { no := ⟨5, 0⟩, parts := [{ no := ⟨1, 0⟩ }] }
 ]
 
 end UaLaw.L74506

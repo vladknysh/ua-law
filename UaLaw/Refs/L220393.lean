@@ -8,7 +8,7 @@ open UaLaw
 
 /-- References from L220393 to L220393 that resolve (chunk 0). -/
 def ok_L220393_0 : List Ref := [
-  { src := ⟨3, 0⟩, line := 2, tgt := { art := ⟨1, 0⟩ } }
+  { src := ⟨3, 0⟩, line := 3, tgt := { art := ⟨1, 0⟩ } }
 ]
 
 theorem ok_L220393_0_resolve : allResolve L220393.act ok_L220393_0 = true := by decide +kernel

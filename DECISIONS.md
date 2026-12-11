@@ -30,6 +30,15 @@
 - Податковий кодекс numbers provisions "14.1.54" (пункт, підпункт). UaLaw/Tax models paths; a reference
   also names its parents ("підпункт 14.1.212 пункту 14.1 статті 14"), so the chain itself is checked.
 
+## Scope: the whole register of acts in force (2026-12-11)
+- Chosen: every law in force in the Rada's register of primary acts (2,477 with the codes), because that is what
+  the other countries' projects count (Germany 6,153 federal statutes, Sweden 11,437 acts, Japan 9,582 laws).
+- Lost: "ordinary laws only" (perv=1). It left out ratifications and some budget laws, which still cite other acts.
+- A law without "Стаття" headings splits at "1.", "2.", … in sequence: such laws call those paragraphs articles.
+- A reference in a text last edited before its target act was adopted is skipped (it meant the predecessor act).
+  Adoption date alone was tried and lost a verified finding (TsPK 2004 cites KPK 2012 via later amendments).
+- Secondary legislation (Cabinet resolutions) is out: not in this register. Japan and the Netherlands include theirs.
+
 ## Bare references stay unchecked (2026-12-11, measured)
 - Tried: treat "статтею 12" with no act named as a self-reference in codes. It added 45 faults, and the
   first ones checked were wrong: in the KPK such lists name Criminal Code articles, with the code's name far

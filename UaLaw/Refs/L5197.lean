@@ -1,0 +1,10 @@
+import UaLaw.Acts.L5197
+
+set_option maxRecDepth 100000
+
+/-! Cross-references found in Закон України "Про Концепцію Національної програми інформатизації". -/
+namespace UaLaw.Refs.L5197
+open UaLaw
+
+
+end UaLaw.Refs.L5197

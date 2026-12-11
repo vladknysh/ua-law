@@ -8,7 +8,7 @@ namespace UaLaw.L142222
 def act : Act := [
   { no := ⟨1, 0⟩, parts := [{ no := ⟨1, 0⟩ }] },
   { no := ⟨2, 0⟩, parts := [{ no := ⟨1, 0⟩ }] },
-  { no := ⟨3, 0⟩, parts := [] }
+  { no := ⟨3, 0⟩, parts := [{ no := ⟨1, 0⟩ }] }
 ]
 
 end UaLaw.L142222

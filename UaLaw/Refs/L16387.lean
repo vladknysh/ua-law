@@ -8,20 +8,20 @@ open UaLaw
 
 /-- References from L16387 to L16387 that resolve (chunk 0). -/
 def ok_L16387_0 : List Ref := [
-  { src := ⟨10, 0⟩, line := 2, tgt := { art := ⟨9, 0⟩ } },
-  { src := ⟨12, 1⟩, line := 2, tgt := { art := ⟨5, 0⟩ } },
-  { src := ⟨13, 0⟩, line := 6, tgt := { art := ⟨9, 0⟩ } },
-  { src := ⟨13, 0⟩, line := 6, tgt := { art := ⟨9, 0⟩ } },
-  { src := ⟨25, 0⟩, line := 2, tgt := { art := ⟨17, 0⟩ } },
-  { src := ⟨25, 0⟩, line := 2, tgt := { art := ⟨17, 1⟩ } },
-  { src := ⟨25, 0⟩, line := 2, tgt := { art := ⟨18, 0⟩ } },
-  { src := ⟨25, 0⟩, line := 2, tgt := { art := ⟨19, 0⟩ } },
-  { src := ⟨25, 0⟩, line := 2, tgt := { art := ⟨20, 0⟩ } },
-  { src := ⟨25, 0⟩, line := 2, tgt := { art := ⟨24, 0⟩ } },
-  { src := ⟨29, 0⟩, line := 12, tgt := { art := ⟨10, 0⟩ } },
-  { src := ⟨29, 0⟩, line := 19, tgt := { art := ⟨13, 0⟩ } },
-  { src := ⟨29, 0⟩, line := 32, tgt := { art := ⟨17, 0⟩, point := some ⟨1, 0⟩ } },
-  { src := ⟨29, 0⟩, line := 40, tgt := { art := ⟨5, 0⟩ } }
+  { src := ⟨10, 0⟩, line := 3, tgt := { art := ⟨9, 0⟩ } },
+  { src := ⟨12, 1⟩, line := 3, tgt := { art := ⟨5, 0⟩ } },
+  { src := ⟨13, 0⟩, line := 7, tgt := { art := ⟨9, 0⟩ } },
+  { src := ⟨13, 0⟩, line := 7, tgt := { art := ⟨9, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 3, tgt := { art := ⟨17, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 3, tgt := { art := ⟨17, 1⟩ } },
+  { src := ⟨25, 0⟩, line := 3, tgt := { art := ⟨18, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 3, tgt := { art := ⟨19, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 3, tgt := { art := ⟨20, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 3, tgt := { art := ⟨24, 0⟩ } },
+  { src := ⟨29, 0⟩, line := 13, tgt := { art := ⟨10, 0⟩ } },
+  { src := ⟨29, 0⟩, line := 20, tgt := { art := ⟨13, 0⟩ } },
+  { src := ⟨29, 0⟩, line := 33, tgt := { art := ⟨17, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨29, 0⟩, line := 41, tgt := { art := ⟨5, 0⟩ } }
 ]
 
 theorem ok_L16387_0_resolve : allResolve L16387.act ok_L16387_0 = true := by decide +kernel

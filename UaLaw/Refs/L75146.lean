@@ -1,0 +1,99 @@
+import UaLaw.Acts.L75146
+import UaLaw.Acts.LK
+import UaLaw.Acts.VK
+import UaLaw.Acts.KpN
+
+set_option maxRecDepth 100000
+
+/-! Cross-references found in Закон України "Про Державний бюджет України на 2001 рік". -/
+namespace UaLaw.Refs.L75146
+open UaLaw
+
+/-- References from L75146 to L75146 that resolve (chunk 0). -/
+def ok_L75146_0 : List Ref := [
+  { src := ⟨3, 0⟩, line := 18, tgt := { art := ⟨69, 0⟩ } },
+  { src := ⟨3, 0⟩, line := 29, tgt := { art := ⟨71, 0⟩ } },
+  { src := ⟨3, 0⟩, line := 45, tgt := { art := ⟨31, 0⟩ } },
+  { src := ⟨17, 0⟩, line := 3, tgt := { art := ⟨13, 0⟩ } },
+  { src := ⟨17, 0⟩, line := 4, tgt := { art := ⟨17, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨21, 0⟩, line := 3, tgt := { art := ⟨18, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 3, tgt := { art := ⟨31, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 4, tgt := { art := ⟨31, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 5, tgt := { art := ⟨31, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 6, tgt := { art := ⟨31, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 7, tgt := { art := ⟨31, 0⟩, point := some ⟨6, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 7, tgt := { art := ⟨31, 0⟩, point := some ⟨17, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 8, tgt := { art := ⟨31, 0⟩, point := some ⟨7, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 8, tgt := { art := ⟨31, 0⟩, point := some ⟨8, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 9, tgt := { art := ⟨31, 0⟩, point := some ⟨9, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 10, tgt := { art := ⟨31, 0⟩, point := some ⟨10, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 11, tgt := { art := ⟨31, 0⟩, point := some ⟨11, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 12, tgt := { art := ⟨31, 0⟩, point := some ⟨11, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 13, tgt := { art := ⟨31, 0⟩, point := some ⟨12, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 13, tgt := { art := ⟨31, 0⟩, point := some ⟨16, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 13, tgt := { art := ⟨31, 0⟩, point := some ⟨13, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 13, tgt := { art := ⟨31, 0⟩, point := some ⟨14, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 13, tgt := { art := ⟨31, 0⟩, point := some ⟨15, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 13, tgt := { art := ⟨31, 0⟩, point := some ⟨17, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 14, tgt := { art := ⟨31, 0⟩, point := some ⟨13, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 15, tgt := { art := ⟨31, 0⟩, point := some ⟨14, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 16, tgt := { art := ⟨31, 0⟩, point := some ⟨18, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 17, tgt := { art := ⟨31, 0⟩, point := some ⟨19, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 18, tgt := { art := ⟨31, 0⟩, point := some ⟨20, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 19, tgt := { art := ⟨31, 0⟩, point := some ⟨21, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 20, tgt := { art := ⟨31, 0⟩, point := some ⟨22, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 21, tgt := { art := ⟨31, 0⟩, point := some ⟨23, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 22, tgt := { art := ⟨31, 0⟩, point := some ⟨24, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 23, tgt := { art := ⟨31, 0⟩, point := some ⟨25, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 24, tgt := { art := ⟨31, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 24, tgt := { art := ⟨31, 0⟩, point := some ⟨26, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 25, tgt := { art := ⟨31, 0⟩, point := some ⟨5, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 25, tgt := { art := ⟨31, 0⟩, point := some ⟨27, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 26, tgt := { art := ⟨31, 0⟩, point := some ⟨28, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 27, tgt := { art := ⟨31, 0⟩, point := some ⟨29, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 27, tgt := { art := ⟨31, 0⟩, point := some ⟨30, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 28, tgt := { art := ⟨31, 0⟩, point := some ⟨31, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 29, tgt := { art := ⟨31, 0⟩, point := some ⟨32, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 30, tgt := { art := ⟨31, 0⟩, point := some ⟨33, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 31, tgt := { art := ⟨31, 0⟩, point := some ⟨30, 0⟩ } },
+  { src := ⟨36, 0⟩, line := 3, tgt := { art := ⟨35, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨36, 0⟩, line := 3, tgt := { art := ⟨35, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨37, 0⟩, line := 5, tgt := { art := ⟨39, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨37, 0⟩, line := 26, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨37, 0⟩, line := 26, tgt := { art := ⟨31, 0⟩ } },
+  { src := ⟨37, 0⟩, line := 26, tgt := { art := ⟨39, 0⟩ } },
+  { src := ⟨40, 0⟩, line := 5, tgt := { art := ⟨45, 0⟩ } },
+  { src := ⟨44, 0⟩, line := 3, tgt := { art := ⟨40, 0⟩ } },
+  { src := ⟨52, 0⟩, line := 4, tgt := { art := ⟨52, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 4, tgt := { art := ⟨61, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨66, 0⟩, line := 3, tgt := { art := ⟨2, 0⟩ } },
+  { src := ⟨70, 0⟩, line := 5, tgt := { art := ⟨70, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L75146_0_resolve : allResolve L75146.act ok_L75146_0 = true := by decide +kernel
+
+/-- References from L75146 to LK that resolve (chunk 0). -/
+def ok_LK_0 : List Ref := [
+  { src := ⟨60, 0⟩, line := 5, tgt := { art := ⟨91, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨60, 0⟩, line := 5, tgt := { art := ⟨91, 0⟩, part := ⟨3, 0⟩ } }
+]
+
+theorem ok_LK_0_resolve : allResolve LK.act ok_LK_0 = true := by decide +kernel
+
+/-- References from L75146 to VK that provably fail, each with its fault. -/
+def broken_VK : List (Ref × Fault) := [
+  ({ src := ⟨60, 0⟩, line := 6, tgt := { art := ⟨32, 0⟩, part := ⟨1, 0⟩ } }, .articleRepealed),
+  ({ src := ⟨60, 0⟩, line := 6, tgt := { art := ⟨32, 0⟩, part := ⟨2, 0⟩ } }, .articleRepealed),
+  ({ src := ⟨60, 0⟩, line := 6, tgt := { art := ⟨32, 0⟩, part := ⟨6, 0⟩ } }, .articleRepealed)
+]
+
+theorem broken_VK_fail : allFail VK.act broken_VK = true := by decide +kernel
+
+/-- References from L75146 to KpN that resolve (chunk 0). -/
+def ok_KpN_0 : List Ref := [
+  { src := ⟨60, 0⟩, line := 7, tgt := { art := ⟨31, 0⟩, point := some ⟨1, 0⟩ } }
+]
+
+theorem ok_KpN_0_resolve : allResolve KpN.act ok_KpN_0 = true := by decide +kernel
+
+end UaLaw.Refs.L75146

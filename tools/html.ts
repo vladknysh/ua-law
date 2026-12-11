@@ -56,23 +56,33 @@ export function textIndex(): Map<string, TextRow> {
 export function readArchived(nreg: string): { lines: Line[]; datred: string } | undefined {
   const row = textIndex().get(nreg);
   if (!row || row.format !== "2" || !existsSync(`${OGD}texts/${row.file}`)) return undefined;
-  return { lines: htmlToLines(readFileSync(`${OGD}texts/${row.file}`, "utf8")), datred: row.datred };
+  const buf = readFileSync(`${OGD}texts/${row.file}`);
+  // texts.csv says format 2 is UTF-8, but 627 of its files are cp1251 (Law 602-IV, the 2012 budget, …).
+  const html = new TextDecoder(utf8(buf) ? "utf-8" : "windows-1251").decode(buf);
+  const lines = htmlToLines(html);
+  // A few are the old <br> layout with no <p> at all (Law 602-IV on the anthem).
+  return { lines: lines.length ? lines : brLines(html), datred: row.datred };
 }
 
+const utf8 = (buf: Uint8Array) => { try { new TextDecoder("utf-8", { fatal: true }).decode(buf); return true; } catch { return false; } };
+
 /**
- * The archive's old format (54 laws in force): cp1251, one <pre> of hard-wrapped lines ending in <br>,
+ * The archive's old format (format 1): cp1251, one <pre> of hard-wrapped lines ending in <br>,
  * a paragraph starting at an indented line. No anchors (`where` is "p<n>", the paragraph's ordinal)
  * and no superscripts, so numbers are flattened as in the TXT.
  */
 export function readArchivedOld(nreg: string): { lines: Line[]; datred: string } | undefined {
   const row = textIndex().get(nreg);
   if (!row || row.format !== "1" || !existsSync(`${OGD}texts/${row.file}`)) return undefined;
-  const raw = new TextDecoder("windows-1251").decode(readFileSync(`${OGD}texts/${row.file}`));
+  return { lines: brLines(new TextDecoder("windows-1251").decode(readFileSync(`${OGD}texts/${row.file}`))), datred: row.datred };
+}
+
+function brLines(raw: string): Line[] {
   const paras: string[] = [];
-  for (const l of raw.split(/<br>\s*\n?|\n/i)) {
+  for (const l of raw.split(/<br>\n?|\n/i)) {
     const text = decode(l.replace(/<[^>]+>/g, ""));
     if (/^\s{3,}\S/.test(text) || !paras.length) paras.push(text.trim());
     else paras[paras.length - 1] += " " + text.trim();
   }
-  return { lines: paras.map((t) => t.replace(/\s+/g, " ").trim()).filter(Boolean).map((text, i) => ({ text, anchor: `p${i + 1}` })), datred: row.datred };
+  return paras.map((t) => t.replace(/\s+/g, " ").trim()).filter(Boolean).map((text, i) => ({ text, anchor: `p${i + 1}` }));
 }

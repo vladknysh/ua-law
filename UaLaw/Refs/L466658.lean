@@ -1,0 +1,10 @@
+import UaLaw.Acts.L466658
+
+set_option maxRecDepth 100000
+
+/-! Cross-references found in Закон України "Про ратифікацію Фінансової угоди (Проект "Міський громадський транспорт України") між Україною та Європейським інвестиційним банком". -/
+namespace UaLaw.Refs.L466658
+open UaLaw
+
+
+end UaLaw.Refs.L466658

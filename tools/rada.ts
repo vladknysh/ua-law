@@ -47,7 +47,12 @@ export type Where = string;
  */
 export function parseLines(id: string, src: { text: string; where: Where }[], titled: boolean, flat: boolean): { act: Act; whereOf: Map<string, Where[]> } {
   // norm(): the official text has typos like a Latin "C" in "Cтаття 309" (Customs Code), which would hide a heading.
-  const all = src.map((l) => ({ text: norm(l.text).trim(), where: l.where }));
+  // A note can share the heading's paragraph: "{Дію статті 1 зупинено …} Стаття 1. Метою …" (Law 85-VIII).
+  const all = src.flatMap((l) => {
+    const text = norm(l.text).trim();
+    const m = text.match(/^(\{[^}]*\})\s*(Стаття \d.*)$/);
+    return (m ? [m[1]!, m[2]!] : [text]).map((t) => ({ text: t, where: l.where }));
+  });
   // Everything after the final/transitional provisions heading is amendments to other acts, often with their own
   // "Стаття N." lines. Stop there; a final-provisions *article* is kept as the last one (gen.ts skips it).
   // No cut at a "ПРИКІНЦЕВІ ПОЛОЖЕННЯ" heading: some laws keep real articles after it. The section heading
@@ -56,7 +61,9 @@ export function parseLines(id: string, src: { text: string; where: Where }[], ti
   const lines: typeof all = [];
   let quoted = false;
   for (const l of all) {
-    if (!quoted && /^["«“„]/.test(l.text)) quoted = true;
+    // A quoted block follows a colon ("… викласти в такій редакції:"); a line that merely starts with a
+    // quote ("Азербайджан Хава Йоллари" та …, a wrapped line in the 2011 budget) is not one.
+    if (!quoted && /^["«“„]/.test(l.text) && /:$/.test(lines.at(-1)?.text ?? "")) quoted = true;
     if (!quoted) lines.push(l);
     else if (/["»”][.;,]?$/.test(l.text)) quoted = false;
   }
@@ -85,7 +92,10 @@ export function parseLines(id: string, src: { text: string; where: Where }[], ti
     const body: string[] = [];
     const here = lines[h.at]!.where;
     // origin[i] is where synthetic line i+1 came from: heading, [empty title], then body lines.
-    const origin: Where[] = titled ? [here] : [here, here];
+    // Laws without article titles (budget laws: "Стаття 59. Установити, що …") put the first part on the
+    // heading line; a title never ends like a sentence, so such a heading is read as untitled.
+    const hasTitle = titled && !/[.;:]$/.test(h.rest.replace(/\s*\{[^}]*\}$/, ""));
+    const origin: Where[] = hasTitle ? [here] : [here, here];
     if (h.rest) { body.push(h.rest); origin.push(here); }
     for (let i = h.at + 1; i < end; i++) {
       const l = lines[i]!.text;
@@ -95,7 +105,7 @@ export function parseLines(id: string, src: { text: string; where: Where }[], ti
       origin.push(lines[i]!.where);
     }
     const label = showNo(no);
-    const md = [`# Стаття ${label}`, ...(titled ? [] : [""]), ...body];
+    const md = [`# Стаття ${label}`, ...(hasTitle ? [] : [""]), ...body];
     const art = parseArticle(`${id}#${label}`, md.join("\n"), flat);
     whereOf.set(label, origin);
     return art;
@@ -123,6 +133,25 @@ export function parseLines(id: string, src: { text: string; where: Where }[], ti
       whereOf.set(label, [l.where, l.where]);
     }
   });
+  // A law with no "Стаття" headings (most ratifications: "1. Ратифікувати … 2. Цей Закон набирає чинності …")
+  // still has references to scan and can be cited.
+  // Such laws call their numbered paragraphs articles ("відповідно до статті 2 цього Закону", "{Стаття 1 із
+  // змінами …}"), so paragraphs "1.", "2.", … numbered in sequence become articles 1, 2, …; text before them is ⟨0, 0⟩.
+  if (!arts.length) {
+    const body = lines.slice(0, stopAt).filter((l) => l.text);
+    const units: { no: number; rows: typeof body }[] = [{ no: 0, rows: [] }];
+    for (const l of body) {
+      const m = l.text.match(/^(\d+)\.\s/);
+      if (m && Number(m[1]) === units.at(-1)!.no + 1) units.push({ no: Number(m[1]), rows: [] });
+      units.at(-1)!.rows.push(l);
+    }
+    for (const u of units) {
+      if (!u.rows.length) continue;
+      const label = String(u.no), here = u.rows[0]!.where;
+      arts.push(parseArticle(`${id}#${label}`, [`# Стаття ${label}`, "", ...u.rows.map((l) => l.text)].join("\n"), flat));
+      whereOf.set(label, [here, here, ...u.rows.map((l) => l.where)]);
+    }
+  }
   arts.sort((a, b) => ord(a.no) - ord(b.no) || Number(a.excluded) - Number(b.excluded));
   return { act: { id, dir: id, arts }, whereOf };
 }

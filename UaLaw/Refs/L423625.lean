@@ -44,16 +44,16 @@ def ok_L423625_0 : List Ref := [
   { src := ⟨13, 1⟩, line := 7, tgt := { art := ⟨13, 1⟩, part := ⟨3, 0⟩ } },
   { src := ⟨13, 1⟩, line := 7, tgt := { art := ⟨13, 1⟩, part := ⟨4, 0⟩ } },
   { src := ⟨13, 1⟩, line := 10, tgt := { art := ⟨3, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨15, 0⟩, line := 10, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨15, 0⟩, line := 11, tgt := { art := ⟨15, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨15, 0⟩, line := 13, tgt := { art := ⟨15, 0⟩, part := ⟨2, 0⟩ } }
+  { src := ⟨15, 0⟩, line := 11, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨15, 0⟩, line := 12, tgt := { art := ⟨15, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨15, 0⟩, line := 14, tgt := { art := ⟨15, 0⟩, part := ⟨2, 0⟩ } }
 ]
 
 theorem ok_L423625_0_resolve : allResolve L423625.act ok_L423625_0 = true := by decide +kernel
 
 /-- References from L423625 to L423625 that provably fail, each with its fault. -/
 def broken_L423625 : List (Ref × Fault) := [
-  ({ src := ⟨15, 0⟩, line := 8, tgt := { art := ⟨14, 0⟩, part := ⟨1, 0⟩ } }, .partRepealed)
+  ({ src := ⟨15, 0⟩, line := 9, tgt := { art := ⟨14, 0⟩, part := ⟨1, 0⟩ } }, .partRepealed)
 ]
 
 theorem broken_L423625_fail : allFail L423625.act broken_L423625 = true := by decide +kernel

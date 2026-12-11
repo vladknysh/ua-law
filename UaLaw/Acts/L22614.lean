@@ -15,7 +15,7 @@ def act : Act := [
   { no := ⟨7, 0⟩, parts := [{ no := ⟨1, 0⟩ }] },
   { no := ⟨8, 0⟩, parts := [{ no := ⟨1, 0⟩ }] },
   { no := ⟨9, 0⟩, parts := [{ no := ⟨1, 0⟩ }] },
-  { no := ⟨10, 0⟩, parts := [] }
+  { no := ⟨10, 0⟩, parts := [{ no := ⟨1, 0⟩ }] }
 ]
 
 end UaLaw.L22614

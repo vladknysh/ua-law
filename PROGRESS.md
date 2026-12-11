@@ -62,5 +62,9 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 17. [x] tools/dupes.ts: 12 cross-act pairs differing in a number/qualifier; 2 substantive, hand-checked (social housing
     "under 16" vs Nazi-victims law "under 18"; Land Code "20 m" vs Water Code "not less than 20 m"). Was: Duplicated rules across acts: find near-identical paragraphs in different acts (inverted index on rare
     stems, as in tools/parallel.ts but corpus-wide) and diff their numbers. Hand-check every reported conflict.
+19. [x] Parity with other countries' posts (Vlad, 11 Dec): measure = share of the official register of acts in force
+    that is checked. Now 2,477 of 2,477 (was 646): 2,452 laws + 23 codes in gen, 2 decimal acts in tax.ts. 627 cp1251
+    files labelled UTF-8 had silently dropped out; ratifications were filtered. 32 new broken refs hand-checked: 30 real.
+    Parity table in the report's X section.
 18. [ ] Lexifina's ukraine-law corpus vs the Rada archive: which editorial notes their corpus drops (we saw
     KPK 219 part 2). Count by kind; a short note they could use. Nothing is sent without Vlad.

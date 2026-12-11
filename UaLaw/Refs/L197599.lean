@@ -14,12 +14,12 @@ def ok_L197599_0 : List Ref := [
   { src := ⟨8, 0⟩, line := 6, tgt := { art := ⟨8, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨9, 0⟩, line := 3, tgt := { art := ⟨7, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨9, 0⟩, line := 11, tgt := { art := ⟨8, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨11, 0⟩, line := 7, tgt := { art := ⟨11, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨15, 0⟩, line := 3, tgt := { art := ⟨14, 0⟩ } },
-  { src := ⟨15, 0⟩, line := 10, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨18, 0⟩, line := 4, tgt := { art := ⟨6, 0⟩ } },
-  { src := ⟨19, 0⟩, line := 4, tgt := { art := ⟨19, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨19, 0⟩, line := 6, tgt := { art := ⟨19, 0⟩, part := ⟨3, 0⟩ } }
+  { src := ⟨11, 0⟩, line := 8, tgt := { art := ⟨11, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨15, 0⟩, line := 4, tgt := { art := ⟨14, 0⟩ } },
+  { src := ⟨15, 0⟩, line := 11, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨18, 0⟩, line := 5, tgt := { art := ⟨6, 0⟩ } },
+  { src := ⟨19, 0⟩, line := 5, tgt := { art := ⟨19, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨19, 0⟩, line := 7, tgt := { art := ⟨19, 0⟩, part := ⟨3, 0⟩ } }
 ]
 
 theorem ok_L197599_0_resolve : allResolve L197599.act ok_L197599_0 = true := by decide +kernel

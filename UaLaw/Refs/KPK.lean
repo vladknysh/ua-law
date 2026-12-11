@@ -298,7 +298,6 @@ def ok_KPK_0 : List Ref := [
   { src := ⟨212, 0⟩, line := 13, tgt := { art := ⟨211, 0⟩ } },
   { src := ⟨214, 0⟩, line := 25, tgt := { art := ⟨214, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨214, 0⟩, line := 31, tgt := { art := ⟨214, 0⟩, part := ⟨5, 0⟩ } },
-  { src := ⟨216, 0⟩, line := 13, tgt := { art := ⟨216, 0⟩, part := ⟨3, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨216, 0⟩, line := 19, tgt := { art := ⟨216, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨216, 0⟩, line := 21, tgt := { art := ⟨216, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨219, 0⟩, line := 7, tgt := { art := ⟨298, 2⟩, part := ⟨4, 0⟩ } },
@@ -308,14 +307,14 @@ def ok_KPK_0 : List Ref := [
   { src := ⟨219, 0⟩, line := 17, tgt := { art := ⟨290, 0⟩ } },
   { src := ⟨219, 0⟩, line := 19, tgt := { art := ⟨615, 0⟩ } },
   { src := ⟨219, 0⟩, line := 22, tgt := { art := ⟨217, 0⟩ } },
-  { src := ⟨219, 0⟩, line := 27, tgt := { art := ⟨219, 0⟩, part := ⟨4, 0⟩ } }
+  { src := ⟨219, 0⟩, line := 27, tgt := { art := ⟨219, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨219, 0⟩, line := 27, tgt := { art := ⟨295, 0⟩, part := ⟨4, 0⟩ } }
 ]
 
 theorem ok_KPK_0_resolve : allResolve KPK.act ok_KPK_0 = true := by decide +kernel
 
 /-- References from KPK to KPK that resolve (chunk 1). -/
 def ok_KPK_1 : List Ref := [
-  { src := ⟨219, 0⟩, line := 27, tgt := { art := ⟨295, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨219, 0⟩, line := 29, tgt := { art := ⟨483, 4⟩ } },
   { src := ⟨223, 0⟩, line := 6, tgt := { art := ⟨615, 0⟩ } },
   { src := ⟨223, 0⟩, line := 13, tgt := { art := ⟨615, 0⟩ } },
@@ -614,14 +613,14 @@ def ok_KPK_1 : List Ref := [
   { src := ⟨332, 0⟩, line := 9, tgt := { art := ⟨332, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨333, 0⟩, line := 4, tgt := { art := ⟨290, 0⟩ } },
   { src := ⟨333, 0⟩, line := 8, tgt := { art := ⟨290, 0⟩ } },
-  { src := ⟨334, 0⟩, line := 3, tgt := { art := ⟨217, 0⟩ } }
+  { src := ⟨334, 0⟩, line := 3, tgt := { art := ⟨217, 0⟩ } },
+  { src := ⟨336, 0⟩, line := 22, tgt := { art := ⟨336, 0⟩, part := ⟨8, 0⟩ } }
 ]
 
 theorem ok_KPK_1_resolve : allResolve KPK.act ok_KPK_1 = true := by decide +kernel
 
 /-- References from KPK to KPK that resolve (chunk 2). -/
 def ok_KPK_2 : List Ref := [
-  { src := ⟨336, 0⟩, line := 22, tgt := { art := ⟨336, 0⟩, part := ⟨8, 0⟩ } },
   { src := ⟨336, 0⟩, line := 22, tgt := { art := ⟨336, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨336, 0⟩, line := 22, tgt := { art := ⟨336, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨336, 0⟩, line := 22, tgt := { art := ⟨336, 0⟩, part := ⟨6, 0⟩ } },
@@ -920,14 +919,14 @@ def ok_KPK_2 : List Ref := [
   { src := ⟨539, 0⟩, line := 17, tgt := { art := ⟨353, 0⟩ } },
   { src := ⟨539, 0⟩, line := 17, tgt := { art := ⟨354, 0⟩ } },
   { src := ⟨539, 0⟩, line := 17, tgt := { art := ⟨355, 0⟩ } },
-  { src := ⟨539, 0⟩, line := 17, tgt := { art := ⟨356, 0⟩ } }
+  { src := ⟨539, 0⟩, line := 17, tgt := { art := ⟨356, 0⟩ } },
+  { src := ⟨539, 0⟩, line := 17, tgt := { art := ⟨357, 0⟩ } }
 ]
 
 theorem ok_KPK_2_resolve : allResolve KPK.act ok_KPK_2 = true := by decide +kernel
 
 /-- References from KPK to KPK that resolve (chunk 3). -/
 def ok_KPK_3 : List Ref := [
-  { src := ⟨539, 0⟩, line := 17, tgt := { art := ⟨357, 0⟩ } },
   { src := ⟨539, 0⟩, line := 17, tgt := { art := ⟨358, 0⟩ } },
   { src := ⟨539, 0⟩, line := 17, tgt := { art := ⟨359, 0⟩ } },
   { src := ⟨539, 0⟩, line := 17, tgt := { art := ⟨360, 0⟩ } },

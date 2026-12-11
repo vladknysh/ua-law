@@ -10,13 +10,29 @@ open UaLaw
 def ok_L120250_0 : List Ref := [
   { src := ⟨8, 0⟩, line := 7, tgt := { art := ⟨8, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨8, 1⟩, line := 14, tgt := { art := ⟨10, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨9, 1⟩, line := 4, tgt := { art := ⟨9, 4⟩ } },
+  { src := ⟨9, 1⟩, line := 8, tgt := { art := ⟨9, 3⟩ } },
+  { src := ⟨9, 1⟩, line := 13, tgt := { art := ⟨9, 4⟩ } },
+  { src := ⟨9, 1⟩, line := 355, tgt := { art := ⟨9, 2⟩ } },
+  { src := ⟨9, 1⟩, line := 358, tgt := { art := ⟨9, 2⟩ } },
+  { src := ⟨9, 3⟩, line := 3, tgt := { art := ⟨9, 2⟩ } },
   { src := ⟨9, 3⟩, line := 12, tgt := { art := ⟨9, 3⟩, part := ⟨15, 0⟩ } },
   { src := ⟨9, 3⟩, line := 27, tgt := { art := ⟨9, 3⟩, part := ⟨19, 0⟩ } },
   { src := ⟨9, 3⟩, line := 34, tgt := { art := ⟨9, 3⟩, part := ⟨6, 0⟩ } },
   { src := ⟨9, 3⟩, line := 77, tgt := { art := ⟨9, 3⟩, part := ⟨8, 0⟩ } },
+  { src := ⟨9, 3⟩, line := 116, tgt := { art := ⟨9, 2⟩ } },
   { src := ⟨9, 4⟩, line := 3, tgt := { art := ⟨9, 1⟩ } },
   { src := ⟨9, 4⟩, line := 4, tgt := { art := ⟨9, 4⟩, part := ⟨1, 0⟩ } },
   { src := ⟨9, 4⟩, line := 4, tgt := { art := ⟨9, 1⟩ } },
+  { src := ⟨9, 4⟩, line := 6, tgt := { art := ⟨9, 1⟩ } },
+  { src := ⟨9, 4⟩, line := 22, tgt := { art := ⟨9, 1⟩ } },
+  { src := ⟨9, 4⟩, line := 25, tgt := { art := ⟨9, 4⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨9, 4⟩, line := 25, tgt := { art := ⟨9, 1⟩ } },
+  { src := ⟨9, 4⟩, line := 28, tgt := { art := ⟨9, 4⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨9, 4⟩, line := 29, tgt := { art := ⟨9, 4⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨9, 5⟩, line := 3, tgt := { art := ⟨9, 1⟩ } },
+  { src := ⟨9, 5⟩, line := 3, tgt := { art := ⟨9, 2⟩ } },
+  { src := ⟨9, 5⟩, line := 3, tgt := { art := ⟨9, 3⟩ } },
   { src := ⟨9, 6⟩, line := 20, tgt := { art := ⟨9, 1⟩ } },
   { src := ⟨9, 6⟩, line := 55, tgt := { art := ⟨9, 6⟩, part := ⟨24, 0⟩ } },
   { src := ⟨9, 6⟩, line := 55, tgt := { art := ⟨9, 6⟩, part := ⟨25, 0⟩ } },
@@ -62,13 +78,5 @@ def ok_L120250_0 : List Ref := [
 ]
 
 theorem ok_L120250_0_resolve : allResolve L120250.act ok_L120250_0 = true := by decide +kernel
-
-/-- References from L120250 to L120250 that provably fail, each with its fault. -/
-def broken_L120250 : List (Ref × Fault) := [
-  ({ src := ⟨9, 3⟩, line := 3, tgt := { art := ⟨9, 2⟩ } }, .noArticle),
-  ({ src := ⟨9, 3⟩, line := 116, tgt := { art := ⟨9, 2⟩ } }, .noArticle)
-]
-
-theorem broken_L120250_fail : allFail L120250.act broken_L120250 = true := by decide +kernel
 
 end UaLaw.Refs.L120250

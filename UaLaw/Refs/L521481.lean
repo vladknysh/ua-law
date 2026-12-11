@@ -9,10 +9,10 @@ open UaLaw
 
 /-- References from L521481 to KAS that resolve (chunk 0). -/
 def ok_KAS_0 : List Ref := [
-  { src := ⟨3, 0⟩, line := 8, tgt := { art := ⟨289, 1⟩ } },
-  { src := ⟨3, 0⟩, line := 8, tgt := { art := ⟨289, 4⟩ } },
-  { src := ⟨3, 0⟩, line := 8, tgt := { art := ⟨289, 1⟩ } },
-  { src := ⟨3, 0⟩, line := 8, tgt := { art := ⟨289, 4⟩ } }
+  { src := ⟨3, 0⟩, line := 9, tgt := { art := ⟨289, 1⟩ } },
+  { src := ⟨3, 0⟩, line := 9, tgt := { art := ⟨289, 4⟩ } },
+  { src := ⟨3, 0⟩, line := 9, tgt := { art := ⟨289, 1⟩ } },
+  { src := ⟨3, 0⟩, line := 9, tgt := { art := ⟨289, 4⟩ } }
 ]
 
 theorem ok_KAS_0_resolve : allResolve KAS.act ok_KAS_0 = true := by decide +kernel

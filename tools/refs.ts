@@ -104,6 +104,11 @@ export function scanArticle(art: Art, selfAct: string, selfWords: string[][], ti
     const quoted: string[] = [];
     const text = norm(raw).replace(/\{[^}]*\}/g, " ").replace(/"([^"]*)"/g, (_m, q: string) => ` qtitle${quoted.push(q) - 1} `);
     const t = tokenize(text);
+    // In a list of other acts' provisions ("24) частини п'ятої статті 48 Гірничого закону … та частини шостої
+    // цієї статті"), "цієї статті" is the article just named, not this one. Only list items that open with a
+    // citation are such lists; in prose ("… статті 24 КЗпП … частин другої - шостої цієї статті") it is this one.
+    const citeList = /^(?:\d+(?:\^\d+)?\)\s*)?(?:абзац|пункт|підпункт|частин|статт)/.test(raw.trim());
+    let otherArt = false;
     for (let i = 0; i < t.length; i++) {
       const w = t[i]!;
       if (w.k !== "word" || !/^(пункт|частин|статт)/.test(w.v)) continue;
@@ -126,6 +131,7 @@ export function scanArticle(art: Art, selfAct: string, selfWords: string[][], ti
       let arts: Span[] = [];
       let act: string | null = null;
       if (startsWords(t, j, ["цієї", "статті"])) {
+        if (citeList && otherArt) { unscoped++; i = j + 1; continue; }
         arts = [{ from: art.no }];
         act = selfAct;
         j += 2;
@@ -134,6 +140,7 @@ export function scanArticle(art: Art, selfAct: string, selfWords: string[][], ti
         if (!l.length) { i = j; continue; }
         arts = l;
         const tl = tail(t, k, selfWords, quoted, titles);
+        if (tl.act !== "self") otherArt = true;
         if (tl.act === "self") act = selfAct;
         else if (tl.act === "external") { external.set(tl.label!, (external.get(tl.label!) ?? 0) + 1); i = k; continue; }
         else if (tl.act === null) { unscoped++; i = k; continue; }

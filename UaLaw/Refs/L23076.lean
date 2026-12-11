@@ -8,10 +8,10 @@ open UaLaw
 
 /-- References from L23076 to L23076 that resolve (chunk 0). -/
 def ok_L23076_0 : List Ref := [
-  { src := ⟨8, 0⟩, line := 14, tgt := { art := ⟨8, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨9, 0⟩, line := 2, tgt := { art := ⟨2, 0⟩ } },
-  { src := ⟨11, 0⟩, line := 12, tgt := { art := ⟨11, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨21, 0⟩, line := 7, tgt := { art := ⟨8, 0⟩ } }
+  { src := ⟨8, 0⟩, line := 15, tgt := { art := ⟨8, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 3, tgt := { art := ⟨2, 0⟩ } },
+  { src := ⟨11, 0⟩, line := 13, tgt := { art := ⟨11, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨21, 0⟩, line := 8, tgt := { art := ⟨8, 0⟩ } }
 ]
 
 theorem ok_L23076_0_resolve : allResolve L23076.act ok_L23076_0 = true := by decide +kernel

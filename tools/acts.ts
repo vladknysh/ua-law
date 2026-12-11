@@ -45,8 +45,8 @@ export const ACTS: ActSpec[] = [
 ];
 
 /**
- * Every ordinary law in force from the Rada's register of primary acts (build/ogd/cards.csv:
- * status 5 = in force, types contains 1 = law, perv 1 = ordinary act, not a treaty ratification).
+ * Every law in force from the Rada's register of primary acts (build/ogd/cards.csv: status 5 = in force,
+ * types contains 1 = law), ratifications included: the register is what other countries' projects count.
  * Codes already in ACTS are left out. Laws are named by their quoted title: Закону України "Про відпустки".
  */
 export type LawSpec = ActSpec & { titleKey: string };
@@ -78,9 +78,16 @@ export function laws(): LawSpec[] {
   if (!existsSync(file)) return [];
   const codes = new Set(ACTS.map((a) => a.rada));
   return parseCsv(readFileSync(file, "utf8"))
-    .filter((r) => r.status === "5" && r.perv === "1" && r.types!.split("|").includes("1") && !codes.has(r.nreg!))
+    .filter((r) => r.status === "5" && r.types!.split("|").includes("1") && !codes.has(r.nreg!))
     .map((r) => ({
       id: `L${r.dokid}`, rada: r.nreg!, title: `Закон України "${r.nazva}"`, titled: true,
       self: [["цього", "закону"]], names: [], titleKey: titleKey(r.nazva!),
     }));
+}
+
+/** Adoption date (yyyymmdd) by register number, from the register's cards. */
+export function adopted(): Map<string, string> {
+  const file = new URL("../build/ogd/cards.csv", import.meta.url).pathname;
+  if (!existsSync(file)) return new Map();
+  return new Map(parseCsv(readFileSync(file, "utf8")).map((r) => [r.nreg!, r.orgdat!]));
 }
