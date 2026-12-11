@@ -121,7 +121,7 @@ async function main() {
   const broken: Record<string, unknown>[] = [];
   const numbering: Record<string, unknown>[] = [];
   const stats: Record<string, unknown>[] = [];
-  const roots = ["UaLaw.Core", "UaLaw.Rules.Brackets", "UaLaw.Tax.PdK"];
+  const roots = ["UaLaw.Core", "UaLaw.Rules.Brackets", "UaLaw.Rules.Leave", "UaLaw.Tax.PdK"];
   const whereAt = (id: string, art: No, line: number) => acts.get(id)?.whereOf.get(showNo(art))?.[line - 1];
   for (const { spec, arts } of acts.values()) {
     writeFileSync(join(ROOT, `UaLaw/Acts/${spec.id}.lean`), actModule(spec, arts));
