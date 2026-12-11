@@ -119,7 +119,8 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
     words for "names no act". Codes: unscoped 712 → 114, +1,469 refs, 4 new real faults verified (KUpAP 221, 255 ×2; ZhK 123).
 33. [x] Merged: UaLaw/Rules/SickPay, Maternity, Probation + tools/rules-benefits.ts (28 quotes ok). Sick pay ladder
     (1105-XIV art. 17) gives 3 and 5 years two answers; veteran in quarantine gets 50% or 100%. Wired into gen roots.
-34. [ ] Procedural deadlines diverging across TsPK/HPK/KAS (tools/terms.ts), worktree branch; parent verifies + report.
+34. [x] Merged tools/terms.ts + docs/terms-notes.md: 53 diverging pairs, 5 suspicious, all re-checked in the archive;
+    S1 and S2 confirmed in the amending laws' own text (142-IX, 4508-IX fetched). Report section "Deadlines".
 35. [x] Audit 8 (unseen 30 dead-law hits): 22 held (73%, the honest number). Filters added: status 9 titles are not
     dead, amendment lists, acts repealed except named articles (header note), "розроблено на підставі". 277 dead refs,
     83 in laws; 64/69 still flagged hold across all 100 audited (optimistic). Audit 5 was wrong on D10 (art. 10 of 698-XII is dead).
