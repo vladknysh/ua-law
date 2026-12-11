@@ -19,11 +19,15 @@ const REPEAL = /втратил[аи]? чинність|втрачає чинні
 const AMEND = /замінити|доповнити|виключити|викласти|внести зміни|вносяться|^У (?:пункті|абзаці|підпункті|розпорядженні|постанові|додатку|графі|назві)|^В (?:пункті|абзаці|підпункті|розпорядженні|постанові|додатку|графі|назві)/;
 type Hit = { doc: string; where: string; target: string; title: string; status: number; law: boolean; text: string; link: string };
 const hits: Hit[] = [];
-let links = 0, docs = 0;
+let links = 0, docs = 0, spent = 0;
 for (const file of secFiles()) {
   const nreg = file.slice(0, -5).replace(/_/g, "/");
   // Cabinet acts only (the queue from tools/graphdead.ts brings other issuers).
-  if (byNreg.get(nreg.toLowerCase())?.organ !== "2") continue;
+  const card = byNreg.get(nreg.toLowerCase());
+  if (card?.organ !== "2") continue;
+  // A resolution for a past period ("Порядок використання у 2007 році коштів", "план на 2004 рік") is spent (audit 11).
+  const years = [...(nazva.get(card.dokid) ?? "").matchAll(/(?:на|у|в|до)\s+(?:\d{4}\s*[-–]\s*)?(\d{4})\s+(?:рік|році|роки|року)/g)].map((m) => Number(m[1]));
+  if (years.length && Math.max(...years) < new Date().getFullYear()) { spent++; continue; }
   docs++;
   const html = readFileSync(`${ROOT}build/sec/${file}`, "utf8");
   const body = html.slice(html.search(/<body/i));
@@ -52,5 +56,5 @@ for (const file of secFiles()) {
     }
   }
 }
-writeFileSync(`${ROOT}build/secdead.json`, JSON.stringify({ docs, links, hits }, null, 1));
-console.log(`${docs} resolutions, ${links} links in their text, ${hits.length} to acts no longer in force (outside notes and repeal lists), ${hits.filter((h) => h.law).length} of them to laws`);
+writeFileSync(`${ROOT}build/secdead.json`, JSON.stringify({ docs, spent, links, hits }, null, 1));
+console.log(`${docs} resolutions (${spent} for a past period skipped), ${links} links in their text, ${hits.length} to acts no longer in force (outside notes and repeal lists), ${hits.filter((h) => h.law).length} of them to laws`);
