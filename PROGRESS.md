@@ -50,7 +50,7 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
     3 verified findings with links, the precision numbers, the critique and how it's answered.
 
 ## Next (added 10:46 UTC)
-13. [ ] The second decimal act (1877-15): generalise tools/tax.ts to any decimal-numbered act; add its findings.
+13. [x] tax.ts takes [nreg] [module]; 1877-15 → UaLaw/Tax/AgroPolicy.lean: 187 provisions, 18 refs, 0 faults. Was: The second decimal act (1877-15): generalise tools/tax.ts to any decimal-numbered act; add its findings.
 14. [x] tools/refresh.ts (--download optional); verified it reports 0 new / 0 gone on today's data. Was: Refresh: a script that re-downloads cards.csv + texts.zip (2 requests, 6 s apart), regenerates, rebuilds,
     and prints which findings appeared or disappeared since the last committed build/findings.json.
 15. [ ] Remaining bracket ladders into Lean (Law 3041-17 art. 11 oil depots; Law 555-15 art. 9^7), after reading
