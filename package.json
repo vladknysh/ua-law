@@ -1,0 +1,13 @@
+{
+  "name": "ua-law",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen": "node tools/gen.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
