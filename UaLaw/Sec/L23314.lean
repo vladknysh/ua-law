@@ -7,12 +7,14 @@ namespace UaLaw.Sec.L23314
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨107, 0⟩, line := 346, tgt := { art := ⟨30, 0⟩ } }
+  { src := ⟨140, 0⟩, line := 346, tgt := { art := ⟨30, 0⟩ } },
+  { src := ⟨413, 0⟩, line := 311, tgt := { art := ⟨26, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L23314.act ok_0 = true := by decide +kernel
 
 def broken : List (Ref × Fault) := [
-  ({ src := ⟨299, 0⟩, line := 43, tgt := { art := ⟨20, 0⟩ } }, .articleRepealed)
+  ({ src := ⟨83, 0⟩, line := 114, tgt := { art := ⟨20, 0⟩, part := ⟨6, 0⟩ } }, .articleRepealed),
+  ({ src := ⟨377, 0⟩, line := 43, tgt := { art := ⟨20, 0⟩ } }, .articleRepealed)
 ]
 theorem broken_fail : allFail L23314.act broken = true := by decide +kernel
 

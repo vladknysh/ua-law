@@ -7,19 +7,19 @@ namespace UaLaw.Sec.L13804
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨166, 0⟩, line := 36, tgt := { art := ⟨9, 2⟩, part := ⟨6, 0⟩ } },
-  { src := ⟨199, 0⟩, line := 31, tgt := { art := ⟨2, 0⟩ } },
-  { src := ⟨383, 0⟩, line := 277, tgt := { art := ⟨20, 4⟩ } },
-  { src := ⟨383, 0⟩, line := 285, tgt := { art := ⟨20, 4⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨383, 0⟩, line := 286, tgt := { art := ⟨20, 4⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨383, 0⟩, line := 499, tgt := { art := ⟨19, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨383, 0⟩, line := 505, tgt := { art := ⟨19, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨383, 0⟩, line := 514, tgt := { art := ⟨19, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨383, 0⟩, line := 606, tgt := { art := ⟨26, 0⟩ } },
-  { src := ⟨383, 0⟩, line := 813, tgt := { art := ⟨17, 0⟩ } },
-  { src := ⟨383, 0⟩, line := 822, tgt := { art := ⟨17, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨383, 0⟩, line := 822, tgt := { art := ⟨17, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨383, 0⟩, line := 996, tgt := { art := ⟨17, 0⟩, part := ⟨4, 0⟩ } }
+  { src := ⟨215, 0⟩, line := 36, tgt := { art := ⟨9, 2⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨256, 0⟩, line := 31, tgt := { art := ⟨2, 0⟩ } },
+  { src := ⟨478, 0⟩, line := 277, tgt := { art := ⟨20, 4⟩ } },
+  { src := ⟨478, 0⟩, line := 285, tgt := { art := ⟨20, 4⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨478, 0⟩, line := 286, tgt := { art := ⟨20, 4⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨478, 0⟩, line := 499, tgt := { art := ⟨19, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨478, 0⟩, line := 505, tgt := { art := ⟨19, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨478, 0⟩, line := 514, tgt := { art := ⟨19, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨478, 0⟩, line := 606, tgt := { art := ⟨26, 0⟩ } },
+  { src := ⟨478, 0⟩, line := 813, tgt := { art := ⟨17, 0⟩ } },
+  { src := ⟨478, 0⟩, line := 822, tgt := { art := ⟨17, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨478, 0⟩, line := 822, tgt := { art := ⟨17, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨478, 0⟩, line := 996, tgt := { art := ⟨17, 0⟩, part := ⟨4, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L13804.act ok_0 = true := by decide +kernel
 
