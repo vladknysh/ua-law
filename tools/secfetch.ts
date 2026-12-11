@@ -3,7 +3,7 @@
 // picks Cabinet of Ministers resolutions in force, most cited first, and saves each act's HTML to build/sec/<nreg>.html.
 // Resumable: skips files already saved. One request every 6 s with User-Agent "OpenData", as the portal asks.
 //   node tools/secfetch.ts [limit]
-import { existsSync, readdirSync, readFileSync, renameSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, renameSync, statSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { htmlToLines, type Line } from "./html.ts";
 
@@ -64,7 +64,18 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   let n = 0, fails = 0;
   const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
   // Up to 3 tries per act; after a failure wait 30 s, then 60 s. The 6 s pause follows every request.
-  for (const c of todo) {
+  // The queue file is read again whenever it changes, so other tools can ask for an act while the fetch runs.
+  const QUEUE = `${ROOT}build/secqueue.txt`;
+  let queueSeen = existsSync(QUEUE) ? statSync(QUEUE).mtimeMs : 0;
+  while (todo.length) {
+    if (existsSync(QUEUE) && statSync(QUEUE).mtimeMs !== queueSeen) {
+      queueSeen = statSync(QUEUE).mtimeMs;
+      const more = readFileSync(QUEUE, "utf8").split("\n").filter(Boolean).map((q) => byNreg.get(q)).filter((c): c is Card => !!c && !existsSync(fileOf(c.nreg)));
+      todo.unshift(...more);
+      console.log(`queue: ${more.length} added`);
+    }
+    const c = todo.shift()!;
+    if (existsSync(fileOf(c.nreg))) continue;
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
         // curl, not fetch: Node's fetch failed on about one request in five here (reused sockets the portal had closed).
