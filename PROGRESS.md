@@ -84,5 +84,7 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 22. [x] Real: the Tax Code 165.1.20 coal exemption copies the Mining Law's per-type thresholds but lacks its
     combined-record category (1127-14 #n293). In the report's dupes list. Was: Coal-miner pensions: judge the Tax Code art. 165 (#n3744) vs Mining Law 1127-14 art. 43 (#n293) pair by
     reading both articles in full. If the Tax Code really lacks the combined-service variant, add it to the report.
-23. [ ] Recheck the 7 numbering faults (2 in codes, 5 in laws) against the official HTML after today's parser changes;
+23. [x] All 8 numbering faults real (3 in codes, 5 in laws), each checked in the HTML; KPK 284 part 1 had stopped being
+    detected (an абзац under 3¹ split the run) and is back: only "1)" starts a new list now. Roman-numeral section
+    headings now end an article (800-17). Laws listed in the report. Was: Recheck the 7 numbering faults (2 in codes, 5 in laws) against the official HTML after today's parser changes;
     drop any that a parser change explains, and note each real one with its anchor in the report.

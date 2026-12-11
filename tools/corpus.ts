@@ -129,7 +129,10 @@ export function parseArticle(file: string, text: string, flat = false): Art {
       // A new list starts when the point follows a non-point line ("До клопотання також додаються:").
       // A duplicate number only counts inside one unbroken run of points: а)/б) groups, sub-points and a second
       // list after an абзац all restart numbering legitimately.
-      if (!cur.lists.length || !lastWasPoint) cur.lists.push(cur.points.length);
+      // Only a point "1)" starts a new list (a sub-list right under a point, or a second list after an абзац);
+      // any other number continues the list, even across an абзац (KPK 284 part 1: 3¹ with its own абзац, then a
+      // second 3¹ inserted by another law).
+      if (!cur.lists.length || (parseNo(raw).n === 1 && !parseNo(raw).s)) cur.lists.push(cur.points.length);
       if (struck) cur.gone.push({ no: parseNo(raw), note: struck });
       else cur.points.push(parseNo(raw));
       lastWasPoint = true;

@@ -1,6 +1,5 @@
 import UaLaw.Acts.L423625
 import UaLaw.Acts.TsK
-import UaLaw.Acts.KK
 
 set_option maxRecDepth 100000
 
@@ -64,12 +63,5 @@ def ok_TsK_0 : List Ref := [
 ]
 
 theorem ok_TsK_0_resolve : allResolve TsK.act ok_TsK_0 = true := by decide +kernel
-
-/-- References from L423625 to KK that resolve (chunk 0). -/
-def ok_KK_0 : List Ref := [
-  { src := ⟨19, 0⟩, line := 17, tgt := { art := ⟨96, 4⟩, part := ⟨2, 0⟩ } }
-]
-
-theorem ok_KK_0_resolve : allResolve KK.act ok_KK_0 = true := by decide +kernel
 
 end UaLaw.Refs.L423625

@@ -1,7 +1,5 @@
 import UaLaw.Acts.L279947
 import UaLaw.Acts.TsK
-import UaLaw.Acts.ZhK
-import UaLaw.Acts.KUpAP
 
 set_option maxRecDepth 100000
 
@@ -22,19 +20,5 @@ def ok_TsK_0 : List Ref := [
 ]
 
 theorem ok_TsK_0_resolve : allResolve TsK.act ok_TsK_0 = true := by decide +kernel
-
-/-- References from L279947 to ZhK that resolve (chunk 0). -/
-def ok_ZhK_0 : List Ref := [
-  { src := ⟨5, 0⟩, line := 42, tgt := { art := ⟨9, 0⟩ } }
-]
-
-theorem ok_ZhK_0_resolve : allResolve ZhK.act ok_ZhK_0 = true := by decide +kernel
-
-/-- References from L279947 to KUpAP that resolve (chunk 0). -/
-def ok_KUpAP_0 : List Ref := [
-  { src := ⟨5, 0⟩, line := 44, tgt := { art := ⟨96, 0⟩ } }
-]
-
-theorem ok_KUpAP_0_resolve : allResolve KUpAP.act ok_KUpAP_0 = true := by decide +kernel
 
 end UaLaw.Refs.L279947
