@@ -56,6 +56,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     .sort((a, b) => (deg.get(b.dokid) ?? 0) - (deg.get(a.dokid) ?? 0))
     .slice(0, limit)
     .filter((c) => !existsSync(fileOf(c.nreg)));
+  // Acts queued by other tools (tools/graphdead.ts samples) go first, whatever their issuer.
+  const queued = existsSync(`${ROOT}build/secqueue.txt`) ? readFileSync(`${ROOT}build/secqueue.txt`, "utf8").split("\n").filter(Boolean) : [];
+  const byNreg = new Map(cards().map((c) => [c.nreg, c]));
+  todo.unshift(...queued.map((q) => byNreg.get(q)).filter((c): c is Card => !!c && !existsSync(fileOf(c.nreg))));
   console.log(`${todo.length} to fetch`);
   let n = 0, fails = 0;
   const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
