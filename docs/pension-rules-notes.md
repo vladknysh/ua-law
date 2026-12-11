@@ -3,7 +3,7 @@
 `UaLaw/Rules/Pension.lean` encodes who is entitled to an old-age pension (пенсія за віком) under the law "Про
 загальнообов'язкове державне пенсійне страхування" (1058-15, archive edition 22.10.2026): art. 26 (age and
 record), art. 24 (record in months), art. 28 (minimum pension), art. 32 (the disability ladder, because it points
-back into art. 26) and розділ XV (transitional provisions).
+back into art. 26) and розділ XV (final provisions, "ПРИКІНЦЕВІ ПОЛОЖЕННЯ").
 
 `node tools/rules-pension.ts` checks that every number the module uses is quoted word for word from the paragraph
 it cites, and that the paragraph sits under the article or розділ named. Current run: 92 quotes in 1058-15
