@@ -7,19 +7,19 @@ namespace UaLaw.Sec.Konstytutsiia
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨127, 0⟩, line := 117, tgt := { art := ⟨92, 0⟩ } },
-  { src := ⟨127, 0⟩, line := 371, tgt := { art := ⟨22, 0⟩ } },
-  { src := ⟨210, 0⟩, line := 12, tgt := { art := ⟨116, 0⟩, point := some ⟨9, 0⟩ } },
-  { src := ⟨210, 0⟩, line := 12, tgt := { art := ⟨116, 0⟩, point := some ⟨9, 1⟩ } },
-  { src := ⟨291, 0⟩, line := 35, tgt := { art := ⟨98, 0⟩ } },
-  { src := ⟨291, 0⟩, line := 36, tgt := { art := ⟨107, 0⟩ } },
-  { src := ⟨358, 0⟩, line := 7, tgt := { art := ⟨116, 0⟩, point := some ⟨9, 0⟩ } },
-  { src := ⟨358, 0⟩, line := 7, tgt := { art := ⟨116, 0⟩, point := some ⟨9, 1⟩ } },
-  { src := ⟨366, 0⟩, line := 651, tgt := { art := ⟨92, 0⟩ } },
-  { src := ⟨366, 0⟩, line := 1461, tgt := { art := ⟨106, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 0⟩ } },
-  { src := ⟨366, 0⟩, line := 1461, tgt := { art := ⟨106, 0⟩, part := ⟨1, 0⟩, point := some ⟨18, 0⟩ } },
-  { src := ⟨366, 0⟩, line := 1461, tgt := { art := ⟨106, 0⟩, part := ⟨1, 0⟩, point := some ⟨21, 0⟩ } },
-  { src := ⟨366, 0⟩, line := 1470, tgt := { art := ⟨107, 0⟩ } }
+  { src := ⟨135, 0⟩, line := 117, tgt := { art := ⟨92, 0⟩ } },
+  { src := ⟨135, 0⟩, line := 371, tgt := { art := ⟨22, 0⟩ } },
+  { src := ⟨221, 0⟩, line := 12, tgt := { art := ⟨116, 0⟩, point := some ⟨9, 0⟩ } },
+  { src := ⟨221, 0⟩, line := 12, tgt := { art := ⟨116, 0⟩, point := some ⟨9, 1⟩ } },
+  { src := ⟨305, 0⟩, line := 35, tgt := { art := ⟨98, 0⟩ } },
+  { src := ⟨305, 0⟩, line := 36, tgt := { art := ⟨107, 0⟩ } },
+  { src := ⟨379, 0⟩, line := 7, tgt := { art := ⟨116, 0⟩, point := some ⟨9, 0⟩ } },
+  { src := ⟨379, 0⟩, line := 7, tgt := { art := ⟨116, 0⟩, point := some ⟨9, 1⟩ } },
+  { src := ⟨387, 0⟩, line := 651, tgt := { art := ⟨92, 0⟩ } },
+  { src := ⟨387, 0⟩, line := 1461, tgt := { art := ⟨106, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 0⟩ } },
+  { src := ⟨387, 0⟩, line := 1461, tgt := { art := ⟨106, 0⟩, part := ⟨1, 0⟩, point := some ⟨18, 0⟩ } },
+  { src := ⟨387, 0⟩, line := 1461, tgt := { art := ⟨106, 0⟩, part := ⟨1, 0⟩, point := some ⟨21, 0⟩ } },
+  { src := ⟨387, 0⟩, line := 1470, tgt := { art := ⟨107, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve Konstytutsiia.act ok_0 = true := by decide +kernel
 

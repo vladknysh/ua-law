@@ -8,17 +8,17 @@ open UaLaw
 
 def ok_0 : List Ref := [
   { src := ⟨1, 0⟩, line := 112, tgt := { art := ⟨73, 0⟩ } },
-  { src := ⟨60, 0⟩, line := 379, tgt := { art := ⟨46, 0⟩ } },
-  { src := ⟨60, 0⟩, line := 381, tgt := { art := ⟨94, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨213, 0⟩, line := 72, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
-  { src := ⟨213, 0⟩, line := 72, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },
-  { src := ⟨213, 0⟩, line := 72, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } },
-  { src := ⟨213, 0⟩, line := 72, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩, point := some ⟨8, 0⟩ } },
-  { src := ⟨213, 0⟩, line := 72, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
-  { src := ⟨213, 0⟩, line := 72, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } },
-  { src := ⟨213, 0⟩, line := 72, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨10, 0⟩ } },
-  { src := ⟨213, 0⟩, line := 72, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨11, 0⟩ } },
-  { src := ⟨320, 0⟩, line := 93, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } }
+  { src := ⟨62, 0⟩, line := 379, tgt := { art := ⟨46, 0⟩ } },
+  { src := ⟨62, 0⟩, line := 381, tgt := { art := ⟨94, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨224, 0⟩, line := 72, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨224, 0⟩, line := 72, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨224, 0⟩, line := 72, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } },
+  { src := ⟨224, 0⟩, line := 72, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩, point := some ⟨8, 0⟩ } },
+  { src := ⟨224, 0⟩, line := 72, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨224, 0⟩, line := 72, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } },
+  { src := ⟨224, 0⟩, line := 72, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨10, 0⟩ } },
+  { src := ⟨224, 0⟩, line := 72, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨11, 0⟩ } },
+  { src := ⟨337, 0⟩, line := 93, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve KZpP.act ok_0 = true := by decide +kernel
 

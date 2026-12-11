@@ -46,7 +46,7 @@ const card = new Map(cards().map((c) => [c.nreg.replace(/\//g, "_"), c]));
 // Adoption date of each document: the organs field "2:20030118:93" (issuer:date:number).
 const adoption = new Map(readFileSync(`${ROOT}build/all/doc.txt`, "latin1").split("\n").map((l) => l.split("\t")).map((f) => [f[0]!, f[5]?.split(":")[1] ?? ""]));
 
-type Hit = Ref1 & { doc: string; where: string; fault: Fault };
+type Hit = Ref1 & { doc: string; where: string; fault: Fault; basis: boolean };
 const ok = new Map<string, Ref1[]>(), bad = new Map<string, Hit[]>();
 const docs: string[] = [];
 let total = 0, flat = 0, predecessor = 0, otherNreg = 0, withRefs = 0, namesake = 0;
@@ -93,7 +93,10 @@ for (const file of files) {
       // Only when the paragraph is older than the law in force: a 2017 paragraph citing "Про державну службу" can only
       // mean the 2015 law, not its 1993 namesake.
       if (t.titleKey && dead.has(t.titleKey) && paraDate < (dates.get(t.rada) ?? "")) { namesake++; total--; continue; }
-      (bad.get(f.act) ?? bad.set(f.act, []).get(f.act)!).push({ ...f, doc: c.nreg, where, fault });
+      // The resolution's legal basis ("Відповідно до частини одинадцятої статті 44 Закону … Кабінет Міністрів України
+      // постановляє"): a broken one is Lexifina's C1, a wrong enabling power.
+      const basis = /^Відповідно до/.test(lines[f.line - 2]?.text ?? "") && /постановляє/.test(lines[f.line - 2]?.text ?? "");
+      (bad.get(f.act) ?? bad.set(f.act, []).get(f.act)!).push({ ...f, doc: c.nreg, where, fault, basis });
     }
   }
   if (any) withRefs++;
@@ -119,7 +122,7 @@ for (const tid of new Set([...ok.keys(), ...bad.keys()])) {
 writeFileSync(`${ROOT}UaLaw/Sec.lean`, modules.sort().map((m) => `import ${m}`).join("\n") + "\n");
 const broken = [...bad.entries()].flatMap(([tid, hs]) => hs.map((h) => ({
   doc: h.doc, where: h.where, target: `${tid} ст. ${showNo(h.tgt.art)}${h.tgt.part.n ? ` ч. ${showNo(h.tgt.part)}` : ""}${h.tgt.point ? ` п. ${showNo(h.tgt.point)}` : ""}`,
-  rada: targets.get(tid)!.rada, fault: h.fault, repealedBy: repealNote(targets.get(tid)!.arts, h.tgt, h.fault), quote: h.quote,
+  rada: targets.get(tid)!.rada, fault: h.fault, basis: h.basis, repealedBy: repealNote(targets.get(tid)!.arts, h.tgt, h.fault), quote: h.quote,
 })));
 writeFileSync(`${ROOT}build/secrefs.json`, JSON.stringify({ resolutions: docs.length, withRefs, refs: total, flat, predecessor, otherNreg, namesake, docs, broken }, null, 1));
 console.log(`${docs.length} resolutions, ${withRefs} cite a code or law by article: ${total} references, ${broken.length} broken; ${flat} ambiguous (lost superscript), ${predecessor} predecessor, ${otherNreg} bracketed or numbered other act, ${namesake} to a title a repealed law also carried`);

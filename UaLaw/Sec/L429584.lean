@@ -15,8 +15,8 @@ def ok_0 : List Ref := [
   { src := ⟨12, 0⟩, line := 81, tgt := { art := ⟨44, 0⟩ } },
   { src := ⟨12, 0⟩, line := 87, tgt := { art := ⟨44, 0⟩ } },
   { src := ⟨18, 0⟩, line := 74, tgt := { art := ⟨44, 0⟩ } },
-  { src := ⟨143, 0⟩, line := 8, tgt := { art := ⟨13, 0⟩, part := ⟨1, 0⟩, point := some ⟨7, 0⟩ } },
-  { src := ⟨320, 0⟩, line := 112, tgt := { art := ⟨46, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } }
+  { src := ⟨151, 0⟩, line := 8, tgt := { art := ⟨13, 0⟩, part := ⟨1, 0⟩, point := some ⟨7, 0⟩ } },
+  { src := ⟨337, 0⟩, line := 112, tgt := { art := ⟨46, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L429584.act ok_0 = true := by decide +kernel
 

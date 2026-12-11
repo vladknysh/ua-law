@@ -21,10 +21,10 @@ def ok_0 : List Ref := [
   { src := ⟨15, 0⟩, line := 4219, tgt := { art := ⟨122, 0⟩ } },
   { src := ⟨15, 0⟩, line := 4220, tgt := { art := ⟨118, 0⟩, part := ⟨7, 0⟩ } },
   { src := ⟨15, 0⟩, line := 4220, tgt := { art := ⟨123, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨81, 0⟩, line := 128, tgt := { art := ⟨122, 0⟩ } },
-  { src := ⟨100, 0⟩, line := 206, tgt := { art := ⟨98, 0⟩ } },
-  { src := ⟨100, 0⟩, line := 1091, tgt := { art := ⟨186, 0⟩ } },
-  { src := ⟨361, 0⟩, line := 449, tgt := { art := ⟨186, 0⟩ } }
+  { src := ⟨85, 0⟩, line := 128, tgt := { art := ⟨122, 0⟩ } },
+  { src := ⟨106, 0⟩, line := 206, tgt := { art := ⟨98, 0⟩ } },
+  { src := ⟨106, 0⟩, line := 1091, tgt := { art := ⟨186, 0⟩ } },
+  { src := ⟨382, 0⟩, line := 449, tgt := { art := ⟨186, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve ZK.act ok_0 = true := by decide +kernel
 
