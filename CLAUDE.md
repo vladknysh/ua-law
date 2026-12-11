@@ -37,6 +37,7 @@ node tools/rules-criminal.ts          # quote check for UaLaw/Rules/Criminal (KK
 node tools/lexdiff.ts                  # Lexifina corpus vs the Rada archive: missing notes and text lines
 node tools/secfetch.ts [limit]         # overnight: Cabinet resolutions in force, most cited first, to build/sec (6 s apart)
 node tools/secrefs.ts                 # their references into codes and laws: UaLaw/Sec/*.lean, build/secrefs.json
+node tools/alignment.ts               # for resolutions citing repealed provisions: the repealing law's deadline for the Cabinet to align its acts
 node tools/para.ts 1264-12 n555 2     # print paragraphs of an archived act by anchor
 node tools/borrowed.ts                # definitions borrowed from another act ("у значенні, наведеному в Законі …"): does that act have the term?
 node tools/chapters.ts                # references to chapters and sections ("главою 39 цього Кодексу"): UaLaw/Chapters.lean
