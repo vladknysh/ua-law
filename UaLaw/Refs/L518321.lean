@@ -2,7 +2,6 @@ import UaLaw.Acts.L518321
 import UaLaw.Acts.L442237
 import UaLaw.Acts.L120250
 import UaLaw.Acts.L13417
-import UaLaw.Acts.L198377
 import UaLaw.Acts.L21866
 
 set_option maxRecDepth 100000
@@ -59,13 +58,6 @@ def ok_L13417_0 : List Ref := [
 ]
 
 theorem ok_L13417_0_resolve : allResolve L13417.act ok_L13417_0 = true := by decide +kernel
-
-/-- References from L518321 to L198377 that resolve (chunk 0). -/
-def ok_L198377_0 : List Ref := [
-  { src := ⟨3, 0⟩, line := 207, tgt := { art := ⟨7, 0⟩, part := ⟨2, 0⟩, point := some ⟨1, 0⟩ } }
-]
-
-theorem ok_L198377_0_resolve : allResolve L198377.act ok_L198377_0 = true := by decide +kernel
 
 /-- References from L518321 to L21866 that resolve (chunk 0). -/
 def ok_L21866_0 : List Ref := [

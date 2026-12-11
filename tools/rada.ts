@@ -34,7 +34,7 @@ const STRUCT = /^["«“„](?:Стаття|Розділ|РОЗДІЛ|Глава
 // Also "I. Стаття 1." (a heading after a section number on the same line).
 const HEAD = /^(?:[IVXLC]+\.\s+)?Стаття (\d+(?:\^[\d.]+)?)(?:-(\d+))?\.\s*(.*)$/;
 const STRUCT_REPEAL = /^(?:§\s*\d+(?:\^\d+)?\.?\s*)?(?:(?:ГЛАВА|Глава|РОЗДІЛ|Розділ|Параграф)\s+[\dIVXLC^А-Я-]+\.?\s*)?\{\s*(?:Параграф|Главу|Глава|Розділ|Підрозділ)[^}]*(?:виключено|втратив|втратила)/;
-const EXCL_NOTE = /^\{Статт[юя] (\d+(?:\^[\d.]+)?) (?:виключено|втратила чинність)/;
+const EXCL_NOTE = /^\{\s*Статт[юя] (\d+(?:\^[\d.]+)?) (?:виключено|втратила чинність)/;
 
 /** Where each synthetic article line came from: a paragraph anchor ("n7213") or a TXT line number. */
 export type Where = string;

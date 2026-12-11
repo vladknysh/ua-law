@@ -6,7 +6,7 @@ set_option maxRecDepth 100000
 namespace UaLaw.L55251
 
 def act : Act := [
-  { no := ⟨0, 0⟩, parts := [{ no := ⟨2, 0⟩ }, { no := ⟨3, 0⟩ }] }
+  { no := ⟨1, 0⟩, excluded := true, parts := [] }
 ]
 
 end UaLaw.L55251

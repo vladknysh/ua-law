@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Art, type No, norm, ord, sameNo, showNo } from "./corpus.ts";
 import { type Found, scanArticle } from "./refs.ts";
-import { ACTS, adopted, laws, type ActSpec } from "./acts.ts";
+import { ACTS, actNo, adopted, deadTitles, laws, orgnums, type ActSpec } from "./acts.ts";
 import { readArchived, readArchivedOld } from "./html.ts";
 import { linksByAnchor, type RLink } from "./rlinks.ts";
 import { loadAct, type Where } from "./rada.ts";
@@ -89,6 +89,9 @@ async function main() {
     else linkEval.disagree.push({ from: spec.rada, where, quote: f.quote.slice(0, 120), ours: rada, rada: l.nreg });
   };
   const dates = adopted();
+  const orgnum = orgnums();
+  const dead = deadTitles();
+  const namesake: Record<string, unknown>[] = [];
   let predecessor = 0, otherNreg = 0;
   const broken: Record<string, unknown>[] = [];
   const index: string[][] = [];
@@ -131,6 +134,10 @@ async function main() {
           const at = line.indexOf(f0.quote.slice(0, 40));
           const bracket = at >= 0 ? line.slice(at + f0.quote.length, at + f0.quote.length + 120).match(/^[^()]{0,90}?\(\s*(\d[^\s()]*)\s*\)/) : null;
           if (bracket && bracket[1]!.toLowerCase() !== target.spec.rada.toLowerCase()) { otherNreg++; continue; }
+          // An explicit number after the name wins over the title: "Закону України "Про лікарські засоби" від 28 липня
+          // 2022 року № 2469-IX" is the 2022 law, not the 1996 one of the same name.
+          const no = at >= 0 ? line.slice(at + f0.quote.length, at + f0.quote.length + 300).match(/^(?:(?!статт)[^;.]){0,200}?від\s+\d{1,2}(?:\.\d{2}\.\d{4}|\s+[а-яі']+\s+\d{4})\s*(?:року|р\.)?\s*№\s*([\dА-ЯІЇЄA-Z\/-]+[\dА-ЯІЇЄA-Z])/i) : null;
+          if (no && orgnum.get(target.spec.rada) && actNo(no[1]!) !== orgnum.get(target.spec.rada)) { otherNreg++; continue; }
         }
         // A text last edited before the act it names was adopted meant that act's predecessor: the 2006
         // budget's "Митного кодексу" is the 2002 Customs Code. Not checkable here. (Adoption dates alone are
@@ -147,6 +154,12 @@ async function main() {
           const slot = byTarget.get(f.act) ?? { ok: [], bad: [] };
           byTarget.set(f.act, slot);
           const fault = check(target.arts, f.tgt);
+          // A failing reference to a title that a repealed law also carried most likely means the repealed one
+          // (audit 10: nine references to the 2008 joint-stock companies law). Listed apart, not as broken.
+          if (fault && !f.partInside && f0.act !== spec.id && "titleKey" in target.spec && dead.has(target.spec.titleKey as string)) {
+            namesake.push({ from: spec.id, rada: spec.rada, art: showNo(f.srcArt), where: whereAt(spec.id, f.srcArt, f.line), target: `${f.act} ст. ${showNo(f.tgt.art)}${f.tgt.part.n ? ` ч. ${showNo(f.tgt.part)}` : ""}${f.tgt.point ? ` п. ${showNo(f.tgt.point)}` : ""}`, targetRada: target.spec.rada, quote: f.quote });
+            continue;
+          }
           // A part inside "частинами шостою - дев'ятою" that was repealed is a gap in the range, not a dangling link.
           if (fault && f.partInside) continue;
           index.push([spec.rada, showNo(f.srcArt), whereAt(spec.id, f.srcArt, f.line) ?? "", target.spec.rada, showNo(f.tgt.art), f.tgt.part.n ? showNo(f.tgt.part) : "", f.tgt.point ? showNo(f.tgt.point) : ""]);
@@ -156,6 +169,8 @@ async function main() {
             from: spec.id, rada: spec.rada, art: showNo(f.srcArt), where: whereAt(spec.id, f.srcArt, f.line),
             target: `${f.act} ст. ${showNo(f.tgt.art)}${f.tgt.part.n ? ` ч. ${showNo(f.tgt.part)}` : ""}${f.tgt.point ? ` п. ${showNo(f.tgt.point)}` : ""}`,
             fault, range: f.range, repealedBy: repealNote(target.arts, f.tgt, fault), quote: f.quote,
+            // A law for a past year ("Про Державний бюджет України на 2006 рік") no longer applies: a real fault, but moot.
+            ...(year && Number(year) < new Date().getFullYear() ? { spent: true } : {}),
           });
         }
       }
@@ -177,8 +192,9 @@ async function main() {
   console.log(`references to an act adopted after the citing text (meant its predecessor, skipped): ${predecessor}`);
   console.log(`references whose bracketed register number names another act (skipped): ${otherNreg}`);
   console.log(`coverage: ${acts.size} + ${decimal.length} decimal (tools/tax.ts) of ${inForce} acts in force; not checked: ${skipped.length}`);
-  writeFileSync(join(ROOT, "build/findings.json"), JSON.stringify({ stats, numbering, broken, decimal }, null, 1));
+  writeFileSync(join(ROOT, "build/findings.json"), JSON.stringify({ stats, numbering, broken, namesake, decimal }, null, 1));
   console.table(stats.map(({ external: _e, ...s }) => s));
+  console.log(`failing references to a title a repealed law also carried (listed apart): ${namesake.length}`);
   console.log(`numbering faults: ${numbering.length}, broken refs: ${broken.length}, skipped (decimal numbering): ${decimal.length}`);
 }
 

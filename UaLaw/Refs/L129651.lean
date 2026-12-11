@@ -312,16 +312,15 @@ def ok_L328582_0 : List Ref := [
 
 theorem ok_L328582_0_resolve : allResolve L328582.act ok_L328582_0 = true := by decide +kernel
 
-/-- References from L129651 to L11440 that provably fail, each with its fault. -/
-def broken_L11440 : List (Ref × Fault) := [
-  ({ src := ⟨24, 0⟩, line := 14, tgt := { art := ⟨25, 0⟩, part := ⟨1, 0⟩, point := some ⟨20, 0⟩ } }, .noPoint)
+/-- References from L129651 to L11440 that resolve (chunk 0). -/
+def ok_L11440_0 : List Ref := [
+  { src := ⟨24, 0⟩, line := 14, tgt := { art := ⟨25, 0⟩, part := ⟨1, 0⟩, point := some ⟨20, 0⟩ } }
 ]
 
-theorem broken_L11440_fail : allFail L11440.act broken_L11440 = true := by decide +kernel
+theorem ok_L11440_0_resolve : allResolve L11440.act ok_L11440_0 = true := by decide +kernel
 
 /-- References from L129651 to L20722 that resolve (chunk 0). -/
 def ok_L20722_0 : List Ref := [
-  { src := ⟨47, 0⟩, line := 9, tgt := { art := ⟨10, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨47, 0⟩, line := 11, tgt := { art := ⟨10, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨115, 0⟩, line := 9, tgt := { art := ⟨7, 0⟩, part := ⟨2, 0⟩, point := some ⟨12, 0⟩ } },
   { src := ⟨115, 0⟩, line := 9, tgt := { art := ⟨7, 0⟩, part := ⟨2, 0⟩, point := some ⟨13, 0⟩ } },

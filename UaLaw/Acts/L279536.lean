@@ -90,7 +90,9 @@ def act : Act := [
   { no := ⟨81, 0⟩, parts := [{ no := ⟨1, 0⟩ }] },
   { no := ⟨82, 0⟩, parts := [{ no := ⟨1, 0⟩ }] },
   { no := ⟨83, 0⟩, parts := [{ no := ⟨1, 0⟩ }] },
-  { no := ⟨85, 0⟩, parts := [{ no := ⟨1, 0⟩ }, { no := ⟨2, 0⟩ }, { no := ⟨3, 0⟩ }] }
+  { no := ⟨84, 0⟩, excluded := true, parts := [] },
+  { no := ⟨85, 0⟩, parts := [{ no := ⟨1, 0⟩ }, { no := ⟨2, 0⟩ }, { no := ⟨3, 0⟩ }] },
+  { no := ⟨86, 0⟩, excluded := true, parts := [] }
 ]
 
 end UaLaw.L279536

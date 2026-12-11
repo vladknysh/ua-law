@@ -4,7 +4,6 @@ import UaLaw.Acts.L512022
 import UaLaw.Acts.L198377
 import UaLaw.Acts.TsK
 import UaLaw.Acts.L325478
-import UaLaw.Acts.L357164
 
 set_option maxRecDepth 100000
 
@@ -402,12 +401,5 @@ def ok_L325478_0 : List Ref := [
 ]
 
 theorem ok_L325478_0_resolve : allResolve L325478.act ok_L325478_0 = true := by decide +kernel
-
-/-- References from L374963 to L357164 that resolve (chunk 0). -/
-def ok_L357164_0 : List Ref := [
-  { src := ⟨79, 0⟩, line := 12, tgt := { art := ⟨5, 0⟩, part := ⟨1, 0⟩ } }
-]
-
-theorem ok_L357164_0_resolve : allResolve L357164.act ok_L357164_0 = true := by decide +kernel
 
 end UaLaw.Refs.L374963

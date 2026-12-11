@@ -99,8 +99,6 @@ def ok_L162659_0 : List Ref := [
   { src := ⟨45, 0⟩, line := 59, tgt := { art := ⟨12, 0⟩, point := some ⟨32, 0⟩ } },
   { src := ⟨45, 0⟩, line := 60, tgt := { art := ⟨12, 0⟩, point := some ⟨32, 0⟩ } },
   { src := ⟨45, 0⟩, line := 61, tgt := { art := ⟨12, 0⟩, point := some ⟨34, 0⟩ } },
-  { src := ⟨64, 0⟩, line := 2, tgt := { art := ⟨102, 0⟩ } },
-  { src := ⟨64, 0⟩, line := 2, tgt := { art := ⟨1, 0⟩ } },
   { src := ⟨75, 0⟩, line := 16, tgt := { art := ⟨39, 0⟩ } }
 ]
 
@@ -108,7 +106,8 @@ theorem ok_L162659_0_resolve : allResolve L162659.act ok_L162659_0 = true := by 
 
 /-- References from L162659 to L162659 that provably fail, each with its fault. -/
 def broken_L162659 : List (Ref × Fault) := [
-  ({ src := ⟨45, 0⟩, line := 33, tgt := { art := ⟨10, 0⟩, point := some ⟨22, 0⟩ } }, .noPoint)
+  ({ src := ⟨45, 0⟩, line := 33, tgt := { art := ⟨10, 0⟩, point := some ⟨22, 0⟩ } }, .noPoint),
+  ({ src := ⟨64, 0⟩, line := 2, tgt := { art := ⟨102, 1⟩ } }, .noArticle)
 ]
 
 theorem broken_L162659_fail : allFail L162659.act broken_L162659 = true := by decide +kernel

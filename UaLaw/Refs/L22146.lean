@@ -1,7 +1,6 @@
 import UaLaw.Acts.L22146
 import UaLaw.Acts.L490822
 import UaLaw.Acts.L475887
-import UaLaw.Acts.L13804
 
 set_option maxRecDepth 100000
 
@@ -37,12 +36,5 @@ def ok_L475887_0 : List Ref := [
 ]
 
 theorem ok_L475887_0_resolve : allResolve L475887.act ok_L475887_0 = true := by decide +kernel
-
-/-- References from L22146 to L13804 that provably fail, each with its fault. -/
-def broken_L13804 : List (Ref × Fault) := [
-  ({ src := ⟨78, 1⟩, line := 6, tgt := { art := ⟨87, 0⟩, part := ⟨7, 0⟩ } }, .noArticle)
-]
-
-theorem broken_L13804_fail : allFail L13804.act broken_L13804 = true := by decide +kernel
 
 end UaLaw.Refs.L22146

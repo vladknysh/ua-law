@@ -719,14 +719,6 @@ def ok_L518308_0 : List Ref := [
 
 theorem ok_L518308_0_resolve : allResolve L518308.act ok_L518308_0 = true := by decide +kernel
 
-/-- References from L198377 to L518308 that provably fail, each with its fault. -/
-def broken_L518308 : List (Ref × Fault) := [
-  ({ src := ⟨125, 0⟩, line := 5, tgt := { art := ⟨64, 1⟩ } }, .noArticle),
-  ({ src := ⟨130, 0⟩, line := 6, tgt := { art := ⟨64, 1⟩ } }, .noArticle)
-]
-
-theorem broken_L518308_fail : allFail L518308.act broken_L518308 = true := by decide +kernel
-
 /-- References from L198377 to KPB that resolve (chunk 0). -/
 def ok_KPB_0 : List Ref := [
   { src := ⟨113, 0⟩, line := 4, tgt := { art := ⟨1, 0⟩ } },

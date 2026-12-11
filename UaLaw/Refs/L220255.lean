@@ -270,13 +270,6 @@ def ok_L20466_0 : List Ref := [
 
 theorem ok_L20466_0_resolve : allResolve L20466.act ok_L20466_0 = true := by decide +kernel
 
-/-- References from L220255 to L150905 that provably fail, each with its fault. -/
-def broken_L150905 : List (Ref × Fault) := [
-  ({ src := ⟨71, 0⟩, line := 46, tgt := { art := ⟨37, 0⟩, part := ⟨2, 0⟩ } }, .partRepealed)
-]
-
-theorem broken_L150905_fail : allFail L150905.act broken_L150905 = true := by decide +kernel
-
 /-- References from L220255 to L20592 that resolve (chunk 0). -/
 def ok_L20592_0 : List Ref := [
   { src := ⟨71, 0⟩, line := 47, tgt := { art := ⟨27, 0⟩, part := ⟨2, 0⟩ } }
@@ -316,17 +309,10 @@ theorem ok_L122592_0_resolve : allResolve L122592.act ok_L122592_0 = true := by 
 
 /-- References from L220255 to L23047 that resolve (chunk 0). -/
 def ok_L23047_0 : List Ref := [
-  { src := ⟨71, 0⟩, line := 62, tgt := { art := ⟨9, 0⟩, point := some ⟨2, 0⟩ } }
+  { src := ⟨71, 0⟩, line := 62, tgt := { art := ⟨9, 1⟩, point := some ⟨2, 0⟩ } }
 ]
 
 theorem ok_L23047_0_resolve : allResolve L23047.act ok_L23047_0 = true := by decide +kernel
-
-/-- References from L220255 to L23047 that provably fail, each with its fault. -/
-def broken_L23047 : List (Ref × Fault) := [
-  ({ src := ⟨71, 0⟩, line := 62, tgt := { art := ⟨1, 0⟩, point := some ⟨2, 0⟩ } }, .noPoint)
-]
-
-theorem broken_L23047_fail : allFail L23047.act broken_L23047 = true := by decide +kernel
 
 /-- References from L220255 to L22151 that resolve (chunk 0). -/
 def ok_L22151_0 : List Ref := [

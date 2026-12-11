@@ -160,7 +160,6 @@ theorem ok_L129651_0_resolve : allResolve L129651.act ok_L129651_0 = true := by 
 
 /-- References from L23329 to L20722 that resolve (chunk 0). -/
 def ok_L20722_0 : List Ref := [
-  { src := ⟨58, 0⟩, line := 5, tgt := { art := ⟨10, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨58, 0⟩, line := 7, tgt := { art := ⟨10, 0⟩, point := some ⟨1, 0⟩ } }
 ]
 

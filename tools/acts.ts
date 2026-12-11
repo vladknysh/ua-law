@@ -91,3 +91,19 @@ export function adopted(): Map<string, string> {
   if (!existsSync(file)) return new Map();
   return new Map(parseCsv(readFileSync(file, "utf8")).map((r) => [r.nreg!, r.orgdat!]));
 }
+
+/** Register numbers as acts cite them ("2469-IX"), by register number ("2469-20"), in one spelling (Latin letters). */
+export const actNo = (s: string) => s.toUpperCase().replace(/І/g, "I").replace(/Х/g, "X").replace(/В/g, "B").replace(/Р/g, "P").replace(/\s+/g, "");
+export function orgnums(): Map<string, string> {
+  const file = new URL("../build/ogd/cards.csv", import.meta.url).pathname;
+  if (!existsSync(file)) return new Map();
+  return new Map(parseCsv(readFileSync(file, "utf8")).map((r) => [r.nreg!, actNo(r.orgnum!.split("|")[0]!)]));
+}
+
+/** Titles of laws no longer in force. A law in force with the same title is a successor ("Про акціонерні товариства":
+ * 514-VI until 2023, then 2465-IX); a text citing that title by article may mean either. */
+export function deadTitles(): Set<string> {
+  const file = new URL("../build/ogd/cards.csv", import.meta.url).pathname;
+  if (!existsSync(file)) return new Set();
+  return new Set(parseCsv(readFileSync(file, "utf8")).filter((r) => r.status === "1" && r.types!.split("|").includes("1")).map((r) => titleKey(r.nazva!)));
+}

@@ -34,7 +34,9 @@ function numList(t: Tok[], i: number): [Span[], number] {
   let range = false;
   while (t[i]?.k === "num") {
     const no = parseNo(t[i]!.v);
-    if (range && out.length) out.at(-1)!.to = no;
+    // Old texts write 9¹ as "9-1": a "range" that runs down from a plain number is a superscript.
+    if (range && out.length && !no.s && !out.at(-1)!.from.s && !out.at(-1)!.to && no.n < out.at(-1)!.from.n && t[i - 1]?.v === "-") out.at(-1)!.from = { n: out.at(-1)!.from.n, s: no.n };
+    else if (range && out.length) out.at(-1)!.to = no;
     else out.push({ from: no });
     i++;
     const sep = t[i];
@@ -64,7 +66,9 @@ function ordList(t: Tok[], i: number): [Span[], number] {
     let no: No | undefined = v === undefined ? undefined : { n: v, s: 0 };
     if (no === undefined && w?.k === "num") { no = parseNo(w.v); i++; } // "частини 4^1"
     if (no === undefined) break;
-    if (range && out.length) out.at(-1)!.to = no;
+    // Old texts write 9¹ as "9-1": a "range" that runs down from a plain number is a superscript.
+    if (range && out.length && !no.s && !out.at(-1)!.from.s && !out.at(-1)!.to && no.n < out.at(-1)!.from.n && t[i - 1]?.v === "-") out.at(-1)!.from = { n: out.at(-1)!.from.n, s: no.n };
+    else if (range && out.length) out.at(-1)!.to = no;
     else out.push({ from: no });
     const sep = t[i];
     if (sep && (LIST.has(sep.v) || RANGE.has(sep.v))) { range = RANGE.has(sep.v); i++; } else break;

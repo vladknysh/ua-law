@@ -304,13 +304,6 @@ def ok_L34449_0 : List Ref := [
 
 theorem ok_L34449_0_resolve : allResolve L34449.act ok_L34449_0 = true := by decide +kernel
 
-/-- References from L512022 to L518308 that provably fail, each with its fault. -/
-def broken_L518308 : List (Ref × Fault) := [
-  ({ src := ⟨46, 0⟩, line := 44, tgt := { art := ⟨8, 0⟩, part := ⟨2, 0⟩ } }, .noPart)
-]
-
-theorem broken_L518308_fail : allFail L518308.act broken_L518308 = true := by decide +kernel
-
 /-- References from L512022 to L39062 that resolve (chunk 0). -/
 def ok_L39062_0 : List Ref := [
   { src := ⟨50, 0⟩, line := 14, tgt := { art := ⟨14, 0⟩ } }

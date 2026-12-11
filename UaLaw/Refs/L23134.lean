@@ -124,7 +124,6 @@ theorem ok_L23134_0_resolve : allResolve L23134.act ok_L23134_0 = true := by dec
 
 /-- References from L23134 to L20722 that resolve (chunk 0). -/
 def ok_L20722_0 : List Ref := [
-  { src := ⟨85, 0⟩, line := 11, tgt := { art := ⟨10, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨85, 0⟩, line := 13, tgt := { art := ⟨10, 0⟩, point := some ⟨1, 0⟩ } }
 ]
 

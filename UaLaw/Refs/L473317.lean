@@ -18,15 +18,6 @@ def ok_L518308_0 : List Ref := [
 
 theorem ok_L518308_0_resolve : allResolve L518308.act ok_L518308_0 = true := by decide +kernel
 
-/-- References from L473317 to L518308 that provably fail, each with its fault. -/
-def broken_L518308 : List (Ref × Fault) := [
-  ({ src := ⟨3, 0⟩, line := 7, tgt := { art := ⟨65, 1⟩ } }, .noArticle),
-  ({ src := ⟨3, 0⟩, line := 7, tgt := { art := ⟨65, 2⟩ } }, .noArticle),
-  ({ src := ⟨3, 0⟩, line := 7, tgt := { art := ⟨65, 3⟩ } }, .noArticle)
-]
-
-theorem broken_L518308_fail : allFail L518308.act broken_L518308 = true := by decide +kernel
-
 /-- References from L473317 to L473317 that resolve (chunk 0). -/
 def ok_L473317_0 : List Ref := [
   { src := ⟨4, 0⟩, line := 4, tgt := { art := ⟨4, 0⟩, part := ⟨3, 0⟩ } },

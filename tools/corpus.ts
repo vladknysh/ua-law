@@ -133,7 +133,7 @@ export function parseArticle(file: string, text: string, flat = false): Art {
       if (!numbered && raw !== "1" && parts.at(-1) && !parts.at(-1)!.points.length) {
         const k = parts.findLastIndex((p) => p.points.length || p.gone.length);
         const last = k >= 0 ? [...parts[k]!.points, ...parts[k]!.gone.map((g) => g.no)].at(-1) : undefined;
-        if (last && parseNo(raw).n > last.n && !parts.slice(k + 1).some((p) => p.excluded)) {
+        if (last && ord(parseNo(raw)) > ord(last) && !parts.slice(k + 1).some((p) => p.excluded)) {
           for (const p of parts.splice(k + 1)) parts[k]!.lines.push(...p.lines);
           pos = parts[k]!.no.n;
         }

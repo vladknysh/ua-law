@@ -65,14 +65,6 @@ def ok_TsK_0 : List Ref := [
 
 theorem ok_TsK_0_resolve : allResolve TsK.act ok_TsK_0 = true := by decide +kernel
 
-/-- References from L137543 to L518308 that provably fail, each with its fault. -/
-def broken_L518308 : List (Ref × Fault) := [
-  ({ src := ⟨13, 0⟩, line := 11, tgt := { art := ⟨65, 2⟩ } }, .noArticle),
-  ({ src := ⟨43, 0⟩, line := 20, tgt := { art := ⟨65, 2⟩, part := ⟨4, 0⟩ } }, .noArticle)
-]
-
-theorem broken_L518308_fail : allFail L518308.act broken_L518308 = true := by decide +kernel
-
 /-- References from L137543 to KAS that resolve (chunk 0). -/
 def ok_KAS_0 : List Ref := [
   { src := ⟨37, 0⟩, line := 6, tgt := { art := ⟨289, 6⟩ } }
