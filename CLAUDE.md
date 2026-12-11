@@ -38,6 +38,7 @@ node tools/lexdiff.ts                  # Lexifina corpus vs the Rada archive: mi
 node tools/secfetch.ts [limit]         # overnight: Cabinet resolutions in force, most cited first, to build/sec (6 s apart)
 node tools/secrefs.ts                 # their references into codes and laws: UaLaw/Sec/*.lean, build/secrefs.json
 node tools/para.ts 1264-12 n555 2     # print paragraphs of an archived act by anchor
+node tools/borrowed.ts                # definitions borrowed from another act ("у значенні, наведеному в Законі …"): does that act have the term?
 PATH=$HOME/.elan/bin:$PATH lake build # prove everything (about 1 min)
 pnpm typecheck
 ```
