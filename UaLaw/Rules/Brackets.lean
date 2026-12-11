@@ -81,4 +81,24 @@ theorem benefit_other_years :
     (List.range 41).all (fun y => [3, 6, 12, 18, 24].contains y || (outcomes benefitDays y).length == 1) = true := by decide
 theorem benefit_3_years : outcomes benefitDays 3 = [180, 210] ∧ outcomes benefitPercent 3 = [50, 55] := by decide
 
+/-- Закон "Про правовий режим земель охоронних зон об'єктів магістральних трубопроводів" (3041-17) ст. 11 (#n128–#n130): protection zone in metres around
+oil pumping stations and terminals by tank farm capacity in m³. "III категорія … до 20000 … - 100 метрів;
+II … від 20000 до 100000 метрів кубічних включно - 150 метрів; I … понад 100000 - 200 метрів."
+The text says "включно" for 100,000 but not for 20,000. -/
+def oilDepotZone : List Bracket :=
+  [⟨0, some 20000, 100⟩, ⟨20000, some 100000, 150⟩, ⟨100001, none, 200⟩]
+
+/-- A 20,000 m³ tank farm gets a 100 m and a 150 m zone; 100,000 m³ gets one answer, as "включно" intends. -/
+theorem oil_20000_two_zones : outcomes oilDepotZone 20000 = [100, 150] := by decide
+theorem oil_100000_one_zone : outcomes oilDepotZone 100000 = [150] := by decide
+
+/-- Закон "Про альтернативні джерела енергії" (555-15) ст. 9^7 (#n578–#n580): months before a power plant may
+re-register for guarantees of origin, by the share of its output not from renewables, in tenths of a percent.
+"до 5 відсотків … через 6 місяців; від 5 до 10 відсотків … через 12 місяців; більше 10 відсотків … через 36". -/
+def reRegisterMonths : List Bracket :=
+  [⟨0, some 50, 6⟩, ⟨50, some 100, 12⟩, ⟨101, none, 36⟩]
+
+/-- Exactly 5% non-renewable output: 6 months or 12. -/
+theorem renewable_5pct_two_waits : outcomes reRegisterMonths 50 = [6, 12] := by decide
+
 end UaLaw.Rules
