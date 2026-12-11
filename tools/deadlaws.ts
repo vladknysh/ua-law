@@ -28,10 +28,12 @@ function rows(text: string): Record<string, string>[] {
 }
 
 const cards = rows(readFileSync(`${ROOT}build/ogd/cards.csv`, "utf8")).filter((r) => r.types!.split("|").includes("1"));
-const live = new Set(cards.filter((r) => r.status === "5").map((r) => titleKey(r.nazva!)));
+// A title also carried by a law that still applies in part (status 9) is not dead either.
+const live = new Set(cards.filter((r) => r.status === "5" || r.status === "9").map((r) => titleKey(r.nazva!)));
 const dead = new Map<string, { nreg: string; status: string }[]>();
 for (const r of cards) {
-  if (r.status !== "1" && r.status !== "9") continue;
+  // Status 1 only: 9 means partly still applies (the 2011 parliamentary election law survives for by-elections).
+  if (r.status !== "1") continue;
   const k = titleKey(r.nazva!);
   if (live.has(k)) continue; // a law in force has the same title: the reference may mean it
   dead.set(k, [...(dead.get(k) ?? []), { nreg: r.nreg!, status: r.status! }]);
@@ -74,10 +76,15 @@ for (const spec of [...ACTS, ...laws()]) {
   scanned++;
   // An act whose own term has run out is spent, and so are its references: a programme for "2000-2005 роки", an
   // economic zone created "на період до 1 січня 2020 року", a regime "на строк до 31 грудня 2022 року".
-  const head = [spec.title, ...act.arts.flatMap((a) => a.lines).slice(0, 40)].join(" ");
+  const head = [spec.title, ...act.arts.flatMap((a) => a.lines).slice(0, 80)].join(" ");
   const end = expiry(spec.title, head, dates.get(spec.rada) ?? "");
   if (end && end < TODAY) { spentActs.push({ rada: spec.rada, end, title: spec.title }); continue; }
+  // "{Закон втрачає чинність з 01.01.2004 року, крім статті 4 …}": only the named articles still apply.
+  const src = readArchived(spec.rada) ?? readArchivedOld(spec.rada);
+  const partly = (src?.lines ?? []).slice(0, 40).map((l) => l.text).join(" ").match(/(?:Закон|Кодекс) втрачає чинність[^}]*?крім стат\S*\s+([\d,\s і]+)/);
+  const alive = partly ? new Set(partly[1]!.split(/[,\sі]+/).filter(Boolean)) : undefined;
   for (const a of act.arts) {
+    if (alive && !alive.has(showNo(a.no))) continue;
     // Final provisions repeal old laws by name ("визнати такими, що втратили чинність: Закон …"): not references.
     if (a.excluded || FINAL.test(a.title)) continue;
     // Items under a repeal list's header ("Визнати такими, що втратили чинність:", "Скасовується дія:").
@@ -85,14 +92,15 @@ for (const spec of [...ACTS, ...laws()]) {
     a.lines.forEach((raw, i) => {
       if (i === 0) return;
       const text = norm(raw).replace(/\{[^}]*\}/g, " ");
-      if (/(?:втрати?л?\S* чинність|[Сс]касовується дія)[^.]*:\s*$/.test(text)) { repealList = true; return; }
+      // … and items of an amendment list: "8. У Законі України "…" ( 2740-14 ) …:" then "1) … замінити …".
+      if (/(?:втрати?л?\S* чинність|[Сс]касовується дія)[^.]*:\s*$/.test(text) || /^(?:\d+\.\s*)?У Законі України .*:\s*$/.test(text.trim())) { repealList = true; return; }
       if (repealList && (/^(?:\d+\)|[а-яіїєґ]|Закон|Постанов|Указ|Декрет)/.test(text.trim()))) return;
       repealList = false;
       if (/ \| від /.test(raw) || /^З\s?А\s?К\s?О\s?Н/.test(raw.trim())) return; // the page title and heading
       // Text that deals with the old law on purpose ("а після втрати ним чинності", "що діяв до …") is not a stale reference.
       // So are repeal lists ("Скасовується дія: …"), amending instructions ("слова … замінити словами …"), text bound
       // to the cited law's own term ("протягом строку їх дії") and the act's own title (whole-text laws keep it).
-      if (/втрати?л?\S* чинність|втрачає чинність|втрат\S* (?:ним |нею )?чинност|що діяв|що діяли|до набрання чинності|[Сс]касовується дія|замінити словами|виключити|протягом строку (?:її|його|їх) дії|а з дати|з дня набрання чинності Законом/.test(text)) return;
+      if (/втрати?л?\S* чинність|втрачає чинність|втрат\S* (?:ним |нею )?чинност|що діяв|що діяли|до набрання чинності|[Сс]касовується дія|замінити словами|виключити|протягом строку (?:її|його|їх) дії|а з дати|з дня набрання чинності Законом|розроблено на підставі|розроблена на підставі/.test(text)) return;
       if (i <= 2 && titleKey(text).includes(titleKey(spec.title.replace(/^Закон України /, "")))) return;
       for (const m of text.matchAll(REF)) {
         cited++;

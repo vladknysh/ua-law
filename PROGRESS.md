@@ -120,3 +120,6 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 33. [x] Merged: UaLaw/Rules/SickPay, Maternity, Probation + tools/rules-benefits.ts (28 quotes ok). Sick pay ladder
     (1105-XIV art. 17) gives 3 and 5 years two answers; veteran in quarantine gets 50% or 100%. Wired into gen roots.
 34. [ ] Procedural deadlines diverging across TsPK/HPK/KAS (tools/terms.ts), worktree branch; parent verifies + report.
+35. [x] Audit 8 (unseen 30 dead-law hits): 22 held (73%, the honest number). Filters added: status 9 titles are not
+    dead, amendment lists, acts repealed except named articles (header note), "розроблено на підставі". 277 dead refs,
+    83 in laws; 64/69 still flagged hold across all 100 audited (optimistic). Audit 5 was wrong on D10 (art. 10 of 698-XII is dead).
