@@ -61,3 +61,9 @@
 ## Precision is audited, not assumed (2026-12-11)
 - Every parser fix so far came from an independent agent refuting a sample against the official HTML.
   Round 1 on laws: 21/30 references real, 0/10 numbering real; 7 parser patterns fixed.
+
+## The register's link graph is not used as a dead-reference detector (12 Dec 2026)
+- Chosen: article-level checks on fetched texts (tools/secrefs.ts) for secondary legislation.
+- Rejected: counting links.csv "refers to" edges from acts in force to acts no longer in force (21,271 after filters).
+  Audit 11 read a random 40 against the texts: 5 real (13%). Inventories, spent acts, appointments, court decisions
+  and stale edges dominate. Filters fitted on that sample might reach about 50%, untested.
