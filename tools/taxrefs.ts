@@ -8,6 +8,7 @@ import { ACTS, adopted, laws } from "./acts.ts";
 import { norm, parseNo, showNo, type No } from "./corpus.ts";
 import { readArchived, readArchivedOld } from "./html.ts";
 import { loadAct } from "./rada.ts";
+import { secFiles, secLines } from "./secfetch.ts";
 
 const ROOT = new URL("../", import.meta.url).pathname;
 const TAX = "2755-17";
@@ -98,6 +99,30 @@ for (const spec of [...ACTS, ...laws()]) {
   }
 }
 
+// Cabinet resolutions (build/sec/, tools/secfetch.ts): the same patterns. They have no articles; each paragraph counts.
+let resolutions = 0;
+const before = refs.length;
+for (const file of secFiles()) {
+  resolutions++;
+  const nreg = file.slice(0, -5).replace(/_/g, "/");
+  for (const l of secLines(file)) {
+    const text = norm(l.text).replace(/\{[^}]*\}/g, " ").replace(/"[^"]*"/g, " ");
+    const base = { rada: nreg, art: "", where: l.anchor };
+    for (const m of text.matchAll(PATH_REF)) {
+      const parent = m[2] ? path(m[2]) : undefined, artOf = m[3] ? parseNo(m[3]) : undefined;
+      for (const p of expand(m[1]!)) refs.push({ ...base, kind: "path", path: p, parent, artOf, quote: m[0].slice(0, 140), fault: dcheck(p, parent, artOf) });
+    }
+    for (const m of text.matchAll(ART_REF))
+      for (const p of expand(m[1]!.replace(/\./g, "")).map((x) => [x[0]!]))
+        refs.push({ ...base, kind: "path", path: p, quote: m[0].slice(0, 140), fault: dcheck(p) });
+    for (const m of text.matchAll(XX_REF)) {
+      const sub = parseNo(m[2]!), item = m[1] ? parseNo(m[1]) : undefined;
+      refs.push({ ...base, kind: "xx", sub, item, quote: m[0].slice(0, 140), fault: xcheck(sub, item) });
+    }
+  }
+}
+const fromResolutions = refs.length - before;
+
 // Lean: the same verdicts, proved against the Tax Code module's own data.
 const leanNo = (x: No) => `⟨${x.n}, ${x.s}⟩`;
 const leanPath = (p: No[]) => `[${p.map(leanNo).join(", ")}]`;
@@ -136,6 +161,6 @@ end UaLaw.Tax.FromActs
 `;
 writeFileSync(`${ROOT}UaLaw/Tax/FromActs.lean`, lean);
 const fmt = (r: Ref) => (r.kind === "xx" ? `XX підрозділ ${showNo(r.sub!)}${r.item ? ` п. ${showNo(r.item)}` : ""}` : show(r.path!));
-writeFileSync(`${ROOT}build/taxrefs.json`, JSON.stringify({ acts, skippedOld, refs: refs.length, broken: bad.map((r) => ({ rada: r.rada, art: r.art, where: r.where, target: fmt(r), fault: r.fault, quote: r.quote })) }, null, 1));
-console.log(`${acts} acts edited since the Tax Code (${skippedOld} older skipped): ${refs.length} references into it, ${bad.length} broken`);
+writeFileSync(`${ROOT}build/taxrefs.json`, JSON.stringify({ acts, skippedOld, resolutions, fromResolutions, refs: refs.length, broken: bad.map((r) => ({ rada: r.rada, art: r.art, where: r.where, target: fmt(r), fault: r.fault, quote: r.quote })) }, null, 1));
+console.log(`${acts} acts edited since the Tax Code (${skippedOld} older skipped) and ${resolutions} Cabinet resolutions (${fromResolutions} references): ${refs.length} references into it, ${bad.length} broken`);
 for (const r of bad) console.log(` ${r.fault} ${r.rada} ст.${r.art} #${r.where} → ${fmt(r)} | ${r.quote}`);

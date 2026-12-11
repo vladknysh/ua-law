@@ -259,7 +259,11 @@ def ok_0 : List DRef := [
   { line := "80731-10 n1404", path := [⟨20, 0⟩, ⟨1, 0⟩, ⟨24, 0⟩], parent := some [⟨20, 0⟩, ⟨1, 0⟩], art := some ⟨20, 0⟩ },
   { line := "80731-10 n1404", path := [⟨20, 0⟩, ⟨1, 0⟩, ⟨30, 0⟩], parent := some [⟨20, 0⟩, ⟨1, 0⟩], art := some ⟨20, 0⟩ },
   { line := "80731-10 n1404", path := [⟨20, 0⟩, ⟨1, 0⟩, ⟨31, 0⟩], parent := some [⟨20, 0⟩, ⟨1, 0⟩], art := some ⟨20, 0⟩ },
-  { line := "80731-10 n1404", path := [⟨20, 0⟩] }
+  { line := "80731-10 n1404", path := [⟨20, 0⟩] },
+  { line := "1388-98-п n449", path := [⟨173, 0⟩, ⟨2, 0⟩], art := some ⟨173, 0⟩ },
+  { line := "1388-98-п n449", path := [⟨173, 0⟩] },
+  { line := "98-2011-п n5", path := [⟨170, 0⟩, ⟨9, 0⟩, ⟨1, 0⟩], parent := some [⟨170, 0⟩, ⟨9, 0⟩], art := some ⟨170, 0⟩ },
+  { line := "98-2011-п n5", path := [⟨170, 0⟩] }
 ]
 theorem ok_0_resolve : dAllResolve PdK.code ok_0 = true := by decide +kernel
 

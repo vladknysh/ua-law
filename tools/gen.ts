@@ -1,7 +1,7 @@
 // Generates the Lean modules and build/findings.json from the Rada's official texts.
 //   node tools/gen.ts
 // Writes UaLaw/Acts/<Id>.lean (structure), UaLaw/Refs/<Id>.lean (reference proofs), UaLaw.lean (root).
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Art, type No, norm, ord, sameNo, showNo } from "./corpus.ts";
 import { type Found, scanArticle } from "./refs.ts";
@@ -165,6 +165,8 @@ async function main() {
     const bad = [...byTarget.values()].reduce((s, x) => s + x.bad.length, 0);
     stats.push({ act: spec.id, articles: arts.length, repealed: arts.filter((a) => a.excluded).length, refs: total, broken: bad, unscoped, source: acts.get(spec.id)!.source, edition: acts.get(spec.id)!.edition, external: Object.fromEntries([...external].sort((a, b) => b[1] - a[1]).slice(0, 8)) });
   }
+  // Cabinet resolutions' references (tools/secrefs.ts), when that has run.
+  if (existsSync(join(ROOT, "UaLaw/Sec.lean"))) roots.push("UaLaw.Sec");
   writeFileSync(join(ROOT, "UaLaw.lean"), roots.map((r) => `import ${r}`).join("\n") + "\n");
   // Every reference as [from nreg, from art, anchor, to nreg, art, part, point]: the "who cites this" index.
   writeFileSync(join(ROOT, "build/refs.json"), JSON.stringify(index));

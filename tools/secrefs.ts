@@ -10,10 +10,10 @@ import { join } from "node:path";
 import { type Art, type No, norm, showNo } from "./corpus.ts";
 import { scanArticle } from "./refs.ts";
 import { ACTS, adopted, laws } from "./acts.ts";
-import { htmlToLines, readArchived, readArchivedOld } from "./html.ts";
+import { readArchived, readArchivedOld } from "./html.ts";
 import { loadAct } from "./rada.ts";
 import { check, concrete, repealNote, restated, type Fault, type One, type Ref1 } from "./check.ts";
-import { cards } from "./secfetch.ts";
+import { cards, secLines } from "./secfetch.ts";
 
 const ROOT = new URL("../", import.meta.url).pathname;
 const SEC = `${ROOT}build/sec/`;
@@ -31,10 +31,6 @@ function resolvesFlat(arts: Art[], t: One): boolean {
   const alts: One[] = [...flatReadings(t.art).map((a) => ({ ...t, art: a })), ...(t.point ? flatReadings(t.point).map((p) => ({ ...t, point: p })) : [])];
   return alts.some((a) => !check(arts, a));
 }
-
-/** The portal writes superscripts as "54 - 3" and ranges the same way. "A - B" with B > A is a range ("статтями 3 - 5"),
- * otherwise a superscript ("пунктом 1 - 1" is 1^1, "статті 13 - 2" is 13^2). Typographic quotes become plain ones. */
-const plain = (t: string) => t.replace(/[“”«»„]/g, '"').replace(/(\d+) - (\d+)/g, (m, a: string, b: string) => (Number(b) > Number(a) ? `${a}-${b}` : `${a}^${b}`));
 
 // Target acts: the same models gen.ts builds.
 const targets = new Map<string, { rada: string; title: string; arts: Art[] }>();
@@ -58,7 +54,7 @@ for (const file of files) {
   const nregF = file.slice(0, -5);
   const c = card.get(nregF);
   if (!c) continue;
-  const lines = htmlToLines(readFileSync(join(SEC, file), "utf8")).map((l) => ({ ...l, text: plain(l.text) }));
+  const lines = secLines(file);
   const docNo: No = { n: docs.push(c.nreg) - 1, s: 0 };
   // One pseudo-article: a resolution has numbered points, not articles; only references naming an act count.
   const art: Art = { no: docNo, file, title: "", excluded: false, numbered: false, parts: [], lines: ["# Стаття 0", ...lines.map((l) => l.text)] };

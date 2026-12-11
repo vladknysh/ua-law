@@ -7,9 +7,10 @@ namespace UaLaw.Sec.BK
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨15, 0⟩, line := 1209, tgt := { art := ⟨33, 0⟩ } },
-  { src := ⟨15, 0⟩, line := 1538, tgt := { art := ⟨27, 0⟩ } },
-  { src := ⟨15, 0⟩, line := 1541, tgt := { art := ⟨27, 0⟩ } }
+  { src := ⟨3, 0⟩, line := 7, tgt := { art := ⟨108, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨43, 0⟩, line := 1209, tgt := { art := ⟨33, 0⟩ } },
+  { src := ⟨43, 0⟩, line := 1538, tgt := { art := ⟨27, 0⟩ } },
+  { src := ⟨43, 0⟩, line := 1541, tgt := { art := ⟨27, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve BK.act ok_0 = true := by decide +kernel
 

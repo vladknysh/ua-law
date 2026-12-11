@@ -3,7 +3,8 @@
 // picks Cabinet of Ministers resolutions in force, most cited first, and saves each act's HTML to build/sec/<nreg>.html.
 // Resumable: skips files already saved. One request every 6 s with User-Agent "OpenData", as the portal asks.
 //   node tools/secfetch.ts [limit]
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { htmlToLines, type Line } from "./html.ts";
 
 const ROOT = new URL("../", import.meta.url).pathname;
 const ALL = `${ROOT}build/all/`;
@@ -27,6 +28,20 @@ export function inDegree(): Map<string, number> {
     if (to) deg.set(to, (deg.get(to) ?? 0) + 1);
   }
   return deg;
+}
+
+/** The portal writes superscripts as "54 - 3" and ranges the same way. "A - B" with B > A is a range ("статтями 3 - 5"),
+ * otherwise a superscript ("пунктом 1 - 1" is 1^1, "статті 13 - 2" is 13^2). Typographic quotes become plain ones. */
+export const plain = (t: string) => t.replace(/[“”«»„]/g, '"').replace(/(\d+) - (\d+)/g, (_m, a: string, b: string) => (Number(b) > Number(a) ? `${a}-${b}` : `${a}^${b}`));
+
+/** Saved resolutions, as file names in build/sec/. */
+export const secFiles = () => (existsSync(OUT) ? readdirSync(OUT).filter((f) => f.endsWith(".html")).sort() : []);
+
+/** One saved resolution as text lines. Paragraphs inside tables carry no anchor: they take the last one before them. */
+export function secLines(file: string): Line[] {
+  const lines = htmlToLines(readFileSync(`${OUT}${file}`, "utf8")).map((l) => ({ ...l, text: plain(l.text) }));
+  lines.forEach((l, i) => { if (!l.anchor && i) l.anchor = lines[i - 1]!.anchor; });
+  return lines;
 }
 
 const inForce = (s: number) => s === 5 || s === 8 || s === 9;

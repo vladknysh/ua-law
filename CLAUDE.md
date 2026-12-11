@@ -33,6 +33,9 @@ node tools/rules-benefits.ts          # quote check for SickPay, Maternity, Prob
 node tools/terms.ts                   # procedural deadlines that differ across TsPK/HPK/KAS (notes: docs/terms-notes.md)
 node tools/rules-criminal.ts          # quote check for UaLaw/Rules/Criminal (KK arts. 12, 49)
 node tools/lexdiff.ts                  # Lexifina corpus vs the Rada archive: missing notes and text lines
+node tools/secfetch.ts [limit]         # overnight: Cabinet resolutions in force, most cited first, to build/sec (6 s apart)
+node tools/secrefs.ts                 # their references into codes and laws: UaLaw/Sec/*.lean, build/secrefs.json
+node tools/para.ts 1264-12 n555 2     # print paragraphs of an archived act by anchor
 PATH=$HOME/.elan/bin:$PATH lake build # prove everything (about 1 min)
 pnpm typecheck
 ```
