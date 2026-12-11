@@ -173,6 +173,7 @@ def ok_KTM_0 : List Ref := [
   { src := ⟨322, 0⟩, line := 3, tgt := { art := ⟨318, 0⟩ } },
   { src := ⟨322, 0⟩, line := 3, tgt := { art := ⟨3, 0⟩ } },
   { src := ⟨324, 0⟩, line := 3, tgt := { art := ⟨318, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨325, 0⟩, line := 3, tgt := { art := ⟨352, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨325, 0⟩, line := 3, tgt := { art := ⟨354, 0⟩ } },
   { src := ⟨325, 0⟩, line := 3, tgt := { art := ⟨357, 0⟩ } },
   { src := ⟨335, 0⟩, line := 3, tgt := { art := ⟨333, 0⟩ } },

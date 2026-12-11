@@ -98,6 +98,8 @@ def ok_TsPK_0 : List Ref := [
   { src := ⟨129, 0⟩, line := 13, tgt := { art := ⟨129, 0⟩, part := ⟨1, 0⟩, point := some ⟨9, 0⟩ } },
   { src := ⟨130, 0⟩, line := 11, tgt := { art := ⟨502, 0⟩ } },
   { src := ⟨131, 0⟩, line := 7, tgt := { art := ⟨131, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨135, 0⟩, line := 12, tgt := { art := ⟨137, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨135, 0⟩, line := 12, tgt := { art := ⟨139, 0⟩, part := ⟨7, 0⟩ } },
   { src := ⟨135, 0⟩, line := 12, tgt := { art := ⟨141, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨135, 0⟩, line := 14, tgt := { art := ⟨141, 0⟩ } },
   { src := ⟨135, 0⟩, line := 14, tgt := { art := ⟨142, 0⟩ } },
@@ -220,6 +222,10 @@ def ok_TsPK_0 : List Ref := [
   { src := ⟨204, 0⟩, line := 10, tgt := { art := ⟨204, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨204, 0⟩, line := 10, tgt := { art := ⟨204, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
   { src := ⟨204, 0⟩, line := 10, tgt := { art := ⟨33, 0⟩ } },
+  { src := ⟨210, 0⟩, line := 5, tgt := { art := ⟨251, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨210, 0⟩, line := 5, tgt := { art := ⟨251, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨210, 0⟩, line := 5, tgt := { art := ⟨251, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨210, 0⟩, line := 5, tgt := { art := ⟨251, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 1⟩ } },
   { src := ⟨210, 0⟩, line := 5, tgt := { art := ⟨252, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨210, 0⟩, line := 5, tgt := { art := ⟨252, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨210, 0⟩, line := 5, tgt := { art := ⟨252, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
@@ -304,19 +310,19 @@ def ok_TsPK_0 : List Ref := [
   { src := ⟨311, 0⟩, line := 11, tgt := { art := ⟨311, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨311, 0⟩, line := 12, tgt := { art := ⟨311, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨311, 0⟩, line := 14, tgt := { art := ⟨311, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨311, 0⟩, line := 14, tgt := { art := ⟨311, 0⟩, part := ⟨2, 0⟩, point := some ⟨1, 0⟩ } },
-  { src := ⟨314, 0⟩, line := 3, tgt := { art := ⟨313, 0⟩, part := ⟨5, 0⟩ } },
-  { src := ⟨323, 0⟩, line := 3, tgt := { art := ⟨321, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
-  { src := ⟨323, 0⟩, line := 3, tgt := { art := ⟨321, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
-  { src := ⟨325, 0⟩, line := 6, tgt := { art := ⟨322, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨326, 0⟩, line := 3, tgt := { art := ⟨324, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨327, 0⟩, line := 4, tgt := { art := ⟨323, 0⟩, part := ⟨2, 0⟩ } }
+  { src := ⟨311, 0⟩, line := 14, tgt := { art := ⟨311, 0⟩, part := ⟨2, 0⟩, point := some ⟨1, 0⟩ } }
 ]
 
 theorem ok_TsPK_0_resolve : allResolve TsPK.act ok_TsPK_0 = true := by decide +kernel
 
 /-- References from TsPK to TsPK that resolve (chunk 1). -/
 def ok_TsPK_1 : List Ref := [
+  { src := ⟨314, 0⟩, line := 3, tgt := { art := ⟨313, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨323, 0⟩, line := 3, tgt := { art := ⟨321, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨323, 0⟩, line := 3, tgt := { art := ⟨321, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨325, 0⟩, line := 6, tgt := { art := ⟨322, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨326, 0⟩, line := 3, tgt := { art := ⟨324, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨327, 0⟩, line := 4, tgt := { art := ⟨323, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨346, 0⟩, line := 4, tgt := { art := ⟨346, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨350, 4⟩, line := 5, tgt := { art := ⟨350, 2⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
   { src := ⟨350, 4⟩, line := 5, tgt := { art := ⟨350, 2⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },

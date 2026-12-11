@@ -108,7 +108,9 @@ def ok_VyK_0 : List Ref := [
   { src := ⟨89, 0⟩, line := 26, tgt := { art := ⟨89, 0⟩, part := ⟨3, 0⟩, point := some ⟨14, 0⟩ } },
   { src := ⟨89, 0⟩, line := 26, tgt := { art := ⟨89, 0⟩, part := ⟨3, 0⟩, point := some ⟨15, 0⟩ } },
   { src := ⟨89, 0⟩, line := 26, tgt := { art := ⟨89, 0⟩, part := ⟨3, 0⟩, point := some ⟨13, 0⟩ } },
+  { src := ⟨89, 0⟩, line := 29, tgt := { art := ⟨84, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨89, 0⟩, line := 29, tgt := { art := ⟨85, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨89, 0⟩, line := 29, tgt := { art := ⟨84, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨89, 0⟩, line := 29, tgt := { art := ⟨85, 0⟩, part := ⟨6, 0⟩ } },
   { src := ⟨89, 0⟩, line := 35, tgt := { art := ⟨85, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨89, 0⟩, line := 36, tgt := { art := ⟨89, 0⟩, part := ⟨3, 0⟩, point := some ⟨8, 0⟩ } },
@@ -277,8 +279,11 @@ def ok_VyK_0 : List Ref := [
   { src := ⟨128, 0⟩, line := 35, tgt := { art := ⟨123, 0⟩ } },
   { src := ⟨128, 0⟩, line := 35, tgt := { art := ⟨124, 0⟩ } },
   { src := ⟨128, 0⟩, line := 35, tgt := { art := ⟨125, 0⟩ } },
+  { src := ⟨129, 0⟩, line := 3, tgt := { art := ⟨127, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨129, 0⟩, line := 3, tgt := { art := ⟨128, 0⟩, part := ⟨18, 0⟩ } },
   { src := ⟨129, 0⟩, line := 3, tgt := { art := ⟨128, 0⟩, part := ⟨19, 0⟩ } },
+  { src := ⟨131, 0⟩, line := 3, tgt := { art := ⟨76, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨131, 0⟩, line := 3, tgt := { art := ⟨77, 0⟩ } },
   { src := ⟨131, 0⟩, line := 3, tgt := { art := ⟨78, 0⟩, part := ⟨6, 0⟩ } },
   { src := ⟨131, 0⟩, line := 3, tgt := { art := ⟨78, 0⟩, part := ⟨7, 0⟩ } },
   { src := ⟨131, 0⟩, line := 3, tgt := { art := ⟨78, 0⟩, part := ⟨8, 0⟩ } },
@@ -304,18 +309,18 @@ def ok_VyK_0 : List Ref := [
   { src := ⟨141, 0⟩, line := 13, tgt := { art := ⟨34, 0⟩ } },
   { src := ⟨141, 0⟩, line := 13, tgt := { art := ⟨141, 0⟩, part := ⟨6, 0⟩ } },
   { src := ⟨141, 0⟩, line := 13, tgt := { art := ⟨141, 0⟩, part := ⟨7, 0⟩ } },
-  { src := ⟨141, 0⟩, line := 19, tgt := { art := ⟨140, 0⟩, part := ⟨5, 0⟩ } },
-  { src := ⟨141, 0⟩, line := 24, tgt := { art := ⟨141, 0⟩, part := ⟨6, 0⟩ } },
-  { src := ⟨141, 0⟩, line := 24, tgt := { art := ⟨141, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨141, 0⟩, line := 24, tgt := { art := ⟨141, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨141, 0⟩, line := 24, tgt := { art := ⟨141, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨141, 0⟩, line := 24, tgt := { art := ⟨141, 0⟩, part := ⟨2, 0⟩ } }
+  { src := ⟨141, 0⟩, line := 19, tgt := { art := ⟨140, 0⟩, part := ⟨5, 0⟩ } }
 ]
 
 theorem ok_VyK_0_resolve : allResolve VyK.act ok_VyK_0 = true := by decide +kernel
 
 /-- References from VyK to VyK that resolve (chunk 1). -/
 def ok_VyK_1 : List Ref := [
+  { src := ⟨141, 0⟩, line := 24, tgt := { art := ⟨141, 0⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨141, 0⟩, line := 24, tgt := { art := ⟨141, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨141, 0⟩, line := 24, tgt := { art := ⟨141, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨141, 0⟩, line := 24, tgt := { art := ⟨141, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨141, 0⟩, line := 24, tgt := { art := ⟨141, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨141, 0⟩, line := 24, tgt := { art := ⟨141, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨141, 0⟩, line := 24, tgt := { art := ⟨141, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨141, 0⟩, line := 25, tgt := { art := ⟨141, 0⟩, part := ⟨2, 0⟩ } },
@@ -337,7 +342,11 @@ def ok_VyK_1 : List Ref := [
   { src := ⟨144, 0⟩, line := 31, tgt := { art := ⟨35, 0⟩ } },
   { src := ⟨145, 0⟩, line := 18, tgt := { art := ⟨141, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨145, 0⟩, line := 18, tgt := { art := ⟨141, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨146, 0⟩, line := 26, tgt := { art := ⟨140, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨146, 0⟩, line := 26, tgt := { art := ⟨141, 0⟩, part := ⟨6, 0⟩ } },
   { src := ⟨146, 0⟩, line := 26, tgt := { art := ⟨142, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨146, 0⟩, line := 26, tgt := { art := ⟨140, 0⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨146, 0⟩, line := 26, tgt := { art := ⟨141, 0⟩, part := ⟨7, 0⟩ } },
   { src := ⟨146, 0⟩, line := 26, tgt := { art := ⟨142, 0⟩, part := ⟨6, 0⟩ } },
   { src := ⟨146, 0⟩, line := 32, tgt := { art := ⟨146, 0⟩, part := ⟨3, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨146, 0⟩, line := 32, tgt := { art := ⟨146, 0⟩, part := ⟨3, 0⟩, point := some ⟨2, 0⟩ } },
@@ -606,7 +615,13 @@ def ok_VyK_1 : List Ref := [
   { src := ⟨186, 0⟩, line := 12, tgt := { art := ⟨186, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨186, 0⟩, line := 13, tgt := { art := ⟨185, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨188, 0⟩, line := 4, tgt := { art := ⟨188, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨188, 0⟩, line := 5, tgt := { art := ⟨188, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨188, 0⟩, line := 5, tgt := { art := ⟨188, 0⟩, part := ⟨1, 0⟩ } }
+]
+
+theorem ok_VyK_1_resolve : allResolve VyK.act ok_VyK_1 = true := by decide +kernel
+
+/-- References from VyK to VyK that resolve (chunk 2). -/
+def ok_VyK_2 : List Ref := [
   { src := ⟨188, 0⟩, line := 6, tgt := { art := ⟨188, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨188, 0⟩, line := 6, tgt := { art := ⟨188, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨188, 0⟩, line := 6, tgt := { art := ⟨188, 0⟩, part := ⟨1, 0⟩ } },
@@ -615,13 +630,7 @@ def ok_VyK_1 : List Ref := [
   { src := ⟨190, 0⟩, line := 4, tgt := { art := ⟨188, 0⟩ } },
   { src := ⟨192, 0⟩, line := 8, tgt := { art := ⟨192, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨192, 0⟩, line := 8, tgt := { art := ⟨192, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨192, 0⟩, line := 8, tgt := { art := ⟨192, 0⟩, part := ⟨3, 0⟩ } }
-]
-
-theorem ok_VyK_1_resolve : allResolve VyK.act ok_VyK_1 = true := by decide +kernel
-
-/-- References from VyK to VyK that resolve (chunk 2). -/
-def ok_VyK_2 : List Ref := [
+  { src := ⟨192, 0⟩, line := 8, tgt := { art := ⟨192, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨192, 0⟩, line := 8, tgt := { art := ⟨192, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨194, 0⟩, line := 14, tgt := { art := ⟨280, 0⟩ } },
   { src := ⟨195, 0⟩, line := 9, tgt := { art := ⟨5, 0⟩ } },
@@ -711,6 +720,7 @@ def ok_VyK_2 : List Ref := [
   { src := ⟨208, 0⟩, line := 25, tgt := { art := ⟨208, 0⟩, part := ⟨4, 0⟩, point := some ⟨13, 0⟩ } },
   { src := ⟨208, 0⟩, line := 25, tgt := { art := ⟨208, 0⟩, part := ⟨4, 0⟩, point := some ⟨14, 0⟩ } },
   { src := ⟨208, 0⟩, line := 25, tgt := { art := ⟨208, 0⟩, part := ⟨4, 0⟩, point := some ⟨7, 0⟩ } },
+  { src := ⟨208, 0⟩, line := 28, tgt := { art := ⟨203, 0⟩, part := ⟨9, 0⟩ } },
   { src := ⟨208, 0⟩, line := 28, tgt := { art := ⟨204, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨208, 0⟩, line := 36, tgt := { art := ⟨203, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨208, 0⟩, line := 36, tgt := { art := ⟨204, 0⟩, part := ⟨3, 0⟩ } },
@@ -789,9 +799,26 @@ def ok_VyK_2 : List Ref := [
   { src := ⟨227, 0⟩, line := 11, tgt := { art := ⟨259, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨228, 0⟩, line := 3, tgt := { art := ⟨223, 0⟩ } },
   { src := ⟨229, 0⟩, line := 4, tgt := { art := ⟨224, 0⟩ } },
+  { src := ⟨230, 0⟩, line := 8, tgt := { art := ⟨222, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨230, 0⟩, line := 8, tgt := { art := ⟨222, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨230, 0⟩, line := 8, tgt := { art := ⟨222, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨230, 0⟩, line := 8, tgt := { art := ⟨222, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨230, 0⟩, line := 8, tgt := { art := ⟨222, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 0⟩ } },
   { src := ⟨230, 0⟩, line := 8, tgt := { art := ⟨223, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨230, 0⟩, line := 8, tgt := { art := ⟨223, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨230, 0⟩, line := 8, tgt := { art := ⟨223, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨230, 0⟩, line := 13, tgt := { art := ⟨222, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 0⟩ } },
+  { src := ⟨230, 0⟩, line := 13, tgt := { art := ⟨222, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } },
+  { src := ⟨230, 0⟩, line := 13, tgt := { art := ⟨222, 0⟩, part := ⟨1, 0⟩, point := some ⟨7, 0⟩ } },
+  { src := ⟨230, 0⟩, line := 13, tgt := { art := ⟨222, 0⟩, part := ⟨1, 0⟩, point := some ⟨8, 0⟩ } },
+  { src := ⟨230, 0⟩, line := 13, tgt := { art := ⟨222, 0⟩, part := ⟨1, 0⟩, point := some ⟨10, 0⟩ } },
+  { src := ⟨230, 0⟩, line := 13, tgt := { art := ⟨222, 0⟩, part := ⟨1, 0⟩, point := some ⟨11, 0⟩ } },
+  { src := ⟨230, 0⟩, line := 13, tgt := { art := ⟨222, 0⟩, part := ⟨1, 0⟩, point := some ⟨12, 0⟩ } },
+  { src := ⟨230, 0⟩, line := 13, tgt := { art := ⟨223, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨230, 0⟩, line := 13, tgt := { art := ⟨223, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨230, 0⟩, line := 13, tgt := { art := ⟨223, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 0⟩ } },
+  { src := ⟨230, 0⟩, line := 13, tgt := { art := ⟨223, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } },
+  { src := ⟨230, 0⟩, line := 13, tgt := { art := ⟨223, 0⟩, part := ⟨1, 0⟩, point := some ⟨7, 0⟩ } },
   { src := ⟨230, 0⟩, line := 13, tgt := { art := ⟨224, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨230, 0⟩, line := 15, tgt := { art := ⟨216, 0⟩ } },
   { src := ⟨230, 0⟩, line := 15, tgt := { art := ⟨217, 0⟩ } },
@@ -894,7 +921,13 @@ def ok_VyK_2 : List Ref := [
   { src := ⟨253, 0⟩, line := 27, tgt := { art := ⟨253, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨254, 0⟩, line := 6, tgt := { art := ⟨254, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨254, 0⟩, line := 8, tgt := { art := ⟨254, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨254, 0⟩, line := 8, tgt := { art := ⟨251, 0⟩, part := ⟨10, 0⟩ } },
+  { src := ⟨254, 0⟩, line := 8, tgt := { art := ⟨251, 0⟩, part := ⟨10, 0⟩ } }
+]
+
+theorem ok_VyK_2_resolve : allResolve VyK.act ok_VyK_2 = true := by decide +kernel
+
+/-- References from VyK to VyK that resolve (chunk 3). -/
+def ok_VyK_3 : List Ref := [
   { src := ⟨254, 0⟩, line := 16, tgt := { art := ⟨254, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨254, 0⟩, line := 18, tgt := { art := ⟨254, 0⟩, part := ⟨5, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨254, 0⟩, line := 18, tgt := { art := ⟨251, 0⟩, part := ⟨10, 0⟩ } },
@@ -921,13 +954,7 @@ def ok_VyK_2 : List Ref := [
   { src := ⟨256, 0⟩, line := 6, tgt := { art := ⟨251, 0⟩, part := ⟨10, 0⟩ } },
   { src := ⟨256, 0⟩, line := 22, tgt := { art := ⟨257, 0⟩ } },
   { src := ⟨256, 0⟩, line := 22, tgt := { art := ⟨258, 0⟩ } },
-  { src := ⟨256, 0⟩, line := 22, tgt := { art := ⟨259, 0⟩ } }
-]
-
-theorem ok_VyK_2_resolve : allResolve VyK.act ok_VyK_2 = true := by decide +kernel
-
-/-- References from VyK to VyK that resolve (chunk 3). -/
-def ok_VyK_3 : List Ref := [
+  { src := ⟨256, 0⟩, line := 22, tgt := { art := ⟨259, 0⟩ } },
   { src := ⟨256, 0⟩, line := 23, tgt := { art := ⟨256, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨256, 0⟩, line := 23, tgt := { art := ⟨256, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
   { src := ⟨256, 0⟩, line := 23, tgt := { art := ⟨256, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },

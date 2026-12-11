@@ -148,6 +148,7 @@ def ok_ZK_0 : List Ref := [
   { src := ⟨135, 0⟩, line := 34, tgt := { art := ⟨137, 0⟩, part := ⟨17, 0⟩ } },
   { src := ⟨135, 0⟩, line := 43, tgt := { art := ⟨138, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨135, 0⟩, line := 46, tgt := { art := ⟨138, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨137, 0⟩, line := 4, tgt := { art := ⟨135, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨137, 0⟩, line := 4, tgt := { art := ⟨136, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨137, 0⟩, line := 29, tgt := { art := ⟨135, 0⟩ } },
   { src := ⟨137, 0⟩, line := 39, tgt := { art := ⟨130, 0⟩ } },

@@ -81,6 +81,19 @@ export function parseArticle(file: string, text: string, flat = false): Art {
       if (!(pn && parseNo(pn[1]!).n > lastPart) && !(pp && parseNo(pp[1]!).n > lastPoint)) continue;
       inNote = false;
     }
+    // "{У статтю 122^2 включено частину другу …}" after the paragraph that took the place of a part repealed earlier
+    // (KUpAP 122²: part 2 repealed in 1993, a new part 2 in 2019). In unnumbered style that paragraph was counted
+    // as the next part; it is part N, and the repeal stub goes.
+    const inc = !numbered && l.match(/^\{У статтю \S+ включено частину (\S+?)\s/);
+    if (inc) {
+      const k = ordinal(inc[1]!), last = parts.at(-1), stub = parts.findIndex((p) => p.excluded && sameNo(p.no, { n: k ?? -1, s: 0 }));
+      if (k && last && !last.excluded && stub >= 0 && last.no.n > k) {
+        pos = last.no.n - 1;
+        parts.splice(stub, 1);
+        last.no = { n: k, s: 0 };
+      }
+      continue;
+    }
     const ex = l.match(EXCL_PART);
     // "{Частину одинадцяту … виключено. У зв'язку з цим частини дванадцяту - … вважати відповідно частинами …}":
     // the later parts were renumbered, so no gap is left where the repealed part stood.

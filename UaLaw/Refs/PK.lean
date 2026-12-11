@@ -8,6 +8,10 @@ open UaLaw
 
 /-- References from PK to PK that resolve (chunk 0). -/
 def ok_PK_0 : List Ref := [
+  { src := ⟨3, 0⟩, line := 4, tgt := { art := ⟨57, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨3, 0⟩, line := 4, tgt := { art := ⟨63, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨3, 0⟩, line := 4, tgt := { art := ⟨65, 0⟩ } },
+  { src := ⟨3, 0⟩, line := 4, tgt := { art := ⟨119, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨4, 0⟩, line := 14, tgt := { art := ⟨11, 0⟩ } },
   { src := ⟨4, 0⟩, line := 19, tgt := { art := ⟨39, 0⟩, part := ⟨8, 0⟩ } },
   { src := ⟨5, 0⟩, line := 8, tgt := { art := ⟨5, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
@@ -35,6 +39,8 @@ def ok_PK_0 : List Ref := [
   { src := ⟨46, 0⟩, line := 8, tgt := { art := ⟨29, 0⟩ } },
   { src := ⟨46, 0⟩, line := 9, tgt := { art := ⟨29, 0⟩ } },
   { src := ⟨49, 0⟩, line := 13, tgt := { art := ⟨49, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨51, 0⟩, line := 6, tgt := { art := ⟨48, 0⟩ } },
+  { src := ⟨51, 0⟩, line := 6, tgt := { art := ⟨52, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨51, 0⟩, line := 6, tgt := { art := ⟨60, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨51, 0⟩, line := 6, tgt := { art := ⟨60, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨69, 0⟩, line := 19, tgt := { art := ⟨69, 0⟩, part := ⟨2, 0⟩ } },

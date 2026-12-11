@@ -92,8 +92,8 @@ function tail(t: Tok[], i: number, selfWords: string[][], quoted: string[], titl
   return { act: null };
 }
 
-/** Scan one article for references. `selfAct` resolves "цього Кодексу"; "цієї статті" resolves to the article itself. */
-export function scanArticle(art: Art, selfAct: string, selfWords: string[][], titles: Map<string, string> = new Map()): Scan {
+/** Scan one article for references. `selfAct` resolves "цього Кодексу"; "цієї статті" resolves to the article itself; `bare` see below. */
+export function scanArticle(art: Art, selfAct: string, selfWords: string[][], titles: Map<string, string> = new Map(), bare = false): Scan {
   const found: Found[] = [];
   let unscoped = 0;
   const external = new Map<string, number>();
@@ -109,6 +109,11 @@ export function scanArticle(art: Art, selfAct: string, selfWords: string[][], ti
     // citation are such lists; in prose ("… статті 24 КЗпП … частин другої - шостої цієї статті") it is this one.
     const citeList = /^(?:\d+(?:\^\d+)?\)\s*)?(?:абзац|пункт|підпункт|частин|статт)/.test(raw.trim());
     let otherArt = false;
+    // With `bare` (codes only), a reference with no act named ("статті 12") means this act when the paragraph
+    // names no act at all: in the KPK, lists of bare numbers name the Criminal Code at the end of the sentence.
+    // Laws are left out: their bare references sit in amendment lists whose act is named paragraphs earlier.
+    const namesNoAct = bare && !/кодекс|закон|конституц|постанов|указ|регламент|конвенц|угод|договор|директив|положенн|порядк|статут|основ|правил|наказ|рішенн|декрет|qtitle/.test(
+      text.toLowerCase().replace(/(цього|цієї)\s+(кодексу|закону|конституції)/g, " "));
     for (let i = 0; i < t.length; i++) {
       const w = t[i]!;
       if (w.k !== "word" || !/^(пункт|частин|статт)/.test(w.v)) continue;
@@ -130,12 +135,16 @@ export function scanArticle(art: Art, selfAct: string, selfWords: string[][], ti
       }
       let arts: Span[] = [];
       let act: string | null = null;
+      let singular = false;
       if (startsWords(t, j, ["цієї", "статті"])) {
         if (citeList && otherArt) { unscoped++; i = j + 1; continue; }
         arts = [{ from: art.no }];
         act = selfAct;
         j += 2;
       } else if (t[j]?.k === "word" && /^статт/.test(t[j]!.v)) {
+        // "частина четверта статті 185^3, 185^10, 191": singular "статті" with a list is part 4 of 185³ and the
+        // other articles whole; plural "статей 5, 6" would mean the part of each.
+        singular = t[j]!.v !== "статей" && t[j]!.v !== "статтях" && t[j]!.v !== "статтями";
         const [l, k] = numList(t, j + 1);
         if (!l.length) { i = j; continue; }
         arts = l;
@@ -143,7 +152,8 @@ export function scanArticle(art: Art, selfAct: string, selfWords: string[][], ti
         if (tl.act !== "self") otherArt = true;
         if (tl.act === "self") act = selfAct;
         else if (tl.act === "external") { external.set(tl.label!, (external.get(tl.label!) ?? 0) + 1); i = k; continue; }
-        else if (tl.act === null) { unscoped++; i = k; continue; }
+        else if (tl.act === null && !namesNoAct) { unscoped++; i = k; continue; }
+        else if (tl.act === null) act = selfAct;
         else act = tl.act;
         j = k;
       } else { i = Math.max(i, j - 1); continue; }
@@ -152,9 +162,9 @@ export function scanArticle(art: Art, selfAct: string, selfWords: string[][], ti
       const partNos: { no: No; inside?: boolean }[] = parts.length
         ? parts.flatMap((p) => (p.to ? Array.from({ length: Math.max(0, p.to.n - p.from.n) + 1 }, (_, k) => ({ no: { n: p.from.n + k, s: 0 }, inside: k > 0 && p.from.n + k < p.to!.n })) : [{ no: p.from }]))
         : [{ no: { n: 0, s: 0 } }];
-      for (const a of arts)
-        for (const p of partNos)
-          for (const q of points.length ? points : [null])
+      for (const [ai, a] of arts.entries())
+        for (const p of singular && ai > 0 && (parts.length || points.length) ? [{ no: { n: 0, s: 0 } }] : partNos)
+          for (const q of points.length && !(singular && ai > 0) ? points : [null])
             found.push({ srcArt: art.no, line: idx + 1, act: act!, tgt: { art: a, part: p.no, point: q }, quote, ...(p.inside ? { partInside: true } : {}) });
       i = j - 1;
     }

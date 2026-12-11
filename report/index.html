@@ -67,12 +67,12 @@ summary{cursor:pointer;font-weight:600;margin:10px 0}
 <body>
 <header class="band"><div class="wrap">
 <h1>22 references in Ukraine's codes point at law that no longer exists</h1>
-<p class="lede">Lexifina's US idea, applied to Ukraine: the official text of every law in force, 2,477 acts from the Constitution and all 23 codes to the last ratification, became Lean 4 values, and Lean's kernel checks every cross-reference that names its act: 32,818 of them. In the Constitution and codes alone, 11,242, including the Tax Code's. 22 in the codes and 9 in the Tax Code point at an article, part or point that was repealed, struck down by the Constitutional Court, or never existed, and 3 places give two points the same number. Every one was checked by hand against the Verkhovna Rada's own text; the code findings also by an independent agent told to refute them.</p>
+<p class="lede">Lexifina's US idea, applied to Ukraine: the official text of every law in force, 2,477 acts from the Constitution and all 23 codes to the last ratification, became Lean 4 values, and Lean's kernel checks every cross-reference it can attribute to an act: 33,696 of them. In the Constitution and codes alone, 12,120, including the Tax Code's. 22 in the codes and 9 in the Tax Code point at an article, part or point that was repealed, struck down by the Constitutional Court, or never existed, and 3 places give two points the same number. Every one was checked by hand against the Verkhovna Rada's own text; the code findings also by an independent agent told to refute them.</p>
 <p class="prov">As of 11 Dec 2026 · source: the Rada's open-data archive of current texts (<code>data.rada.gov.ua/ogd/zak/perv</code>), editions from 2020 to 28 Nov 2026 · repo <code>~/workspace/personal/ua-law</code> · nothing on X does this for Ukraine yet (searched 11 Dec).</p>
 <div class="figs">
 <div class="fg key"><b>100%</b><span>of the Rada's register of acts in force: all 2,477 checked</span></div>
 <div class="fg"><b>35,654</b><span>articles parsed into Lean</span></div>
-<div class="fg"><b>32,818</b><span>references the kernel checks</span></div>
+<div class="fg"><b>33,696</b><span>references the kernel checks</span></div>
 <div class="fg key"><b>22</b><span>broken references in the codes, all verified</span></div>
 <div class="fg"><b>25 yrs</b><span>the oldest: KZpP still cites art. 49³, gone since 2001</span></div>
 </div>
@@ -156,7 +156,7 @@ summary{cursor:pointer;font-weight:600;margin:10px 0}
 <p class="note">References in a text last edited before the act it names was adopted (the 2006 budget's "Митного кодексу" is the 2002 Customs Code) are skipped, and so are references in a law for one year ("на 2008 рік") to an act adopted after that year: 51 in all.</p>
 <p>Three random samples of 30, each audited by an independent agent against the official HTML: <b>21, 26 and 22 real</b>. Each round's misses became parser fixes; after the third, 6 of its 8 misses no longer appear, and the other 2 are judgment calls (a range that starts at a repealed point on purpose; a law about a past period citing an article that existed then). So treat each row below as a lead, roughly 3 in 4 to 9 in 10 likely real, not as a verified fault. The audits stop here: three rounds is the limit set for this work.</p>
 <details><summary>All 124 broken references in laws, with links</summary><div class="scroll"><table class="stack"><thead><tr><th>Where</th><th>Cites</th><th>Fault</th></tr></thead><tbody id="lawrows"></tbody></table></div></details>
-<p class="note">The one other decimally numbered act, the law on state agricultural policy (1877-15), runs through the Tax Code model: 187 provisions, 18 references, no faults. Bare references with no act named (1,074 in the codes) are not checked: trying showed they often mean another act named later in the sentence.</p>
+<p class="note">The one other decimally numbered act, the law on state agricultural policy (1877-15), runs through the Tax Code model: 187 provisions, 18 references, no faults. Bare references with no act named ("статті 12") count as the code's own only in a paragraph that names no act at all: 878 more references in the codes, no new faults once two parser fixes landed (a part re-added after its repeal; "частина четверта статті 185³, 185¹⁰" as part 4 of the first article only). 712 stay unchecked, and in laws they stay out: there they mostly sit in amendment lists whose act is named paragraphs earlier (trying it produced 834 false faults).</p>
 </div></section>
 
 <section class="band" id="lint" style="padding-top:0"><div class="wrap">
@@ -193,14 +193,14 @@ summary{cursor:pointer;font-weight:600;margin:10px 0}
 <h3>Parity: the measure is the share of the national register checked</h3>
 <p>Each country project reports one corpus number, and in every case it is the whole body of law in force from the official source. Ukraine now matches that: every act in force in the Rada's register of primary acts.</p>
 <div class="scroll"><table><thead><tr><th>Project</th><th>Scope</th><th style="text-align:right">Acts</th><th style="text-align:right">References</th></tr></thead><tbody>
-<tr><td>Ukraine (this)</td><td>all laws and codes in force, Rada register</td><td style="text-align:right">2,477</td><td style="text-align:right">32,818</td></tr>
+<tr><td>Ukraine (this)</td><td>all laws and codes in force, Rada register</td><td style="text-align:right">2,477</td><td style="text-align:right">33,696</td></tr>
 <tr><td><a href="https://x.com/JulianD58219936/status/2131158712765063414">Germany</a></td><td>federal statutes</td><td style="text-align:right">6,153</td><td style="text-align:right">220k</td></tr>
 <tr><td><a href="https://x.com/eightman999/status/2130693243033768305">Japan</a></td><td>e-Gov: laws, cabinet and ministry orders</td><td style="text-align:right">9,582</td><td style="text-align:right">1.2M</td></tr>
 <tr><td><a href="https://x.com/GustavFredr/status/2131037889052246389">Sweden</a></td><td>statute book</td><td style="text-align:right">11,437</td><td style="text-align:right">n/a</td></tr>
 <tr><td><a href="https://x.com/rubenpdegroot/status/2130926185865674785">Netherlands</a></td><td>laws and regulations</td><td style="text-align:right">22,377</td><td style="text-align:right">581,242</td></tr>
 <tr><td><a href="https://x.com/MichalXSobczak/status/2130763678727491871">Poland</a></td><td>Constitution + acts</td><td style="text-align:right">1,177</td><td style="text-align:right">n/a</td></tr>
 </tbody></table></div>
-<p class="note">Their numbers are as stated in their posts, not verified. Japan and the Netherlands also count secondary legislation; Ukraine's equivalent (Cabinet resolutions, ministry orders) is not in the Rada's register of primary acts, so it is not counted here. Our reference count is lower partly by design: only references that name their act are checked.</p>
+<p class="note">Their numbers are as stated in their posts, not verified. Japan and the Netherlands also count secondary legislation; Ukraine's equivalent (Cabinet resolutions, ministry orders) is not in the Rada's register of primary acts, so it is not counted here. Our reference count is lower partly by design: only references we can attribute to an act are checked.</p>
 <h3>Lexifina's own Ukraine corpus: faithful text, missing notes in three codes</h3>
 <p><code>tools/lexdiff.ts</code> compares <a href="https://github.com/lexifina/ukraine-law">lexifina/ukraine-law</a> (snapshot of 10 Dec) with the Rada archive for the 2,198 acts in force both hold. Their <b>text is faithful</b>: of 133,639 body lines in acts where both have the same edition, 33 are missing, mostly layout (formulas, notes glued to a line). Their <b>editorial notes</b> are where they differ. Counting only notes they should have (the same edition, or dated a year or more before their edition):</p>
 <div class="scroll"><table><thead><tr><th>Act</th><th style="text-align:right">Rada notes</th><th style="text-align:right">Missing in corpus</th></tr></thead><tbody>

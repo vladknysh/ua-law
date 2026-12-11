@@ -56,6 +56,10 @@ def ok_KAS_0 : List Ref := [
   { src := ⟨39, 0⟩, line := 3, tgt := { art := ⟨36, 0⟩ } },
   { src := ⟨39, 0⟩, line := 3, tgt := { art := ⟨37, 0⟩ } },
   { src := ⟨39, 0⟩, line := 3, tgt := { art := ⟨38, 0⟩ } },
+  { src := ⟨39, 0⟩, line := 8, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨39, 0⟩, line := 8, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨39, 0⟩, line := 8, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨39, 0⟩, line := 8, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 0⟩ } },
   { src := ⟨39, 0⟩, line := 8, tgt := { art := ⟨37, 0⟩ } },
   { src := ⟨40, 0⟩, line := 7, tgt := { art := ⟨31, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨40, 0⟩, line := 10, tgt := { art := ⟨40, 0⟩, part := ⟨4, 0⟩ } },
@@ -304,17 +308,17 @@ def ok_KAS_0 : List Ref := [
   { src := ⟨269, 0⟩, line := 3, tgt := { art := ⟨283, 2⟩ } },
   { src := ⟨269, 0⟩, line := 3, tgt := { art := ⟨285, 0⟩ } },
   { src := ⟨269, 0⟩, line := 3, tgt := { art := ⟨286, 0⟩ } },
-  { src := ⟨269, 0⟩, line := 3, tgt := { art := ⟨287, 0⟩ } },
-  { src := ⟨269, 0⟩, line := 3, tgt := { art := ⟨288, 0⟩ } },
-  { src := ⟨269, 0⟩, line := 3, tgt := { art := ⟨289, 0⟩ } },
-  { src := ⟨270, 0⟩, line := 3, tgt := { art := ⟨273, 0⟩ } },
-  { src := ⟨270, 0⟩, line := 3, tgt := { art := ⟨274, 0⟩ } }
+  { src := ⟨269, 0⟩, line := 3, tgt := { art := ⟨287, 0⟩ } }
 ]
 
 theorem ok_KAS_0_resolve : allResolve KAS.act ok_KAS_0 = true := by decide +kernel
 
 /-- References from KAS to KAS that resolve (chunk 1). -/
 def ok_KAS_1 : List Ref := [
+  { src := ⟨269, 0⟩, line := 3, tgt := { art := ⟨288, 0⟩ } },
+  { src := ⟨269, 0⟩, line := 3, tgt := { art := ⟨289, 0⟩ } },
+  { src := ⟨270, 0⟩, line := 3, tgt := { art := ⟨273, 0⟩ } },
+  { src := ⟨270, 0⟩, line := 3, tgt := { art := ⟨274, 0⟩ } },
   { src := ⟨270, 0⟩, line := 3, tgt := { art := ⟨275, 0⟩ } },
   { src := ⟨270, 0⟩, line := 3, tgt := { art := ⟨276, 0⟩ } },
   { src := ⟨270, 0⟩, line := 3, tgt := { art := ⟨277, 0⟩ } },
@@ -415,6 +419,7 @@ def ok_KAS_1 : List Ref := [
   { src := ⟨278, 0⟩, line := 4, tgt := { art := ⟨275, 0⟩ } },
   { src := ⟨278, 0⟩, line := 4, tgt := { art := ⟨276, 0⟩ } },
   { src := ⟨278, 0⟩, line := 4, tgt := { art := ⟨277, 0⟩ } },
+  { src := ⟨278, 0⟩, line := 5, tgt := { art := ⟨273, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨278, 0⟩, line := 5, tgt := { art := ⟨277, 0⟩, part := ⟨7, 0⟩ } },
   { src := ⟨278, 0⟩, line := 5, tgt := { art := ⟨273, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨279, 0⟩, line := 5, tgt := { art := ⟨279, 0⟩, part := ⟨1, 0⟩ } },
@@ -609,18 +614,18 @@ def ok_KAS_1 : List Ref := [
   { src := ⟨319, 0⟩, line := 6, tgt := { art := ⟨238, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨323, 0⟩, line := 5, tgt := { art := ⟨323, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨323, 0⟩, line := 5, tgt := { art := ⟨315, 0⟩ } },
-  { src := ⟨323, 0⟩, line := 6, tgt := { art := ⟨323, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨323, 0⟩, line := 7, tgt := { art := ⟨323, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨324, 0⟩, line := 3, tgt := { art := ⟨249, 0⟩ } },
-  { src := ⟨328, 0⟩, line := 4, tgt := { art := ⟨294, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
-  { src := ⟨328, 0⟩, line := 4, tgt := { art := ⟨294, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },
-  { src := ⟨328, 0⟩, line := 4, tgt := { art := ⟨294, 0⟩, part := ⟨1, 0⟩, point := some ⟨12, 0⟩ } }
+  { src := ⟨323, 0⟩, line := 6, tgt := { art := ⟨323, 0⟩, part := ⟨1, 0⟩ } }
 ]
 
 theorem ok_KAS_1_resolve : allResolve KAS.act ok_KAS_1 = true := by decide +kernel
 
 /-- References from KAS to KAS that resolve (chunk 2). -/
 def ok_KAS_2 : List Ref := [
+  { src := ⟨323, 0⟩, line := 7, tgt := { art := ⟨323, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨324, 0⟩, line := 3, tgt := { art := ⟨249, 0⟩ } },
+  { src := ⟨328, 0⟩, line := 4, tgt := { art := ⟨294, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨328, 0⟩, line := 4, tgt := { art := ⟨294, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨328, 0⟩, line := 4, tgt := { art := ⟨294, 0⟩, part := ⟨1, 0⟩, point := some ⟨12, 0⟩ } },
   { src := ⟨328, 0⟩, line := 4, tgt := { art := ⟨294, 0⟩, part := ⟨1, 0⟩, point := some ⟨13, 0⟩ } },
   { src := ⟨328, 0⟩, line := 4, tgt := { art := ⟨294, 0⟩, part := ⟨1, 0⟩, point := some ⟨17, 0⟩ } },
   { src := ⟨328, 0⟩, line := 4, tgt := { art := ⟨294, 0⟩, part := ⟨1, 0⟩, point := some ⟨20, 0⟩ } },
