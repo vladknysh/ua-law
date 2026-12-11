@@ -23,17 +23,11 @@ def ok_KZpP_0 : List Ref := [
   { src := ⟨5, 0⟩, line := 5, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },
   { src := ⟨8, 0⟩, line := 4, tgt := { art := ⟨54, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨8, 0⟩, line := 4, tgt := { art := ⟨54, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨12, 0⟩, line := 11, tgt := { art := ⟨80, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨16, 0⟩, line := 11, tgt := { art := ⟨265, 0⟩ } }
 ]
 
 theorem ok_KZpP_0_resolve : allResolve KZpP.act ok_KZpP_0 = true := by decide +kernel
-
-/-- References from L514603 to KZpP that provably fail, each with its fault. -/
-def broken_KZpP : List (Ref × Fault) := [
-  ({ src := ⟨12, 0⟩, line := 11, tgt := { art := ⟨80, 0⟩, part := ⟨5, 0⟩ } }, .noPart)
-]
-
-theorem broken_KZpP_fail : allFail KZpP.act broken_KZpP = true := by decide +kernel
 
 /-- References from L514603 to L514603 that resolve (chunk 0). -/
 def ok_L514603_0 : List Ref := [

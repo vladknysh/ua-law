@@ -1,5 +1,6 @@
 import UaLaw.Acts.L433082
 import UaLaw.Acts.TsPK
+import UaLaw.Acts.KAS
 
 set_option maxRecDepth 100000
 
@@ -236,7 +237,8 @@ def ok_L433082_0 : List Ref := [
   { src := ⟨63, 0⟩, line := 3, tgt := { art := ⟨62, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨64, 0⟩, line := 10, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨64, 0⟩, line := 15, tgt := { art := ⟨62, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨65, 1⟩, line := 3, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩ } }
+  { src := ⟨65, 1⟩, line := 3, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨172, 8⟩, line := 94, tgt := { art := ⟨5, 0⟩ } }
 ]
 
 theorem ok_L433082_0_resolve : allResolve L433082.act ok_L433082_0 = true := by decide +kernel
@@ -248,5 +250,12 @@ def ok_TsPK_0 : List Ref := [
 ]
 
 theorem ok_TsPK_0_resolve : allResolve TsPK.act ok_TsPK_0 = true := by decide +kernel
+
+/-- References from L433082 to KAS that resolve (chunk 0). -/
+def ok_KAS_0 : List Ref := [
+  { src := ⟨172, 8⟩, line := 17, tgt := { art := ⟨53, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_KAS_0_resolve : allResolve KAS.act ok_KAS_0 = true := by decide +kernel
 
 end UaLaw.Refs.L433082

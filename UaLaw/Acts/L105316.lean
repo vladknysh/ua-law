@@ -87,7 +87,8 @@ def act : Act := [
   { no := ⟨79, 0⟩, parts := [{ no := ⟨1, 0⟩ }] },
   { no := ⟨80, 0⟩, parts := [{ no := ⟨1, 0⟩ }, { no := ⟨2, 0⟩ }, { no := ⟨3, 0⟩ }] },
   { no := ⟨81, 0⟩, parts := [{ no := ⟨1, 0⟩ }] },
-  { no := ⟨82, 0⟩, parts := [{ no := ⟨1, 0⟩ }, { no := ⟨2, 0⟩, excluded := true }, { no := ⟨3, 0⟩, excluded := true }, { no := ⟨4, 0⟩, excluded := true }] }
+  { no := ⟨82, 0⟩, parts := [{ no := ⟨1, 0⟩ }, { no := ⟨2, 0⟩, excluded := true }, { no := ⟨3, 0⟩, excluded := true }, { no := ⟨4, 0⟩, excluded := true }] },
+  { no := ⟨83, 0⟩, parts := [{ no := ⟨1, 0⟩ }, { no := ⟨2, 0⟩ }, { no := ⟨3, 0⟩ }] }
 ]
 
 end UaLaw.L105316

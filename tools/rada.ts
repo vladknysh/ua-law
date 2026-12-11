@@ -50,11 +50,16 @@ export function parseLines(id: string, src: { text: string; where: Where }[], ti
   const all = src.map((l) => ({ text: norm(l.text).trim(), where: l.where }));
   // Everything after the final/transitional provisions heading is amendments to other acts, often with their own
   // "Стаття N." lines. Stop there; a final-provisions *article* is kept as the last one (gen.ts skips it).
-  const endAt = all.findIndex((l, i) => i > 0 && (/^(Розділ|РОЗДІЛ)\s+\S+\s*\.?\s*(ПРИКІНЦЕВ|ПЕРЕХІДН|Прикінцев|Перехідн)/.test(l.text) || /^(ПРИКІНЦЕВІ|ПЕРЕХІДНІ)\b/.test(l.text)));
-  const finalArt = all.findIndex((l) => /^Стаття \S+\s+(Прикінцев|Перехідн)/.test(l.text));
-  const nextHead = finalArt < 0 ? -1 : all.findIndex((l, i) => i > finalArt && HEAD.test(l.text));
-  const cut = [endAt, nextHead].filter((x) => x > 0);
-  const lines = cut.length ? all.slice(0, Math.min(...cut)) : all;
+  // No cut at a "ПРИКІНЦЕВІ ПОЛОЖЕННЯ" heading: some laws keep real articles after it. The section heading
+  // ends the article before it (STRUCT); a law quoted whole is caught by numbering going down (below);
+  // quoted blocks ("… викласти в такій редакції:" then "1) …" … ";) are another act's words and are dropped here.
+  const lines: typeof all = [];
+  let quoted = false;
+  for (const l of all) {
+    if (!quoted && /^["«“„]/.test(l.text)) quoted = true;
+    if (!quoted) lines.push(l);
+    else if (/["»”][.;,]?$/.test(l.text)) quoted = false;
+  }
   // Headings, plus notes standing in for a repealed article ("{Статтю 147 виключено на підставі Закону № …}").
   const events: { at: number; raw: string; extra?: number; rest: string; note?: string }[] = [];
   lines.forEach((l, i) => {

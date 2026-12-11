@@ -654,7 +654,7 @@ def ok_KPK_2 : List Ref := [
   { src := ⟨349, 0⟩, line := 3, tgt := { art := ⟨348, 0⟩ } },
   { src := ⟨349, 0⟩, line := 15, tgt := { art := ⟨381, 0⟩ } },
   { src := ⟨351, 0⟩, line := 6, tgt := { art := ⟨336, 0⟩ } },
-  { src := ⟨352, 0⟩, line := 22, tgt := { art := ⟨224, 0⟩, part := ⟨9, 0⟩ } },
+  { src := ⟨352, 0⟩, line := 21, tgt := { art := ⟨224, 0⟩, part := ⟨9, 0⟩ } },
   { src := ⟨353, 0⟩, line := 4, tgt := { art := ⟨352, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨353, 0⟩, line := 4, tgt := { art := ⟨352, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨353, 0⟩, line := 4, tgt := { art := ⟨352, 0⟩, part := ⟨5, 0⟩ } },

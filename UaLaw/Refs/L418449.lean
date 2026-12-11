@@ -30,7 +30,7 @@ def ok_L418449_0 : List Ref := [
   { src := ⟨9, 0⟩, line := 24, tgt := { art := ⟨9, 0⟩, part := ⟨10, 0⟩ } },
   { src := ⟨9, 0⟩, line := 25, tgt := { art := ⟨10, 0⟩ } },
   { src := ⟨9, 0⟩, line := 26, tgt := { art := ⟨10, 0⟩, part := ⟨5, 0⟩ } },
-  { src := ⟨10, 0⟩, line := 8, tgt := { art := ⟨6, 0⟩ } },
+  { src := ⟨10, 0⟩, line := 7, tgt := { art := ⟨6, 0⟩ } },
   { src := ⟨17, 0⟩, line := 3, tgt := { art := ⟨13, 0⟩ } },
   { src := ⟨18, 0⟩, line := 13, tgt := { art := ⟨10, 0⟩, part := ⟨6, 0⟩ } },
   { src := ⟨18, 0⟩, line := 14, tgt := { art := ⟨10, 0⟩ } },

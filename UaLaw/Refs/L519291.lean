@@ -45,7 +45,11 @@ def ok_L519291_0 : List Ref := [
   { src := ⟨35, 0⟩, line := 3, tgt := { art := ⟨27, 0⟩ } },
   { src := ⟨36, 0⟩, line := 5, tgt := { art := ⟨36, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨36, 0⟩, line := 14, tgt := { art := ⟨36, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨36, 0⟩, line := 14, tgt := { art := ⟨36, 0⟩, part := ⟨4, 0⟩ } }
+  { src := ⟨36, 0⟩, line := 14, tgt := { art := ⟨36, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨39, 0⟩, line := 3, tgt := { art := ⟨6, 0⟩ } },
+  { src := ⟨39, 0⟩, line := 3, tgt := { art := ⟨20, 0⟩ } },
+  { src := ⟨41, 0⟩, line := 4, tgt := { art := ⟨9, 0⟩ } },
+  { src := ⟨41, 0⟩, line := 4, tgt := { art := ⟨23, 0⟩ } }
 ]
 
 theorem ok_L519291_0_resolve : allResolve L519291.act ok_L519291_0 = true := by decide +kernel

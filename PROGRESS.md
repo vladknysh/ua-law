@@ -33,7 +33,8 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
    tools/cites.ts (who cites X) + tools/blame.ts (40 acts left 67 refs dangling; Law 76-VIII: 11).
 
 ## Next (added 10:43 UTC, after items 1 to 7 closed)
-8. [ ] Audit round 3 (the last allowed): fresh 30-sample of law refs after the round-2 fixes, same agent brief
+8. [x] Round 3: 22/30 real; found that the round-2 fixes had been lost by a `git checkout` (re-applied), plus a
+   brace-led paragraph bug. 6 of 8 misses gone; laws now 93 refs + 5 numbering. Audits closed (3 rounds). Was: Audit round 3 (the last allowed): fresh 30-sample of law refs after the round-2 fixes, same agent brief
    (build/audit2-claims.md shows the format). Fix only clear parser patterns; update the report's precision.
 9. [x] Done: UaLaw/Rules/AnnualLeave.lean (min 24, minors 31, step capped and monotone, 150 m depth gives two
    answers). Was: Rules that compute: an executable Lean function for annual leave length from the Law "Про відпустки"

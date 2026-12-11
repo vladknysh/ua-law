@@ -17,7 +17,9 @@ def ok_L518321_0 : List Ref := [
   { src := ⟨3, 0⟩, line := 3, tgt := { art := ⟨2, 0⟩ } },
   { src := ⟨3, 0⟩, line := 5, tgt := { art := ⟨2, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨3, 0⟩, line := 5, tgt := { art := ⟨2, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨3, 0⟩, line := 5, tgt := { art := ⟨2, 0⟩, part := ⟨3, 0⟩ } }
+  { src := ⟨3, 0⟩, line := 5, tgt := { art := ⟨2, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨3, 0⟩, line := 134, tgt := { art := ⟨3, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨3, 0⟩, line := 197, tgt := { art := ⟨3, 0⟩, part := ⟨7, 0⟩ } }
 ]
 
 theorem ok_L518321_0_resolve : allResolve L518321.act ok_L518321_0 = true := by decide +kernel

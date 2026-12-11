@@ -32,7 +32,7 @@ theorem ok_ZhK_0_resolve : allResolve ZhK.act ok_ZhK_0 = true := by decide +kern
 
 /-- References from L279947 to KUpAP that resolve (chunk 0). -/
 def ok_KUpAP_0 : List Ref := [
-  { src := ⟨5, 0⟩, line := 45, tgt := { art := ⟨96, 0⟩ } }
+  { src := ⟨5, 0⟩, line := 44, tgt := { art := ⟨96, 0⟩ } }
 ]
 
 theorem ok_KUpAP_0_resolve : allResolve KUpAP.act ok_KUpAP_0 = true := by decide +kernel

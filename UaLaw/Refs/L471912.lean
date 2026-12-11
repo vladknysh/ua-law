@@ -28,7 +28,8 @@ def ok_L471912_0 : List Ref := [
   { src := ⟨25, 0⟩, line := 18, tgt := { art := ⟨25, 0⟩, part := ⟨2, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨25, 0⟩, line := 18, tgt := { art := ⟨25, 0⟩, part := ⟨2, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨26, 0⟩, line := 16, tgt := { art := ⟨26, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨26, 0⟩, line := 16, tgt := { art := ⟨26, 0⟩, part := ⟨4, 0⟩ } }
+  { src := ⟨26, 0⟩, line := 16, tgt := { art := ⟨26, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨350, 4⟩, line := 7, tgt := { art := ⟨350, 4⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } }
 ]
 
 theorem ok_L471912_0_resolve : allResolve L471912.act ok_L471912_0 = true := by decide +kernel

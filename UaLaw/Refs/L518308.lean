@@ -334,7 +334,8 @@ def ok_L518308_1 : List Ref := [
   { src := ⟨135, 0⟩, line := 4, tgt := { art := ⟨137, 0⟩ } },
   { src := ⟨136, 0⟩, line := 11, tgt := { art := ⟨137, 0⟩ } },
   { src := ⟨137, 0⟩, line := 9, tgt := { art := ⟨98, 0⟩ } },
-  { src := ⟨137, 0⟩, line := 11, tgt := { art := ⟨102, 0⟩ } }
+  { src := ⟨137, 0⟩, line := 11, tgt := { art := ⟨102, 0⟩ } },
+  { src := ⟨153, 0⟩, line := 7, tgt := { art := ⟨153, 0⟩, part := ⟨1, 0⟩ } }
 ]
 
 theorem ok_L518308_1_resolve : allResolve L518308.act ok_L518308_1 = true := by decide +kernel

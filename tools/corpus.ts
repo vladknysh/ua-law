@@ -104,7 +104,12 @@ export function parseArticle(file: string, text: string, flat = false): Art {
         for (const r of nums) for (const no of flat && !/[-^]/.test(r) ? readings(r) : [parseNo(r)]) part?.gone.push({ no, note: l });
       }
     }
-    if (l.startsWith("{")) continue;
+    // "{Частину п'яту … в редакції …} Текст частини": a note in front of the text; the text still counts.
+    if (l.startsWith("{")) {
+      const rest = l.replace(/^\{[^}]*\}\s*/, "");
+      if (!rest || rest.startsWith("{")) continue;
+      l = rest;
+    }
     const pt = l.match(POINT_NUM);
     if (!pt) lastWasPoint = false;
     if (pt) {

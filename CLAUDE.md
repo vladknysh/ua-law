@@ -36,3 +36,5 @@ pnpm typecheck
 - Every finding is checked by hand against the official text before it goes in a report.
 - Generated Lean is committed so the proofs can be checked without Node.
 - No paid AI API calls without asking Vlad first.
+- Commit before trying an experiment. Restoring a file from git (`git checkout <file>`) drops uncommitted fixes
+  too: that silently undid the audit round-2 fixes once, and round 3 found the same bugs again.

@@ -9,7 +9,7 @@ open UaLaw
 
 /-- References from L177283 to TsPK that resolve (chunk 0). -/
 def ok_TsPK_0 : List Ref := [
-  { src := ⟨14, 0⟩, line := 45, tgt := { art := ⟨290, 0⟩ } }
+  { src := ⟨14, 0⟩, line := 44, tgt := { art := ⟨290, 0⟩ } }
 ]
 
 theorem ok_TsPK_0_resolve : allResolve TsPK.act ok_TsPK_0 = true := by decide +kernel

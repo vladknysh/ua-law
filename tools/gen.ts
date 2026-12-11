@@ -31,7 +31,8 @@ function check(arts: Art[], t: One): Fault | null {
   return t.point && !has(p.points, t.point) ? pointFault([p], t.point) : null;
 }
 
-const FINAL = /Прикінцев|Перехідн/i;
+// Only an article that is the final provisions, not one about them ("Прикінцеві положення нормативно-правового акта").
+const FINAL = /^(Прикінцеві|Перехідні|Прикінцеві та перехідні|Перехідні та прикінцеві) положення\.?$/i;
 const DECIMAL = /^\d+(?:\^\d+)?\.\d+\.?\s/;
 
 const key = ord;

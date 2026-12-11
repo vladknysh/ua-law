@@ -27,6 +27,8 @@ def ok_L438365_0 : List Ref := [
   { src := ⟨11, 0⟩, line := 4, tgt := { art := ⟨12, 0⟩ } },
   { src := ⟨11, 2⟩, line := 6, tgt := { art := ⟨11, 2⟩, part := ⟨4, 0⟩ } },
   { src := ⟨11, 2⟩, line := 16, tgt := { art := ⟨8, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨12, 0⟩, line := 5, tgt := { art := ⟨12, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨12, 0⟩, line := 5, tgt := { art := ⟨12, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨13, 0⟩, line := 5, tgt := { art := ⟨8, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨14, 0⟩, line := 12, tgt := { art := ⟨9, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨15, 0⟩, line := 6, tgt := { art := ⟨9, 0⟩ } },

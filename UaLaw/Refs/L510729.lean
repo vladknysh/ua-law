@@ -10,6 +10,7 @@ open UaLaw
 def ok_L510729_0 : List Ref := [
   { src := ⟨3, 0⟩, line := 15, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨6, 0⟩, line := 16, tgt := { art := ⟨6, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨6, 0⟩, line := 16, tgt := { art := ⟨21, 0⟩, point := some ⟨6, 0⟩ } },
   { src := ⟨7, 0⟩, line := 8, tgt := { art := ⟨7, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨7, 0⟩, line := 8, tgt := { art := ⟨7, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨7, 0⟩, line := 10, tgt := { art := ⟨7, 0⟩, part := ⟨1, 0⟩ } },
@@ -22,12 +23,5 @@ def ok_L510729_0 : List Ref := [
 ]
 
 theorem ok_L510729_0_resolve : allResolve L510729.act ok_L510729_0 = true := by decide +kernel
-
-/-- References from L510729 to L510729 that provably fail, each with its fault. -/
-def broken_L510729 : List (Ref × Fault) := [
-  ({ src := ⟨6, 0⟩, line := 16, tgt := { art := ⟨21, 0⟩, point := some ⟨6, 0⟩ } }, .noPoint)
-]
-
-theorem broken_L510729_fail : allFail L510729.act broken_L510729 = true := by decide +kernel
 
 end UaLaw.Refs.L510729

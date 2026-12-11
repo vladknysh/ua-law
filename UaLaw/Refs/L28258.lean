@@ -81,12 +81,14 @@ def ok_L28258_0 : List Ref := [
   { src := ⟨18, 0⟩, line := 15, tgt := { art := ⟨14, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨18, 0⟩, line := 16, tgt := { art := ⟨18, 0⟩, part := ⟨9, 0⟩ } },
   { src := ⟨18, 0⟩, line := 16, tgt := { art := ⟨18, 0⟩, part := ⟨10, 0⟩ } },
+  { src := ⟨18, 0⟩, line := 19, tgt := { art := ⟨32, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨18, 0⟩, line := 32, tgt := { art := ⟨19, 0⟩ } },
   { src := ⟨18, 0⟩, line := 35, tgt := { art := ⟨17, 0⟩ } },
   { src := ⟨19, 0⟩, line := 6, tgt := { art := ⟨19, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨19, 0⟩, line := 7, tgt := { art := ⟨15, 0⟩, part := ⟨13, 0⟩ } },
   { src := ⟨19, 0⟩, line := 7, tgt := { art := ⟨15, 0⟩, part := ⟨10, 0⟩ } },
   { src := ⟨19, 0⟩, line := 12, tgt := { art := ⟨8, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨19, 0⟩, line := 19, tgt := { art := ⟨35, 0⟩ } },
   { src := ⟨19, 0⟩, line := 24, tgt := { art := ⟨17, 0⟩, part := ⟨8, 0⟩ } },
   { src := ⟨19, 0⟩, line := 28, tgt := { art := ⟨29, 0⟩ } },
   { src := ⟨19, 0⟩, line := 28, tgt := { art := ⟨29, 0⟩ } },
@@ -113,17 +115,33 @@ def ok_L28258_0 : List Ref := [
   { src := ⟨28, 0⟩, line := 11, tgt := { art := ⟨30, 0⟩ } },
   { src := ⟨29, 0⟩, line := 7, tgt := { art := ⟨15, 0⟩, part := ⟨14, 0⟩ } },
   { src := ⟨29, 0⟩, line := 10, tgt := { art := ⟨30, 0⟩ } },
-  { src := ⟨30, 0⟩, line := 13, tgt := { art := ⟨30, 0⟩, part := ⟨1, 0⟩ } }
+  { src := ⟨30, 0⟩, line := 13, tgt := { art := ⟨30, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨32, 0⟩, line := 5, tgt := { art := ⟨32, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨32, 0⟩, line := 6, tgt := { art := ⟨19, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 11, tgt := { art := ⟨33, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 13, tgt := { art := ⟨18, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 16, tgt := { art := ⟨21, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 16, tgt := { art := ⟨22, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 16, tgt := { art := ⟨23, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 16, tgt := { art := ⟨24, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 16, tgt := { art := ⟨25, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 16, tgt := { art := ⟨20, 0⟩ } },
+  { src := ⟨34, 0⟩, line := 5, tgt := { art := ⟨34, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨34, 0⟩, line := 5, tgt := { art := ⟨32, 0⟩ } },
+  { src := ⟨34, 0⟩, line := 6, tgt := { art := ⟨34, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨35, 0⟩, line := 3, tgt := { art := ⟨35, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨35, 0⟩, line := 9, tgt := { art := ⟨35, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨35, 0⟩, line := 9, tgt := { art := ⟨19, 0⟩ } },
+  { src := ⟨38, 0⟩, line := 4, tgt := { art := ⟨19, 0⟩, part := ⟨5, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨38, 0⟩, line := 5, tgt := { art := ⟨19, 0⟩, part := ⟨5, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨38, 0⟩, line := 6, tgt := { art := ⟨9, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨38, 0⟩, line := 7, tgt := { art := ⟨32, 0⟩ } },
+  { src := ⟨38, 0⟩, line := 7, tgt := { art := ⟨34, 0⟩ } },
+  { src := ⟨38, 0⟩, line := 7, tgt := { art := ⟨17, 0⟩ } },
+  { src := ⟨38, 0⟩, line := 7, tgt := { art := ⟨32, 0⟩ } },
+  { src := ⟨38, 0⟩, line := 7, tgt := { art := ⟨34, 0⟩ } }
 ]
 
 theorem ok_L28258_0_resolve : allResolve L28258.act ok_L28258_0 = true := by decide +kernel
-
-/-- References from L28258 to L28258 that provably fail, each with its fault. -/
-def broken_L28258 : List (Ref × Fault) := [
-  ({ src := ⟨18, 0⟩, line := 19, tgt := { art := ⟨32, 0⟩, part := ⟨5, 0⟩ } }, .noArticle),
-  ({ src := ⟨19, 0⟩, line := 19, tgt := { art := ⟨35, 0⟩ } }, .noArticle)
-]
-
-theorem broken_L28258_fail : allFail L28258.act broken_L28258 = true := by decide +kernel
 
 end UaLaw.Refs.L28258
