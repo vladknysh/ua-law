@@ -77,7 +77,7 @@ summary{cursor:pointer;font-weight:600;margin:10px 0}
 <div class="fg"><b>25 yrs</b><span>the oldest: KZpP still cites art. 49³, gone since 2001</span></div>
 </div>
 </div></header>
-<nav class="nav" aria-label="Sections"><a href="#">↑</a><a href="#timeline">Timeline</a><a href="#faults">Faults</a><a href="#tax">Tax Code</a><a href="#brackets">Brackets</a><a href="#rules">Rules</a><a href="#laws">Laws</a><a href="#x">On X</a><a href="#how">How</a><a href="#open">Open</a></nav>
+<nav class="nav" aria-label="Sections"><a href="#">↑</a><a href="#timeline">Timeline</a><a href="#faults">Faults</a><a href="#tax">Tax Code</a><a href="#brackets">Brackets</a><a href="#rules">Rules</a><a href="#laws">Laws</a><a href="#lint">Lint</a><a href="#x">On X</a><a href="#how">How</a><a href="#open">Open</a></nav>
 
 <section class="band" id="timeline"><div class="wrap">
 <h2 id="timeline-h">Most broke when the target was repealed and the citing text wasn't updated</h2>
@@ -142,6 +142,20 @@ summary{cursor:pointer;font-weight:600;margin:10px 0}
 <p class="note">Left out on purpose: one act besides the Tax Code numbers provisions decimally; 54 laws exist only as old-format text. Bare references with no act named (1,074 in the codes) are not checked: trying showed they often mean another act named later in the sentence.</p>
 </div></section>
 
+<section class="band" id="lint" style="padding-top:0"><div class="wrap">
+<h2>A bill lint, run backwards: which repeals left references behind</h2>
+<p>The Rada's open data lists bills but not their draft texts, so the pre-vote check runs on the repeal itself. <code>node tools/cites.ts 4651-17 219 2</code> lists every reference to part 2 of KPK art. 219 across 602 laws and 24 codes; run before Law 3509-IX, it would have shown the one reference that now dangles. Grouping today's broken references by the act whose note removed their target:</p>
+<div class="scroll"><table><thead><tr><th>Repealing act</th><th>Date</th><th style="text-align:right">Left dangling</th><th>Where</th></tr></thead><tbody>
+<tr><td>Law 76-VIII (budget law)</td><td>28.12.2014</td><td style="text-align:right">11</td><td>Chernobyl law 796-12, arts. 30, 68 and more</td></tr>
+<tr><td>Law 2464-VI</td><td>08.07.2010</td><td style="text-align:right">6</td><td>law 1058-15, art. 106</td></tr>
+<tr><td>Law 113-IX</td><td>19.09.2019</td><td style="text-align:right">4</td><td>law 1697-18, art. 39</td></tr>
+<tr><td>Law 1401-VIII (judicial reform)</td><td>02.06.2016</td><td style="text-align:right">3</td><td>law 794-18 (Cabinet of Ministers), 3 citations of the Constitution's art. 106 point 23</td></tr>
+<tr><td>Law 3509-IX</td><td>08.12.2023</td><td style="text-align:right">2</td><td>KPK arts. 219, 309</td></tr>
+<tr><td>Law 2810-IX</td><td>01.12.2022</td><td style="text-align:right">2</td><td>TsPK art. 290</td></tr>
+</tbody></table></div>
+<p class="note">40 acts left 67 references with a repeal note in all (<code>node tools/blame.ts</code>). Rows in laws carry the audited ~87% precision; the code rows are verified.</p>
+</div></section>
+
 <section class="band" id="x" style="background:var(--soft)"><div class="wrap">
 <h2>On X: 30+ countries copied Lexifina in a week; critics say Lean only signs off a lookup</h2>
 <div class="two">
@@ -178,7 +192,7 @@ node tools/art.ts 4651-17 428           # print one article as parsed, next to i
 <li><b>Precision of the law findings</b>: audit running; fix what it finds, re-audit, then publish the list.</li>
 <li><b>Tax Code</b>: references are checked (above); its transitional provisions and its rates and thresholds aren't modelled yet. That is where the X projects found the most semantic bugs.</li>
 <li><b>Rules layer</b>: one slice is done (below). Next would be rules that compute something, not just numbers that must match.</li>
-<li><b>Bill lint</b>: apply a draft bill to a code and re-run the checks before it passes.</li>
+<li><b>Bill lint on a real draft</b>: needs draft texts from itd.rada.gov.ua, which sits behind a firewall; today the check runs on the repeal target (above).</li>
 <li>Telling the Rada: nothing has been reported to anyone.</li>
 </ul>
 </div></section>

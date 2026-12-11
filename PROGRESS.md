@@ -29,4 +29,5 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
    repealed 2014; moot). Bracket scan found no ambiguous rate ladders in the Tax Code.
 6. [x] Rules slice: UaLaw/Rules/Leave.lean, 20 rules / 10 topics with verbatim-checked quotes; Lean proves
    KZpP and the Law "Про відпустки" agree. 9 of 75 shared paragraphs keep the old term "власник".
-7. [ ] Bill lint demo: a draft from the Rada's bill register applied to a code, references re-checked.
+7. [x] Bill lint, backwards: draft texts aren't in open data (only adopted-bill lists; itd.rada is WAF'd).
+   tools/cites.ts (who cites X) + tools/blame.ts (40 acts left 67 refs dangling; Law 76-VIII: 11).

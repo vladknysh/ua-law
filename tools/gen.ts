@@ -119,6 +119,7 @@ async function main() {
   const titles = new Map(lawSpecs.filter((l) => acts.has(l.id)).map((l) => [l.titleKey, l.id]));
   for (const d of ["UaLaw/Acts", "UaLaw/Refs", "build"]) mkdirSync(join(ROOT, d), { recursive: true });
   const broken: Record<string, unknown>[] = [];
+  const index: string[][] = [];
   const numbering: Record<string, unknown>[] = [];
   const stats: Record<string, unknown>[] = [];
   const roots = ["UaLaw.Core", "UaLaw.Rules.Brackets", "UaLaw.Rules.Leave", "UaLaw.Tax.PdK"];
@@ -158,6 +159,7 @@ async function main() {
           const fault = check(target.arts, f.tgt);
           // A part inside "частинами шостою - дев'ятою" that was repealed is a gap in the range, not a dangling link.
           if (fault && f.partInside) continue;
+          index.push([spec.rada, showNo(f.srcArt), whereAt(spec.id, f.srcArt, f.line) ?? "", target.spec.rada, showNo(f.tgt.art), f.tgt.part.n ? showNo(f.tgt.part) : "", f.tgt.point ? showNo(f.tgt.point) : ""]);
           if (!fault) { slot.ok.push(f); continue; }
           slot.bad.push({ ...f, fault });
           broken.push({
@@ -174,6 +176,8 @@ async function main() {
     stats.push({ act: spec.id, articles: arts.length, repealed: arts.filter((a) => a.excluded).length, refs: total, broken: bad, unscoped, source: acts.get(spec.id)!.source, edition: acts.get(spec.id)!.edition, external: Object.fromEntries([...external].sort((a, b) => b[1] - a[1]).slice(0, 8)) });
   }
   writeFileSync(join(ROOT, "UaLaw.lean"), roots.map((r) => `import ${r}`).join("\n") + "\n");
+  // Every reference as [from nreg, from art, anchor, to nreg, art, part, point]: the "who cites this" index.
+  writeFileSync(join(ROOT, "build/refs.json"), JSON.stringify(index));
   writeFileSync(join(ROOT, "build/findings.json"), JSON.stringify({ stats, numbering, broken, decimal }, null, 1));
   console.table(stats.map(({ external: _e, ...s }) => s));
   console.log(`numbering faults: ${numbering.length}, broken refs: ${broken.length}, skipped (decimal numbering): ${decimal.length}`);
