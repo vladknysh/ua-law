@@ -8,6 +8,7 @@ import { ACTS, laws, titleKey } from "./acts.ts";
 import { readArchived, readArchivedOld } from "./html.ts";
 import { norm, showNo } from "./corpus.ts";
 import { loadAct } from "./rada.ts";
+import { cards, secFiles, secLines } from "./secfetch.ts";
 
 // Numbered ("12) термін - …", "14.1.54. …") or, in many laws, unnumbered paragraphs ("близькі особи - …").
 const DEF = /^(\d+(?:\^\d+)?\)\s+|\d+(?:\^\d+)?(?:\.\d+(?:\^\d+)?)+\.\s+)?(.{2,90}?)\s+[-–—]\s+(.{3,})$/;
@@ -39,6 +40,15 @@ for (const spec of specs) {
   }
   acts.set(spec.id, { id: spec.id, rada: spec.rada, title: spec.title, terms, stems: new Set([...terms.keys()].map(stem)), body: lines.filter((l) => !l.t.startsWith("{")).map((l) => l.t).join(" ").toLowerCase().replace(/[’ʼ`]/g, "'").replace(/["«»()]/g, " ").replace(/\s+/g, " ") });
   texts.push({ spec, lines });
+}
+// Cabinet resolutions fetched so far (tools/secfetch.ts): they borrow terms too, and only cite, so they add no terms.
+const cabinet = new Map(cards().map((c) => [c.nreg, c.organ]));
+for (const file of secFiles()) {
+  const nreg = file.slice(0, -5).replace(/_/g, "/");
+  if (cabinet.get(nreg) !== "2") continue;
+  let on = false;
+  const lines = secLines(file).map((l) => { const t = norm(l.text); if (OPEN.test(t)) on = true; return { t, where: l.anchor, inDefs: on }; });
+  texts.push({ spec: { id: nreg, rada: nreg }, lines });
 }
 const byTitle = new Map(laws().map((l) => [l.titleKey, l.id]));
 // Codes by the name used in "у значенні, наведеному в Податковому кодексі України".
