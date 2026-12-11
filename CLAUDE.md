@@ -28,6 +28,7 @@ node tools/blame.ts                  # which repealing acts left references dang
 node tools/art.ts 4651-17 428        # one article as parsed, next to its paragraphs
 node tools/taxrefs.ts                 # references from all acts into the Tax Code (after tax.ts)
 node tools/deadlaws.ts                # references by title to laws no longer in force
+node tools/links.ts                   # the Rada's own deep links whose anchor is gone
 node tools/lexdiff.ts                  # Lexifina corpus vs the Rada archive: missing notes and text lines
 PATH=$HOME/.elan/bin:$PATH lake build # prove everything (about 1 min)
 pnpm typecheck
