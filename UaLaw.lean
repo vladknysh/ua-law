@@ -9,6 +9,7 @@ import UaLaw.DeadLaws
 import UaLaw.Rules.SickPay
 import UaLaw.Rules.Maternity
 import UaLaw.Rules.Probation
+import UaLaw.Rules.Criminal
 import UaLaw.Acts.Konstytutsiia
 import UaLaw.Refs.Konstytutsiia
 import UaLaw.Acts.KZpP

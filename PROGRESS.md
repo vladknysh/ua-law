@@ -133,3 +133,5 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 39. [x] Report "Open" split into "your call" (Rada, Lexifina note, X thread, repo public, secondary legislation) and work;
     X draft: 26 code faults, a deadlines post.
 40. [x] a private draft: 26 code faults, 5 deadlines, 8 code citations of dead laws, each linked. Not sent.
+41. [x] (21:17 UTC) UaLaw/Rules/Criminal.lean: KK art. 12 gravity and art. 49 limitation, 32 quotes verified; overlapping fine ceilings,
+    part 7 lowers a class when prison is added, 3,000/3,001 and 25,000/25,001 limitation jumps, disciplinary-battalion gap. lake build ok.

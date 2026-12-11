@@ -31,6 +31,7 @@ node tools/deadlaws.ts                # references by title to laws no longer in
 node tools/links.ts                   # the Rada's own deep links whose anchor is gone
 node tools/rules-benefits.ts          # quote check for SickPay, Maternity, Probation (UaLaw/Rules)
 node tools/terms.ts                   # procedural deadlines that differ across TsPK/HPK/KAS (notes: docs/terms-notes.md)
+node tools/rules-criminal.ts          # quote check for UaLaw/Rules/Criminal (KK arts. 12, 49)
 node tools/lexdiff.ts                  # Lexifina corpus vs the Rada archive: missing notes and text lines
 PATH=$HOME/.elan/bin:$PATH lake build # prove everything (about 1 min)
 pnpm typecheck
