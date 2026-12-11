@@ -26,7 +26,8 @@ export const sameNo = (a: No, b: No) => a.n === b.n && a.s === b.s;
 /** Apostrophes vary in the source ('’ʼ) and some notes use a Latin "C" in "Cтаттю": normalise both. */
 export const norm = (s: string) => s.replace(/[’ʼ`]/g, "'").replace(/\bC(?=[а-яіїє])/g, "С");
 
-const PART_NUM = /^(\d+(?:[-^]\d+)?)\.\s/;
+// "2. Звіт", and also "2.Звіт" (no space, seen in the official text).
+const PART_NUM = /^(\d+(?:[-^]\d+)?)\.(?:\s|(?=[А-ЯІЇЄҐA-Z]))/;
 const POINT_NUM = /^(\d+(?:[-^]\d+)?)\)\s?/;
 const EXCL_PART = /^\{Частин[уи] ([\p{L}' ]+?) (?:статті \S+ )?(?:виключено|втратила чинність)/u;
 const EXCL_POINT = /^\{Пункт(?:и)? (\d+(?:\^\d+)?(?:(?:-|, | і | та )\d+(?:\^\d+)?)*) (?:частини ([\p{L}' ]+?) )?(?:статті \S+ )?(?:виключено|втратив чинність)/u;
@@ -49,10 +50,12 @@ export function parseArticle(file: string, text: string, flat = false): Art {
     lines.slice(1).some((l) => EXCL_ART.test(l));
   const main = body.slice(title ? 1 : 0);
   const noteAt = main.findIndex((l) => /^Примітк/.test(l.trim()));
+  // Numbered if a line before the first note is numbered (a note's own "1." items don't count).
   const numbered = (noteAt < 0 ? main : main.slice(0, noteAt)).some((l) => PART_NUM.test(l));
   const parts: Part[] = [];
   let pos = 0;
   let lastWasPoint = false;
+  let inNote = false;
   for (let i = title ? 1 : 0; i < body.length; i++) {
     let l = body[i]!.trim();
     // The Rada prefixes text ruled on by the Constitutional Court with "/*". Fully struck text
@@ -65,8 +68,21 @@ export function parseArticle(file: string, text: string, flat = false): Art {
     }
     const lineNo = i + 2;
     if (!l) continue;
-    if (/^Примітк/.test(l)) break;
+    // A note ("Примітка. 1. …") is not parts. In numbered style the article may go on after it:
+    // resume at the next part number higher than the last one (a note's own items restart at 1).
+    if (/^Примітк/.test(l)) { if (!numbered && !parts.at(-1)?.points.length) break; inNote = true; continue; }
+    if (inNote) {
+      // Resume at a later part ("7.") or, for a note inside a point list, at the next point ("4)").
+      const pn = l.match(PART_NUM), pp = l.match(POINT_NUM);
+      const lastPart = parts.filter((p) => !p.no.s).at(-1)?.no.n ?? 0;
+      const lastPoint = parts.at(-1)?.points.at(-1)?.n ?? Infinity;
+      if (!(pn && parseNo(pn[1]!).n > lastPart) && !(pp && parseNo(pp[1]!).n > lastPoint)) continue;
+      inNote = false;
+    }
     const ex = l.match(EXCL_PART);
+    // "{Частину одинадцяту … виключено. У зв'язку з цим частини дванадцяту - … вважати відповідно частинами …}":
+    // the later parts were renumbered, so no gap is left where the repealed part stood.
+    if (ex?.[1] && /вважати\s+відповідно/.test(l)) continue;
     if (ex?.[1]) {
       const k = ordinal(ex[1]);
       if (k && !parts.some((p) => sameNo(p.no, { n: k, s: 0 }))) {
@@ -88,7 +104,7 @@ export function parseArticle(file: string, text: string, flat = false): Art {
     }
     if (l.startsWith("{")) continue;
     const pt = l.match(POINT_NUM);
-    if (!pt && !/^[a-zа-яіїєґ]/.test(l)) lastWasPoint = false;
+    if (!pt) lastWasPoint = false;
     if (pt) {
       const raw = pt[1]!;
       // Unnumbered style: a point that continues an earlier list (not "1)") means the capitalised lines since
@@ -104,7 +120,9 @@ export function parseArticle(file: string, text: string, flat = false): Art {
       let cur = parts.at(-1);
       if (!cur) parts.push((cur = { no: { n: ++pos, s: 0 }, excluded: false, points: [], lists: [], gone: [], lines: [lineNo], rawPoints: [] }));
       // A new list starts when the point follows a non-point line ("До клопотання також додаються:").
-      if (!cur.lists.length || (!lastWasPoint && raw === "1")) cur.lists.push(cur.points.length);
+      // A duplicate number only counts inside one unbroken run of points: а)/б) groups, sub-points and a second
+      // list after an абзац all restart numbering legitimately.
+      if (!cur.lists.length || !lastWasPoint) cur.lists.push(cur.points.length);
       if (struck) cur.gone.push({ no: parseNo(raw), note: struck });
       else cur.points.push(parseNo(raw));
       lastWasPoint = true;

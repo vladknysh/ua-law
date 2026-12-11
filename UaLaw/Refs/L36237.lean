@@ -108,12 +108,4 @@ def ok_L36237_0 : List Ref := [
 
 theorem ok_L36237_0_resolve : allResolve L36237.act ok_L36237_0 = true := by decide +kernel
 
-/-- References from L36237 to L36237 that provably fail, each with its fault. -/
-def broken_L36237 : List (Ref × Fault) := [
-  ({ src := ⟨11, 0⟩, line := 39, tgt := { art := ⟨10, 0⟩, part := ⟨5, 0⟩ } }, .partRepealed),
-  ({ src := ⟨11, 0⟩, line := 40, tgt := { art := ⟨10, 0⟩, part := ⟨5, 0⟩ } }, .partRepealed)
-]
-
-theorem broken_L36237_fail : allFail L36237.act broken_L36237 = true := by decide +kernel
-
 end UaLaw.Refs.L36237

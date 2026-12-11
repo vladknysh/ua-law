@@ -121,7 +121,7 @@ async function main() {
   const broken: Record<string, unknown>[] = [];
   const numbering: Record<string, unknown>[] = [];
   const stats: Record<string, unknown>[] = [];
-  const roots = ["UaLaw.Core", "UaLaw.Rules.Brackets"];
+  const roots = ["UaLaw.Core", "UaLaw.Rules.Brackets", "UaLaw.Tax.PdK"];
   const whereAt = (id: string, art: No, line: number) => acts.get(id)?.whereOf.get(showNo(art))?.[line - 1];
   for (const { spec, arts } of acts.values()) {
     writeFileSync(join(ROOT, `UaLaw/Acts/${spec.id}.lean`), actModule(spec, arts));
@@ -130,7 +130,8 @@ async function main() {
     let unscoped = 0, total = 0;
     const external = new Map<string, number>();
     arts.forEach((a, i) => {
-      if (i && sameNo(arts[i - 1]!.no, a.no) && !(arts[i - 1]!.excluded && a.excluded))
+      // A repeal stub next to a re-added article with the same number is normal ("Кодекс доповнено статтею 163").
+      if (i && sameNo(arts[i - 1]!.no, a.no) && !arts[i - 1]!.excluded && !a.excluded)
         numbering.push({ act: spec.id, rada: spec.rada, art: showNo(a.no), part: "-", dup: ["article"], where: whereAt(spec.id, a.no, 1) });
     });
     for (const art of arts) {
@@ -155,6 +156,8 @@ async function main() {
           const slot = byTarget.get(f.act) ?? { ok: [], bad: [] };
           byTarget.set(f.act, slot);
           const fault = check(target.arts, f.tgt);
+          // A part inside "частинами шостою - дев'ятою" that was repealed is a gap in the range, not a dangling link.
+          if (fault && f.partInside) continue;
           if (!fault) { slot.ok.push(f); continue; }
           slot.bad.push({ ...f, fault });
           broken.push({

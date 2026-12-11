@@ -31,7 +31,8 @@ export async function fetchAct(id: string): Promise<string> {
  */
 const STRUCT = /^["«“„](?:Стаття|Розділ|РОЗДІЛ|Глава|ГЛАВА|\d+(?:\^\d+)?[.)] )|^(Книга|КНИГА|Розділ|РОЗДІЛ|Глава|ГЛАВА|Підрозділ|ПІДРОЗДІЛ|Параграф|§)\s|^[А-ЯІЇЄҐ0-9 ,.'"«»()-]{12,}$/;
 // HTML: "Стаття 297^1." (exact). TXT: "Стаття 2971." (flattened) or "Стаття 9610-1." (96¹⁰⁻¹).
-const HEAD = /^Стаття (\d+(?:\^[\d.]+)?)(?:-(\d+))?\.\s*(.*)$/;
+// Also "I. Стаття 1." (a heading after a section number on the same line).
+const HEAD = /^(?:[IVXLC]+\.\s+)?Стаття (\d+(?:\^[\d.]+)?)(?:-(\d+))?\.\s*(.*)$/;
 const EXCL_NOTE = /^\{Статт[юя] (\d+(?:\^[\d.]+)?) (?:виключено|втратила чинність)/;
 
 /** Where each synthetic article line came from: a paragraph anchor ("n7213") or a TXT line number. */

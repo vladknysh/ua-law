@@ -55,8 +55,6 @@ theorem ok_L476153_0_resolve : allResolve L476153.act ok_L476153_0 = true := by 
 
 /-- References from L476153 to L476153 that provably fail, each with its fault. -/
 def broken_L476153 : List (Ref × Fault) := [
-  ({ src := ⟨12, 0⟩, line := 24, tgt := { art := ⟨15, 0⟩, part := ⟨8, 0⟩ } }, .noPart),
-  ({ src := ⟨12, 0⟩, line := 24, tgt := { art := ⟨15, 0⟩, part := ⟨9, 0⟩ } }, .noPart),
   ({ src := ⟨12, 0⟩, line := 24, tgt := { art := ⟨15, 0⟩, part := ⟨10, 0⟩ } }, .noPart)
 ]
 

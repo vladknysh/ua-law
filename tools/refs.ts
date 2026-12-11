@@ -14,7 +14,8 @@ const NAMED: [string[], string][] = ACTS.flatMap((a) => a.names.map((n): [string
 export type Span = { from: No; to?: No };
 /** `part = 0`: the whole article. `point = null`: no point named. */
 export type Target = { art: Span; part: No; point: Span | null };
-export type Found = { srcArt: No; line: number; act: string; tgt: Target; quote: string };
+/** `partInside`: the part is strictly inside a part range ("частинами шостою - дев'ятою" → 7, 8). */
+export type Found = { srcArt: No; line: number; act: string; tgt: Target; quote: string; partInside?: boolean };
 export type Scan = { found: Found[]; unscoped: number; external: Map<string, number> };
 
 type Tok = { k: "num"; v: string; at: number } | { k: "word"; v: string; at: number } | { k: "sep"; v: string; at: number };
@@ -141,13 +142,13 @@ export function scanArticle(art: Art, selfAct: string, selfWords: string[][], ti
       } else { i = Math.max(i, j - 1); continue; }
       const quote = text.slice(t[start]!.at, (t[j]?.at ?? text.length)).trim().slice(0, 160);
       // A part range ("частинами шостою - дев'ятою") is expanded here: parts are plain numbers.
-      const partNos: No[] = parts.length
-        ? parts.flatMap((p) => (p.to ? Array.from({ length: Math.max(0, p.to.n - p.from.n) + 1 }, (_, k) => ({ n: p.from.n + k, s: 0 })) : [p.from]))
-        : [{ n: 0, s: 0 }];
+      const partNos: { no: No; inside?: boolean }[] = parts.length
+        ? parts.flatMap((p) => (p.to ? Array.from({ length: Math.max(0, p.to.n - p.from.n) + 1 }, (_, k) => ({ no: { n: p.from.n + k, s: 0 }, inside: k > 0 && p.from.n + k < p.to!.n })) : [{ no: p.from }]))
+        : [{ no: { n: 0, s: 0 } }];
       for (const a of arts)
         for (const p of partNos)
           for (const q of points.length ? points : [null])
-            found.push({ srcArt: art.no, line: idx + 1, act: act!, tgt: { art: a, part: p, point: q }, quote });
+            found.push({ srcArt: art.no, line: idx + 1, act: act!, tgt: { art: a, part: p.no, point: q }, quote, ...(p.inside ? { partInside: true } : {}) });
       i = j - 1;
     }
   });

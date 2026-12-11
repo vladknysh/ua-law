@@ -16,6 +16,7 @@ def ok_L363592_0 : List Ref := [
   { src := ⟨4, 0⟩, line := 26, tgt := { art := ⟨4, 0⟩, part := ⟨8, 0⟩ } },
   { src := ⟨4, 0⟩, line := 26, tgt := { art := ⟨4, 0⟩, part := ⟨9, 0⟩ } },
   { src := ⟨4, 0⟩, line := 26, tgt := { art := ⟨4, 0⟩, part := ⟨10, 0⟩ } },
+  { src := ⟨4, 0⟩, line := 26, tgt := { art := ⟨4, 0⟩, part := ⟨11, 0⟩ } },
   { src := ⟨4, 0⟩, line := 26, tgt := { art := ⟨4, 0⟩, part := ⟨12, 0⟩ } },
   { src := ⟨4, 0⟩, line := 26, tgt := { art := ⟨4, 0⟩, part := ⟨13, 0⟩ } },
   { src := ⟨4, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, part := ⟨2, 0⟩ } },
@@ -26,6 +27,7 @@ def ok_L363592_0 : List Ref := [
   { src := ⟨4, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, part := ⟨8, 0⟩ } },
   { src := ⟨4, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, part := ⟨9, 0⟩ } },
   { src := ⟨4, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, part := ⟨10, 0⟩ } },
+  { src := ⟨4, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, part := ⟨11, 0⟩ } },
   { src := ⟨4, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, part := ⟨12, 0⟩ } },
   { src := ⟨4, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, part := ⟨13, 0⟩ } },
   { src := ⟨4, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, part := ⟨19, 0⟩ } },
@@ -38,6 +40,7 @@ def ok_L363592_0 : List Ref := [
   { src := ⟨4, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, part := ⟨8, 0⟩ } },
   { src := ⟨4, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, part := ⟨9, 0⟩ } },
   { src := ⟨4, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, part := ⟨10, 0⟩ } },
+  { src := ⟨4, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, part := ⟨11, 0⟩ } },
   { src := ⟨4, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, part := ⟨12, 0⟩ } },
   { src := ⟨4, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, part := ⟨13, 0⟩ } },
   { src := ⟨4, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, part := ⟨19, 0⟩ } },
@@ -51,6 +54,7 @@ def ok_L363592_0 : List Ref := [
   { src := ⟨5, 0⟩, line := 7, tgt := { art := ⟨4, 0⟩, part := ⟨8, 0⟩ } },
   { src := ⟨5, 0⟩, line := 7, tgt := { art := ⟨4, 0⟩, part := ⟨9, 0⟩ } },
   { src := ⟨5, 0⟩, line := 7, tgt := { art := ⟨4, 0⟩, part := ⟨10, 0⟩ } },
+  { src := ⟨5, 0⟩, line := 7, tgt := { art := ⟨4, 0⟩, part := ⟨11, 0⟩ } },
   { src := ⟨5, 0⟩, line := 7, tgt := { art := ⟨4, 0⟩, part := ⟨12, 0⟩ } },
   { src := ⟨5, 0⟩, line := 7, tgt := { art := ⟨4, 0⟩, part := ⟨13, 0⟩ } },
   { src := ⟨5, 0⟩, line := 7, tgt := { art := ⟨4, 0⟩, part := ⟨14, 0⟩ } },
@@ -65,6 +69,7 @@ def ok_L363592_0 : List Ref := [
   { src := ⟨5, 0⟩, line := 17, tgt := { art := ⟨4, 0⟩, part := ⟨8, 0⟩ } },
   { src := ⟨5, 0⟩, line := 19, tgt := { art := ⟨4, 0⟩, part := ⟨9, 0⟩ } },
   { src := ⟨5, 0⟩, line := 21, tgt := { art := ⟨4, 0⟩, part := ⟨10, 0⟩ } },
+  { src := ⟨5, 0⟩, line := 23, tgt := { art := ⟨4, 0⟩, part := ⟨11, 0⟩ } },
   { src := ⟨5, 0⟩, line := 25, tgt := { art := ⟨4, 0⟩, part := ⟨12, 0⟩ } },
   { src := ⟨5, 0⟩, line := 40, tgt := { art := ⟨4, 0⟩, part := ⟨13, 0⟩ } },
   { src := ⟨5, 0⟩, line := 42, tgt := { art := ⟨4, 0⟩, part := ⟨14, 0⟩ } },
@@ -77,6 +82,7 @@ def ok_L363592_0 : List Ref := [
   { src := ⟨5, 0⟩, line := 44, tgt := { art := ⟨4, 0⟩, part := ⟨8, 0⟩ } },
   { src := ⟨5, 0⟩, line := 44, tgt := { art := ⟨4, 0⟩, part := ⟨9, 0⟩ } },
   { src := ⟨5, 0⟩, line := 44, tgt := { art := ⟨4, 0⟩, part := ⟨10, 0⟩ } },
+  { src := ⟨5, 0⟩, line := 44, tgt := { art := ⟨4, 0⟩, part := ⟨11, 0⟩ } },
   { src := ⟨5, 0⟩, line := 44, tgt := { art := ⟨4, 0⟩, part := ⟨12, 0⟩ } },
   { src := ⟨5, 0⟩, line := 44, tgt := { art := ⟨4, 0⟩, part := ⟨13, 0⟩ } },
   { src := ⟨5, 0⟩, line := 44, tgt := { art := ⟨4, 0⟩, part := ⟨19, 0⟩ } },
@@ -138,6 +144,7 @@ def ok_L363592_0 : List Ref := [
   { src := ⟨15, 0⟩, line := 10, tgt := { art := ⟨4, 0⟩, part := ⟨8, 0⟩ } },
   { src := ⟨15, 0⟩, line := 10, tgt := { art := ⟨4, 0⟩, part := ⟨9, 0⟩ } },
   { src := ⟨15, 0⟩, line := 10, tgt := { art := ⟨4, 0⟩, part := ⟨10, 0⟩ } },
+  { src := ⟨15, 0⟩, line := 10, tgt := { art := ⟨4, 0⟩, part := ⟨11, 0⟩ } },
   { src := ⟨15, 0⟩, line := 10, tgt := { art := ⟨4, 0⟩, part := ⟨12, 0⟩ } },
   { src := ⟨15, 0⟩, line := 26, tgt := { art := ⟨16, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨17, 0⟩, line := 8, tgt := { art := ⟨4, 0⟩, part := ⟨19, 0⟩ } },
@@ -150,6 +157,7 @@ def ok_L363592_0 : List Ref := [
   { src := ⟨24, 0⟩, line := 3, tgt := { art := ⟨4, 0⟩, part := ⟨8, 0⟩ } },
   { src := ⟨24, 0⟩, line := 3, tgt := { art := ⟨4, 0⟩, part := ⟨9, 0⟩ } },
   { src := ⟨24, 0⟩, line := 3, tgt := { art := ⟨4, 0⟩, part := ⟨10, 0⟩ } },
+  { src := ⟨24, 0⟩, line := 3, tgt := { art := ⟨4, 0⟩, part := ⟨11, 0⟩ } },
   { src := ⟨24, 0⟩, line := 3, tgt := { art := ⟨4, 0⟩, part := ⟨12, 0⟩ } },
   { src := ⟨24, 0⟩, line := 3, tgt := { art := ⟨4, 0⟩, part := ⟨13, 0⟩ } },
   { src := ⟨24, 0⟩, line := 3, tgt := { art := ⟨4, 0⟩, part := ⟨14, 0⟩ } },
@@ -172,27 +180,5 @@ def ok_L363592_0 : List Ref := [
 ]
 
 theorem ok_L363592_0_resolve : allResolve L363592.act ok_L363592_0 = true := by decide +kernel
-
-/-- References from L363592 to L363592 that provably fail, each with its fault. -/
-def broken_L363592 : List (Ref × Fault) := [
-  ({ src := ⟨4, 0⟩, line := 26, tgt := { art := ⟨4, 0⟩, part := ⟨7, 0⟩ } }, .partRepealed),
-  ({ src := ⟨4, 0⟩, line := 26, tgt := { art := ⟨4, 0⟩, part := ⟨11, 0⟩ } }, .partRepealed),
-  ({ src := ⟨4, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, part := ⟨7, 0⟩ } }, .partRepealed),
-  ({ src := ⟨4, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, part := ⟨11, 0⟩ } }, .partRepealed),
-  ({ src := ⟨4, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, part := ⟨7, 0⟩ } }, .partRepealed),
-  ({ src := ⟨4, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, part := ⟨11, 0⟩ } }, .partRepealed),
-  ({ src := ⟨5, 0⟩, line := 7, tgt := { art := ⟨4, 0⟩, part := ⟨7, 0⟩ } }, .partRepealed),
-  ({ src := ⟨5, 0⟩, line := 7, tgt := { art := ⟨4, 0⟩, part := ⟨11, 0⟩ } }, .partRepealed),
-  ({ src := ⟨5, 0⟩, line := 23, tgt := { art := ⟨4, 0⟩, part := ⟨11, 0⟩ } }, .partRepealed),
-  ({ src := ⟨5, 0⟩, line := 44, tgt := { art := ⟨4, 0⟩, part := ⟨7, 0⟩ } }, .partRepealed),
-  ({ src := ⟨5, 0⟩, line := 44, tgt := { art := ⟨4, 0⟩, part := ⟨11, 0⟩ } }, .partRepealed),
-  ({ src := ⟨5, 0⟩, line := 56, tgt := { art := ⟨5, 0⟩, part := ⟨7, 0⟩ } }, .partRepealed),
-  ({ src := ⟨15, 0⟩, line := 10, tgt := { art := ⟨4, 0⟩, part := ⟨7, 0⟩ } }, .partRepealed),
-  ({ src := ⟨15, 0⟩, line := 10, tgt := { art := ⟨4, 0⟩, part := ⟨11, 0⟩ } }, .partRepealed),
-  ({ src := ⟨24, 0⟩, line := 3, tgt := { art := ⟨4, 0⟩, part := ⟨7, 0⟩ } }, .partRepealed),
-  ({ src := ⟨24, 0⟩, line := 3, tgt := { art := ⟨4, 0⟩, part := ⟨11, 0⟩ } }, .partRepealed)
-]
-
-theorem broken_L363592_fail : allFail L363592.act broken_L363592 = true := by decide +kernel
 
 end UaLaw.Refs.L363592

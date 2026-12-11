@@ -14,9 +14,11 @@ open UaLaw
 
 /-- References from L22817 to L22817 that resolve (chunk 0). -/
 def ok_L22817_0 : List Ref := [
+  { src := ⟨1, 0⟩, line := 38, tgt := { art := ⟨26, 0⟩, part := ⟨11, 0⟩ } },
   { src := ⟨14, 0⟩, line := 11, tgt := { art := ⟨14, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨14, 0⟩, line := 17, tgt := { art := ⟨14, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨15, 0⟩, line := 6, tgt := { art := ⟨20, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨17, 0⟩, line := 8, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } },
   { src := ⟨19, 0⟩, line := 4, tgt := { art := ⟨20, 0⟩ } },
   { src := ⟨19, 0⟩, line := 8, tgt := { art := ⟨23, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨20, 0⟩, line := 22, tgt := { art := ⟨5, 0⟩, part := ⟨5, 0⟩ } },
@@ -37,6 +39,7 @@ def ok_L22817_0 : List Ref := [
   { src := ⟨21, 1⟩, line := 7, tgt := { art := ⟨22, 0⟩ } },
   { src := ⟨21, 1⟩, line := 33, tgt := { art := ⟨21, 1⟩, part := ⟨2, 0⟩ } },
   { src := ⟨21, 5⟩, line := 6, tgt := { art := ⟨22, 0⟩ } },
+  { src := ⟨21, 7⟩, line := 3, tgt := { art := ⟨26, 0⟩, part := ⟨7, 0⟩ } },
   { src := ⟨22, 0⟩, line := 13, tgt := { art := ⟨22, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨22, 0⟩, line := 14, tgt := { art := ⟨20, 0⟩, part := ⟨10, 0⟩ } },
   { src := ⟨22, 0⟩, line := 14, tgt := { art := ⟨22, 0⟩, part := ⟨2, 0⟩ } },
@@ -61,15 +64,25 @@ def ok_L22817_0 : List Ref := [
   { src := ⟨25, 1⟩, line := 32, tgt := { art := ⟨25, 1⟩, part := ⟨7, 0⟩ } },
   { src := ⟨25, 1⟩, line := 36, tgt := { art := ⟨25, 1⟩, part := ⟨11, 0⟩ } },
   { src := ⟨25, 1⟩, line := 56, tgt := { art := ⟨25, 1⟩, part := ⟨10, 0⟩ } },
+  { src := ⟨26, 0⟩, line := 9, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } },
+  { src := ⟨26, 0⟩, line := 14, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } },
+  { src := ⟨26, 0⟩, line := 25, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } },
+  { src := ⟨26, 0⟩, line := 36, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } },
+  { src := ⟨26, 0⟩, line := 46, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } },
   { src := ⟨26, 0⟩, line := 55, tgt := { art := ⟨23, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨26, 0⟩, line := 57, tgt := { art := ⟨20, 2⟩, part := ⟨6, 0⟩ } },
   { src := ⟨26, 0⟩, line := 57, tgt := { art := ⟨21, 2⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨26, 0⟩, line := 70, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } },
   { src := ⟨26, 0⟩, line := 77, tgt := { art := ⟨20, 2⟩, part := ⟨6, 0⟩ } },
   { src := ⟨26, 0⟩, line := 77, tgt := { art := ⟨21, 2⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨26, 0⟩, line := 97, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } },
   { src := ⟨26, 0⟩, line := 103, tgt := { art := ⟨21, 2⟩, part := ⟨1, 0⟩ } },
   { src := ⟨26, 0⟩, line := 109, tgt := { art := ⟨20, 2⟩, part := ⟨7, 0⟩ } },
   { src := ⟨26, 0⟩, line := 109, tgt := { art := ⟨20, 0⟩, part := ⟨10, 0⟩ } },
   { src := ⟨26, 0⟩, line := 111, tgt := { art := ⟨20, 0⟩, part := ⟨10, 0⟩ } },
+  { src := ⟨26, 0⟩, line := 121, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } },
+  { src := ⟨26, 0⟩, line := 137, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } },
+  { src := ⟨26, 0⟩, line := 153, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } },
   { src := ⟨26, 0⟩, line := 171, tgt := { art := ⟨26, 0⟩, part := ⟨5, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨26, 0⟩, line := 171, tgt := { art := ⟨26, 0⟩, part := ⟨6, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨26, 0⟩, line := 220, tgt := { art := ⟨26, 0⟩, part := ⟨6, 0⟩, point := some ⟨3, 0⟩ } },
@@ -90,25 +103,6 @@ def ok_L22817_0 : List Ref := [
 ]
 
 theorem ok_L22817_0_resolve : allResolve L22817.act ok_L22817_0 = true := by decide +kernel
-
-/-- References from L22817 to L22817 that provably fail, each with its fault. -/
-def broken_L22817 : List (Ref × Fault) := [
-  ({ src := ⟨1, 0⟩, line := 38, tgt := { art := ⟨26, 0⟩, part := ⟨11, 0⟩ } }, .noPart),
-  ({ src := ⟨17, 0⟩, line := 8, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } }, .noPart),
-  ({ src := ⟨21, 7⟩, line := 3, tgt := { art := ⟨26, 0⟩, part := ⟨7, 0⟩ } }, .noPart),
-  ({ src := ⟨26, 0⟩, line := 9, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } }, .noPart),
-  ({ src := ⟨26, 0⟩, line := 14, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } }, .noPart),
-  ({ src := ⟨26, 0⟩, line := 25, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } }, .noPart),
-  ({ src := ⟨26, 0⟩, line := 36, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } }, .noPart),
-  ({ src := ⟨26, 0⟩, line := 46, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } }, .noPart),
-  ({ src := ⟨26, 0⟩, line := 70, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } }, .noPart),
-  ({ src := ⟨26, 0⟩, line := 97, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } }, .noPart),
-  ({ src := ⟨26, 0⟩, line := 121, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } }, .noPart),
-  ({ src := ⟨26, 0⟩, line := 137, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } }, .noPart),
-  ({ src := ⟨26, 0⟩, line := 153, tgt := { art := ⟨26, 0⟩, part := ⟨12, 0⟩ } }, .noPart)
-]
-
-theorem broken_L22817_fail : allFail L22817.act broken_L22817 = true := by decide +kernel
 
 /-- References from L22817 to KK that resolve (chunk 0). -/
 def ok_KK_0 : List Ref := [

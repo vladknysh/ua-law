@@ -52,6 +52,7 @@ def ok_L474114_0 : List Ref := [
   { src := ⟨11, 0⟩, line := 3, tgt := { art := ⟨6, 0⟩ } },
   { src := ⟨11, 0⟩, line := 3, tgt := { art := ⟨7, 0⟩ } },
   { src := ⟨11, 0⟩, line := 3, tgt := { art := ⟨8, 0⟩ } },
+  { src := ⟨11, 0⟩, line := 18, tgt := { art := ⟨11, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨12, 0⟩, line := 20, tgt := { art := ⟨12, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨13, 0⟩, line := 3, tgt := { art := ⟨6, 0⟩ } },
   { src := ⟨13, 0⟩, line := 3, tgt := { art := ⟨7, 0⟩ } },
@@ -88,12 +89,5 @@ def ok_L474114_0 : List Ref := [
 ]
 
 theorem ok_L474114_0_resolve : allResolve L474114.act ok_L474114_0 = true := by decide +kernel
-
-/-- References from L474114 to L474114 that provably fail, each with its fault. -/
-def broken_L474114 : List (Ref × Fault) := [
-  ({ src := ⟨11, 0⟩, line := 18, tgt := { art := ⟨11, 0⟩, part := ⟨2, 0⟩ } }, .noPart)
-]
-
-theorem broken_L474114_fail : allFail L474114.act broken_L474114 = true := by decide +kernel
 
 end UaLaw.Refs.L474114
