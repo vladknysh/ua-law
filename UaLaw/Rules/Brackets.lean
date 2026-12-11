@@ -60,4 +60,25 @@ def riverSize : List Bracket :=
 
 theorem river_2k_two_sizes : outcomes riverSize 2 = [1, 2] := by decide
 
+/-- Закон "Про загальнообов'язкове державне соціальне страхування на випадок безробіття" (1533-14),
+ст. 22 ч. 2 (#n553–#n559): how long unemployment benefit is paid, in calendar days, by insurance record in
+years. "до 3 років - 180", "від 3 до 6 років - 210", … "від 24 до 30 років - 330", "понад 30 років - 360". -/
+def benefitDays : List Bracket :=
+  [⟨0, some 3, 180⟩, ⟨3, some 6, 210⟩, ⟨6, some 12, 240⟩, ⟨12, some 18, 270⟩, ⟨18, some 24, 300⟩,
+   ⟨24, some 30, 330⟩, ⟨31, none, 360⟩]
+
+/-- Ст. 23 ч. 1 (#n285–#n291): benefit as a percentage of average pay, same ladder:
+"до 3 років - 50 відсотків", "від 3 до 6 років - 55", … "понад 30 років - 80". -/
+def benefitPercent : List Bracket :=
+  [⟨0, some 3, 50⟩, ⟨3, some 6, 55⟩, ⟨6, some 12, 60⟩, ⟨12, some 18, 65⟩, ⟨18, some 24, 70⟩,
+   ⟨24, some 30, 75⟩, ⟨31, none, 80⟩]
+
+/-- Exactly 3, 6, 12, 18 or 24 years of record: two durations and two percentages each. -/
+theorem benefit_boundaries :
+    [3, 6, 12, 18, 24].all (fun y => ambiguousAt benefitDays y && ambiguousAt benefitPercent y) = true := by decide
+/-- Every other whole number of years up to 40 has one answer (30 included: "понад 30" starts after it). -/
+theorem benefit_other_years :
+    (List.range 41).all (fun y => [3, 6, 12, 18, 24].contains y || (outcomes benefitDays y).length == 1) = true := by decide
+theorem benefit_3_years : outcomes benefitDays 3 = [180, 210] ∧ outcomes benefitPercent 3 = [50, 55] := by decide
+
 end UaLaw.Rules

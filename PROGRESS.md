@@ -39,7 +39,7 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
    answers). Was: Rules that compute: an executable Lean function for annual leave length from the Law "Про відпустки"
    art. 6 (age, disability group, job category), with theorems (e.g. never below 24 days, under-18 gets 31).
    Quotes checked verbatim like tools/rules.ts.
-10. [ ] Bracket ladders from Law 1533-14 arts. 22-23 (unemployment benefit by insurance record) into
+10. [x] Done: benefitDays/benefitPercent in Brackets.lean; 3, 6, 12, 18, 24 years each get two answers. Was: Bracket ladders from Law 1533-14 arts. 22-23 (unemployment benefit by insurance record) into
     UaLaw/Rules/Brackets.lean; recheck the report's "same pattern" line.
 11. [ ] The 54 old-format laws (cp1251 <pre> HTML in the archive): read them via the flattened-TXT path or
     parse the <pre>; then rerun gen and say how the counts moved.
