@@ -42,20 +42,27 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     .filter((c) => !existsSync(fileOf(c.nreg)));
   console.log(`${todo.length} to fetch`);
   let n = 0, fails = 0;
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  // Up to 3 tries per act; after a failure wait 30 s, then 60 s. The 6 s pause follows every request.
   for (const c of todo) {
-    try {
-      const res = await fetch(`https://data.rada.gov.ua/laws/show/${encodeURIComponent(c.nreg)}`, { headers: { "User-Agent": "OpenData" } });
-      const html = await res.text();
-      if (!res.ok || html.includes("Human Verification")) throw new Error(`HTTP ${res.status}`);
-      writeFileSync(fileOf(c.nreg), html);
-      n++;
-    } catch (e) {
-      fails++;
-      console.log(`fail ${c.nreg}: ${(e as Error).message}`);
-      if (fails > 20 && fails > n / 10) { console.log("too many failures, stopping"); break; }
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const res = await fetch(`https://data.rada.gov.ua/laws/show/${encodeURIComponent(c.nreg)}`, { headers: { "User-Agent": "OpenData" }, signal: AbortSignal.timeout(60_000) });
+        const html = await res.text();
+        if (!res.ok || html.includes("Human Verification")) throw new Error(`HTTP ${res.status}`);
+        writeFileSync(fileOf(c.nreg), html);
+        n++;
+        break;
+      } catch (e) {
+        console.log(`fail ${c.nreg} (try ${attempt + 1}): ${(e as Error).message}`);
+        if (attempt === 2) fails++;
+        await sleep(30_000 * (attempt + 1));
+      } finally {
+        await sleep(6000);
+      }
     }
+    if (fails > 50 && fails > n / 5) { console.log("too many failures, stopping"); break; }
     if (n % 100 === 0) console.log(`${new Date().toISOString()} ${n} saved, ${fails} failed`);
-    await new Promise((r) => setTimeout(r, 6000));
   }
   console.log(`done: ${n} saved, ${fails} failed`);
 }
