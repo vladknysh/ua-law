@@ -28,3 +28,18 @@
 
 ## Not yet: the Tax Code (2026-12-11)
 - Податковий кодекс numbers provisions "14.1.54" (пункт, підпункт) instead of parts and points. It needs its own model.
+
+## Bare references stay unchecked (2026-12-11, measured)
+- Tried: treat "статтею 12" with no act named as a self-reference in codes. It added 45 faults, and the
+  first ones checked were wrong: in the KPK such lists name Criminal Code articles, with the code's name far
+  along the sentence. Reverted. Bare references stay counted as `unscoped` (1,074 in the codes).
+
+## Source: the bulk HTML archive, not the TXT (2026-12-11)
+- Chosen: data.rada.gov.ua/ogd/zak/perv/text/texts.zip (one 47 MB download, 3,068 current texts).
+  Its HTML keeps superscripts as CSS-classed spans and every paragraph has an anchor (#n7213).
+- Lost: the per-act TXT (flattened "2971" for 297¹ forced a decoding heuristic) and the frozen
+  KUpAP edition 80731-10 (2017), which produced three false findings.
+
+## Precision is audited, not assumed (2026-12-11)
+- Every parser fix so far came from an independent agent refuting a sample against the official HTML.
+  Round 1 on laws: 21/30 references real, 0/10 numbering real; 7 parser patterns fixed.

@@ -76,7 +76,7 @@ ul{padding-left:1.2em}li{margin:4px 0}
 <div class="fg"><b>25 yrs</b><span>the oldest: KZpP still cites art. 49³, gone since 2001</span></div>
 </div>
 </div></header>
-<nav class="nav" aria-label="Sections"><a href="#">↑</a><a href="#timeline">Timeline</a><a href="#faults">Faults</a><a href="#brackets">Brackets</a><a href="#laws">Laws</a><a href="#x">On X</a><a href="#how">How</a><a href="#open">Open</a></nav>
+<nav class="nav" aria-label="Sections"><a href="#">↑</a><a href="#timeline">Timeline</a><a href="#faults">Faults</a><a href="#tax">Tax Code</a><a href="#brackets">Brackets</a><a href="#laws">Laws</a><a href="#x">On X</a><a href="#how">How</a><a href="#open">Open</a></nav>
 
 <section class="band" id="timeline"><div class="wrap">
 <h2 id="timeline-h">Most broke when the target was repealed and the citing text wasn't updated</h2>
@@ -95,6 +95,18 @@ ul{padding-left:1.2em}li{margin:4px 0}
 <li><a href="https://zakon.rada.gov.ua/laws/show/4651-17#n2538">KPK art. 284, parts 1 and 2</a>: points 3¹ and 1¹ each appear twice, because Laws 2617-VIII and 187-IX inserted the same point and the consolidated text keeps both copies.</li>
 <li><a href="https://zakon.rada.gov.ua/laws/show/8073-10#n1306">KUpAP art. 163</a>: a heading "Стаття 163" repealed in 2001 sits directly above a live article 163.</li>
 </ul>
+</div></section>
+
+<section class="band" id="tax" style="padding-top:0"><div class="wrap">
+<h2>Tax Code: a repealed regime still cited six times, and two wrong parents</h2>
+<p>The Tax Code addresses provisions by path ("підпункт 14.1.54 пункту 14.1 статті 14"), so it has its own model (<code>UaLaw/Tax</code>): 315 articles, 4,033 provisions, 1,508 internal references, all checked by Lean. The path names its own parents, which allows a check the other codes can't have.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Where it says it</th><th>What it cites</th><th>Fault</th></tr></thead><tbody>
+<tr><td data-l="Where"><a href="https://zakon.rada.gov.ua/laws/show/2755-17#n12783">art. 200¹.2</a>, six paragraphs</td><td data-l="Cites"><q>пункті 209.19 статті 209</q></td><td data-l="Fault"><span class="tag r">repealed</span> art. 209 (the agricultural VAT regime) lost force on 1 Jan 2017</td></tr>
+<tr><td data-l="Where"><a href="https://zakon.rada.gov.ua/laws/show/2755-17#n23223">art. 170</a></td><td data-l="Cites"><q>підпункту 170.7.8 пункту 170.8</q></td><td data-l="Fault"><span class="tag r">wrong parent</span> 170.7.8 belongs to 170.7</td></tr>
+<tr><td data-l="Where"><a href="https://zakon.rada.gov.ua/laws/show/2755-17#n18698">art. 141</a></td><td data-l="Cites"><q>підпунктом 141.4.2 пункту 141.2</q></td><td data-l="Fault"><span class="tag r">wrong parent</span> 141.4.2 belongs to 141.4</td></tr>
+<tr><td data-l="Where"><a href="https://zakon.rada.gov.ua/laws/show/2755-17#n12762">art. 164</a></td><td data-l="Cites"><q>підпункті 164.2.19</q></td><td data-l="Fault"><span class="tag r">repealed</span> by Law 466-IX, 16.01.2020</td></tr>
+</tbody></table></div>
+<p class="note">Checked by hand against the official text. Not yet modelled: references in the transitional provisions (розділ XX), which use "пункт 5 підрозділу 10 розділу XX".</p>
 </div></section>
 
 <section class="band" id="brackets" style="background:var(--soft)"><div class="wrap">
@@ -154,7 +166,7 @@ node tools/art.ts 4651-17 428           # print one article as parsed, next to i
 <h2>Still open</h2>
 <ul class="open">
 <li><b>Precision of the law findings</b>: audit running; fix what it finds, re-audit, then publish the list.</li>
-<li><b>Tax Code</b>: needs a model for decimal provisions. It is where the X projects found the most semantic bugs.</li>
+<li><b>Tax Code</b>: references are checked (above); its transitional provisions and its rates and thresholds aren't modelled yet. That is where the X projects found the most semantic bugs.</li>
 <li><b>Rules layer</b>: KZpP chapter V and the Law "Про відпустки" restate 75 paragraphs; numbers agree, but 9 of the Law's copies still say "власник" where the Code now says "роботодавець".</li>
 <li><b>Bill lint</b>: apply a draft bill to a code and re-run the checks before it passes.</li>
 <li>Telling the Rada: nothing has been reported to anyone.</li>
