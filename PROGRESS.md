@@ -95,6 +95,6 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
     a future date (fetched 5 amending laws, 6 s apart). Was: References from laws into the Tax Code's decimal paths ("підпункту 14.1.54 пункту 14.1 статті 14 Податкового
     кодексу України") are not checked: the main model skips the Tax Code. Collect them from all laws, check them
     against the tax model's paths (dcheck), prove in Lean, hand-check every fault.
-25. [x] (added and done 16:20 UTC) Bare references in codes, narrow rule (paragraph names no act): +878 refs, 0 new
+25. [x] (added and done 15:58 UTC) Bare references in codes, narrow rule (paragraph names no act): +878 refs, 0 new
     faults; fixes: "включено частину N" revives a repealed part (KUpAP 122²), singular "статті A, B" applies the part to
     A only. Laws excluded (834 false faults). Also: no broken ref resolves as a lost superscript (only Tax 177.5.11).
