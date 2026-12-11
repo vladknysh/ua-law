@@ -182,6 +182,11 @@ end UaLaw.Tax.${MOD}
 `;
 mkdirSync(`${ROOT}UaLaw/Tax`, { recursive: true });
 writeFileSync(`${ROOT}UaLaw/Tax/${MOD}.lean`, lean);
+// The model itself, for tools/taxrefs.ts (references into this act from other acts).
+writeFileSync(`${ROOT}build/tax-${MOD}-model.json`, JSON.stringify({
+  arts: arts.map((a) => ({ no: a.no, paths: [...a.paths.keys()], gone: [...a.gone.keys()], repealed: a.repealed })),
+  subs: subs.map((x) => ({ no: x.no, items: [...x.items.keys()], gone: [...x.gone.keys()] })),
+}));
 writeFileSync(`${ROOT}build/tax-${MOD}.json`, JSON.stringify({ edition: src.datred, articles: arts.length, provisions: arts.reduce((s, a) => s + a.paths.size, 0), refs: refs.length,
   xx: { subsections: subs.length, items: subs.reduce((n, x) => n + x.items.size, 0), refs: xrefs.length, broken: xbad.map((b) => ({ where: b.where, sub: showNo(b.sub), item: b.item && showNo(b.item), fault: b.fault, quote: b.quote })) },
   broken: bad.map((b) => ({ where: b.where, path: show(b.path), parent: b.parent && show(b.parent), art: b.art && showNo(b.art), fault: b.fault, quote: b.quote })) }, null, 1));

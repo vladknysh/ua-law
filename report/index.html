@@ -67,12 +67,12 @@ summary{cursor:pointer;font-weight:600;margin:10px 0}
 <body>
 <header class="band"><div class="wrap">
 <h1>22 references in Ukraine's codes point at law that no longer exists</h1>
-<p class="lede">Lexifina's US idea, applied to Ukraine: the official text of every law in force, 2,477 acts from the Constitution and all 23 codes to the last ratification, became Lean 4 values, and Lean's kernel checks every cross-reference that names its act: 32,539 of them. In the Constitution and codes alone, 11,242, including the Tax Code's. 22 in the codes and 9 in the Tax Code point at an article, part or point that was repealed, struck down by the Constitutional Court, or never existed, and 3 places give two points the same number. Every one was checked by hand against the Verkhovna Rada's own text; the code findings also by an independent agent told to refute them.</p>
+<p class="lede">Lexifina's US idea, applied to Ukraine: the official text of every law in force, 2,477 acts from the Constitution and all 23 codes to the last ratification, became Lean 4 values, and Lean's kernel checks every cross-reference that names its act: 32,818 of them. In the Constitution and codes alone, 11,242, including the Tax Code's. 22 in the codes and 9 in the Tax Code point at an article, part or point that was repealed, struck down by the Constitutional Court, or never existed, and 3 places give two points the same number. Every one was checked by hand against the Verkhovna Rada's own text; the code findings also by an independent agent told to refute them.</p>
 <p class="prov">As of 11 Dec 2026 · source: the Rada's open-data archive of current texts (<code>data.rada.gov.ua/ogd/zak/perv</code>), editions from 2020 to 28 Nov 2026 · repo <code>~/workspace/personal/ua-law</code> · nothing on X does this for Ukraine yet (searched 11 Dec).</p>
 <div class="figs">
 <div class="fg key"><b>100%</b><span>of the Rada's register of acts in force: all 2,477 checked</span></div>
 <div class="fg"><b>35,654</b><span>articles parsed into Lean</span></div>
-<div class="fg"><b>32,539</b><span>references the kernel checks</span></div>
+<div class="fg"><b>32,818</b><span>references the kernel checks</span></div>
 <div class="fg key"><b>22</b><span>broken references in the codes, all verified</span></div>
 <div class="fg"><b>25 yrs</b><span>the oldest: KZpP still cites art. 49³, gone since 2001</span></div>
 </div>
@@ -109,6 +109,11 @@ summary{cursor:pointer;font-weight:600;margin:10px 0}
 <tr><td data-l="Where"><a href="https://zakon.rada.gov.ua/laws/show/2755-17#n8293">розділ XX</a>, three rate provisions</td><td data-l="Cites"><q>пункті 15 підрозділу 10 цього розділу</q> (the software-industry regime)</td><td data-l="Fault"><span class="tag r">repealed</span> by Law 71-VIII, 28.12.2014; moot, the rates are for 2013 to 2015</td></tr>
 </tbody></table></div>
 <p class="note">Checked by hand against the official text. Розділ XX (transitional provisions) has its own model: 14 підрозділи, 454 items, 122 references. The bracket scan found no ambiguous ladders in the Tax Code's rates.</p>
+<p><b>Other acts citing the Tax Code.</b> <code>tools/taxrefs.ts</code> reads every act edited since the Tax Code was adopted (1,375 of them) for references that name it ("підпунктом 14.1.54 пункту 14.1 статті 14 Податкового кодексу України"): 279, all checked against the Tax Code model in Lean (<code>UaLaw/Tax/FromActs.lean</code>). Seven fail, all in the <a href="https://zakon.rada.gov.ua/laws/show/3817-20">law on the state regulation of alcohol, tobacco and fuel (3817-IX)</a>:</p>
+<ul>
+<li><b>A typo in the official text.</b> <a href="https://zakon.rada.gov.ua/laws/show/3817-20#n2324">Art. 46</a> cites "підпунктом 177.5.11 пункту 177.5 статті 177", which does not exist. The advance income-tax payment for fuel retailers it describes is <a href="https://zakon.rada.gov.ua/laws/show/2755-17#n22682">177.5.1¹</a>: the Rada's own HTML prints the superscript as a plain "1".</li>
+<li><b>Six references to a provision not yet in force.</b> Arts. 58 and 73 cite art. 234 (the electronic excise stamp), which Law 3173-IX adds to the Tax Code with a future effective date; the Tax Code's register card lists editions for 1 Jan 2027, 1 Jul 2027 and 1 Jan 2028. Not a drafting error: those references come alive when the amendment does.</li>
+</ul>
 </div></section>
 
 <section class="band" id="brackets" style="background:var(--soft)"><div class="wrap">
@@ -185,7 +190,7 @@ summary{cursor:pointer;font-weight:600;margin:10px 0}
 <h3>Parity: the measure is the share of the national register checked</h3>
 <p>Each country project reports one corpus number, and in every case it is the whole body of law in force from the official source. Ukraine now matches that: every act in force in the Rada's register of primary acts.</p>
 <div class="scroll"><table><thead><tr><th>Project</th><th>Scope</th><th style="text-align:right">Acts</th><th style="text-align:right">References</th></tr></thead><tbody>
-<tr><td>Ukraine (this)</td><td>all laws and codes in force, Rada register</td><td style="text-align:right">2,477</td><td style="text-align:right">32,539</td></tr>
+<tr><td>Ukraine (this)</td><td>all laws and codes in force, Rada register</td><td style="text-align:right">2,477</td><td style="text-align:right">32,818</td></tr>
 <tr><td><a href="https://x.com/JulianD58219936/status/2131158712765063414">Germany</a></td><td>federal statutes</td><td style="text-align:right">6,153</td><td style="text-align:right">220k</td></tr>
 <tr><td><a href="https://x.com/eightman999/status/2130693243033768305">Japan</a></td><td>e-Gov: laws, cabinet and ministry orders</td><td style="text-align:right">9,582</td><td style="text-align:right">1.2M</td></tr>
 <tr><td><a href="https://x.com/GustavFredr/status/2131037889052246389">Sweden</a></td><td>statute book</td><td style="text-align:right">11,437</td><td style="text-align:right">n/a</td></tr>

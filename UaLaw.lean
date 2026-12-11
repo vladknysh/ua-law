@@ -4,6 +4,7 @@ import UaLaw.Rules.Leave
 import UaLaw.Rules.AnnualLeave
 import UaLaw.Tax.PdK
 import UaLaw.Tax.AgroPolicy
+import UaLaw.Tax.FromActs
 import UaLaw.Acts.Konstytutsiia
 import UaLaw.Refs.Konstytutsiia
 import UaLaw.Acts.KZpP

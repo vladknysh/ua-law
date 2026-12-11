@@ -90,6 +90,8 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
     drop any that a parser change explains, and note each real one with its anchor in the report.
 
 ## Next (added 15:39 UTC)
-24. [ ] References from laws into the Tax Code's decimal paths ("підпункту 14.1.54 пункту 14.1 статті 14 Податкового
+24. [x] tools/taxrefs.ts + UaLaw/Tax/FromActs.lean: 1,375 acts, 279 refs into the Tax Code, 7 fail, all in 3817-IX:
+    "177.5.11" is 177.5.1¹ with the superscript lost in the official HTML; 6 cite art. 234, added by Law 3173-IX with
+    a future date (fetched 5 amending laws, 6 s apart). Was: References from laws into the Tax Code's decimal paths ("підпункту 14.1.54 пункту 14.1 статті 14 Податкового
     кодексу України") are not checked: the main model skips the Tax Code. Collect them from all laws, check them
     against the tax model's paths (dcheck), prove in Lean, hand-check every fault.

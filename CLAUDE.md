@@ -26,6 +26,7 @@ node tools/rules.ts                  # leave rules: verbatim quotes + UaLaw/Rule
 node tools/cites.ts 4651-17 219 2    # who cites a provision (before repealing it)
 node tools/blame.ts                  # which repealing acts left references dangling
 node tools/art.ts 4651-17 428        # one article as parsed, next to its paragraphs
+node tools/taxrefs.ts                 # references from all acts into the Tax Code (after tax.ts)
 node tools/lexdiff.ts                  # Lexifina corpus vs the Rada archive: missing notes and text lines
 PATH=$HOME/.elan/bin:$PATH lake build # prove everything (about 1 min)
 pnpm typecheck
