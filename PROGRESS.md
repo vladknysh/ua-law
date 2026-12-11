@@ -132,3 +132,4 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 38. [x] (17:05 UTC) node tools/refresh.ts from scratch: 0 new, 0 gone, generated Lean byte-identical, lake build ok (9,928 jobs).
 39. [x] Report "Open" split into "your call" (Rada, Lexifina note, X thread, repo public, secondary legislation) and work;
     X draft: 26 code faults, a deadlines post.
+40. [x] a private draft: 26 code faults, 5 deadlines, 8 code citations of dead laws, each linked. Not sent.
