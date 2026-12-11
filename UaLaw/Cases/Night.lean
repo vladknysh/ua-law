@@ -29,4 +29,16 @@ words Law 4510-IX of 19.06.2025 put into both. The Law on concession has no art.
 theorem concession_55_1_missing : check L488839.act { art := ⟨55, 1⟩, part := ⟨17, 0⟩ } = some .noArticle := by decide +kernel
 theorem concession_56_1_17_exists : check L488839.act { art := ⟨56, 1⟩, part := ⟨17, 0⟩ } = none := by decide +kernel
 
+/-- Law "Про пенсійне забезпечення" (1788-XII), art. 55 point "е" (laws/show/1788-12#n524 to #n530): birth-date rows of
+the long-service pension age, as yyyymmdd ranges with the age in months. Hand-copied from the official text. -/
+def art55e : List (Nat × Nat × Nat) :=
+  [(19690101, 19690630, 53 * 12), (19690701, 19691231, 53 * 12 + 6), (19700101, 19700630, 54 * 12), (19690701, 19701231, 54 * 12 + 6)]
+
+/-- The ages the ladder gives a birth date. -/
+def ages55e (d : Nat) : List Nat := art55e.filterMap fun (a, b, age) => if a ≤ d ∧ d ≤ b then some age else none
+
+/-- Born 15 September 1969: two ages, 53½ and 54½. Born 15 March 1970: 54 and 54½. -/
+theorem art55e_double_1969 : ages55e 19690915 = [53 * 12 + 6, 54 * 12 + 6] := by decide
+theorem art55e_double_1970 : ages55e 19700315 = [54 * 12, 54 * 12 + 6] := by decide
+
 end UaLaw.Cases.Night
