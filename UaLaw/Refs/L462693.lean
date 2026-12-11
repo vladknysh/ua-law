@@ -1,5 +1,6 @@
 import UaLaw.Acts.L462693
 import UaLaw.Acts.KK
+import UaLaw.Acts.L23101
 
 set_option maxRecDepth 100000
 
@@ -81,5 +82,13 @@ def ok_KK_0 : List Ref := [
 ]
 
 theorem ok_KK_0_resolve : allResolve KK.act ok_KK_0 = true := by decide +kernel
+
+/-- References from L462693 to L23101 that resolve (chunk 0). -/
+def ok_L23101_0 : List Ref := [
+  { src := ⟨22, 0⟩, line := 25, tgt := { art := ⟨1, 0⟩ } },
+  { src := ⟨22, 0⟩, line := 31, tgt := { art := ⟨1, 0⟩ } }
+]
+
+theorem ok_L23101_0_resolve : allResolve L23101.act ok_L23101_0 = true := by decide +kernel
 
 end UaLaw.Refs.L462693

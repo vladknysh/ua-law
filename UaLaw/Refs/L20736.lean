@@ -1,5 +1,7 @@
 import UaLaw.Acts.L20736
 import UaLaw.Acts.SK
+import UaLaw.Acts.L22817
+import UaLaw.Acts.L469700
 import UaLaw.Acts.KUpAP
 
 set_option maxRecDepth 100000
@@ -60,6 +62,21 @@ def ok_SK_0 : List Ref := [
 ]
 
 theorem ok_SK_0_resolve : allResolve SK.act ok_SK_0 = true := by decide +kernel
+
+/-- References from L20736 to L22817 that resolve (chunk 0). -/
+def ok_L22817_0 : List Ref := [
+  { src := ⟨23, 0⟩, line := 20, tgt := { art := ⟨2, 0⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨23, 0⟩, line := 52, tgt := { art := ⟨26, 0⟩, part := ⟨5, 0⟩, point := some ⟨3, 0⟩ } }
+]
+
+theorem ok_L22817_0_resolve : allResolve L22817.act ok_L22817_0 = true := by decide +kernel
+
+/-- References from L20736 to L469700 that resolve (chunk 0). -/
+def ok_L469700_0 : List Ref := [
+  { src := ⟨23, 0⟩, line := 32, tgt := { art := ⟨10, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L469700_0_resolve : allResolve L469700.act ok_L469700_0 = true := by decide +kernel
 
 /-- References from L20736 to KUpAP that resolve (chunk 0). -/
 def ok_KUpAP_0 : List Ref := [

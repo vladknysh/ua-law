@@ -1,6 +1,7 @@
 import UaLaw.Acts.L86884
 import UaLaw.Acts.KpN
 import UaLaw.Acts.KK
+import UaLaw.Acts.L512022
 
 set_option maxRecDepth 100000
 
@@ -66,5 +67,12 @@ def ok_KK_0 : List Ref := [
 ]
 
 theorem ok_KK_0_resolve : allResolve KK.act ok_KK_0 = true := by decide +kernel
+
+/-- References from L86884 to L512022 that resolve (chunk 0). -/
+def ok_L512022_0 : List Ref := [
+  { src := ⟨39, 0⟩, line := 3, tgt := { art := ⟨4, 0⟩ } }
+]
+
+theorem ok_L512022_0_resolve : allResolve L512022.act ok_L512022_0 = true := by decide +kernel
 
 end UaLaw.Refs.L86884

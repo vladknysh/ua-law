@@ -21,7 +21,7 @@ export type Scan = { found: Found[]; unscoped: number; external: Map<string, num
 type Tok = { k: "num"; v: string; at: number } | { k: "word"; v: string; at: number } | { k: "sep"; v: string; at: number };
 
 const tokenize = (s: string): Tok[] =>
-  [...s.matchAll(/(\d+(?:\^[\d.]+)?)|([\p{L}']+)|(\s?[-–—]\s?|,)/gu)].map((m) =>
+  [...s.matchAll(/(\d+(?:\^[\d.]+)?)|(qtitle\d+|[\p{L}']+)|(\s?[-–—]\s?|,)/gu)].map((m) =>
     m[1] ? { k: "num", v: m[1], at: m.index } : m[2] ? { k: "word", v: m[2].toLowerCase(), at: m.index } : { k: "sep", v: m[3]!.trim(), at: m.index },
   );
 

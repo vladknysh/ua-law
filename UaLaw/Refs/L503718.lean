@@ -1,4 +1,5 @@
 import UaLaw.Acts.L503718
+import UaLaw.Acts.L445864
 import UaLaw.Acts.TsPK
 import UaLaw.Acts.KPK
 
@@ -7,6 +8,26 @@ set_option maxRecDepth 100000
 /-! Cross-references found in Закон України "Про Бюро економічної безпеки України". -/
 namespace UaLaw.Refs.L503718
 open UaLaw
+
+/-- References from L503718 to L445864 that resolve (chunk 0). -/
+def ok_L445864_0 : List Ref := [
+  { src := ⟨8, 0⟩, line := 22, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 22, tgt := { art := ⟨38, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 22, tgt := { art := ⟨36, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 22, tgt := { art := ⟨37, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 22, tgt := { art := ⟨35, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 22, tgt := { art := ⟨35, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 22, tgt := { art := ⟨32, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 22, tgt := { art := ⟨33, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 22, tgt := { art := ⟨34, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 22, tgt := { art := ⟨42, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 22, tgt := { art := ⟨43, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 22, tgt := { art := ⟨44, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 22, tgt := { art := ⟨45, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 22, tgt := { art := ⟨46, 0⟩ } }
+]
+
+theorem ok_L445864_0_resolve : allResolve L445864.act ok_L445864_0 = true := by decide +kernel
 
 /-- References from L503718 to L503718 that resolve (chunk 0). -/
 def ok_L503718_0 : List Ref := [

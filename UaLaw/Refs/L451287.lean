@@ -1,5 +1,6 @@
 import UaLaw.Acts.L451287
 import UaLaw.Acts.ZK
+import UaLaw.Acts.L432363
 import UaLaw.Acts.KZpP
 
 set_option maxRecDepth 100000
@@ -37,6 +38,16 @@ def ok_L451287_0 : List Ref := [
 ]
 
 theorem ok_L451287_0_resolve : allResolve L451287.act ok_L451287_0 = true := by decide +kernel
+
+/-- References from L451287 to L432363 that resolve (chunk 0). -/
+def ok_L432363_0 : List Ref := [
+  { src := ⟨21, 0⟩, line := 20, tgt := { art := ⟨1, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨21, 0⟩, line := 20, tgt := { art := ⟨1, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨22, 0⟩, line := 14, tgt := { art := ⟨1, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨22, 0⟩, line := 14, tgt := { art := ⟨1, 0⟩, part := ⟨4, 0⟩ } }
+]
+
+theorem ok_L432363_0_resolve : allResolve L432363.act ok_L432363_0 = true := by decide +kernel
 
 /-- References from L451287 to KZpP that resolve (chunk 0). -/
 def ok_KZpP_0 : List Ref := [

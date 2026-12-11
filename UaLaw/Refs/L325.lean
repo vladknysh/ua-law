@@ -1,5 +1,8 @@
 import UaLaw.Acts.L325
 import UaLaw.Acts.ZK
+import UaLaw.Acts.L443589
+import UaLaw.Acts.L379944
+import UaLaw.Acts.L308521
 
 set_option maxRecDepth 100000
 
@@ -41,5 +44,27 @@ def ok_L325_0 : List Ref := [
 ]
 
 theorem ok_L325_0_resolve : allResolve L325.act ok_L325_0 = true := by decide +kernel
+
+/-- References from L325 to L443589 that resolve (chunk 0). -/
+def ok_L443589_0 : List Ref := [
+  { src := ⟨19, 0⟩, line := 16, tgt := { art := ⟨10, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L443589_0_resolve : allResolve L443589.act ok_L443589_0 = true := by decide +kernel
+
+/-- References from L325 to L379944 that resolve (chunk 0). -/
+def ok_L379944_0 : List Ref := [
+  { src := ⟨31, 0⟩, line := 15, tgt := { art := ⟨14, 1⟩ } },
+  { src := ⟨31, 0⟩, line := 23, tgt := { art := ⟨14, 1⟩ } }
+]
+
+theorem ok_L379944_0_resolve : allResolve L379944.act ok_L379944_0 = true := by decide +kernel
+
+/-- References from L325 to L308521 that resolve (chunk 0). -/
+def ok_L308521_0 : List Ref := [
+  { src := ⟨32, 1⟩, line := 3, tgt := { art := ⟨7, 0⟩, part := ⟨1, 0⟩ } }
+]
+
+theorem ok_L308521_0_resolve : allResolve L308521.act ok_L308521_0 = true := by decide +kernel
 
 end UaLaw.Refs.L325

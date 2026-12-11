@@ -1,4 +1,5 @@
 import UaLaw.Acts.L539240
+import UaLaw.Acts.L518308
 
 set_option maxRecDepth 100000
 
@@ -42,5 +43,19 @@ def ok_L539240_0 : List Ref := [
 ]
 
 theorem ok_L539240_0_resolve : allResolve L539240.act ok_L539240_0 = true := by decide +kernel
+
+/-- References from L539240 to L518308 that resolve (chunk 0). -/
+def ok_L518308_0 : List Ref := [
+  { src := ⟨17, 0⟩, line := 5, tgt := { art := ⟨93, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨17, 0⟩, line := 5, tgt := { art := ⟨94, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨17, 0⟩, line := 6, tgt := { art := ⟨9, 0⟩ } },
+  { src := ⟨17, 0⟩, line := 8, tgt := { art := ⟨95, 0⟩ } },
+  { src := ⟨17, 0⟩, line := 10, tgt := { art := ⟨95, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨17, 0⟩, line := 10, tgt := { art := ⟨95, 0⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨17, 0⟩, line := 10, tgt := { art := ⟨95, 0⟩, part := ⟨7, 0⟩ } },
+  { src := ⟨17, 0⟩, line := 11, tgt := { art := ⟨9, 0⟩ } }
+]
+
+theorem ok_L518308_0_resolve : allResolve L518308.act ok_L518308_0 = true := by decide +kernel
 
 end UaLaw.Refs.L539240

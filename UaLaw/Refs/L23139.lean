@@ -1,4 +1,6 @@
 import UaLaw.Acts.L23139
+import UaLaw.Acts.L122592
+import UaLaw.Acts.L23101
 
 set_option maxRecDepth 100000
 
@@ -33,5 +35,20 @@ def ok_L23139_0 : List Ref := [
 ]
 
 theorem ok_L23139_0_resolve : allResolve L23139.act ok_L23139_0 = true := by decide +kernel
+
+/-- References from L23139 to L122592 that resolve (chunk 0). -/
+def ok_L122592_0 : List Ref := [
+  { src := ⟨27, 2⟩, line := 8, tgt := { art := ⟨19, 0⟩ } },
+  { src := ⟨27, 2⟩, line := 8, tgt := { art := ⟨20, 0⟩, part := ⟨1, 0⟩ } }
+]
+
+theorem ok_L122592_0_resolve : allResolve L122592.act ok_L122592_0 = true := by decide +kernel
+
+/-- References from L23139 to L23101 that resolve (chunk 0). -/
+def ok_L23101_0 : List Ref := [
+  { src := ⟨27, 3⟩, line := 7, tgt := { art := ⟨4, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L23101_0_resolve : allResolve L23101.act ok_L23101_0 = true := by decide +kernel
 
 end UaLaw.Refs.L23139

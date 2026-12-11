@@ -1,10 +1,18 @@
 import UaLaw.Acts.L341113
+import UaLaw.Acts.L132587
 
 set_option maxRecDepth 100000
 
 /-! Cross-references found in Закон України "Про прискорений перегляд регуляторних актів, прийнятих органами та посадовими особами місцевого самоврядування". -/
 namespace UaLaw.Refs.L341113
 open UaLaw
+
+/-- References from L341113 to L132587 that resolve (chunk 0). -/
+def ok_L132587_0 : List Ref := [
+  { src := ⟨1, 0⟩, line := 4, tgt := { art := ⟨4, 0⟩ } }
+]
+
+theorem ok_L132587_0_resolve : allResolve L132587.act ok_L132587_0 = true := by decide +kernel
 
 /-- References from L341113 to L341113 that resolve (chunk 0). -/
 def ok_L341113_0 : List Ref := [

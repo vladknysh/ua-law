@@ -1,5 +1,6 @@
 import UaLaw.Acts.L466159
 import UaLaw.Acts.KUpAP
+import UaLaw.Acts.L22817
 
 set_option maxRecDepth 100000
 
@@ -105,5 +106,13 @@ def ok_KUpAP_0 : List Ref := [
 ]
 
 theorem ok_KUpAP_0_resolve : allResolve KUpAP.act ok_KUpAP_0 = true := by decide +kernel
+
+/-- References from L466159 to L22817 that resolve (chunk 0). -/
+def ok_L22817_0 : List Ref := [
+  { src := ⟨13, 0⟩, line := 3, tgt := { art := ⟨14, 0⟩ } },
+  { src := ⟨14, 3⟩, line := 3, tgt := { art := ⟨34, 0⟩ } }
+]
+
+theorem ok_L22817_0_resolve : allResolve L22817.act ok_L22817_0 = true := by decide +kernel
 
 end UaLaw.Refs.L466159

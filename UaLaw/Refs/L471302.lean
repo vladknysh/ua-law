@@ -1,10 +1,18 @@
 import UaLaw.Acts.L471302
+import UaLaw.Acts.L93138
 
 set_option maxRecDepth 100000
 
 /-! Cross-references found in Закон України "Про житлово-комунальні послуги". -/
 namespace UaLaw.Refs.L471302
 open UaLaw
+
+/-- References from L471302 to L93138 that resolve (chunk 0). -/
+def ok_L93138_0 : List Ref := [
+  { src := ⟨2, 0⟩, line := 4, tgt := { art := ⟨22, 0⟩ } }
+]
+
+theorem ok_L93138_0_resolve : allResolve L93138.act ok_L93138_0 = true := by decide +kernel
 
 /-- References from L471302 to L471302 that resolve (chunk 0). -/
 def ok_L471302_0 : List Ref := [

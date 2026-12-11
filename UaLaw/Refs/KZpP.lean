@@ -1,6 +1,8 @@
 import UaLaw.Acts.KZpP
 import UaLaw.Acts.TsPK
 import UaLaw.Acts.KUpAP
+import UaLaw.Acts.L383974
+import UaLaw.Acts.L11440
 
 set_option maxRecDepth 100000
 
@@ -284,5 +286,24 @@ def ok_KUpAP_0 : List Ref := [
 ]
 
 theorem ok_KUpAP_0_resolve : allResolve KUpAP.act ok_KUpAP_0 = true := by decide +kernel
+
+/-- References from KZpP to L383974 that resolve (chunk 0). -/
+def ok_L383974_0 : List Ref := [
+  { src := ⟨49, 2⟩, line := 5, tgt := { art := ⟨48, 0⟩ } },
+  { src := ⟨49, 2⟩, line := 14, tgt := { art := ⟨48, 0⟩ } }
+]
+
+theorem ok_L383974_0_resolve : allResolve L383974.act ok_L383974_0 = true := by decide +kernel
+
+/-- References from KZpP to L11440 that resolve (chunk 0). -/
+def ok_L11440_0 : List Ref := [
+  { src := ⟨80, 0⟩, line := 13, tgt := { art := ⟨12, 0⟩ } },
+  { src := ⟨82, 0⟩, line := 7, tgt := { art := ⟨25, 0⟩ } },
+  { src := ⟨82, 0⟩, line := 7, tgt := { art := ⟨26, 0⟩ } },
+  { src := ⟨84, 0⟩, line := 3, tgt := { art := ⟨25, 0⟩ } },
+  { src := ⟨84, 0⟩, line := 7, tgt := { art := ⟨9, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } }
+]
+
+theorem ok_L11440_0_resolve : allResolve L11440.act ok_L11440_0 = true := by decide +kernel
 
 end UaLaw.Refs.KZpP

@@ -2,6 +2,7 @@ import UaLaw.Acts.L41801
 import UaLaw.Acts.Konstytutsiia
 import UaLaw.Acts.KK
 import UaLaw.Acts.KZpP
+import UaLaw.Acts.L270847
 
 set_option maxRecDepth 100000
 
@@ -40,5 +41,12 @@ def ok_KZpP_0 : List Ref := [
 ]
 
 theorem ok_KZpP_0_resolve : allResolve KZpP.act ok_KZpP_0 = true := by decide +kernel
+
+/-- References from L41801 to L270847 that resolve (chunk 0). -/
+def ok_L270847_0 : List Ref := [
+  { src := ⟨40, 0⟩, line := 10, tgt := { art := ⟨1, 0⟩ } }
+]
+
+theorem ok_L270847_0_resolve : allResolve L270847.act ok_L270847_0 = true := by decide +kernel
 
 end UaLaw.Refs.L41801

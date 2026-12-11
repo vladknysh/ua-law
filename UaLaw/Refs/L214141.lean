@@ -1,5 +1,10 @@
 import UaLaw.Acts.L214141
 import UaLaw.Acts.Konstytutsiia
+import UaLaw.Acts.L75648
+import UaLaw.Acts.L518308
+import UaLaw.Acts.L453145
+import UaLaw.Acts.L509522
+import UaLaw.Acts.L451287
 import UaLaw.Acts.TsK
 
 set_option maxRecDepth 100000
@@ -120,6 +125,46 @@ def broken_L214141 : List (Ref × Fault) := [
 ]
 
 theorem broken_L214141_fail : allFail L214141.act broken_L214141 = true := by decide +kernel
+
+/-- References from L214141 to L75648 that resolve (chunk 0). -/
+def ok_L75648_0 : List Ref := [
+  { src := ⟨3, 0⟩, line := 27, tgt := { art := ⟨7, 0⟩ } }
+]
+
+theorem ok_L75648_0_resolve : allResolve L75648.act ok_L75648_0 = true := by decide +kernel
+
+/-- References from L214141 to L518308 that resolve (chunk 0). -/
+def ok_L518308_0 : List Ref := [
+  { src := ⟨5, 0⟩, line := 45, tgt := { art := ⟨39, 0⟩ } },
+  { src := ⟨5, 0⟩, line := 88, tgt := { art := ⟨70, 0⟩ } },
+  { src := ⟨5, 0⟩, line := 90, tgt := { art := ⟨70, 0⟩ } },
+  { src := ⟨5, 0⟩, line := 127, tgt := { art := ⟨70, 0⟩ } },
+  { src := ⟨9, 1⟩, line := 9, tgt := { art := ⟨72, 0⟩, part := ⟨4, 0⟩ } }
+]
+
+theorem ok_L518308_0_resolve : allResolve L518308.act ok_L518308_0 = true := by decide +kernel
+
+/-- References from L214141 to L453145 that resolve (chunk 0). -/
+def ok_L453145_0 : List Ref := [
+  { src := ⟨9, 6⟩, line := 31, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩ } }
+]
+
+theorem ok_L453145_0_resolve : allResolve L453145.act ok_L453145_0 = true := by decide +kernel
+
+/-- References from L214141 to L509522 that resolve (chunk 0). -/
+def ok_L509522_0 : List Ref := [
+  { src := ⟨11, 0⟩, line := 37, tgt := { art := ⟨1, 0⟩, part := ⟨1, 0⟩ } }
+]
+
+theorem ok_L509522_0_resolve : allResolve L509522.act ok_L509522_0 = true := by decide +kernel
+
+/-- References from L214141 to L451287 that resolve (chunk 0). -/
+def ok_L451287_0 : List Ref := [
+  { src := ⟨11, 1⟩, line := 4, tgt := { art := ⟨1, 0⟩ } },
+  { src := ⟨11, 1⟩, line := 14, tgt := { art := ⟨1, 0⟩ } }
+]
+
+theorem ok_L451287_0_resolve : allResolve L451287.act ok_L451287_0 = true := by decide +kernel
 
 /-- References from L214141 to TsK that resolve (chunk 0). -/
 def ok_TsK_0 : List Ref := [

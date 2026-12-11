@@ -1,4 +1,5 @@
 import UaLaw.Acts.L23099
+import UaLaw.Acts.L122592
 
 set_option maxRecDepth 100000
 
@@ -21,5 +22,17 @@ def broken_L23099 : List (Ref × Fault) := [
 ]
 
 theorem broken_L23099_fail : allFail L23099.act broken_L23099 = true := by decide +kernel
+
+/-- References from L23099 to L122592 that resolve (chunk 0). -/
+def ok_L122592_0 : List Ref := [
+  { src := ⟨1, 1⟩, line := 26, tgt := { art := ⟨21, 0⟩ } },
+  { src := ⟨1, 1⟩, line := 26, tgt := { art := ⟨21, 1⟩ } },
+  { src := ⟨1, 1⟩, line := 26, tgt := { art := ⟨21, 2⟩ } },
+  { src := ⟨1, 1⟩, line := 26, tgt := { art := ⟨21, 3⟩ } },
+  { src := ⟨1, 1⟩, line := 26, tgt := { art := ⟨21, 4⟩ } },
+  { src := ⟨1, 1⟩, line := 26, tgt := { art := ⟨21, 5⟩ } }
+]
+
+theorem ok_L122592_0_resolve : allResolve L122592.act ok_L122592_0 = true := by decide +kernel
 
 end UaLaw.Refs.L23099

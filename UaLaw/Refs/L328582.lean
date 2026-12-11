@@ -1,4 +1,7 @@
 import UaLaw.Acts.L328582
+import UaLaw.Acts.L129651
+import UaLaw.Acts.L508033
+import UaLaw.Acts.L383974
 
 set_option maxRecDepth 100000
 
@@ -120,5 +123,30 @@ def ok_L328582_0 : List Ref := [
 ]
 
 theorem ok_L328582_0_resolve : allResolve L328582.act ok_L328582_0 = true := by decide +kernel
+
+/-- References from L328582 to L129651 that resolve (chunk 0). -/
+def ok_L129651_0 : List Ref := [
+  { src := ⟨4, 0⟩, line := 57, tgt := { art := ⟨26, 0⟩ } }
+]
+
+theorem ok_L129651_0_resolve : allResolve L129651.act ok_L129651_0 = true := by decide +kernel
+
+/-- References from L328582 to L508033 that resolve (chunk 0). -/
+def ok_L508033_0 : List Ref := [
+  { src := ⟨8, 0⟩, line := 27, tgt := { art := ⟨5, 0⟩, part := ⟨2, 0⟩, point := some ⟨10, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 31, tgt := { art := ⟨5, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 31, tgt := { art := ⟨5, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 32, tgt := { art := ⟨5, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 32, tgt := { art := ⟨5, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } }
+]
+
+theorem ok_L508033_0_resolve : allResolve L508033.act ok_L508033_0 = true := by decide +kernel
+
+/-- References from L328582 to L383974 that resolve (chunk 0). -/
+def ok_L383974_0 : List Ref := [
+  { src := ⟨20, 0⟩, line := 20, tgt := { art := ⟨47, 0⟩ } }
+]
+
+theorem ok_L383974_0_resolve : allResolve L383974.act ok_L383974_0 = true := by decide +kernel
 
 end UaLaw.Refs.L328582

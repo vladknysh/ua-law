@@ -1,4 +1,5 @@
 import UaLaw.Acts.L536224
+import UaLaw.Acts.L512022
 
 set_option maxRecDepth 100000
 
@@ -161,5 +162,22 @@ def ok_L536224_0 : List Ref := [
 ]
 
 theorem ok_L536224_0_resolve : allResolve L536224.act ok_L536224_0 = true := by decide +kernel
+
+/-- References from L536224 to L512022 that resolve (chunk 0). -/
+def ok_L512022_0 : List Ref := [
+  { src := ⟨30, 0⟩, line := 18, tgt := { art := ⟨4, 0⟩ } },
+  { src := ⟨42, 0⟩, line := 4, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨10, 0⟩ } },
+  { src := ⟨46, 0⟩, line := 36, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨13, 0⟩ } },
+  { src := ⟨48, 0⟩, line := 79, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨10, 0⟩ } },
+  { src := ⟨48, 0⟩, line := 82, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨10, 0⟩ } },
+  { src := ⟨52, 0⟩, line := 4, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨10, 0⟩ } },
+  { src := ⟨52, 0⟩, line := 6, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨10, 0⟩ } },
+  { src := ⟨54, 0⟩, line := 7, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨10, 0⟩ } },
+  { src := ⟨54, 0⟩, line := 8, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨10, 0⟩ } },
+  { src := ⟨54, 0⟩, line := 19, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨10, 0⟩ } },
+  { src := ⟨54, 0⟩, line := 22, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨10, 0⟩ } }
+]
+
+theorem ok_L512022_0_resolve : allResolve L512022.act ok_L512022_0 = true := by decide +kernel
 
 end UaLaw.Refs.L536224

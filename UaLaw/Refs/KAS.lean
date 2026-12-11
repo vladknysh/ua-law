@@ -1,5 +1,8 @@
 import UaLaw.Acts.KAS
+import UaLaw.Acts.L430842
+import UaLaw.Acts.L20736
 import UaLaw.Acts.KUpAP
+import UaLaw.Acts.L11621
 
 set_option maxRecDepth 100000
 
@@ -799,11 +802,48 @@ def ok_KAS_2 : List Ref := [
 
 theorem ok_KAS_2_resolve : allResolve KAS.act ok_KAS_2 = true := by decide +kernel
 
+/-- References from KAS to L430842 that resolve (chunk 0). -/
+def ok_L430842_0 : List Ref := [
+  { src := ⟨20, 0⟩, line := 26, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } },
+  { src := ⟨22, 0⟩, line := 25, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } },
+  { src := ⟨122, 0⟩, line := 18, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } },
+  { src := ⟨283, 1⟩, line := 3, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } },
+  { src := ⟨283, 1⟩, line := 6, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } },
+  { src := ⟨283, 1⟩, line := 7, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } },
+  { src := ⟨283, 1⟩, line := 8, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } },
+  { src := ⟨283, 1⟩, line := 14, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } },
+  { src := ⟨283, 1⟩, line := 16, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } },
+  { src := ⟨283, 1⟩, line := 17, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } },
+  { src := ⟨283, 1⟩, line := 21, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } },
+  { src := ⟨283, 1⟩, line := 47, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } }
+]
+
+theorem ok_L430842_0_resolve : allResolve L430842.act ok_L430842_0 = true := by decide +kernel
+
+/-- References from KAS to L20736 that resolve (chunk 0). -/
+def ok_L20736_0 : List Ref := [
+  { src := ⟨283, 2⟩, line := 21, tgt := { art := ⟨22, 0⟩, part := ⟨3, 0⟩ } }
+]
+
+theorem ok_L20736_0_resolve : allResolve L20736.act ok_L20736_0 = true := by decide +kernel
+
 /-- References from KAS to KUpAP that resolve (chunk 0). -/
 def ok_KUpAP_0 : List Ref := [
   { src := ⟨283, 2⟩, line := 21, tgt := { art := ⟨210, 1⟩ } }
 ]
 
 theorem ok_KUpAP_0_resolve : allResolve KUpAP.act ok_KUpAP_0 = true := by decide +kernel
+
+/-- References from KAS to L11621 that resolve (chunk 0). -/
+def ok_L11621_0 : List Ref := [
+  { src := ⟨289, 6⟩, line := 20, tgt := { art := ⟨34, 0⟩ } },
+  { src := ⟨289, 6⟩, line := 20, tgt := { art := ⟨34, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨289, 7⟩, line := 15, tgt := { art := ⟨34, 0⟩ } },
+  { src := ⟨289, 7⟩, line := 15, tgt := { art := ⟨34, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨289, 8⟩, line := 11, tgt := { art := ⟨34, 0⟩ } },
+  { src := ⟨289, 8⟩, line := 11, tgt := { art := ⟨34, 0⟩, part := ⟨1, 0⟩ } }
+]
+
+theorem ok_L11621_0_resolve : allResolve L11621.act ok_L11621_0 = true := by decide +kernel
 
 end UaLaw.Refs.KAS

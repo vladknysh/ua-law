@@ -1,4 +1,7 @@
 import UaLaw.Acts.L488839
+import UaLaw.Acts.L546977
+import UaLaw.Acts.L77675
+import UaLaw.Acts.L126099
 import UaLaw.Acts.ZK
 
 set_option maxRecDepth 100000
@@ -6,6 +9,15 @@ set_option maxRecDepth 100000
 /-! Cross-references found in Закон України "Про концесію". -/
 namespace UaLaw.Refs.L488839
 open UaLaw
+
+/-- References from L488839 to L546977 that resolve (chunk 0). -/
+def ok_L546977_0 : List Ref := [
+  { src := ⟨1, 0⟩, line := 20, tgt := { art := ⟨4, 0⟩ } },
+  { src := ⟨2, 0⟩, line := 14, tgt := { art := ⟨22, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨2, 0⟩, line := 15, tgt := { art := ⟨3, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L546977_0_resolve : allResolve L546977.act ok_L546977_0 = true := by decide +kernel
 
 /-- References from L488839 to L488839 that resolve (chunk 0). -/
 def ok_L488839_0 : List Ref := [
@@ -184,6 +196,23 @@ def ok_L488839_0 : List Ref := [
 ]
 
 theorem ok_L488839_0_resolve : allResolve L488839.act ok_L488839_0 = true := by decide +kernel
+
+/-- References from L488839 to L77675 that resolve (chunk 0). -/
+def ok_L77675_0 : List Ref := [
+  { src := ⟨17, 0⟩, line := 27, tgt := { art := ⟨6, 0⟩, part := ⟨2, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨17, 0⟩, line := 27, tgt := { art := ⟨50, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨17, 0⟩, line := 27, tgt := { art := ⟨6, 0⟩, part := ⟨2, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨17, 0⟩, line := 27, tgt := { art := ⟨50, 0⟩, point := some ⟨1, 0⟩ } }
+]
+
+theorem ok_L77675_0_resolve : allResolve L77675.act ok_L77675_0 = true := by decide +kernel
+
+/-- References from L488839 to L126099 that resolve (chunk 0). -/
+def ok_L126099_0 : List Ref := [
+  { src := ⟨17, 0⟩, line := 29, tgt := { art := ⟨9, 0⟩, part := ⟨2, 0⟩, point := some ⟨9, 0⟩ } }
+]
+
+theorem ok_L126099_0_resolve : allResolve L126099.act ok_L126099_0 = true := by decide +kernel
 
 /-- References from L488839 to ZK that resolve (chunk 0). -/
 def ok_ZK_0 : List Ref := [

@@ -1,11 +1,25 @@
 import UaLaw.Acts.L345848
+import UaLaw.Acts.L34451
+import UaLaw.Acts.L126400
+import UaLaw.Acts.L307557
+import UaLaw.Acts.L467435
 import UaLaw.Acts.ZK
+import UaLaw.Acts.L27212
+import UaLaw.Acts.L386260
+import UaLaw.Acts.L23331
 
 set_option maxRecDepth 100000
 
 /-! Cross-references found in Закон України "Про регулювання містобудівної діяльності". -/
 namespace UaLaw.Refs.L345848
 open UaLaw
+
+/-- References from L345848 to L34451 that resolve (chunk 0). -/
+def ok_L34451_0 : List Ref := [
+  { src := ⟨6, 0⟩, line := 6, tgt := { art := ⟨13, 0⟩ } }
+]
+
+theorem ok_L34451_0_resolve : allResolve L34451.act ok_L34451_0 = true := by decide +kernel
 
 /-- References from L345848 to L345848 that resolve (chunk 0). -/
 def ok_L345848_0 : List Ref := [
@@ -93,11 +107,65 @@ def ok_L345848_0 : List Ref := [
 
 theorem ok_L345848_0_resolve : allResolve L345848.act ok_L345848_0 = true := by decide +kernel
 
+/-- References from L345848 to L126400 that resolve (chunk 0). -/
+def ok_L126400_0 : List Ref := [
+  { src := ⟨16, 1⟩, line := 100, tgt := { art := ⟨45, 1⟩ } },
+  { src := ⟨19, 0⟩, line := 19, tgt := { art := ⟨45, 1⟩ } }
+]
+
+theorem ok_L126400_0_resolve : allResolve L126400.act ok_L126400_0 = true := by decide +kernel
+
+/-- References from L345848 to L307557 that resolve (chunk 0). -/
+def ok_L307557_0 : List Ref := [
+  { src := ⟨22, 2⟩, line := 18, tgt := { art := ⟨10, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨22, 3⟩, line := 18, tgt := { art := ⟨10, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨26, 1⟩, line := 13, tgt := { art := ⟨10, 0⟩, part := ⟨5, 0⟩ } }
+]
+
+theorem ok_L307557_0_resolve : allResolve L307557.act ok_L307557_0 = true := by decide +kernel
+
+/-- References from L345848 to L467435 that resolve (chunk 0). -/
+def ok_L467435_0 : List Ref := [
+  { src := ⟨22, 2⟩, line := 40, tgt := { art := ⟨21, 0⟩ } },
+  { src := ⟨22, 2⟩, line := 86, tgt := { art := ⟨21, 0⟩ } },
+  { src := ⟨26, 1⟩, line := 25, tgt := { art := ⟨21, 0⟩ } },
+  { src := ⟨31, 1⟩, line := 5, tgt := { art := ⟨21, 0⟩ } },
+  { src := ⟨31, 1⟩, line := 16, tgt := { art := ⟨21, 0⟩ } }
+]
+
+theorem ok_L467435_0_resolve : allResolve L467435.act ok_L467435_0 = true := by decide +kernel
+
 /-- References from L345848 to ZK that resolve (chunk 0). -/
 def ok_ZK_0 : List Ref := [
   { src := ⟨24, 0⟩, line := 33, tgt := { art := ⟨20, 0⟩, part := ⟨3, 0⟩ } }
 ]
 
 theorem ok_ZK_0_resolve : allResolve ZK.act ok_ZK_0 = true := by decide +kernel
+
+/-- References from L345848 to L27212 that resolve (chunk 0). -/
+def ok_L27212_0 : List Ref := [
+  { src := ⟨26, 3⟩, line := 35, tgt := { art := ⟨11, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L27212_0_resolve : allResolve L27212.act ok_L27212_0 = true := by decide +kernel
+
+/-- References from L345848 to L386260 that resolve (chunk 0). -/
+def ok_L386260_0 : List Ref := [
+  { src := ⟨26, 3⟩, line := 102, tgt := { art := ⟨9, 0⟩, part := ⟨8, 0⟩ } },
+  { src := ⟨26, 5⟩, line := 6, tgt := { art := ⟨9, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨29, 0⟩, line := 20, tgt := { art := ⟨9, 0⟩, part := ⟨8, 0⟩ } }
+]
+
+theorem ok_L386260_0_resolve : allResolve L386260.act ok_L386260_0 = true := by decide +kernel
+
+/-- References from L345848 to L23331 that resolve (chunk 0). -/
+def ok_L23331_0 : List Ref := [
+  { src := ⟨29, 0⟩, line := 18, tgt := { art := ⟨12, 1⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨35, 0⟩, line := 30, tgt := { art := ⟨12, 1⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨36, 0⟩, line := 42, tgt := { art := ⟨12, 1⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨37, 0⟩, line := 18, tgt := { art := ⟨12, 1⟩, part := ⟨1, 0⟩ } }
+]
+
+theorem ok_L23331_0_resolve : allResolve L23331.act ok_L23331_0 = true := by decide +kernel
 
 end UaLaw.Refs.L345848

@@ -1,4 +1,5 @@
 import UaLaw.Acts.L20369
+import UaLaw.Acts.L442577
 
 set_option maxRecDepth 100000
 
@@ -21,5 +22,12 @@ def ok_L20369_0 : List Ref := [
 ]
 
 theorem ok_L20369_0_resolve : allResolve L20369.act ok_L20369_0 = true := by decide +kernel
+
+/-- References from L20369 to L442577 that resolve (chunk 0). -/
+def ok_L442577_0 : List Ref := [
+  { src := ⟨8, 0⟩, line := 21, tgt := { art := ⟨1, 0⟩, part := ⟨1, 0⟩ } }
+]
+
+theorem ok_L442577_0_resolve : allResolve L442577.act ok_L442577_0 = true := by decide +kernel
 
 end UaLaw.Refs.L20369

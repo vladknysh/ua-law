@@ -1,5 +1,8 @@
 import UaLaw.Acts.HPK
 import UaLaw.Acts.TsK
+import UaLaw.Acts.L374963
+import UaLaw.Acts.L75648
+import UaLaw.Acts.L198377
 
 set_option maxRecDepth 100000
 
@@ -539,5 +542,31 @@ def ok_TsK_0 : List Ref := [
 ]
 
 theorem ok_TsK_0_resolve : allResolve TsK.act ok_TsK_0 = true := by decide +kernel
+
+/-- References from HPK to L374963 that resolve (chunk 0). -/
+def ok_L374963_0 : List Ref := [
+  { src := ⟨53, 0⟩, line := 9, tgt := { art := ⟨52, 0⟩ } },
+  { src := ⟨231, 0⟩, line := 11, tgt := { art := ⟨52, 0⟩ } }
+]
+
+theorem ok_L374963_0_resolve : allResolve L374963.act ok_L374963_0 = true := by decide +kernel
+
+/-- References from HPK to L75648 that resolve (chunk 0). -/
+def ok_L75648_0 : List Ref := [
+  { src := ⟨53, 0⟩, line := 9, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨53, 0⟩, line := 9, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨137, 0⟩, line := 38, tgt := { art := ⟨77, 0⟩ } },
+  { src := ⟨231, 0⟩, line := 11, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨231, 0⟩, line := 11, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L75648_0_resolve : allResolve L75648.act ok_L75648_0 = true := by decide +kernel
+
+/-- References from HPK to L198377 that resolve (chunk 0). -/
+def ok_L198377_0 : List Ref := [
+  { src := ⟨137, 0⟩, line := 45, tgt := { art := ⟨64, 0⟩ } }
+]
+
+theorem ok_L198377_0_resolve : allResolve L198377.act ok_L198377_0 = true := by decide +kernel
 
 end UaLaw.Refs.HPK

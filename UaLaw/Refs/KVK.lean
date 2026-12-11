@@ -1,6 +1,8 @@
 import UaLaw.Acts.KVK
 import UaLaw.Acts.KK
 import UaLaw.Acts.KPK
+import UaLaw.Acts.L129651
+import UaLaw.Acts.L18215
 
 set_option maxRecDepth 100000
 
@@ -193,5 +195,24 @@ def ok_KPK_0 : List Ref := [
 ]
 
 theorem ok_KPK_0_resolve : allResolve KPK.act ok_KPK_0 = true := by decide +kernel
+
+/-- References from KVK to L129651 that resolve (chunk 0). -/
+def ok_L129651_0 : List Ref := [
+  { src := ⟨118, 0⟩, line := 8, tgt := { art := ⟨26, 0⟩ } },
+  { src := ⟨156, 0⟩, line := 6, tgt := { art := ⟨26, 0⟩ } }
+]
+
+theorem ok_L129651_0_resolve : allResolve L129651.act ok_L129651_0 = true := by decide +kernel
+
+/-- References from KVK to L18215 that resolve (chunk 0). -/
+def ok_L18215_0 : List Ref := [
+  { src := ⟨158, 0⟩, line := 3, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨159, 0⟩, line := 3, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨159, 0⟩, line := 7, tgt := { art := ⟨9, 0⟩ } },
+  { src := ⟨159, 0⟩, line := 7, tgt := { art := ⟨10, 0⟩ } },
+  { src := ⟨159, 0⟩, line := 7, tgt := { art := ⟨11, 0⟩ } }
+]
+
+theorem ok_L18215_0_resolve : allResolve L18215.act ok_L18215_0 = true := by decide +kernel
 
 end UaLaw.Refs.KVK

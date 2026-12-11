@@ -1,4 +1,5 @@
 import UaLaw.Acts.L82435
+import UaLaw.Acts.L20722
 import UaLaw.Acts.SK
 
 set_option maxRecDepth 100000
@@ -6,6 +7,14 @@ set_option maxRecDepth 100000
 /-! Cross-references found in Закон України "Про охорону дитинства". -/
 namespace UaLaw.Refs.L82435
 open UaLaw
+
+/-- References from L82435 to L20722 that resolve (chunk 0). -/
+def ok_L20722_0 : List Ref := [
+  { src := ⟨1, 0⟩, line := 43, tgt := { art := ⟨10, 0⟩ } },
+  { src := ⟨19, 0⟩, line := 23, tgt := { art := ⟨10, 1⟩, part := ⟨1, 0⟩ } }
+]
+
+theorem ok_L20722_0_resolve : allResolve L20722.act ok_L20722_0 = true := by decide +kernel
 
 /-- References from L82435 to L82435 that resolve (chunk 0). -/
 def ok_L82435_0 : List Ref := [

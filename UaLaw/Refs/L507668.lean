@@ -1,5 +1,7 @@
 import UaLaw.Acts.L507668
+import UaLaw.Acts.L512022
 import UaLaw.Acts.KK
+import UaLaw.Acts.L513542
 
 set_option maxRecDepth 100000
 
@@ -85,6 +87,14 @@ def ok_L507668_0 : List Ref := [
 
 theorem ok_L507668_0_resolve : allResolve L507668.act ok_L507668_0 = true := by decide +kernel
 
+/-- References from L507668 to L512022 that resolve (chunk 0). -/
+def ok_L512022_0 : List Ref := [
+  { src := ⟨20, 0⟩, line := 9, tgt := { art := ⟨4, 0⟩ } },
+  { src := ⟨20, 0⟩, line := 20, tgt := { art := ⟨4, 0⟩ } }
+]
+
+theorem ok_L512022_0_resolve : allResolve L512022.act ok_L512022_0 = true := by decide +kernel
+
 /-- References from L507668 to KK that resolve (chunk 0). -/
 def ok_KK_0 : List Ref := [
   { src := ⟨30, 0⟩, line := 28, tgt := { art := ⟨185, 0⟩ } },
@@ -99,5 +109,13 @@ def ok_KK_0 : List Ref := [
 ]
 
 theorem ok_KK_0_resolve : allResolve KK.act ok_KK_0 = true := by decide +kernel
+
+/-- References from L507668 to L513542 that resolve (chunk 0). -/
+def ok_L513542_0 : List Ref := [
+  { src := ⟨84, 0⟩, line := 29, tgt := { art := ⟨28, 0⟩ } },
+  { src := ⟨84, 0⟩, line := 29, tgt := { art := ⟨28, 0⟩ } }
+]
+
+theorem ok_L513542_0_resolve : allResolve L513542.act ok_L513542_0 = true := by decide +kernel
 
 end UaLaw.Refs.L507668

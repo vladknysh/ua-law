@@ -1,10 +1,23 @@
 import UaLaw.Acts.L23134
+import UaLaw.Acts.L129651
+import UaLaw.Acts.L20722
 
 set_option maxRecDepth 100000
 
 /-! Cross-references found in Закон України "Про пенсійне забезпечення". -/
 namespace UaLaw.Refs.L23134
 open UaLaw
+
+/-- References from L23134 to L129651 that resolve (chunk 0). -/
+def ok_L129651_0 : List Ref := [
+  { src := ⟨13, 0⟩, line := 28, tgt := { art := ⟨26, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨13, 0⟩, line := 54, tgt := { art := ⟨26, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨14, 0⟩, line := 5, tgt := { art := ⟨26, 0⟩ } },
+  { src := ⟨37, 0⟩, line := 7, tgt := { art := ⟨26, 0⟩ } },
+  { src := ⟨47, 0⟩, line := 3, tgt := { art := ⟨26, 0⟩ } }
+]
+
+theorem ok_L129651_0_resolve : allResolve L129651.act ok_L129651_0 = true := by decide +kernel
 
 /-- References from L23134 to L23134 that resolve (chunk 0). -/
 def ok_L23134_0 : List Ref := [
@@ -108,5 +121,13 @@ def ok_L23134_0 : List Ref := [
 ]
 
 theorem ok_L23134_0_resolve : allResolve L23134.act ok_L23134_0 = true := by decide +kernel
+
+/-- References from L23134 to L20722 that resolve (chunk 0). -/
+def ok_L20722_0 : List Ref := [
+  { src := ⟨85, 0⟩, line := 11, tgt := { art := ⟨10, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨85, 0⟩, line := 13, tgt := { art := ⟨10, 0⟩, point := some ⟨1, 0⟩ } }
+]
+
+theorem ok_L20722_0_resolve : allResolve L20722.act ok_L20722_0 = true := by decide +kernel
 
 end UaLaw.Refs.L23134

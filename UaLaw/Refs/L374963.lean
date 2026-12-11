@@ -1,5 +1,10 @@
 import UaLaw.Acts.L374963
+import UaLaw.Acts.L75648
+import UaLaw.Acts.L512022
+import UaLaw.Acts.L198377
 import UaLaw.Acts.TsK
+import UaLaw.Acts.L325478
+import UaLaw.Acts.L357164
 
 set_option maxRecDepth 100000
 
@@ -303,18 +308,20 @@ def ok_L374963_0 : List Ref := [
   { src := ⟨79, 0⟩, line := 42, tgt := { art := ⟨22, 0⟩ } },
   { src := ⟨79, 0⟩, line := 44, tgt := { art := ⟨33, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨79, 0⟩, line := 44, tgt := { art := ⟨33, 0⟩ } },
+  { src := ⟨79, 0⟩, line := 50, tgt := { art := ⟨52, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨79, 0⟩, line := 51, tgt := { art := ⟨52, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨79, 0⟩, line := 55, tgt := { art := ⟨39, 0⟩, part := ⟨2, 0⟩, point := some ⟨5, 0⟩ } },
   { src := ⟨79, 0⟩, line := 77, tgt := { art := ⟨38, 0⟩, part := ⟨7, 0⟩ } },
   { src := ⟨79, 0⟩, line := 80, tgt := { art := ⟨36, 0⟩, part := ⟨5, 0⟩, point := some ⟨1, 0⟩ } },
-  { src := ⟨79, 0⟩, line := 80, tgt := { art := ⟨36, 0⟩, part := ⟨5, 0⟩, point := some ⟨5, 0⟩ } },
-  { src := ⟨79, 0⟩, line := 115, tgt := { art := ⟨41, 0⟩, part := ⟨5, 0⟩ } },
-  { src := ⟨79, 0⟩, line := 117, tgt := { art := ⟨38, 0⟩, part := ⟨3, 0⟩ } }
+  { src := ⟨79, 0⟩, line := 80, tgt := { art := ⟨36, 0⟩, part := ⟨5, 0⟩, point := some ⟨5, 0⟩ } }
 ]
 
 theorem ok_L374963_0_resolve : allResolve L374963.act ok_L374963_0 = true := by decide +kernel
 
 /-- References from L374963 to L374963 that resolve (chunk 1). -/
 def ok_L374963_1 : List Ref := [
+  { src := ⟨79, 0⟩, line := 115, tgt := { art := ⟨41, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨79, 0⟩, line := 117, tgt := { art := ⟨38, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨79, 0⟩, line := 148, tgt := { art := ⟨39, 0⟩, part := ⟨2, 0⟩, point := some ⟨5, 0⟩ } },
   { src := ⟨79, 0⟩, line := 150, tgt := { art := ⟨38, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨79, 0⟩, line := 150, tgt := { art := ⟨38, 0⟩, part := ⟨3, 0⟩ } },
@@ -322,10 +329,65 @@ def ok_L374963_1 : List Ref := [
   { src := ⟨79, 0⟩, line := 168, tgt := { art := ⟨38, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨79, 0⟩, line := 176, tgt := { art := ⟨52, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨79, 0⟩, line := 179, tgt := { art := ⟨44, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨79, 0⟩, line := 187, tgt := { art := ⟨39, 0⟩, part := ⟨2, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨79, 0⟩, line := 187, tgt := { art := ⟨39, 0⟩, part := ⟨2, 0⟩, point := some ⟨5, 0⟩ } },
   { src := ⟨79, 0⟩, line := 203, tgt := { art := ⟨39, 0⟩, part := ⟨2, 0⟩ } }
 ]
 
 theorem ok_L374963_1_resolve : allResolve L374963.act ok_L374963_1 = true := by decide +kernel
+
+/-- References from L374963 to L75648 that resolve (chunk 0). -/
+def ok_L75648_0 : List Ref := [
+  { src := ⟨2, 0⟩, line := 23, tgt := { art := ⟨52, 0⟩ } },
+  { src := ⟨12, 0⟩, line := 93, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨20, 0⟩, line := 31, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨26, 0⟩, line := 27, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨26, 0⟩, line := 29, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨26, 0⟩, line := 32, tgt := { art := ⟨52, 0⟩ } },
+  { src := ⟨26, 0⟩, line := 47, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨26, 0⟩, line := 48, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨27, 0⟩, line := 3, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨27, 0⟩, line := 5, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨27, 0⟩, line := 9, tgt := { art := ⟨52, 0⟩ } },
+  { src := ⟨29, 0⟩, line := 4, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨36, 0⟩, line := 30, tgt := { art := ⟨77, 0⟩ } },
+  { src := ⟨37, 0⟩, line := 34, tgt := { art := ⟨67, 1⟩ } },
+  { src := ⟨38, 0⟩, line := 7, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨38, 0⟩, line := 28, tgt := { art := ⟨52, 0⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨39, 1⟩, line := 14, tgt := { art := ⟨34, 1⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨39, 1⟩, line := 14, tgt := { art := ⟨34, 1⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨39, 1⟩, line := 14, tgt := { art := ⟨34, 1⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨39, 1⟩, line := 15, tgt := { art := ⟨34, 1⟩ } },
+  { src := ⟨41, 1⟩, line := 100, tgt := { art := ⟨7, 0⟩ } },
+  { src := ⟨42, 0⟩, line := 65, tgt := { art := ⟨34, 1⟩ } },
+  { src := ⟨49, 0⟩, line := 14, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨52, 0⟩, line := 24, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨52, 0⟩, line := 52, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨54, 0⟩, line := 14, tgt := { art := ⟨79, 1⟩ } },
+  { src := ⟨79, 0⟩, line := 29, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨79, 0⟩, line := 50, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨79, 0⟩, line := 51, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨79, 0⟩, line := 177, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L75648_0_resolve : allResolve L75648.act ok_L75648_0 = true := by decide +kernel
+
+/-- References from L374963 to L512022 that resolve (chunk 0). -/
+def ok_L512022_0 : List Ref := [
+  { src := ⟨16, 0⟩, line := 16, tgt := { art := ⟨4, 0⟩ } },
+  { src := ⟨16, 0⟩, line := 18, tgt := { art := ⟨4, 0⟩ } },
+  { src := ⟨16, 0⟩, line := 20, tgt := { art := ⟨4, 0⟩ } }
+]
+
+theorem ok_L512022_0_resolve : allResolve L512022.act ok_L512022_0 = true := by decide +kernel
+
+/-- References from L374963 to L198377 that resolve (chunk 0). -/
+def ok_L198377_0 : List Ref := [
+  { src := ⟨54, 1⟩, line := 4, tgt := { art := ⟨2, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨54, 1⟩, line := 4, tgt := { art := ⟨40, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L198377_0_resolve : allResolve L198377.act ok_L198377_0 = true := by decide +kernel
 
 /-- References from L374963 to TsK that resolve (chunk 0). -/
 def ok_TsK_0 : List Ref := [
@@ -333,5 +395,19 @@ def ok_TsK_0 : List Ref := [
 ]
 
 theorem ok_TsK_0_resolve : allResolve TsK.act ok_TsK_0 = true := by decide +kernel
+
+/-- References from L374963 to L325478 that resolve (chunk 0). -/
+def ok_L325478_0 : List Ref := [
+  { src := ⟨79, 0⟩, line := 11, tgt := { art := ⟨6, 0⟩, part := ⟨10, 0⟩ } }
+]
+
+theorem ok_L325478_0_resolve : allResolve L325478.act ok_L325478_0 = true := by decide +kernel
+
+/-- References from L374963 to L357164 that resolve (chunk 0). -/
+def ok_L357164_0 : List Ref := [
+  { src := ⟨79, 0⟩, line := 12, tgt := { art := ⟨5, 0⟩, part := ⟨1, 0⟩ } }
+]
+
+theorem ok_L357164_0_resolve : allResolve L357164.act ok_L357164_0 = true := by decide +kernel
 
 end UaLaw.Refs.L374963

@@ -1,5 +1,7 @@
 import UaLaw.Acts.L370179
 import UaLaw.Acts.BK
+import UaLaw.Acts.L177797
+import UaLaw.Acts.L151977
 
 set_option maxRecDepth 100000
 
@@ -113,5 +115,20 @@ def ok_L370179_0 : List Ref := [
 ]
 
 theorem ok_L370179_0_resolve : allResolve L370179.act ok_L370179_0 = true := by decide +kernel
+
+/-- References from L370179 to L177797 that resolve (chunk 0). -/
+def ok_L177797_0 : List Ref := [
+  { src := ⟨4, 0⟩, line := 40, tgt := { art := ⟨10, 0⟩ } },
+  { src := ⟨4, 0⟩, line := 42, tgt := { art := ⟨10, 0⟩ } }
+]
+
+theorem ok_L177797_0_resolve : allResolve L177797.act ok_L177797_0 = true := by decide +kernel
+
+/-- References from L370179 to L151977 that resolve (chunk 0). -/
+def ok_L151977_0 : List Ref := [
+  { src := ⟨9, 0⟩, line := 21, tgt := { art := ⟨9, 0⟩ } }
+]
+
+theorem ok_L151977_0_resolve : allResolve L151977.act ok_L151977_0 = true := by decide +kernel
 
 end UaLaw.Refs.L370179

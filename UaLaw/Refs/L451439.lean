@@ -1,4 +1,5 @@
 import UaLaw.Acts.L451439
+import UaLaw.Acts.L432363
 import UaLaw.Acts.TsPK
 import UaLaw.Acts.Konstytutsiia
 import UaLaw.Acts.KZpP
@@ -157,6 +158,14 @@ def broken_L451439 : List (Ref × Fault) := [
 ]
 
 theorem broken_L451439_fail : allFail L451439.act broken_L451439 = true := by decide +kernel
+
+/-- References from L451439 to L432363 that resolve (chunk 0). -/
+def ok_L432363_0 : List Ref := [
+  { src := ⟨25, 0⟩, line := 5, tgt := { art := ⟨1, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 5, tgt := { art := ⟨1, 0⟩, part := ⟨4, 0⟩ } }
+]
+
+theorem ok_L432363_0_resolve : allResolve L432363.act ok_L432363_0 = true := by decide +kernel
 
 /-- References from L451439 to TsPK that resolve (chunk 0). -/
 def ok_TsPK_0 : List Ref := [

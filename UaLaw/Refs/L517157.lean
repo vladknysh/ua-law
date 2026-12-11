@@ -1,4 +1,5 @@
 import UaLaw.Acts.L517157
+import UaLaw.Acts.L433082
 import UaLaw.Acts.Konstytutsiia
 import UaLaw.Acts.KUpAP
 
@@ -7,6 +8,13 @@ set_option maxRecDepth 100000
 /-! Cross-references found in Закон України "Про засади державної антикорупційної політики на 2021-2025 роки". -/
 namespace UaLaw.Refs.L517157
 open UaLaw
+
+/-- References from L517157 to L433082 that resolve (chunk 0). -/
+def ok_L433082_0 : List Ref := [
+  { src := ⟨5, 0⟩, line := 36, tgt := { art := ⟨19, 0⟩, part := ⟨1, 0⟩ } }
+]
+
+theorem ok_L433082_0_resolve : allResolve L433082.act ok_L433082_0 = true := by decide +kernel
 
 /-- References from L517157 to Konstytutsiia that resolve (chunk 0). -/
 def ok_Konstytutsiia_0 : List Ref := [

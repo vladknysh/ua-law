@@ -1,4 +1,5 @@
 import UaLaw.Acts.L20489
+import UaLaw.Acts.L22817
 
 set_option maxRecDepth 100000
 
@@ -80,5 +81,17 @@ def ok_L20489_0 : List Ref := [
 ]
 
 theorem ok_L20489_0_resolve : allResolve L20489.act ok_L20489_0 = true := by decide +kernel
+
+/-- References from L20489 to L22817 that resolve (chunk 0). -/
+def ok_L22817_0 : List Ref := [
+  { src := ⟨9, 1⟩, line := 3, tgt := { art := ⟨43, 2⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨9, 1⟩, line := 8, tgt := { art := ⟨43, 2⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨9, 1⟩, line := 9, tgt := { art := ⟨43, 2⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨9, 1⟩, line := 10, tgt := { art := ⟨43, 2⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨9, 1⟩, line := 11, tgt := { art := ⟨43, 2⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨9, 1⟩, line := 13, tgt := { art := ⟨43, 2⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L22817_0_resolve : allResolve L22817.act ok_L22817_0 = true := by decide +kernel
 
 end UaLaw.Refs.L20489

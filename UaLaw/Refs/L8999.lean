@@ -1,4 +1,6 @@
 import UaLaw.Acts.L8999
+import UaLaw.Acts.L23134
+import UaLaw.Acts.L129651
 
 set_option maxRecDepth 100000
 
@@ -42,5 +44,26 @@ def broken_L8999 : List (Ref × Fault) := [
 ]
 
 theorem broken_L8999_fail : allFail L8999.act broken_L8999 = true := by decide +kernel
+
+/-- References from L8999 to L23134 that resolve (chunk 0). -/
+def ok_L23134_0 : List Ref := [
+  { src := ⟨2, 0⟩, line := 7, tgt := { art := ⟨13, 0⟩ } }
+]
+
+theorem ok_L23134_0_resolve : allResolve L23134.act ok_L23134_0 = true := by decide +kernel
+
+/-- References from L8999 to L129651 that resolve (chunk 0). -/
+def ok_L129651_0 : List Ref := [
+  { src := ⟨2, 0⟩, line := 7, tgt := { art := ⟨114, 0⟩, part := ⟨2, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨2, 0⟩, line := 7, tgt := { art := ⟨114, 0⟩, part := ⟨2, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨2, 0⟩, line := 7, tgt := { art := ⟨114, 0⟩, part := ⟨2, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨2, 0⟩, line := 7, tgt := { art := ⟨114, 0⟩, part := ⟨2, 0⟩, point := some ⟨5, 0⟩ } },
+  { src := ⟨2, 0⟩, line := 7, tgt := { art := ⟨114, 0⟩, part := ⟨2, 0⟩, point := some ⟨6, 0⟩ } },
+  { src := ⟨2, 0⟩, line := 7, tgt := { art := ⟨114, 0⟩, part := ⟨2, 0⟩, point := some ⟨7, 0⟩ } },
+  { src := ⟨2, 0⟩, line := 7, tgt := { art := ⟨114, 0⟩, part := ⟨2, 0⟩, point := some ⟨8, 0⟩ } },
+  { src := ⟨2, 0⟩, line := 7, tgt := { art := ⟨26, 0⟩ } }
+]
+
+theorem ok_L129651_0_resolve : allResolve L129651.act ok_L129651_0 = true := by decide +kernel
 
 end UaLaw.Refs.L8999

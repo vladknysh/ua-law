@@ -1,4 +1,5 @@
 import UaLaw.Acts.L380822
+import UaLaw.Acts.L457901
 
 set_option maxRecDepth 100000
 
@@ -16,5 +17,15 @@ def ok_L380822_0 : List Ref := [
 ]
 
 theorem ok_L380822_0_resolve : allResolve L380822.act ok_L380822_0 = true := by decide +kernel
+
+/-- References from L380822 to L457901 that resolve (chunk 0). -/
+def ok_L457901_0 : List Ref := [
+  { src := ⟨4, 0⟩, line := 5, tgt := { art := ⟨37, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨4, 0⟩, line := 5, tgt := { art := ⟨37, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨4, 0⟩, line := 5, tgt := { art := ⟨37, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨4, 0⟩, line := 5, tgt := { art := ⟨37, 0⟩, part := ⟨1, 0⟩, point := some ⟨9, 0⟩ } }
+]
+
+theorem ok_L457901_0_resolve : allResolve L457901.act ok_L457901_0 = true := by decide +kernel
 
 end UaLaw.Refs.L380822

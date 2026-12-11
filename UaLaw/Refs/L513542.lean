@@ -1,11 +1,23 @@
 import UaLaw.Acts.L513542
+import UaLaw.Acts.L198377
+import UaLaw.Acts.L528672
+import UaLaw.Acts.L503337
 import UaLaw.Acts.TsK
+import UaLaw.Acts.L34449
 
 set_option maxRecDepth 100000
 
 /-! Cross-references found in Закон України "Про фінансові послуги та фінансові компанії". -/
 namespace UaLaw.Refs.L513542
 open UaLaw
+
+/-- References from L513542 to L198377 that resolve (chunk 0). -/
+def ok_L198377_0 : List Ref := [
+  { src := ⟨1, 0⟩, line := 66, tgt := { art := ⟨41, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨4, 0⟩, line := 12, tgt := { art := ⟨41, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L198377_0_resolve : allResolve L198377.act ok_L198377_0 = true := by decide +kernel
 
 /-- References from L513542 to L513542 that resolve (chunk 0). -/
 def ok_L513542_0 : List Ref := [
@@ -163,11 +175,34 @@ def ok_L513542_0 : List Ref := [
 
 theorem ok_L513542_0_resolve : allResolve L513542.act ok_L513542_0 = true := by decide +kernel
 
+/-- References from L513542 to L528672 that resolve (chunk 0). -/
+def ok_L528672_0 : List Ref := [
+  { src := ⟨28, 0⟩, line := 33, tgt := { art := ⟨46, 0⟩, part := ⟨2, 0⟩, point := some ⟨7, 0⟩ } }
+]
+
+theorem ok_L528672_0_resolve : allResolve L528672.act ok_L528672_0 = true := by decide +kernel
+
+/-- References from L513542 to L503337 that resolve (chunk 0). -/
+def ok_L503337_0 : List Ref := [
+  { src := ⟨29, 0⟩, line := 16, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩ } }
+]
+
+theorem ok_L503337_0_resolve : allResolve L503337.act ok_L503337_0 = true := by decide +kernel
+
 /-- References from L513542 to TsK that resolve (chunk 0). -/
 def ok_TsK_0 : List Ref := [
   { src := ⟨30, 0⟩, line := 20, tgt := { art := ⟨576, 0⟩, part := ⟨4, 0⟩ } }
 ]
 
 theorem ok_TsK_0_resolve : allResolve TsK.act ok_TsK_0 = true := by decide +kernel
+
+/-- References from L513542 to L34449 that resolve (chunk 0). -/
+def ok_L34449_0 : List Ref := [
+  { src := ⟨37, 0⟩, line := 13, tgt := { art := ⟨56, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨38, 0⟩, line := 25, tgt := { art := ⟨56, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨48, 0⟩, line := 41, tgt := { art := ⟨56, 0⟩, part := ⟨5, 0⟩ } }
+]
+
+theorem ok_L34449_0_resolve : allResolve L34449.act ok_L34449_0 = true := by decide +kernel
 
 end UaLaw.Refs.L513542

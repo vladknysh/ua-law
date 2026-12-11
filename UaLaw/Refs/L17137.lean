@@ -1,5 +1,6 @@
 import UaLaw.Acts.L17137
 import UaLaw.Acts.KpN
+import UaLaw.Acts.L23329
 
 set_option maxRecDepth 100000
 
@@ -21,5 +22,12 @@ def ok_L17137_0 : List Ref := [
 ]
 
 theorem ok_L17137_0_resolve : allResolve L17137.act ok_L17137_0 = true := by decide +kernel
+
+/-- References from L17137 to L23329 that provably fail, each with its fault. -/
+def broken_L23329 : List (Ref × Fault) := [
+  ({ src := ⟨39, 0⟩, line := 5, tgt := { art := ⟨26, 0⟩ } }, .articleRepealed)
+]
+
+theorem broken_L23329_fail : allFail L23329.act broken_L23329 = true := by decide +kernel
 
 end UaLaw.Refs.L17137

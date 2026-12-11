@@ -1,6 +1,8 @@
 import UaLaw.Acts.L458170
 import UaLaw.Acts.TsPK
 import UaLaw.Acts.Konstytutsiia
+import UaLaw.Acts.L38886
+import UaLaw.Acts.L129651
 
 set_option maxRecDepth 100000
 
@@ -185,5 +187,19 @@ def ok_Konstytutsiia_0 : List Ref := [
 ]
 
 theorem ok_Konstytutsiia_0_resolve : allResolve Konstytutsiia.act ok_Konstytutsiia_0 = true := by decide +kernel
+
+/-- References from L458170 to L38886 that resolve (chunk 0). -/
+def ok_L38886_0 : List Ref := [
+  { src := ⟨135, 0⟩, line := 14, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L38886_0_resolve : allResolve L38886.act ok_L38886_0 = true := by decide +kernel
+
+/-- References from L458170 to L129651 that resolve (chunk 0). -/
+def ok_L129651_0 : List Ref := [
+  { src := ⟨142, 0⟩, line := 3, tgt := { art := ⟨26, 0⟩ } }
+]
+
+theorem ok_L129651_0_resolve : allResolve L129651.act ok_L129651_0 = true := by decide +kernel
 
 end UaLaw.Refs.L458170

@@ -1,4 +1,6 @@
 import UaLaw.Acts.L555261
+import UaLaw.Acts.L12874
+import UaLaw.Acts.L507914
 import UaLaw.Acts.KZpP
 
 set_option maxRecDepth 100000
@@ -89,6 +91,20 @@ def ok_L555261_0 : List Ref := [
 ]
 
 theorem ok_L555261_0_resolve : allResolve L555261.act ok_L555261_0 = true := by decide +kernel
+
+/-- References from L555261 to L12874 that resolve (chunk 0). -/
+def ok_L12874_0 : List Ref := [
+  { src := ⟨5, 0⟩, line := 10, tgt := { art := ⟨22, 0⟩ } }
+]
+
+theorem ok_L12874_0_resolve : allResolve L12874.act ok_L12874_0 = true := by decide +kernel
+
+/-- References from L555261 to L507914 that resolve (chunk 0). -/
+def ok_L507914_0 : List Ref := [
+  { src := ⟨23, 0⟩, line := 26, tgt := { art := ⟨5, 0⟩ } }
+]
+
+theorem ok_L507914_0_resolve : allResolve L507914.act ok_L507914_0 = true := by decide +kernel
 
 /-- References from L555261 to KZpP that resolve (chunk 0). -/
 def ok_KZpP_0 : List Ref := [

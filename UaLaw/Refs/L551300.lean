@@ -1,4 +1,5 @@
 import UaLaw.Acts.L551300
+import UaLaw.Acts.L20722
 import UaLaw.Acts.KK
 
 set_option maxRecDepth 100000
@@ -6,6 +7,14 @@ set_option maxRecDepth 100000
 /-! Cross-references found in Закон України "Про наставництво". -/
 namespace UaLaw.Refs.L551300
 open UaLaw
+
+/-- References from L551300 to L20722 that resolve (chunk 0). -/
+def ok_L20722_0 : List Ref := [
+  { src := ⟨11, 0⟩, line := 6, tgt := { art := ⟨10, 0⟩ } },
+  { src := ⟨11, 0⟩, line := 6, tgt := { art := ⟨10, 1⟩ } }
+]
+
+theorem ok_L20722_0_resolve : allResolve L20722.act ok_L20722_0 = true := by decide +kernel
 
 /-- References from L551300 to KK that resolve (chunk 0). -/
 def ok_KK_0 : List Ref := [

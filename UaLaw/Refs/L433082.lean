@@ -1,6 +1,15 @@
 import UaLaw.Acts.L433082
 import UaLaw.Acts.TsPK
+import UaLaw.Acts.L451439
+import UaLaw.Acts.L445864
+import UaLaw.Acts.L22151
+import UaLaw.Acts.L511727
+import UaLaw.Acts.L84250
 import UaLaw.Acts.KAS
+import UaLaw.Acts.L75648
+import UaLaw.Acts.L105564
+import UaLaw.Acts.L343023
+import UaLaw.Acts.L348630
 
 set_option maxRecDepth 100000
 
@@ -238,6 +247,11 @@ def ok_L433082_0 : List Ref := [
   { src := ⟨64, 0⟩, line := 10, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨64, 0⟩, line := 15, tgt := { art := ⟨62, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨65, 1⟩, line := 3, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨172, 6⟩, line := 9, tgt := { art := ⟨45, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨172, 6⟩, line := 9, tgt := { art := ⟨45, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨172, 7⟩, line := 10, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨172, 7⟩, line := 10, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨172, 8⟩, line := 5, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨172, 8⟩, line := 94, tgt := { art := ⟨5, 0⟩ } }
 ]
 
@@ -251,11 +265,75 @@ def ok_TsPK_0 : List Ref := [
 
 theorem ok_TsPK_0_resolve : allResolve TsPK.act ok_TsPK_0 = true := by decide +kernel
 
+/-- References from L433082 to L451439 that resolve (chunk 0). -/
+def ok_L451439_0 : List Ref := [
+  { src := ⟨8, 0⟩, line := 9, tgt := { art := ⟨44, 0⟩, part := ⟨6, 0⟩ } }
+]
+
+theorem ok_L451439_0_resolve : allResolve L451439.act ok_L451439_0 = true := by decide +kernel
+
+/-- References from L433082 to L445864 that resolve (chunk 0). -/
+def ok_L445864_0 : List Ref := [
+  { src := ⟨45, 0⟩, line := 37, tgt := { art := ⟨24, 0⟩, part := ⟨4, 0⟩ } }
+]
+
+theorem ok_L445864_0_resolve : allResolve L445864.act ok_L445864_0 = true := by decide +kernel
+
+/-- References from L433082 to L22151 that resolve (chunk 0). -/
+def ok_L22151_0 : List Ref := [
+  { src := ⟨46, 0⟩, line := 16, tgt := { art := ⟨35, 0⟩ } }
+]
+
+theorem ok_L22151_0_resolve : allResolve L22151.act ok_L22151_0 = true := by decide +kernel
+
+/-- References from L433082 to L511727 that resolve (chunk 0). -/
+def ok_L511727_0 : List Ref := [
+  { src := ⟨46, 0⟩, line := 86, tgt := { art := ⟨19, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L511727_0_resolve : allResolve L511727.act ok_L511727_0 = true := by decide +kernel
+
+/-- References from L433082 to L84250 that resolve (chunk 0). -/
+def ok_L84250_0 : List Ref := [
+  { src := ⟨51, 3⟩, line := 16, tgt := { art := ⟨14, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨56, 0⟩, line := 35, tgt := { art := ⟨14, 0⟩, part := ⟨1, 0⟩ } }
+]
+
+theorem ok_L84250_0_resolve : allResolve L84250.act ok_L84250_0 = true := by decide +kernel
+
 /-- References from L433082 to KAS that resolve (chunk 0). -/
 def ok_KAS_0 : List Ref := [
   { src := ⟨172, 8⟩, line := 17, tgt := { art := ⟨53, 0⟩, part := ⟨2, 0⟩ } }
 ]
 
 theorem ok_KAS_0_resolve : allResolve KAS.act ok_KAS_0 = true := by decide +kernel
+
+/-- References from L433082 to L75648 that resolve (chunk 0). -/
+def ok_L75648_0 : List Ref := [
+  { src := ⟨172, 8⟩, line := 43, tgt := { art := ⟨62, 0⟩, part := ⟨1, 0⟩ } }
+]
+
+theorem ok_L75648_0_resolve : allResolve L75648.act ok_L75648_0 = true := by decide +kernel
+
+/-- References from L433082 to L105564 that resolve (chunk 0). -/
+def ok_L105564_0 : List Ref := [
+  { src := ⟨172, 8⟩, line := 54, tgt := { art := ⟨5, 0⟩, part := ⟨1, 0⟩, point := some ⟨7, 0⟩ } }
+]
+
+theorem ok_L105564_0_resolve : allResolve L105564.act ok_L105564_0 = true := by decide +kernel
+
+/-- References from L433082 to L343023 that resolve (chunk 0). -/
+def ok_L343023_0 : List Ref := [
+  { src := ⟨172, 8⟩, line := 79, tgt := { art := ⟨6, 0⟩, part := ⟨6, 0⟩ } }
+]
+
+theorem ok_L343023_0_resolve : allResolve L343023.act ok_L343023_0 = true := by decide +kernel
+
+/-- References from L433082 to L348630 that resolve (chunk 0). -/
+def ok_L348630_0 : List Ref := [
+  { src := ⟨172, 8⟩, line := 80, tgt := { art := ⟨19, 0⟩ } }
+]
+
+theorem ok_L348630_0_resolve : allResolve L348630.act ok_L348630_0 = true := by decide +kernel
 
 end UaLaw.Refs.L433082

@@ -1,5 +1,7 @@
 import UaLaw.Acts.L463441
 import UaLaw.Acts.TsPK
+import UaLaw.Acts.L451439
+import UaLaw.Acts.L458170
 import UaLaw.Acts.Konstytutsiia
 
 set_option maxRecDepth 100000
@@ -89,6 +91,27 @@ def ok_TsPK_0 : List Ref := [
 ]
 
 theorem ok_TsPK_0_resolve : allResolve TsPK.act ok_TsPK_0 = true := by decide +kernel
+
+/-- References from L463441 to L451439 that resolve (chunk 0). -/
+def ok_L451439_0 : List Ref := [
+  { src := ⟨29, 4⟩, line := 34, tgt := { art := ⟨25, 0⟩ } }
+]
+
+theorem ok_L451439_0_resolve : allResolve L451439.act ok_L451439_0 = true := by decide +kernel
+
+/-- References from L463441 to L458170 that resolve (chunk 0). -/
+def ok_L458170_0 : List Ref := [
+  { src := ⟨31, 0⟩, line := 17, tgt := { art := ⟨106, 0⟩, part := ⟨1, 0⟩ } }
+]
+
+theorem ok_L458170_0_resolve : allResolve L458170.act ok_L458170_0 = true := by decide +kernel
+
+/-- References from L463441 to L458170 that provably fail, each with its fault. -/
+def broken_L458170 : List (Ref × Fault) := [
+  ({ src := ⟨37, 0⟩, line := 7, tgt := { art := ⟨79, 0⟩, part := ⟨19, 0⟩, point := some ⟨1, 0⟩ } }, .noPart)
+]
+
+theorem broken_L458170_fail : allFail L458170.act broken_L458170 = true := by decide +kernel
 
 /-- References from L463441 to Konstytutsiia that resolve (chunk 0). -/
 def ok_Konstytutsiia_0 : List Ref := [

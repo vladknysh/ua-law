@@ -1,4 +1,12 @@
 import UaLaw.Acts.ZK
+import UaLaw.Acts.L308521
+import UaLaw.Acts.L345848
+import UaLaw.Acts.L509522
+import UaLaw.Acts.L443589
+import UaLaw.Acts.L379944
+import UaLaw.Acts.L325
+import UaLaw.Acts.L20722
+import UaLaw.Acts.L127978
 
 set_option maxRecDepth 100000
 
@@ -184,5 +192,71 @@ def ok_ZK_0 : List Ref := [
 ]
 
 theorem ok_ZK_0_resolve : allResolve ZK.act ok_ZK_0 = true := by decide +kernel
+
+/-- References from ZK to L308521 that resolve (chunk 0). -/
+def ok_L308521_0 : List Ref := [
+  { src := ⟨17, 2⟩, line := 13, tgt := { art := ⟨7, 0⟩, part := ⟨1, 0⟩ } }
+]
+
+theorem ok_L308521_0_resolve : allResolve L308521.act ok_L308521_0 = true := by decide +kernel
+
+/-- References from ZK to L345848 that resolve (chunk 0). -/
+def ok_L345848_0 : List Ref := [
+  { src := ⟨20, 0⟩, line := 13, tgt := { art := ⟨24, 0⟩, part := ⟨3, 0⟩ } }
+]
+
+theorem ok_L345848_0_resolve : allResolve L345848.act ok_L345848_0 = true := by decide +kernel
+
+/-- References from ZK to L509522 that resolve (chunk 0). -/
+def ok_L509522_0 : List Ref := [
+  { src := ⟨92, 0⟩, line := 18, tgt := { art := ⟨1, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨92, 0⟩, line := 25, tgt := { art := ⟨1, 0⟩, part := ⟨1, 0⟩ } }
+]
+
+theorem ok_L509522_0_resolve : allResolve L509522.act ok_L509522_0 = true := by decide +kernel
+
+/-- References from ZK to L443589 that resolve (chunk 0). -/
+def ok_L443589_0 : List Ref := [
+  { src := ⟨93, 0⟩, line := 25, tgt := { art := ⟨10, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L443589_0_resolve : allResolve L443589.act ok_L443589_0 = true := by decide +kernel
+
+/-- References from ZK to L379944 that resolve (chunk 0). -/
+def ok_L379944_0 : List Ref := [
+  { src := ⟨102, 0⟩, line := 13, tgt := { art := ⟨14, 1⟩ } },
+  { src := ⟨102, 1⟩, line := 38, tgt := { art := ⟨14, 1⟩ } },
+  { src := ⟨102, 1⟩, line := 42, tgt := { art := ⟨14, 1⟩ } },
+  { src := ⟨122, 0⟩, line := 12, tgt := { art := ⟨14, 1⟩ } },
+  { src := ⟨186, 0⟩, line := 51, tgt := { art := ⟨14, 1⟩ } }
+]
+
+theorem ok_L379944_0_resolve : allResolve L379944.act ok_L379944_0 = true := by decide +kernel
+
+/-- References from ZK to L325 that resolve (chunk 0). -/
+def ok_L325_0 : List Ref := [
+  { src := ⟨102, 1⟩, line := 44, tgt := { art := ⟨32, 1⟩ } },
+  { src := ⟨102, 1⟩, line := 46, tgt := { art := ⟨33, 0⟩ } },
+  { src := ⟨134, 0⟩, line := 55, tgt := { art := ⟨16, 0⟩, part := ⟨6, 0⟩ } }
+]
+
+theorem ok_L325_0_resolve : allResolve L325.act ok_L325_0 = true := by decide +kernel
+
+/-- References from ZK to L20722 that resolve (chunk 0). -/
+def ok_L20722_0 : List Ref := [
+  { src := ⟨134, 0⟩, line := 62, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩, point := some ⟨19, 0⟩ } },
+  { src := ⟨134, 0⟩, line := 62, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩, point := some ⟨20, 0⟩ } },
+  { src := ⟨134, 0⟩, line := 62, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩, point := some ⟨21, 0⟩ } }
+]
+
+theorem ok_L20722_0_resolve : allResolve L20722.act ok_L20722_0 = true := by decide +kernel
+
+/-- References from ZK to L127978 that resolve (chunk 0). -/
+def ok_L127978_0 : List Ref := [
+  { src := ⟨172, 0⟩, line := 4, tgt := { art := ⟨51, 0⟩ } },
+  { src := ⟨172, 0⟩, line := 12, tgt := { art := ⟨51, 0⟩ } }
+]
+
+theorem ok_L127978_0_resolve : allResolve L127978.act ok_L127978_0 = true := by decide +kernel
 
 end UaLaw.Refs.ZK

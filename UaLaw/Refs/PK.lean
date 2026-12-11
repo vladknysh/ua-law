@@ -1,4 +1,5 @@
 import UaLaw.Acts.PK
+import UaLaw.Acts.L512022
 
 set_option maxRecDepth 100000
 
@@ -78,5 +79,12 @@ def broken_PK : List (Ref × Fault) := [
 ]
 
 theorem broken_PK_fail : allFail PK.act broken_PK = true := by decide +kernel
+
+/-- References from PK to L512022 that resolve (chunk 0). -/
+def ok_L512022_0 : List Ref := [
+  { src := ⟨117, 0⟩, line := 3, tgt := { art := ⟨4, 0⟩ } }
+]
+
+theorem ok_L512022_0_resolve : allResolve L512022.act ok_L512022_0 = true := by decide +kernel
 
 end UaLaw.Refs.PK

@@ -1,6 +1,10 @@
 import UaLaw.Acts.L528672
+import UaLaw.Acts.L513542
+import UaLaw.Acts.L34449
 import UaLaw.Acts.Konstytutsiia
+import UaLaw.Acts.L39062
 import UaLaw.Acts.TsK
+import UaLaw.Acts.L23101
 
 set_option maxRecDepth 100000
 
@@ -219,12 +223,40 @@ def broken_L528672 : List (Ref × Fault) := [
 
 theorem broken_L528672_fail : allFail L528672.act broken_L528672 = true := by decide +kernel
 
+/-- References from L528672 to L513542 that resolve (chunk 0). -/
+def ok_L513542_0 : List Ref := [
+  { src := ⟨4, 0⟩, line := 43, tgt := { art := ⟨14, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨29, 0⟩, line := 13, tgt := { art := ⟨18, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨44, 0⟩, line := 3, tgt := { art := ⟨23, 0⟩, part := ⟨7, 0⟩ } },
+  { src := ⟨44, 0⟩, line := 26, tgt := { art := ⟨12, 0⟩ } }
+]
+
+theorem ok_L513542_0_resolve : allResolve L513542.act ok_L513542_0 = true := by decide +kernel
+
+/-- References from L528672 to L34449 that resolve (chunk 0). -/
+def ok_L34449_0 : List Ref := [
+  { src := ⟨11, 0⟩, line := 32, tgt := { art := ⟨56, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨12, 0⟩, line := 24, tgt := { art := ⟨56, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨12, 0⟩, line := 29, tgt := { art := ⟨56, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨46, 0⟩, line := 38, tgt := { art := ⟨56, 0⟩, part := ⟨5, 0⟩ } }
+]
+
+theorem ok_L34449_0_resolve : allResolve L34449.act ok_L34449_0 = true := by decide +kernel
+
 /-- References from L528672 to Konstytutsiia that resolve (chunk 0). -/
 def ok_Konstytutsiia_0 : List Ref := [
   { src := ⟨13, 0⟩, line := 4, tgt := { art := ⟨133, 0⟩, part := ⟨2, 0⟩ } }
 ]
 
 theorem ok_Konstytutsiia_0_resolve : allResolve Konstytutsiia.act ok_Konstytutsiia_0 = true := by decide +kernel
+
+/-- References from L528672 to L39062 that resolve (chunk 0). -/
+def ok_L39062_0 : List Ref := [
+  { src := ⟨14, 0⟩, line := 26, tgt := { art := ⟨2, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨16, 0⟩, line := 12, tgt := { art := ⟨2, 0⟩ } }
+]
+
+theorem ok_L39062_0_resolve : allResolve L39062.act ok_L39062_0 = true := by decide +kernel
 
 /-- References from L528672 to TsK that resolve (chunk 0). -/
 def ok_TsK_0 : List Ref := [
@@ -233,5 +265,12 @@ def ok_TsK_0 : List Ref := [
 ]
 
 theorem ok_TsK_0_resolve : allResolve TsK.act ok_TsK_0 = true := by decide +kernel
+
+/-- References from L528672 to L23101 that resolve (chunk 0). -/
+def ok_L23101_0 : List Ref := [
+  { src := ⟨61, 0⟩, line := 14, tgt := { art := ⟨1, 0⟩ } }
+]
+
+theorem ok_L23101_0_resolve : allResolve L23101.act ok_L23101_0 = true := by decide +kernel
 
 end UaLaw.Refs.L528672

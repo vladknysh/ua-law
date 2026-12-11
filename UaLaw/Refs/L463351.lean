@@ -1,4 +1,5 @@
 import UaLaw.Acts.L463351
+import UaLaw.Acts.L512022
 import UaLaw.Acts.KK
 
 set_option maxRecDepth 100000
@@ -48,6 +49,21 @@ def broken_L463351 : List (Ref × Fault) := [
 ]
 
 theorem broken_L463351_fail : allFail L463351.act broken_L463351 = true := by decide +kernel
+
+/-- References from L463351 to L512022 that resolve (chunk 0). -/
+def ok_L512022_0 : List Ref := [
+  { src := ⟨9, 0⟩, line := 31, tgt := { art := ⟨121, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 43, tgt := { art := ⟨123, 0⟩, part := ⟨2, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 43, tgt := { art := ⟨123, 0⟩, part := ⟨2, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 43, tgt := { art := ⟨123, 0⟩, part := ⟨2, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 43, tgt := { art := ⟨123, 0⟩, part := ⟨2, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 43, tgt := { art := ⟨123, 0⟩, part := ⟨2, 0⟩, point := some ⟨8, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 43, tgt := { art := ⟨123, 0⟩, part := ⟨2, 0⟩, point := some ⟨9, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 43, tgt := { art := ⟨123, 0⟩, part := ⟨2, 0⟩, point := some ⟨10, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 43, tgt := { art := ⟨123, 0⟩, part := ⟨2, 0⟩, point := some ⟨13, 0⟩ } }
+]
+
+theorem ok_L512022_0_resolve : allResolve L512022.act ok_L512022_0 = true := by decide +kernel
 
 /-- References from L463351 to KK that resolve (chunk 0). -/
 def ok_KK_0 : List Ref := [

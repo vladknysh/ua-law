@@ -1,4 +1,5 @@
 import UaLaw.Acts.L20244
+import UaLaw.Acts.L343023
 import UaLaw.Acts.KK
 
 set_option maxRecDepth 100000
@@ -36,6 +37,15 @@ def ok_L20244_0 : List Ref := [
 ]
 
 theorem ok_L20244_0_resolve : allResolve L20244.act ok_L20244_0 = true := by decide +kernel
+
+/-- References from L20244 to L343023 that resolve (chunk 0). -/
+def ok_L343023_0 : List Ref := [
+  { src := ⟨8, 0⟩, line := 60, tgt := { art := ⟨6, 0⟩ } },
+  { src := ⟨11, 0⟩, line := 5, tgt := { art := ⟨6, 0⟩ } },
+  { src := ⟨13, 0⟩, line := 7, tgt := { art := ⟨6, 0⟩ } }
+]
+
+theorem ok_L343023_0_resolve : allResolve L343023.act ok_L343023_0 = true := by decide +kernel
 
 /-- References from L20244 to KK that resolve (chunk 0). -/
 def ok_KK_0 : List Ref := [

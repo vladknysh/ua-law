@@ -1,4 +1,5 @@
 import UaLaw.Acts.L77675
+import UaLaw.Acts.L13174
 
 set_option maxRecDepth 100000
 
@@ -98,6 +99,8 @@ def ok_L77675_0 : List Ref := [
   { src := ⟨48, 0⟩, line := 13, tgt := { art := ⟨19, 0⟩ } },
   { src := ⟨48, 0⟩, line := 18, tgt := { art := ⟨58, 0⟩ } },
   { src := ⟨48, 0⟩, line := 19, tgt := { art := ⟨48, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨48, 1⟩, line := 3, tgt := { art := ⟨6, 0⟩, part := ⟨2, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨48, 1⟩, line := 3, tgt := { art := ⟨50, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨49, 0⟩, line := 9, tgt := { art := ⟨37, 1⟩ } },
   { src := ⟨50, 0⟩, line := 8, tgt := { art := ⟨10, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨50, 0⟩, line := 9, tgt := { art := ⟨16, 0⟩ } },
@@ -184,5 +187,15 @@ def ok_L77675_0 : List Ref := [
 ]
 
 theorem ok_L77675_0_resolve : allResolve L77675.act ok_L77675_0 = true := by decide +kernel
+
+/-- References from L77675 to L13174 that resolve (chunk 0). -/
+def ok_L13174_0 : List Ref := [
+  { src := ⟨14, 0⟩, line := 3, tgt := { art := ⟨15, 1⟩ } },
+  { src := ⟨48, 0⟩, line := 19, tgt := { art := ⟨30, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨58, 0⟩, line := 24, tgt := { art := ⟨30, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨60, 0⟩, line := 9, tgt := { art := ⟨30, 0⟩, part := ⟨1, 0⟩ } }
+]
+
+theorem ok_L13174_0_resolve : allResolve L13174.act ok_L13174_0 = true := by decide +kernel
 
 end UaLaw.Refs.L77675

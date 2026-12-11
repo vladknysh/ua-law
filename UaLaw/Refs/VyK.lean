@@ -1,4 +1,5 @@
 import UaLaw.Acts.VyK
+import UaLaw.Acts.L325478
 import UaLaw.Acts.Konstytutsiia
 import UaLaw.Acts.KK
 
@@ -1036,6 +1037,13 @@ def ok_VyK_3 : List Ref := [
 ]
 
 theorem ok_VyK_3_resolve : allResolve VyK.act ok_VyK_3 = true := by decide +kernel
+
+/-- References from VyK to L325478 that resolve (chunk 0). -/
+def ok_L325478_0 : List Ref := [
+  { src := ⟨21, 0⟩, line := 12, tgt := { art := ⟨9, 0⟩ } }
+]
+
+theorem ok_L325478_0_resolve : allResolve L325478.act ok_L325478_0 = true := by decide +kernel
 
 /-- References from VyK to Konstytutsiia that resolve (chunk 0). -/
 def ok_Konstytutsiia_0 : List Ref := [

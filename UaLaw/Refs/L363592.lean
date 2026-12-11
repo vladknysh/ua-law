@@ -1,4 +1,6 @@
 import UaLaw.Acts.L363592
+import UaLaw.Acts.L22817
+import UaLaw.Acts.L84492
 
 set_option maxRecDepth 100000
 
@@ -180,5 +182,25 @@ def ok_L363592_0 : List Ref := [
 ]
 
 theorem ok_L363592_0_resolve : allResolve L363592.act ok_L363592_0 = true := by decide +kernel
+
+/-- References from L363592 to L22817 that resolve (chunk 0). -/
+def ok_L22817_0 : List Ref := [
+  { src := ⟨4, 0⟩, line := 37, tgt := { art := ⟨26, 0⟩, part := ⟨5, 0⟩, point := some ⟨3, 0⟩ } }
+]
+
+theorem ok_L22817_0_resolve : allResolve L22817.act ok_L22817_0 = true := by decide +kernel
+
+/-- References from L363592 to L84492 that resolve (chunk 0). -/
+def ok_L84492_0 : List Ref := [
+  { src := ⟨4, 0⟩, line := 42, tgt := { art := ⟨4, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨4, 0⟩, line := 43, tgt := { art := ⟨4, 0⟩, part := ⟨3, 0⟩, point := some ⟨1, 1⟩ } },
+  { src := ⟨4, 0⟩, line := 43, tgt := { art := ⟨4, 0⟩, part := ⟨3, 0⟩, point := some ⟨1, 2⟩ } },
+  { src := ⟨4, 0⟩, line := 43, tgt := { art := ⟨4, 0⟩, part := ⟨3, 0⟩, point := some ⟨1, 3⟩ } },
+  { src := ⟨17, 0⟩, line := 8, tgt := { art := ⟨4, 0⟩, part := ⟨3, 0⟩, point := some ⟨1, 1⟩ } },
+  { src := ⟨17, 0⟩, line := 8, tgt := { art := ⟨4, 0⟩, part := ⟨3, 0⟩, point := some ⟨1, 2⟩ } },
+  { src := ⟨17, 0⟩, line := 8, tgt := { art := ⟨4, 0⟩, part := ⟨3, 0⟩, point := some ⟨1, 3⟩ } }
+]
+
+theorem ok_L84492_0_resolve : allResolve L84492.act ok_L84492_0 = true := by decide +kernel
 
 end UaLaw.Refs.L363592

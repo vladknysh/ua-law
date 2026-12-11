@@ -1,6 +1,8 @@
 import UaLaw.Acts.L22927
+import UaLaw.Acts.L499296
 import UaLaw.Acts.KPK
 import UaLaw.Acts.KK
+import UaLaw.Acts.L116231
 
 set_option maxRecDepth 100000
 
@@ -27,6 +29,13 @@ def broken_L22927 : List (Ref × Fault) := [
 ]
 
 theorem broken_L22927_fail : allFail L22927.act broken_L22927 = true := by decide +kernel
+
+/-- References from L22927 to L499296 that resolve (chunk 0). -/
+def ok_L499296_0 : List Ref := [
+  { src := ⟨6, 0⟩, line := 16, tgt := { art := ⟨17, 0⟩ } }
+]
+
+theorem ok_L499296_0_resolve : allResolve L499296.act ok_L499296_0 = true := by decide +kernel
 
 /-- References from L22927 to KPK that resolve (chunk 0). -/
 def ok_KPK_0 : List Ref := [
@@ -58,5 +67,13 @@ def ok_KK_0 : List Ref := [
 ]
 
 theorem ok_KK_0_resolve : allResolve KK.act ok_KK_0 = true := by decide +kernel
+
+/-- References from L22927 to L116231 that resolve (chunk 0). -/
+def ok_L116231_0 : List Ref := [
+  { src := ⟨9, 1⟩, line := 14, tgt := { art := ⟨7, 0⟩, part := ⟨2, 0⟩, point := some ⟨6, 0⟩ } },
+  { src := ⟨9, 1⟩, line := 16, tgt := { art := ⟨7, 0⟩, part := ⟨2, 0⟩, point := some ⟨6, 0⟩ } }
+]
+
+theorem ok_L116231_0_resolve : allResolve L116231.act ok_L116231_0 = true := by decide +kernel
 
 end UaLaw.Refs.L22927

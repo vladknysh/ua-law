@@ -1,4 +1,5 @@
 import UaLaw.Acts.L538791
+import UaLaw.Acts.L36237
 
 set_option maxRecDepth 100000
 
@@ -45,5 +46,22 @@ def ok_L538791_0 : List Ref := [
 ]
 
 theorem ok_L538791_0_resolve : allResolve L538791.act ok_L538791_0 = true := by decide +kernel
+
+/-- References from L538791 to L36237 that resolve (chunk 0). -/
+def ok_L36237_0 : List Ref := [
+  { src := ⟨37, 0⟩, line := 6, tgt := { art := ⟨10, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨38, 0⟩, line := 4, tgt := { art := ⟨10, 0⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨39, 0⟩, line := 5, tgt := { art := ⟨11, 0⟩, part := ⟨11, 0⟩ } },
+  { src := ⟨39, 0⟩, line := 5, tgt := { art := ⟨11, 0⟩, part := ⟨13, 0⟩ } },
+  { src := ⟨39, 0⟩, line := 5, tgt := { art := ⟨11, 0⟩, part := ⟨14, 0⟩ } },
+  { src := ⟨39, 0⟩, line := 5, tgt := { art := ⟨11, 0⟩, part := ⟨15, 0⟩ } },
+  { src := ⟨39, 0⟩, line := 12, tgt := { art := ⟨11, 0⟩, part := ⟨11, 0⟩ } },
+  { src := ⟨39, 0⟩, line := 12, tgt := { art := ⟨11, 0⟩, part := ⟨13, 0⟩ } },
+  { src := ⟨39, 0⟩, line := 12, tgt := { art := ⟨11, 0⟩, part := ⟨14, 0⟩ } },
+  { src := ⟨39, 0⟩, line := 12, tgt := { art := ⟨11, 0⟩, part := ⟨15, 0⟩ } },
+  { src := ⟨40, 0⟩, line := 11, tgt := { art := ⟨14, 0⟩, part := ⟨5, 0⟩ } }
+]
+
+theorem ok_L36237_0_resolve : allResolve L36237.act ok_L36237_0 = true := by decide +kernel
 
 end UaLaw.Refs.L538791

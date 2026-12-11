@@ -1,4 +1,5 @@
 import UaLaw.Acts.L23295
+import UaLaw.Acts.L537867
 import UaLaw.Acts.KK
 
 set_option maxRecDepth 100000
@@ -6,6 +7,39 @@ set_option maxRecDepth 100000
 /-! Cross-references found in Закон України "Про свободу совісті та релігійні організації". -/
 namespace UaLaw.Refs.L23295
 open UaLaw
+
+/-- References from L23295 to L537867 that resolve (chunk 0). -/
+def ok_L537867_0 : List Ref := [
+  { src := ⟨5, 1⟩, line := 6, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨5, 1⟩, line := 8, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨5, 1⟩, line := 9, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨5, 1⟩, line := 10, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨5, 1⟩, line := 11, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨5, 1⟩, line := 12, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨5, 1⟩, line := 13, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 6, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨10, 0⟩, line := 5, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨16, 0⟩, line := 18, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨16, 0⟩, line := 19, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨16, 0⟩, line := 21, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨16, 0⟩, line := 23, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨16, 0⟩, line := 26, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨16, 0⟩, line := 29, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨16, 0⟩, line := 30, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨16, 0⟩, line := 31, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨16, 0⟩, line := 31, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨16, 0⟩, line := 32, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨16, 0⟩, line := 34, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨17, 0⟩, line := 6, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨17, 0⟩, line := 8, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨17, 0⟩, line := 8, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨24, 0⟩, line := 5, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨30, 0⟩, line := 10, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨30, 0⟩, line := 12, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨30, 0⟩, line := 16, tgt := { art := ⟨3, 0⟩ } }
+]
+
+theorem ok_L537867_0_resolve : allResolve L537867.act ok_L537867_0 = true := by decide +kernel
 
 /-- References from L23295 to L23295 that resolve (chunk 0). -/
 def ok_L23295_0 : List Ref := [

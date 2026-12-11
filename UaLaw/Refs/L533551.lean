@@ -1,10 +1,20 @@
 import UaLaw.Acts.L533551
+import UaLaw.Acts.L23101
+import UaLaw.Acts.L457901
+import UaLaw.Acts.L511727
 
 set_option maxRecDepth 100000
 
 /-! Cross-references found in Закон України "Про аграрні ноти". -/
 namespace UaLaw.Refs.L533551
 open UaLaw
+
+/-- References from L533551 to L23101 that resolve (chunk 0). -/
+def ok_L23101_0 : List Ref := [
+  { src := ⟨4, 0⟩, line := 4, tgt := { art := ⟨1, 0⟩ } }
+]
+
+theorem ok_L23101_0_resolve : allResolve L23101.act ok_L23101_0 = true := by decide +kernel
 
 /-- References from L533551 to L533551 that resolve (chunk 0). -/
 def ok_L533551_0 : List Ref := [
@@ -56,5 +66,25 @@ def broken_L533551 : List (Ref × Fault) := [
 ]
 
 theorem broken_L533551_fail : allFail L533551.act broken_L533551 = true := by decide +kernel
+
+/-- References from L533551 to L457901 that resolve (chunk 0). -/
+def ok_L457901_0 : List Ref := [
+  { src := ⟨6, 0⟩, line := 53, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨6, 0⟩, line := 54, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨6, 0⟩, line := 54, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 0⟩ } },
+  { src := ⟨7, 0⟩, line := 52, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨7, 0⟩, line := 53, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨7, 0⟩, line := 53, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 0⟩ } },
+  { src := ⟨22, 0⟩, line := 9, tgt := { art := ⟨4, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L457901_0_resolve : allResolve L457901.act ok_L457901_0 = true := by decide +kernel
+
+/-- References from L533551 to L511727 that resolve (chunk 0). -/
+def ok_L511727_0 : List Ref := [
+  { src := ⟨8, 0⟩, line := 6, tgt := { art := ⟨26, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L511727_0_resolve : allResolve L511727.act ok_L511727_0 = true := by decide +kernel
 
 end UaLaw.Refs.L533551

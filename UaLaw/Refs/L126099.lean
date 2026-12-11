@@ -1,4 +1,8 @@
 import UaLaw.Acts.L126099
+import UaLaw.Acts.L491299
+import UaLaw.Acts.L430842
+import UaLaw.Acts.L376594
+import UaLaw.Acts.L75648
 
 set_option maxRecDepth 100000
 
@@ -62,5 +66,36 @@ def broken_L126099 : List (Ref × Fault) := [
 ]
 
 theorem broken_L126099_fail : allFail L126099.act broken_L126099 = true := by decide +kernel
+
+/-- References from L126099 to L491299 that resolve (chunk 0). -/
+def ok_L491299_0 : List Ref := [
+  { src := ⟨9, 0⟩, line := 29, tgt := { art := ⟨5, 1⟩, part := ⟨8, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 34, tgt := { art := ⟨5, 1⟩, part := ⟨8, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 305, tgt := { art := ⟨5, 1⟩, part := ⟨8, 0⟩ } }
+]
+
+theorem ok_L491299_0_resolve : allResolve L491299.act ok_L491299_0 = true := by decide +kernel
+
+/-- References from L126099 to L430842 that resolve (chunk 0). -/
+def ok_L430842_0 : List Ref := [
+  { src := ⟨28, 0⟩, line := 7, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } }
+]
+
+theorem ok_L430842_0_resolve : allResolve L430842.act ok_L430842_0 = true := by decide +kernel
+
+/-- References from L126099 to L376594 that resolve (chunk 0). -/
+def ok_L376594_0 : List Ref := [
+  { src := ⟨31, 0⟩, line := 3, tgt := { art := ⟨19, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨31, 0⟩, line := 4, tgt := { art := ⟨19, 0⟩, part := ⟨1, 0⟩ } }
+]
+
+theorem ok_L376594_0_resolve : allResolve L376594.act ok_L376594_0 = true := by decide +kernel
+
+/-- References from L126099 to L75648 that resolve (chunk 0). -/
+def ok_L75648_0 : List Ref := [
+  { src := ⟨36, 0⟩, line := 38, tgt := { art := ⟨77, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L75648_0_resolve : allResolve L75648.act ok_L75648_0 = true := by decide +kernel
 
 end UaLaw.Refs.L126099

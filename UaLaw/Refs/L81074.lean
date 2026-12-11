@@ -1,4 +1,5 @@
 import UaLaw.Acts.L81074
+import UaLaw.Acts.L433082
 import UaLaw.Acts.Konstytutsiia
 
 set_option maxRecDepth 100000
@@ -48,6 +49,13 @@ def ok_L81074_0 : List Ref := [
 ]
 
 theorem ok_L81074_0_resolve : allResolve L81074.act ok_L81074_0 = true := by decide +kernel
+
+/-- References from L81074 to L433082 that resolve (chunk 0). -/
+def ok_L433082_0 : List Ref := [
+  { src := ⟨15, 0⟩, line := 7, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } }
+]
+
+theorem ok_L433082_0_resolve : allResolve L433082.act ok_L433082_0 = true := by decide +kernel
 
 /-- References from L81074 to Konstytutsiia that resolve (chunk 0). -/
 def ok_Konstytutsiia_0 : List Ref := [

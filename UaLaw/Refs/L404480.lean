@@ -1,10 +1,18 @@
 import UaLaw.Acts.L404480
+import UaLaw.Acts.L517156
 
 set_option maxRecDepth 100000
 
 /-! Cross-references found in Закон України "Про оброблення транспортних засобів, знятих з обліку". -/
 namespace UaLaw.Refs.L404480
 open UaLaw
+
+/-- References from L404480 to L517156 that resolve (chunk 0). -/
+def ok_L517156_0 : List Ref := [
+  { src := ⟨4, 0⟩, line := 26, tgt := { art := ⟨13, 0⟩, part := ⟨3, 0⟩ } }
+]
+
+theorem ok_L517156_0_resolve : allResolve L517156.act ok_L517156_0 = true := by decide +kernel
 
 /-- References from L404480 to L404480 that resolve (chunk 0). -/
 def ok_L404480_0 : List Ref := [

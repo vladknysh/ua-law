@@ -1,4 +1,6 @@
 import UaLaw.Acts.L63401
+import UaLaw.Acts.L129651
+import UaLaw.Acts.L22774
 
 set_option maxRecDepth 100000
 
@@ -34,5 +36,21 @@ def ok_L63401_0 : List Ref := [
 ]
 
 theorem ok_L63401_0_resolve : allResolve L63401.act ok_L63401_0 = true := by decide +kernel
+
+/-- References from L63401 to L129651 that resolve (chunk 0). -/
+def ok_L129651_0 : List Ref := [
+  { src := ⟨5, 0⟩, line := 12, tgt := { art := ⟨42, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨6, 0⟩, line := 3, tgt := { art := ⟨36, 0⟩ } },
+  { src := ⟨6, 0⟩, line := 5, tgt := { art := ⟨36, 0⟩ } }
+]
+
+theorem ok_L129651_0_resolve : allResolve L129651.act ok_L129651_0 = true := by decide +kernel
+
+/-- References from L63401 to L22774 that resolve (chunk 0). -/
+def ok_L22774_0 : List Ref := [
+  { src := ⟨6, 0⟩, line := 5, tgt := { art := ⟨30, 0⟩ } }
+]
+
+theorem ok_L22774_0_resolve : allResolve L22774.act ok_L22774_0 = true := by decide +kernel
 
 end UaLaw.Refs.L63401

@@ -1,11 +1,44 @@
 import UaLaw.Acts.KPK
+import UaLaw.Acts.L433079
 import UaLaw.Acts.KK
+import UaLaw.Acts.L176291
+import UaLaw.Acts.L75648
+import UaLaw.Acts.L198377
+import UaLaw.Acts.L20244
 
 set_option maxRecDepth 100000
 
 /-! Cross-references found in Кримінальний процесуальний кодекс України. -/
 namespace UaLaw.Refs.KPK
 open UaLaw
+
+/-- References from KPK to L433079 that resolve (chunk 0). -/
+def ok_L433079_0 : List Ref := [
+  { src := ⟨3, 0⟩, line := 27, tgt := { art := ⟨15, 0⟩ } },
+  { src := ⟨216, 0⟩, line := 34, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨216, 0⟩, line := 34, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨216, 0⟩, line := 34, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨216, 0⟩, line := 34, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 0⟩ } },
+  { src := ⟨216, 0⟩, line := 34, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 1⟩ } },
+  { src := ⟨216, 0⟩, line := 34, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } },
+  { src := ⟨216, 0⟩, line := 34, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 1⟩ } },
+  { src := ⟨216, 0⟩, line := 34, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩, point := some ⟨7, 0⟩ } },
+  { src := ⟨216, 0⟩, line := 34, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩, point := some ⟨7, 1⟩ } },
+  { src := ⟨216, 0⟩, line := 34, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩, point := some ⟨8, 0⟩ } },
+  { src := ⟨216, 0⟩, line := 34, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩, point := some ⟨9, 0⟩ } },
+  { src := ⟨216, 0⟩, line := 34, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩, point := some ⟨10, 0⟩ } },
+  { src := ⟨216, 0⟩, line := 34, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩, point := some ⟨11, 0⟩ } }
+]
+
+theorem ok_L433079_0_resolve : allResolve L433079.act ok_L433079_0 = true := by decide +kernel
+
+/-- References from KPK to L433079 that provably fail, each with its fault. -/
+def broken_L433079 : List (Ref × Fault) := [
+  ({ src := ⟨128, 0⟩, line := 6, tgt := { art := ⟨25, 0⟩, part := ⟨4, 0⟩ } }, .noPart),
+  ({ src := ⟨216, 0⟩, line := 34, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } }, .pointRepealed)
+]
+
+theorem broken_L433079_fail : allFail L433079.act broken_L433079 = true := by decide +kernel
 
 /-- References from KPK to KPK that resolve (chunk 0). -/
 def ok_KPK_0 : List Ref := [
@@ -1542,5 +1575,34 @@ def broken_KK : List (Ref × Fault) := [
 ]
 
 theorem broken_KK_fail : allFail KK.act broken_KK = true := by decide +kernel
+
+/-- References from KPK to L176291 that resolve (chunk 0). -/
+def ok_L176291_0 : List Ref := [
+  { src := ⟨170, 0⟩, line := 17, tgt := { art := ⟨19, 1⟩ } },
+  { src := ⟨170, 0⟩, line := 17, tgt := { art := ⟨26, 1⟩ } }
+]
+
+theorem ok_L176291_0_resolve : allResolve L176291.act ok_L176291_0 = true := by decide +kernel
+
+/-- References from KPK to L75648 that resolve (chunk 0). -/
+def ok_L75648_0 : List Ref := [
+  { src := ⟨173, 0⟩, line := 5, tgt := { art := ⟨77, 0⟩ } }
+]
+
+theorem ok_L75648_0_resolve : allResolve L75648.act ok_L75648_0 = true := by decide +kernel
+
+/-- References from KPK to L198377 that resolve (chunk 0). -/
+def ok_L198377_0 : List Ref := [
+  { src := ⟨173, 0⟩, line := 7, tgt := { art := ⟨64, 0⟩ } }
+]
+
+theorem ok_L198377_0_resolve : allResolve L198377.act ok_L198377_0 = true := by decide +kernel
+
+/-- References from KPK to L20244 that resolve (chunk 0). -/
+def ok_L20244_0 : List Ref := [
+  { src := ⟨517, 0⟩, line := 5, tgt := { art := ⟨28, 0⟩ } }
+]
+
+theorem ok_L20244_0_resolve : allResolve L20244.act ok_L20244_0 = true := by decide +kernel
 
 end UaLaw.Refs.KPK

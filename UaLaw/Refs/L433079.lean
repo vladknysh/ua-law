@@ -1,7 +1,10 @@
 import UaLaw.Acts.L433079
+import UaLaw.Acts.L433082
 import UaLaw.Acts.TsPK
 import UaLaw.Acts.KPK
+import UaLaw.Acts.L129651
 import UaLaw.Acts.KK
+import UaLaw.Acts.L20722
 
 set_option maxRecDepth 100000
 
@@ -160,6 +163,13 @@ def broken_L433079 : List (Ref × Fault) := [
 
 theorem broken_L433079_fail : allFail L433079.act broken_L433079 = true := by decide +kernel
 
+/-- References from L433079 to L433082 that resolve (chunk 0). -/
+def ok_L433082_0 : List Ref := [
+  { src := ⟨32, 0⟩, line := 5, tgt := { art := ⟨57, 0⟩ } }
+]
+
+theorem ok_L433082_0_resolve : allResolve L433082.act ok_L433082_0 = true := by decide +kernel
+
 /-- References from L433079 to TsPK that resolve (chunk 0). -/
 def ok_TsPK_0 : List Ref := [
   { src := ⟨51, 0⟩, line := 8, tgt := { art := ⟨290, 0⟩ } }
@@ -178,6 +188,15 @@ def ok_KPK_0 : List Ref := [
 ]
 
 theorem ok_KPK_0_resolve : allResolve KPK.act ok_KPK_0 = true := by decide +kernel
+
+/-- References from L433079 to L129651 that resolve (chunk 0). -/
+def ok_L129651_0 : List Ref := [
+  { src := ⟨86, 0⟩, line := 19, tgt := { art := ⟨28, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨86, 0⟩, line := 19, tgt := { art := ⟨26, 0⟩ } },
+  { src := ⟨86, 0⟩, line := 63, tgt := { art := ⟨36, 0⟩ } }
+]
+
+theorem ok_L129651_0_resolve : allResolve L129651.act ok_L129651_0 = true := by decide +kernel
 
 /-- References from L433079 to KK that resolve (chunk 0). -/
 def ok_KK_0 : List Ref := [
@@ -209,5 +228,13 @@ def ok_KK_0 : List Ref := [
 ]
 
 theorem ok_KK_0_resolve : allResolve KK.act ok_KK_0 = true := by decide +kernel
+
+/-- References from L433079 to L20722 that resolve (chunk 0). -/
+def ok_L20722_0 : List Ref := [
+  { src := ⟨86, 0⟩, line := 50, tgt := { art := ⟨10, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨86, 0⟩, line := 52, tgt := { art := ⟨10, 0⟩, point := some ⟨1, 0⟩ } }
+]
+
+theorem ok_L20722_0_resolve : allResolve L20722.act ok_L20722_0 = true := by decide +kernel
 
 end UaLaw.Refs.L433079

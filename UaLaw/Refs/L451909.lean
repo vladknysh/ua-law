@@ -1,4 +1,5 @@
 import UaLaw.Acts.L451909
+import UaLaw.Acts.L451439
 import UaLaw.Acts.KK
 import UaLaw.Acts.TsPK
 
@@ -7,6 +8,13 @@ set_option maxRecDepth 100000
 /-! Cross-references found in Закон України "Про Державне бюро розслідувань". -/
 namespace UaLaw.Refs.L451909
 open UaLaw
+
+/-- References from L451909 to L451439 that resolve (chunk 0). -/
+def ok_L451439_0 : List Ref := [
+  { src := ⟨5, 0⟩, line := 4, tgt := { art := ⟨9, 0⟩, part := ⟨1, 0⟩ } }
+]
+
+theorem ok_L451439_0_resolve : allResolve L451439.act ok_L451439_0 = true := by decide +kernel
 
 /-- References from L451909 to KK that resolve (chunk 0). -/
 def ok_KK_0 : List Ref := [

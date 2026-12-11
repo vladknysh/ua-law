@@ -1,5 +1,10 @@
 import UaLaw.Acts.L512022
+import UaLaw.Acts.L23101
+import UaLaw.Acts.L34449
+import UaLaw.Acts.L518308
+import UaLaw.Acts.L39062
 import UaLaw.Acts.TsK
+import UaLaw.Acts.L513542
 
 set_option maxRecDepth 100000
 
@@ -279,6 +284,40 @@ def ok_L512022_0 : List Ref := [
 
 theorem ok_L512022_0_resolve : allResolve L512022.act ok_L512022_0 = true := by decide +kernel
 
+/-- References from L512022 to L23101 that resolve (chunk 0). -/
+def ok_L23101_0 : List Ref := [
+  { src := ⟨6, 0⟩, line := 14, tgt := { art := ⟨1, 0⟩ } },
+  { src := ⟨7, 0⟩, line := 8, tgt := { art := ⟨1, 0⟩ } },
+  { src := ⟨19, 0⟩, line := 28, tgt := { art := ⟨1, 0⟩ } }
+]
+
+theorem ok_L23101_0_resolve : allResolve L23101.act ok_L23101_0 = true := by decide +kernel
+
+/-- References from L512022 to L34449 that resolve (chunk 0). -/
+def ok_L34449_0 : List Ref := [
+  { src := ⟨13, 0⟩, line := 15, tgt := { art := ⟨56, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨14, 0⟩, line := 23, tgt := { art := ⟨56, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨19, 0⟩, line := 44, tgt := { art := ⟨56, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨81, 0⟩, line := 17, tgt := { art := ⟨56, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨121, 0⟩, line := 74, tgt := { art := ⟨56, 0⟩, part := ⟨5, 0⟩ } }
+]
+
+theorem ok_L34449_0_resolve : allResolve L34449.act ok_L34449_0 = true := by decide +kernel
+
+/-- References from L512022 to L518308 that provably fail, each with its fault. -/
+def broken_L518308 : List (Ref × Fault) := [
+  ({ src := ⟨46, 0⟩, line := 44, tgt := { art := ⟨8, 0⟩, part := ⟨2, 0⟩ } }, .noPart)
+]
+
+theorem broken_L518308_fail : allFail L518308.act broken_L518308 = true := by decide +kernel
+
+/-- References from L512022 to L39062 that resolve (chunk 0). -/
+def ok_L39062_0 : List Ref := [
+  { src := ⟨50, 0⟩, line := 14, tgt := { art := ⟨14, 0⟩ } }
+]
+
+theorem ok_L39062_0_resolve : allResolve L39062.act ok_L39062_0 = true := by decide +kernel
+
 /-- References from L512022 to TsK that resolve (chunk 0). -/
 def ok_TsK_0 : List Ref := [
   { src := ⟨66, 0⟩, line := 7, tgt := { art := ⟨110, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
@@ -286,5 +325,19 @@ def ok_TsK_0 : List Ref := [
 ]
 
 theorem ok_TsK_0_resolve : allResolve TsK.act ok_TsK_0 = true := by decide +kernel
+
+/-- References from L512022 to L513542 that resolve (chunk 0). -/
+def ok_L513542_0 : List Ref := [
+  { src := ⟨116, 0⟩, line := 21, tgt := { art := ⟨12, 0⟩ } }
+]
+
+theorem ok_L513542_0_resolve : allResolve L513542.act ok_L513542_0 = true := by decide +kernel
+
+/-- References from L512022 to L513542 that provably fail, each with its fault. -/
+def broken_L513542 : List (Ref × Fault) := [
+  ({ src := ⟨114, 0⟩, line := 15, tgt := { art := ⟨21, 0⟩, part := ⟨7, 0⟩ } }, .noPart)
+]
+
+theorem broken_L513542_fail : allFail L513542.act broken_L513542 = true := by decide +kernel
 
 end UaLaw.Refs.L512022

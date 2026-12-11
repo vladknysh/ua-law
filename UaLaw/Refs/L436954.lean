@@ -1,11 +1,20 @@
 import UaLaw.Acts.L436954
+import UaLaw.Acts.L63708
 import UaLaw.Acts.BK
+import UaLaw.Acts.L151977
 
 set_option maxRecDepth 100000
 
 /-! Cross-references found in Закон України "Про Державний бюджет України на 2015 рік". -/
 namespace UaLaw.Refs.L436954
 open UaLaw
+
+/-- References from L436954 to L63708 that resolve (chunk 0). -/
+def ok_L63708_0 : List Ref := [
+  { src := ⟨9, 0⟩, line := 5, tgt := { art := ⟨15, 0⟩, point := some ⟨1, 1⟩ } }
+]
+
+theorem ok_L63708_0_resolve : allResolve L63708.act ok_L63708_0 = true := by decide +kernel
 
 /-- References from L436954 to BK that resolve (chunk 0). -/
 def ok_BK_0 : List Ref := [
@@ -57,5 +66,12 @@ def ok_L436954_0 : List Ref := [
 ]
 
 theorem ok_L436954_0_resolve : allResolve L436954.act ok_L436954_0 = true := by decide +kernel
+
+/-- References from L436954 to L151977 that resolve (chunk 0). -/
+def ok_L151977_0 : List Ref := [
+  { src := ⟨14, 0⟩, line := 7, tgt := { art := ⟨9, 0⟩ } }
+]
+
+theorem ok_L151977_0_resolve : allResolve L151977.act ok_L151977_0 = true := by decide +kernel
 
 end UaLaw.Refs.L436954

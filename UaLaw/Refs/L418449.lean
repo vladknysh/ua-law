@@ -1,6 +1,8 @@
 import UaLaw.Acts.L418449
+import UaLaw.Acts.L430842
 import UaLaw.Acts.Konstytutsiia
 import UaLaw.Acts.TsPK
+import UaLaw.Acts.L20722
 
 set_option maxRecDepth 100000
 
@@ -45,6 +47,13 @@ def ok_L418449_0 : List Ref := [
 
 theorem ok_L418449_0_resolve : allResolve L418449.act ok_L418449_0 = true := by decide +kernel
 
+/-- References from L418449 to L430842 that resolve (chunk 0). -/
+def ok_L430842_0 : List Ref := [
+  { src := ⟨20, 0⟩, line := 91, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } }
+]
+
+theorem ok_L430842_0_resolve : allResolve L430842.act ok_L430842_0 = true := by decide +kernel
+
 /-- References from L418449 to Konstytutsiia that resolve (chunk 0). -/
 def ok_Konstytutsiia_0 : List Ref := [
   { src := ⟨25, 0⟩, line := 4, tgt := { art := ⟨87, 0⟩, part := ⟨2, 0⟩ } },
@@ -78,5 +87,12 @@ def ok_TsPK_0 : List Ref := [
 ]
 
 theorem ok_TsPK_0_resolve : allResolve TsPK.act ok_TsPK_0 = true := by decide +kernel
+
+/-- References from L418449 to L20722 that resolve (chunk 0). -/
+def ok_L20722_0 : List Ref := [
+  { src := ⟨57, 0⟩, line := 3, tgt := { art := ⟨10, 0⟩, point := some ⟨1, 0⟩ } }
+]
+
+theorem ok_L20722_0_resolve : allResolve L20722.act ok_L20722_0 = true := by decide +kernel
 
 end UaLaw.Refs.L418449

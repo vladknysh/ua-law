@@ -1,4 +1,5 @@
 import UaLaw.Acts.L473317
+import UaLaw.Acts.L518308
 import UaLaw.Acts.ZK
 import UaLaw.Acts.KK
 
@@ -7,6 +8,24 @@ set_option maxRecDepth 100000
 /-! Cross-references found in Закон України "Про приватизацію державного і комунального майна". -/
 namespace UaLaw.Refs.L473317
 open UaLaw
+
+/-- References from L473317 to L518308 that resolve (chunk 0). -/
+def ok_L518308_0 : List Ref := [
+  { src := ⟨3, 0⟩, line := 7, tgt := { art := ⟨65, 0⟩ } },
+  { src := ⟨3, 0⟩, line := 7, tgt := { art := ⟨68, 0⟩ } },
+  { src := ⟨3, 0⟩, line := 7, tgt := { art := ⟨69, 0⟩ } }
+]
+
+theorem ok_L518308_0_resolve : allResolve L518308.act ok_L518308_0 = true := by decide +kernel
+
+/-- References from L473317 to L518308 that provably fail, each with its fault. -/
+def broken_L518308 : List (Ref × Fault) := [
+  ({ src := ⟨3, 0⟩, line := 7, tgt := { art := ⟨65, 1⟩ } }, .noArticle),
+  ({ src := ⟨3, 0⟩, line := 7, tgt := { art := ⟨65, 2⟩ } }, .noArticle),
+  ({ src := ⟨3, 0⟩, line := 7, tgt := { art := ⟨65, 3⟩ } }, .noArticle)
+]
+
+theorem broken_L518308_fail : allFail L518308.act broken_L518308 = true := by decide +kernel
 
 /-- References from L473317 to L473317 that resolve (chunk 0). -/
 def ok_L473317_0 : List Ref := [

@@ -1,5 +1,6 @@
 import UaLaw.Acts.L343023
 import UaLaw.Acts.BK
+import UaLaw.Acts.L507729
 
 set_option maxRecDepth 100000
 
@@ -13,6 +14,13 @@ def ok_BK_0 : List Ref := [
 ]
 
 theorem ok_BK_0_resolve : allResolve BK.act ok_BK_0 = true := by decide +kernel
+
+/-- References from L343023 to L507729 that resolve (chunk 0). -/
+def ok_L507729_0 : List Ref := [
+  { src := ⟨6, 0⟩, line := 14, tgt := { art := ⟨23, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L507729_0_resolve : allResolve L507729.act ok_L507729_0 = true := by decide +kernel
 
 /-- References from L343023 to L343023 that resolve (chunk 0). -/
 def ok_L343023_0 : List Ref := [

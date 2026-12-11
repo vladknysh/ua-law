@@ -1,4 +1,5 @@
 import UaLaw.Acts.L182946
+import UaLaw.Acts.L471912
 import UaLaw.Acts.KK
 
 set_option maxRecDepth 100000
@@ -15,6 +16,13 @@ def ok_L182946_0 : List Ref := [
 ]
 
 theorem ok_L182946_0_resolve : allResolve L182946.act ok_L182946_0 = true := by decide +kernel
+
+/-- References from L182946 to L471912 that resolve (chunk 0). -/
+def ok_L471912_0 : List Ref := [
+  { src := ⟨7, 1⟩, line := 26, tgt := { art := ⟨16, 0⟩ } }
+]
+
+theorem ok_L471912_0_resolve : allResolve L471912.act ok_L471912_0 = true := by decide +kernel
 
 /-- References from L182946 to KK that provably fail, each with its fault. -/
 def broken_KK : List (Ref × Fault) := [

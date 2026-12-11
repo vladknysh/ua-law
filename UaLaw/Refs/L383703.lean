@@ -1,10 +1,18 @@
 import UaLaw.Acts.L383703
+import UaLaw.Acts.L433082
 
 set_option maxRecDepth 100000
 
 /-! Cross-references found in Закон України "Про адвокатуру та адвокатську діяльність". -/
 namespace UaLaw.Refs.L383703
 open UaLaw
+
+/-- References from L383703 to L433082 that resolve (chunk 0). -/
+def ok_L433082_0 : List Ref := [
+  { src := ⟨7, 0⟩, line := 4, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } }
+]
+
+theorem ok_L433082_0_resolve : allResolve L433082.act ok_L433082_0 = true := by decide +kernel
 
 /-- References from L383703 to L383703 that resolve (chunk 0). -/
 def ok_L383703_0 : List Ref := [

@@ -1,5 +1,9 @@
 import UaLaw.Acts.KTsZ
+import UaLaw.Acts.L471302
+import UaLaw.Acts.L443589
+import UaLaw.Acts.L512022
 import UaLaw.Acts.TsK
+import UaLaw.Acts.L432363
 import UaLaw.Acts.TsPK
 
 set_option maxRecDepth 100000
@@ -84,12 +88,41 @@ def ok_KTsZ_0 : List Ref := [
 
 theorem ok_KTsZ_0_resolve : allResolve KTsZ.act ok_KTsZ_0 = true := by decide +kernel
 
+/-- References from KTsZ to L471302 that resolve (chunk 0). -/
+def ok_L471302_0 : List Ref := [
+  { src := ⟨32, 0⟩, line := 72, tgt := { art := ⟨29, 0⟩ } }
+]
+
+theorem ok_L471302_0_resolve : allResolve L471302.act ok_L471302_0 = true := by decide +kernel
+
+/-- References from KTsZ to L443589 that resolve (chunk 0). -/
+def ok_L443589_0 : List Ref := [
+  { src := ⟨32, 0⟩, line := 74, tgt := { art := ⟨8, 0⟩ } }
+]
+
+theorem ok_L443589_0_resolve : allResolve L443589.act ok_L443589_0 = true := by decide +kernel
+
+/-- References from KTsZ to L512022 that resolve (chunk 0). -/
+def ok_L512022_0 : List Ref := [
+  { src := ⟨49, 0⟩, line := 4, tgt := { art := ⟨4, 0⟩ } }
+]
+
+theorem ok_L512022_0_resolve : allResolve L512022.act ok_L512022_0 = true := by decide +kernel
+
 /-- References from KTsZ to TsK that resolve (chunk 0). -/
 def ok_TsK_0 : List Ref := [
   { src := ⟨66, 0⟩, line := 46, tgt := { art := ⟨1200, 0⟩ } }
 ]
 
 theorem ok_TsK_0_resolve : allResolve TsK.act ok_TsK_0 = true := by decide +kernel
+
+/-- References from KTsZ to L432363 that resolve (chunk 0). -/
+def ok_L432363_0 : List Ref := [
+  { src := ⟨106, 0⟩, line := 18, tgt := { art := ⟨1, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨106, 0⟩, line := 18, tgt := { art := ⟨1, 0⟩, part := ⟨4, 0⟩ } }
+]
+
+theorem ok_L432363_0_resolve : allResolve L432363.act ok_L432363_0 = true := by decide +kernel
 
 /-- References from KTsZ to TsPK that resolve (chunk 0). -/
 def ok_TsPK_0 : List Ref := [

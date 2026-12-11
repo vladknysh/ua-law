@@ -1,10 +1,24 @@
 import UaLaw.Acts.L23090
+import UaLaw.Acts.L198377
+import UaLaw.Acts.L23101
 
 set_option maxRecDepth 100000
 
 /-! Cross-references found in Закон України "Про товарні біржі". -/
 namespace UaLaw.Refs.L23090
 open UaLaw
+
+/-- References from L23090 to L198377 that resolve (chunk 0). -/
+def ok_L198377_0 : List Ref := [
+  { src := ⟨3, 0⟩, line := 8, tgt := { art := ⟨71, 0⟩ } },
+  { src := ⟨3, 0⟩, line := 8, tgt := { art := ⟨72, 0⟩ } },
+  { src := ⟨7, 0⟩, line := 5, tgt := { art := ⟨70, 0⟩ } },
+  { src := ⟨7, 0⟩, line := 19, tgt := { art := ⟨74, 0⟩ } },
+  { src := ⟨7, 0⟩, line := 19, tgt := { art := ⟨75, 0⟩ } },
+  { src := ⟨20, 0⟩, line := 6, tgt := { art := ⟨7, 0⟩ } }
+]
+
+theorem ok_L198377_0_resolve : allResolve L198377.act ok_L198377_0 = true := by decide +kernel
 
 /-- References from L23090 to L23090 that resolve (chunk 0). -/
 def ok_L23090_0 : List Ref := [
@@ -28,5 +42,14 @@ def broken_L23090 : List (Ref × Fault) := [
 ]
 
 theorem broken_L23090_fail : allFail L23090.act broken_L23090 = true := by decide +kernel
+
+/-- References from L23090 to L23101 that resolve (chunk 0). -/
+def ok_L23101_0 : List Ref := [
+  { src := ⟨4, 0⟩, line := 8, tgt := { art := ⟨1, 0⟩ } },
+  { src := ⟨7, 0⟩, line := 13, tgt := { art := ⟨1, 0⟩ } },
+  { src := ⟨14, 0⟩, line := 5, tgt := { art := ⟨1, 0⟩ } }
+]
+
+theorem ok_L23101_0_resolve : allResolve L23101.act ok_L23101_0 = true := by decide +kernel
 
 end UaLaw.Refs.L23090

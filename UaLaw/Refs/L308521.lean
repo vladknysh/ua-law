@@ -1,4 +1,5 @@
 import UaLaw.Acts.L308521
+import UaLaw.Acts.L379944
 import UaLaw.Acts.ZK
 
 set_option maxRecDepth 100000
@@ -24,6 +25,13 @@ def ok_L308521_0 : List Ref := [
 ]
 
 theorem ok_L308521_0_resolve : allResolve L308521.act ok_L308521_0 = true := by decide +kernel
+
+/-- References from L308521 to L379944 that resolve (chunk 0). -/
+def ok_L379944_0 : List Ref := [
+  { src := ⟨2, 0⟩, line := 13, tgt := { art := ⟨14, 1⟩ } }
+]
+
+theorem ok_L379944_0_resolve : allResolve L379944.act ok_L379944_0 = true := by decide +kernel
 
 /-- References from L308521 to ZK that resolve (chunk 0). -/
 def ok_ZK_0 : List Ref := [

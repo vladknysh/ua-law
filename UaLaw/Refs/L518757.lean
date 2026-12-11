@@ -1,10 +1,43 @@
 import UaLaw.Acts.L518757
+import UaLaw.Acts.L152043
+import UaLaw.Acts.L546977
+import UaLaw.Acts.L488839
+import UaLaw.Acts.L128648
 
 set_option maxRecDepth 100000
 
 /-! Cross-references found in Закон України "Про гарантування речових прав на об'єкти нерухомого майна, які будуть споруджені в майбутньому". -/
 namespace UaLaw.Refs.L518757
 open UaLaw
+
+/-- References from L518757 to L152043 that resolve (chunk 0). -/
+def ok_L152043_0 : List Ref := [
+  { src := ⟨2, 0⟩, line := 7, tgt := { art := ⟨27, 2⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨11, 0⟩, line := 14, tgt := { art := ⟨27, 2⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨13, 0⟩, line := 87, tgt := { art := ⟨27, 3⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨17, 0⟩, line := 21, tgt := { art := ⟨27, 2⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L152043_0_resolve : allResolve L152043.act ok_L152043_0 = true := by decide +kernel
+
+/-- References from L518757 to L546977 that resolve (chunk 0). -/
+def ok_L546977_0 : List Ref := [
+  { src := ⟨2, 0⟩, line := 8, tgt := { art := ⟨52, 0⟩, part := ⟨12, 0⟩ } },
+  { src := ⟨4, 0⟩, line := 8, tgt := { art := ⟨52, 0⟩ } },
+  { src := ⟨6, 0⟩, line := 9, tgt := { art := ⟨53, 0⟩ } },
+  { src := ⟨11, 0⟩, line := 5, tgt := { art := ⟨53, 0⟩ } },
+  { src := ⟨14, 0⟩, line := 6, tgt := { art := ⟨53, 0⟩ } },
+  { src := ⟨15, 0⟩, line := 8, tgt := { art := ⟨53, 0⟩ } }
+]
+
+theorem ok_L546977_0_resolve : allResolve L546977.act ok_L546977_0 = true := by decide +kernel
+
+/-- References from L518757 to L488839 that provably fail, each with its fault. -/
+def broken_L488839 : List (Ref × Fault) := [
+  ({ src := ⟨2, 0⟩, line := 8, tgt := { art := ⟨55, 1⟩, part := ⟨17, 0⟩ } }, .noArticle)
+]
+
+theorem broken_L488839_fail : allFail L488839.act broken_L488839 = true := by decide +kernel
 
 /-- References from L518757 to L518757 that resolve (chunk 0). -/
 def ok_L518757_0 : List Ref := [
@@ -48,5 +81,13 @@ def ok_L518757_0 : List Ref := [
 ]
 
 theorem ok_L518757_0_resolve : allResolve L518757.act ok_L518757_0 = true := by decide +kernel
+
+/-- References from L518757 to L128648 that resolve (chunk 0). -/
+def ok_L128648_0 : List Ref := [
+  { src := ⟨9, 0⟩, line := 7, tgt := { art := ⟨10, 0⟩ } },
+  { src := ⟨11, 0⟩, line := 14, tgt := { art := ⟨10, 0⟩ } }
+]
+
+theorem ok_L128648_0_resolve : allResolve L128648.act ok_L128648_0 = true := by decide +kernel
 
 end UaLaw.Refs.L518757

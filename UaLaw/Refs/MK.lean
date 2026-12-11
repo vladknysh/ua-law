@@ -1,4 +1,9 @@
 import UaLaw.Acts.MK
+import UaLaw.Acts.L86267
+import UaLaw.Acts.L51738
+import UaLaw.Acts.L23302
+import UaLaw.Acts.L497424
+import UaLaw.Acts.L512022
 import UaLaw.Acts.TsPK
 
 set_option maxRecDepth 100000
@@ -1420,6 +1425,45 @@ def broken_MK : List (Ref × Fault) := [
 ]
 
 theorem broken_MK_fail : allFail MK.act broken_MK = true := by decide +kernel
+
+/-- References from MK to L86267 that resolve (chunk 0). -/
+def ok_L86267_0 : List Ref := [
+  { src := ⟨110, 0⟩, line := 20, tgt := { art := ⟨2, 0⟩ } }
+]
+
+theorem ok_L86267_0_resolve : allResolve L86267.act ok_L86267_0 = true := by decide +kernel
+
+/-- References from MK to L51738 that resolve (chunk 0). -/
+def ok_L51738_0 : List Ref := [
+  { src := ⟨232, 0⟩, line := 22, tgt := { art := ⟨8, 1⟩ } },
+  { src := ⟨232, 0⟩, line := 23, tgt := { art := ⟨8, 2⟩ } },
+  { src := ⟨232, 0⟩, line := 24, tgt := { art := ⟨8, 3⟩ } },
+  { src := ⟨282, 0⟩, line := 27, tgt := { art := ⟨7, 0⟩ } }
+]
+
+theorem ok_L51738_0_resolve : allResolve L51738.act ok_L51738_0 = true := by decide +kernel
+
+/-- References from MK to L23302 that resolve (chunk 0). -/
+def ok_L23302_0 : List Ref := [
+  { src := ⟨281, 0⟩, line := 16, tgt := { art := ⟨29, 1⟩ } }
+]
+
+theorem ok_L23302_0_resolve : allResolve L23302.act ok_L23302_0 = true := by decide +kernel
+
+/-- References from MK to L497424 that resolve (chunk 0). -/
+def ok_L497424_0 : List Ref := [
+  { src := ⟨282, 0⟩, line := 33, tgt := { art := ⟨1, 0⟩, part := ⟨1, 0⟩, point := some ⟨29, 0⟩ } },
+  { src := ⟨287, 0⟩, line := 28, tgt := { art := ⟨1, 0⟩, part := ⟨1, 0⟩, point := some ⟨29, 0⟩ } }
+]
+
+theorem ok_L497424_0_resolve : allResolve L497424.act ok_L497424_0 = true := by decide +kernel
+
+/-- References from MK to L512022 that resolve (chunk 0). -/
+def ok_L512022_0 : List Ref := [
+  { src := ⟨316, 0⟩, line := 23, tgt := { art := ⟨4, 0⟩ } }
+]
+
+theorem ok_L512022_0_resolve : allResolve L512022.act ok_L512022_0 = true := by decide +kernel
 
 /-- References from MK to TsPK that resolve (chunk 0). -/
 def ok_TsPK_0 : List Ref := [

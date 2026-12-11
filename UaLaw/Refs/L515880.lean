@@ -1,4 +1,5 @@
 import UaLaw.Acts.L515880
+import UaLaw.Acts.L514112
 
 set_option maxRecDepth 100000
 
@@ -6,5 +7,11 @@ set_option maxRecDepth 100000
 namespace UaLaw.Refs.L515880
 open UaLaw
 
+/-- References from L515880 to L514112 that resolve (chunk 0). -/
+def ok_L514112_0 : List Ref := [
+  { src := ⟨0, 0⟩, line := 5, tgt := { art := ⟨3, 0⟩ } }
+]
+
+theorem ok_L514112_0_resolve : allResolve L514112.act ok_L514112_0 = true := by decide +kernel
 
 end UaLaw.Refs.L515880

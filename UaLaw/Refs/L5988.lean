@@ -1,4 +1,6 @@
 import UaLaw.Acts.L5988
+import UaLaw.Acts.L95425
+import UaLaw.Acts.L516490
 
 set_option maxRecDepth 100000
 
@@ -126,5 +128,20 @@ def ok_L5988_0 : List Ref := [
 ]
 
 theorem ok_L5988_0_resolve : allResolve L5988.act ok_L5988_0 = true := by decide +kernel
+
+/-- References from L5988 to L95425 that resolve (chunk 0). -/
+def ok_L95425_0 : List Ref := [
+  { src := ⟨1, 0⟩, line := 223, tgt := { art := ⟨1, 0⟩ } }
+]
+
+theorem ok_L95425_0_resolve : allResolve L95425.act ok_L95425_0 = true := by decide +kernel
+
+/-- References from L5988 to L516490 that resolve (chunk 0). -/
+def ok_L516490_0 : List Ref := [
+  { src := ⟨23, 0⟩, line := 20, tgt := { art := ⟨43, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 19, tgt := { art := ⟨43, 0⟩ } }
+]
+
+theorem ok_L516490_0_resolve : allResolve L516490.act ok_L516490_0 = true := by decide +kernel
 
 end UaLaw.Refs.L5988

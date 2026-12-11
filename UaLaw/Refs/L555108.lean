@@ -1,4 +1,7 @@
 import UaLaw.Acts.L555108
+import UaLaw.Acts.L497424
+import UaLaw.Acts.L77675
+import UaLaw.Acts.L126099
 
 set_option maxRecDepth 100000
 
@@ -494,5 +497,27 @@ def ok_L555108_1 : List Ref := [
 ]
 
 theorem ok_L555108_1_resolve : allResolve L555108.act ok_L555108_1 = true := by decide +kernel
+
+/-- References from L555108 to L497424 that resolve (chunk 0). -/
+def ok_L497424_0 : List Ref := [
+  { src := ⟨3, 0⟩, line := 78, tgt := { art := ⟨2, 0⟩, part := ⟨3, 0⟩ } }
+]
+
+theorem ok_L497424_0_resolve : allResolve L497424.act ok_L497424_0 = true := by decide +kernel
+
+/-- References from L555108 to L77675 that resolve (chunk 0). -/
+def ok_L77675_0 : List Ref := [
+  { src := ⟨21, 0⟩, line := 7, tgt := { art := ⟨6, 0⟩, part := ⟨2, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨21, 0⟩, line := 7, tgt := { art := ⟨50, 0⟩, point := some ⟨1, 0⟩ } }
+]
+
+theorem ok_L77675_0_resolve : allResolve L77675.act ok_L77675_0 = true := by decide +kernel
+
+/-- References from L555108 to L126099 that resolve (chunk 0). -/
+def ok_L126099_0 : List Ref := [
+  { src := ⟨21, 0⟩, line := 12, tgt := { art := ⟨9, 0⟩, part := ⟨2, 0⟩, point := some ⟨9, 0⟩ } }
+]
+
+theorem ok_L126099_0_resolve : allResolve L126099.act ok_L126099_0 = true := by decide +kernel
 
 end UaLaw.Refs.L555108

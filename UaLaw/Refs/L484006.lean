@@ -1,10 +1,19 @@
 import UaLaw.Acts.L484006
+import UaLaw.Acts.L363592
 
 set_option maxRecDepth 100000
 
 /-! Cross-references found in Закон України "Про забезпечення функціонування української мови як державної". -/
 namespace UaLaw.Refs.L484006
 open UaLaw
+
+/-- References from L484006 to L363592 that resolve (chunk 0). -/
+def ok_L363592_0 : List Ref := [
+  { src := ⟨7, 0⟩, line := 4, tgt := { art := ⟨4, 0⟩, part := ⟨20, 0⟩ } },
+  { src := ⟨7, 0⟩, line := 4, tgt := { art := ⟨4, 0⟩, part := ⟨24, 0⟩ } }
+]
+
+theorem ok_L363592_0_resolve : allResolve L363592.act ok_L363592_0 = true := by decide +kernel
 
 /-- References from L484006 to L484006 that resolve (chunk 0). -/
 def ok_L484006_0 : List Ref := [

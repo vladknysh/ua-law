@@ -1,5 +1,8 @@
 import UaLaw.Acts.L499296
 import UaLaw.Acts.Konstytutsiia
+import UaLaw.Acts.L475887
+import UaLaw.Acts.L445864
+import UaLaw.Acts.L22817
 
 set_option maxRecDepth 100000
 
@@ -92,5 +95,27 @@ def ok_L499296_0 : List Ref := [
 ]
 
 theorem ok_L499296_0_resolve : allResolve L499296.act ok_L499296_0 = true := by decide +kernel
+
+/-- References from L499296 to L475887 that resolve (chunk 0). -/
+def ok_L475887_0 : List Ref := [
+  { src := ⟨13, 0⟩, line := 4, tgt := { art := ⟨32, 0⟩ } }
+]
+
+theorem ok_L475887_0_resolve : allResolve L475887.act ok_L475887_0 = true := by decide +kernel
+
+/-- References from L499296 to L445864 that resolve (chunk 0). -/
+def ok_L445864_0 : List Ref := [
+  { src := ⟨30, 0⟩, line := 3, tgt := { art := ⟨42, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨47, 0⟩, line := 10, tgt := { art := ⟨42, 0⟩, part := ⟨4, 0⟩ } }
+]
+
+theorem ok_L445864_0_resolve : allResolve L445864.act ok_L445864_0 = true := by decide +kernel
+
+/-- References from L499296 to L22817 that resolve (chunk 0). -/
+def ok_L22817_0 : List Ref := [
+  { src := ⟨36, 0⟩, line := 10, tgt := { art := ⟨22, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 0⟩ } }
+]
+
+theorem ok_L22817_0_resolve : allResolve L22817.act ok_L22817_0 = true := by decide +kernel
 
 end UaLaw.Refs.L499296

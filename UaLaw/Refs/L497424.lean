@@ -1,5 +1,6 @@
 import UaLaw.Acts.L497424
 import UaLaw.Acts.KK
+import UaLaw.Acts.L453145
 
 set_option maxRecDepth 100000
 
@@ -52,5 +53,25 @@ def ok_KK_0 : List Ref := [
 ]
 
 theorem ok_KK_0_resolve : allResolve KK.act ok_KK_0 = true := by decide +kernel
+
+/-- References from L497424 to L453145 that resolve (chunk 0). -/
+def ok_L453145_0 : List Ref := [
+  { src := ⟨22, 0⟩, line := 3, tgt := { art := ⟨16, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 9, tgt := { art := ⟨22, 0⟩, part := ⟨2, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 18, tgt := { art := ⟨16, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 18, tgt := { art := ⟨17, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 19, tgt := { art := ⟨22, 0⟩, part := ⟨2, 0⟩, point := some ⟨17, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 37, tgt := { art := ⟨17, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 40, tgt := { art := ⟨17, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 48, tgt := { art := ⟨17, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 48, tgt := { art := ⟨17, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 48, tgt := { art := ⟨17, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 48, tgt := { art := ⟨17, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 48, tgt := { art := ⟨17, 0⟩, part := ⟨1, 0⟩, point := some ⟨8, 0⟩ } },
+  { src := ⟨26, 0⟩, line := 18, tgt := { art := ⟨17, 0⟩ } },
+  { src := ⟨29, 0⟩, line := 6, tgt := { art := ⟨41, 0⟩, part := ⟨4, 0⟩ } }
+]
+
+theorem ok_L453145_0_resolve : allResolve L453145.act ok_L453145_0 = true := by decide +kernel
 
 end UaLaw.Refs.L497424

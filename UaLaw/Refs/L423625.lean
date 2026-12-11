@@ -1,4 +1,9 @@
 import UaLaw.Acts.L423625
+import UaLaw.Acts.L469700
+import UaLaw.Acts.L227010
+import UaLaw.Acts.L78246
+import UaLaw.Acts.L20242
+import UaLaw.Acts.L458170
 import UaLaw.Acts.TsK
 
 set_option maxRecDepth 100000
@@ -56,6 +61,44 @@ def broken_L423625 : List (Ref × Fault) := [
 ]
 
 theorem broken_L423625_fail : allFail L423625.act broken_L423625 = true := by decide +kernel
+
+/-- References from L423625 to L469700 that resolve (chunk 0). -/
+def ok_L469700_0 : List Ref := [
+  { src := ⟨7, 0⟩, line := 23, tgt := { art := ⟨40, 1⟩ } }
+]
+
+theorem ok_L469700_0_resolve : allResolve L469700.act ok_L469700_0 = true := by decide +kernel
+
+/-- References from L423625 to L227010 that resolve (chunk 0). -/
+def ok_L227010_0 : List Ref := [
+  { src := ⟨8, 0⟩, line := 5, tgt := { art := ⟨7, 0⟩, part := ⟨3, 0⟩ } }
+]
+
+theorem ok_L227010_0_resolve : allResolve L227010.act ok_L227010_0 = true := by decide +kernel
+
+/-- References from L423625 to L78246 that resolve (chunk 0). -/
+def ok_L78246_0 : List Ref := [
+  { src := ⟨10, 0⟩, line := 4, tgt := { art := ⟨5, 0⟩ } },
+  { src := ⟨10, 0⟩, line := 7, tgt := { art := ⟨5, 0⟩ } }
+]
+
+theorem ok_L78246_0_resolve : allResolve L78246.act ok_L78246_0 = true := by decide +kernel
+
+/-- References from L423625 to L20242 that resolve (chunk 0). -/
+def ok_L20242_0 : List Ref := [
+  { src := ⟨10, 0⟩, line := 4, tgt := { art := ⟨2, 0⟩ } },
+  { src := ⟨10, 0⟩, line := 7, tgt := { art := ⟨2, 0⟩ } }
+]
+
+theorem ok_L20242_0_resolve : allResolve L20242.act ok_L20242_0 = true := by decide +kernel
+
+/-- References from L423625 to L458170 that resolve (chunk 0). -/
+def ok_L458170_0 : List Ref := [
+  { src := ⟨12, 0⟩, line := 3, tgt := { art := ⟨147, 0⟩, part := ⟨7, 0⟩ } },
+  { src := ⟨12, 0⟩, line := 4, tgt := { art := ⟨147, 0⟩, part := ⟨7, 0⟩ } }
+]
+
+theorem ok_L458170_0_resolve : allResolve L458170.act ok_L458170_0 = true := by decide +kernel
 
 /-- References from L423625 to TsK that resolve (chunk 0). -/
 def ok_TsK_0 : List Ref := [

@@ -1,5 +1,7 @@
 import UaLaw.Acts.L22151
 import UaLaw.Acts.Konstytutsiia
+import UaLaw.Acts.L433082
+import UaLaw.Acts.L11440
 
 set_option maxRecDepth 100000
 
@@ -48,5 +50,20 @@ def ok_Konstytutsiia_0 : List Ref := [
 ]
 
 theorem ok_Konstytutsiia_0_resolve : allResolve Konstytutsiia.act ok_Konstytutsiia_0 = true := by decide +kernel
+
+/-- References from L22151 to L433082 that resolve (chunk 0). -/
+def ok_L433082_0 : List Ref := [
+  { src := ⟨34, 0⟩, line := 5, tgt := { art := ⟨27, 0⟩ } }
+]
+
+theorem ok_L433082_0_resolve : allResolve L433082.act ok_L433082_0 = true := by decide +kernel
+
+/-- References from L22151 to L11440 that resolve (chunk 0). -/
+def ok_L11440_0 : List Ref := [
+  { src := ⟨34, 0⟩, line := 16, tgt := { art := ⟨24, 0⟩ } },
+  { src := ⟨34, 0⟩, line := 19, tgt := { art := ⟨24, 0⟩ } }
+]
+
+theorem ok_L11440_0_resolve : allResolve L11440.act ok_L11440_0 = true := by decide +kernel
 
 end UaLaw.Refs.L22151

@@ -1,5 +1,10 @@
 import UaLaw.Acts.L340746
 import UaLaw.Acts.BK
+import UaLaw.Acts.L151977
+import UaLaw.Acts.L63708
+import UaLaw.Acts.L75648
+import UaLaw.Acts.L161257
+import UaLaw.Acts.L22774
 
 set_option maxRecDepth 100000
 
@@ -111,5 +116,40 @@ def ok_L340746_0 : List Ref := [
 ]
 
 theorem ok_L340746_0_resolve : allResolve L340746.act ok_L340746_0 = true := by decide +kernel
+
+/-- References from L340746 to L151977 that resolve (chunk 0). -/
+def ok_L151977_0 : List Ref := [
+  { src := ⟨14, 0⟩, line := 23, tgt := { art := ⟨9, 0⟩ } }
+]
+
+theorem ok_L151977_0_resolve : allResolve L151977.act ok_L151977_0 = true := by decide +kernel
+
+/-- References from L340746 to L63708 that resolve (chunk 0). -/
+def ok_L63708_0 : List Ref := [
+  { src := ⟨23, 0⟩, line := 5, tgt := { art := ⟨5, 0⟩ } }
+]
+
+theorem ok_L63708_0_resolve : allResolve L63708.act ok_L63708_0 = true := by decide +kernel
+
+/-- References from L340746 to L75648 that provably fail, each with its fault. -/
+def broken_L75648 : List (Ref × Fault) := [
+  ({ src := ⟨33, 0⟩, line := 3, tgt := { art := ⟨80, 0⟩ } }, .noArticle)
+]
+
+theorem broken_L75648_fail : allFail L75648.act broken_L75648 = true := by decide +kernel
+
+/-- References from L340746 to L161257 that resolve (chunk 0). -/
+def ok_L161257_0 : List Ref := [
+  { src := ⟨34, 0⟩, line := 10, tgt := { art := ⟨6, 0⟩ } }
+]
+
+theorem ok_L161257_0_resolve : allResolve L161257.act ok_L161257_0 = true := by decide +kernel
+
+/-- References from L340746 to L22774 that resolve (chunk 0). -/
+def ok_L22774_0 : List Ref := [
+  { src := ⟨34, 0⟩, line := 10, tgt := { art := ⟨43, 0⟩, part := ⟨3, 0⟩ } }
+]
+
+theorem ok_L22774_0_resolve : allResolve L22774.act ok_L22774_0 = true := by decide +kernel
 
 end UaLaw.Refs.L340746

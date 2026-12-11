@@ -1,7 +1,14 @@
 import UaLaw.Acts.L445864
+import UaLaw.Acts.L512022
+import UaLaw.Acts.L20592
 import UaLaw.Acts.KUpAP
+import UaLaw.Acts.L466159
 import UaLaw.Acts.KPK
+import UaLaw.Acts.L22151
+import UaLaw.Acts.L221098
+import UaLaw.Acts.L105564
 import UaLaw.Acts.TsPK
+import UaLaw.Acts.L23047
 
 set_option maxRecDepth 100000
 
@@ -103,6 +110,22 @@ def ok_L445864_0 : List Ref := [
 
 theorem ok_L445864_0_resolve : allResolve L445864.act ok_L445864_0 = true := by decide +kernel
 
+/-- References from L445864 to L512022 that resolve (chunk 0). -/
+def ok_L512022_0 : List Ref := [
+  { src := ⟨23, 0⟩, line := 31, tgt := { art := ⟨4, 0⟩ } }
+]
+
+theorem ok_L512022_0_resolve : allResolve L512022.act ok_L512022_0 = true := by decide +kernel
+
+/-- References from L445864 to L20592 that resolve (chunk 0). -/
+def ok_L20592_0 : List Ref := [
+  { src := ⟨23, 0⟩, line := 92, tgt := { art := ⟨7, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨23, 0⟩, line := 92, tgt := { art := ⟨7, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 0⟩ } },
+  { src := ⟨23, 0⟩, line := 92, tgt := { art := ⟨7, 0⟩, part := ⟨1, 0⟩, point := some ⟨7, 0⟩ } }
+]
+
+theorem ok_L20592_0_resolve : allResolve L20592.act ok_L20592_0 = true := by decide +kernel
+
 /-- References from L445864 to KUpAP that resolve (chunk 0). -/
 def ok_KUpAP_0 : List Ref := [
   { src := ⟨24, 0⟩, line := 10, tgt := { art := ⟨210, 0⟩ } },
@@ -111,6 +134,14 @@ def ok_KUpAP_0 : List Ref := [
 
 theorem ok_KUpAP_0_resolve : allResolve KUpAP.act ok_KUpAP_0 = true := by decide +kernel
 
+/-- References from L445864 to L466159 that resolve (chunk 0). -/
+def ok_L466159_0 : List Ref := [
+  { src := ⟨25, 0⟩, line := 12, tgt := { art := ⟨7, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 12, tgt := { art := ⟨14, 0⟩ } }
+]
+
+theorem ok_L466159_0_resolve : allResolve L466159.act ok_L466159_0 = true := by decide +kernel
+
 /-- References from L445864 to KPK that resolve (chunk 0). -/
 def ok_KPK_0 : List Ref := [
   { src := ⟨34, 0⟩, line := 12, tgt := { art := ⟨237, 0⟩ } }
@@ -118,11 +149,39 @@ def ok_KPK_0 : List Ref := [
 
 theorem ok_KPK_0_resolve : allResolve KPK.act ok_KPK_0 = true := by decide +kernel
 
+/-- References from L445864 to L22151 that resolve (chunk 0). -/
+def ok_L22151_0 : List Ref := [
+  { src := ⟨59, 0⟩, line := 12, tgt := { art := ⟨20, 0⟩ } }
+]
+
+theorem ok_L22151_0_resolve : allResolve L22151.act ok_L22151_0 = true := by decide +kernel
+
+/-- References from L445864 to L221098 that resolve (chunk 0). -/
+def ok_L221098_0 : List Ref := [
+  { src := ⟨59, 0⟩, line := 12, tgt := { art := ⟨29, 0⟩ } }
+]
+
+theorem ok_L221098_0_resolve : allResolve L221098.act ok_L221098_0 = true := by decide +kernel
+
+/-- References from L445864 to L105564 that resolve (chunk 0). -/
+def ok_L105564_0 : List Ref := [
+  { src := ⟨59, 0⟩, line := 12, tgt := { art := ⟨33, 0⟩ } }
+]
+
+theorem ok_L105564_0_resolve : allResolve L105564.act ok_L105564_0 = true := by decide +kernel
+
 /-- References from L445864 to TsPK that resolve (chunk 0). -/
 def ok_TsPK_0 : List Ref := [
   { src := ⟨77, 0⟩, line := 17, tgt := { art := ⟨290, 0⟩ } }
 ]
 
 theorem ok_TsPK_0_resolve : allResolve TsPK.act ok_TsPK_0 = true := by decide +kernel
+
+/-- References from L445864 to L23047 that resolve (chunk 0). -/
+def ok_L23047_0 : List Ref := [
+  { src := ⟨95, 0⟩, line := 19, tgt := { art := ⟨11, 0⟩ } }
+]
+
+theorem ok_L23047_0_resolve : allResolve L23047.act ok_L23047_0 = true := by decide +kernel
 
 end UaLaw.Refs.L445864

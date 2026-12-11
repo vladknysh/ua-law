@@ -1,5 +1,6 @@
 import UaLaw.Acts.L227010
 import UaLaw.Acts.Konstytutsiia
+import UaLaw.Acts.L78246
 
 set_option maxRecDepth 100000
 
@@ -225,5 +226,12 @@ def ok_L227010_0 : List Ref := [
 ]
 
 theorem ok_L227010_0_resolve : allResolve L227010.act ok_L227010_0 = true := by decide +kernel
+
+/-- References from L227010 to L78246 that resolve (chunk 0). -/
+def ok_L78246_0 : List Ref := [
+  { src := ⟨9, 0⟩, line := 14, tgt := { art := ⟨3, 0⟩ } }
+]
+
+theorem ok_L78246_0_resolve : allResolve L78246.act ok_L78246_0 = true := by decide +kernel
 
 end UaLaw.Refs.L227010

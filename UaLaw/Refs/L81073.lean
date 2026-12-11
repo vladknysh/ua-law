@@ -1,4 +1,5 @@
 import UaLaw.Acts.L81073
+import UaLaw.Acts.L512022
 
 set_option maxRecDepth 100000
 
@@ -26,5 +27,13 @@ def ok_L81073_0 : List Ref := [
 ]
 
 theorem ok_L81073_0_resolve : allResolve L81073.act ok_L81073_0 = true := by decide +kernel
+
+/-- References from L81073 to L512022 that resolve (chunk 0). -/
+def ok_L512022_0 : List Ref := [
+  { src := ⟨12, 0⟩, line := 3, tgt := { art := ⟨4, 0⟩ } },
+  { src := ⟨12, 0⟩, line := 4, tgt := { art := ⟨4, 0⟩ } }
+]
+
+theorem ok_L512022_0_resolve : allResolve L512022.act ok_L512022_0 = true := by decide +kernel
 
 end UaLaw.Refs.L81073

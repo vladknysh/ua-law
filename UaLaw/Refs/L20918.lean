@@ -1,4 +1,12 @@
 import UaLaw.Acts.L20918
+import UaLaw.Acts.L11621
+import UaLaw.Acts.L484006
+import UaLaw.Acts.L518308
+import UaLaw.Acts.L374963
+import UaLaw.Acts.L457901
+import UaLaw.Acts.L127404
+import UaLaw.Acts.L152043
+import UaLaw.Acts.L524285
 
 set_option maxRecDepth 100000
 
@@ -65,5 +73,61 @@ def ok_L20918_0 : List Ref := [
 ]
 
 theorem ok_L20918_0_resolve : allResolve L20918.act ok_L20918_0 = true := by decide +kernel
+
+/-- References from L20918 to L11621 that resolve (chunk 0). -/
+def ok_L11621_0 : List Ref := [
+  { src := ⟨8, 0⟩, line := 18, tgt := { art := ⟨34, 0⟩ } }
+]
+
+theorem ok_L11621_0_resolve : allResolve L11621.act ok_L11621_0 = true := by decide +kernel
+
+/-- References from L20918 to L484006 that resolve (chunk 0). -/
+def ok_L484006_0 : List Ref := [
+  { src := ⟨15, 0⟩, line := 3, tgt := { art := ⟨9, 0⟩ } }
+]
+
+theorem ok_L484006_0_resolve : allResolve L484006.act ok_L484006_0 = true := by decide +kernel
+
+/-- References from L20918 to L518308 that provably fail, each with its fault. -/
+def broken_L518308 : List (Ref × Fault) := [
+  ({ src := ⟨34, 0⟩, line := 17, tgt := { art := ⟨65, 2⟩, part := ⟨4, 0⟩ } }, .noArticle)
+]
+
+theorem broken_L518308_fail : allFail L518308.act broken_L518308 = true := by decide +kernel
+
+/-- References from L20918 to L374963 that resolve (chunk 0). -/
+def ok_L374963_0 : List Ref := [
+  { src := ⟨49, 0⟩, line := 18, tgt := { art := ⟨52, 0⟩, part := ⟨5, 0⟩ } }
+]
+
+theorem ok_L374963_0_resolve : allResolve L374963.act ok_L374963_0 = true := by decide +kernel
+
+/-- References from L20918 to L457901 that resolve (chunk 0). -/
+def ok_L457901_0 : List Ref := [
+  { src := ⟨49, 0⟩, line := 20, tgt := { art := ⟨9, 0⟩ } }
+]
+
+theorem ok_L457901_0_resolve : allResolve L457901.act ok_L457901_0 = true := by decide +kernel
+
+/-- References from L20918 to L127404 that resolve (chunk 0). -/
+def ok_L127404_0 : List Ref := [
+  { src := ⟨55, 0⟩, line := 3, tgt := { art := ⟨38, 0⟩ } }
+]
+
+theorem ok_L127404_0_resolve : allResolve L127404.act ok_L127404_0 = true := by decide +kernel
+
+/-- References from L20918 to L152043 that resolve (chunk 0). -/
+def ok_L152043_0 : List Ref := [
+  { src := ⟨55, 0⟩, line := 21, tgt := { art := ⟨27, 3⟩ } }
+]
+
+theorem ok_L152043_0_resolve : allResolve L152043.act ok_L152043_0 = true := by decide +kernel
+
+/-- References from L20918 to L524285 that resolve (chunk 0). -/
+def ok_L524285_0 : List Ref := [
+  { src := ⟨73, 0⟩, line := 8, tgt := { art := ⟨8, 0⟩, part := ⟨17, 0⟩ } }
+]
+
+theorem ok_L524285_0_resolve : allResolve L524285.act ok_L524285_0 = true := by decide +kernel
 
 end UaLaw.Refs.L20918

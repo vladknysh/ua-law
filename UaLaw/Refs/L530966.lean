@@ -1,5 +1,11 @@
 import UaLaw.Acts.L530966
 import UaLaw.Acts.BK
+import UaLaw.Acts.L462169
+import UaLaw.Acts.L151977
+import UaLaw.Acts.L11440
+import UaLaw.Acts.L23176
+import UaLaw.Acts.L55253
+import UaLaw.Acts.L453145
 
 set_option maxRecDepth 100000
 
@@ -147,5 +153,47 @@ def ok_BK_0 : List Ref := [
 ]
 
 theorem ok_BK_0_resolve : allResolve BK.act ok_BK_0 = true := by decide +kernel
+
+/-- References from L530966 to L462169 that resolve (chunk 0). -/
+def ok_L462169_0 : List Ref := [
+  { src := ⟨11, 0⟩, line := 9, tgt := { art := ⟨13, 0⟩ } }
+]
+
+theorem ok_L462169_0_resolve : allResolve L462169.act ok_L462169_0 = true := by decide +kernel
+
+/-- References from L530966 to L151977 that resolve (chunk 0). -/
+def ok_L151977_0 : List Ref := [
+  { src := ⟨14, 0⟩, line := 8, tgt := { art := ⟨9, 0⟩ } }
+]
+
+theorem ok_L151977_0_resolve : allResolve L151977.act ok_L151977_0 = true := by decide +kernel
+
+/-- References from L530966 to L11440 that resolve (chunk 0). -/
+def ok_L11440_0 : List Ref := [
+  { src := ⟨33, 0⟩, line := 3, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } }
+]
+
+theorem ok_L11440_0_resolve : allResolve L11440.act ok_L11440_0 = true := by decide +kernel
+
+/-- References from L530966 to L23176 that resolve (chunk 0). -/
+def ok_L23176_0 : List Ref := [
+  { src := ⟨36, 0⟩, line := 3, tgt := { art := ⟨3, 0⟩, part := ⟨4, 0⟩, point := some ⟨1, 0⟩ } }
+]
+
+theorem ok_L23176_0_resolve : allResolve L23176.act ok_L23176_0 = true := by decide +kernel
+
+/-- References from L530966 to L55253 that resolve (chunk 0). -/
+def ok_L55253_0 : List Ref := [
+  { src := ⟨37, 0⟩, line := 3, tgt := { art := ⟨16, 0⟩, part := ⟨3, 0⟩ } }
+]
+
+theorem ok_L55253_0_resolve : allResolve L55253.act ok_L55253_0 = true := by decide +kernel
+
+/-- References from L530966 to L453145 that resolve (chunk 0). -/
+def ok_L453145_0 : List Ref := [
+  { src := ⟨48, 0⟩, line := 3, tgt := { art := ⟨6, 0⟩ } }
+]
+
+theorem ok_L453145_0_resolve : allResolve L453145.act ok_L453145_0 = true := by decide +kernel
 
 end UaLaw.Refs.L530966

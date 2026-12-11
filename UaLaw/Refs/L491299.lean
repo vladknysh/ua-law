@@ -1,4 +1,6 @@
 import UaLaw.Acts.L491299
+import UaLaw.Acts.L23101
+import UaLaw.Acts.L430842
 
 set_option maxRecDepth 100000
 
@@ -125,5 +127,19 @@ def ok_L491299_0 : List Ref := [
 ]
 
 theorem ok_L491299_0_resolve : allResolve L491299.act ok_L491299_0 = true := by decide +kernel
+
+/-- References from L491299 to L23101 that resolve (chunk 0). -/
+def ok_L23101_0 : List Ref := [
+  { src := ⟨7, 0⟩, line := 14, tgt := { art := ⟨1, 0⟩ } }
+]
+
+theorem ok_L23101_0_resolve : allResolve L23101.act ok_L23101_0 = true := by decide +kernel
+
+/-- References from L491299 to L430842 that resolve (chunk 0). -/
+def ok_L430842_0 : List Ref := [
+  { src := ⟨7, 0⟩, line := 16, tgt := { art := ⟨5, 0⟩ } }
+]
+
+theorem ok_L430842_0_resolve : allResolve L430842.act ok_L430842_0 = true := by decide +kernel
 
 end UaLaw.Refs.L491299

@@ -1,4 +1,9 @@
 import UaLaw.Acts.L321212
+import UaLaw.Acts.L151977
+import UaLaw.Acts.L24059
+import UaLaw.Acts.L17749
+import UaLaw.Acts.L23259
+import UaLaw.Acts.L46409
 
 set_option maxRecDepth 100000
 
@@ -150,5 +155,42 @@ def ok_L321212_0 : List Ref := [
 ]
 
 theorem ok_L321212_0_resolve : allResolve L321212.act ok_L321212_0 = true := by decide +kernel
+
+/-- References from L321212 to L151977 that resolve (chunk 0). -/
+def ok_L151977_0 : List Ref := [
+  { src := ⟨33, 0⟩, line := 51, tgt := { art := ⟨9, 0⟩ } }
+]
+
+theorem ok_L151977_0_resolve : allResolve L151977.act ok_L151977_0 = true := by decide +kernel
+
+/-- References from L321212 to L24059 that resolve (chunk 0). -/
+def ok_L24059_0 : List Ref := [
+  { src := ⟨38, 0⟩, line := 3, tgt := { art := ⟨20, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨38, 0⟩, line := 4, tgt := { art := ⟨20, 0⟩, part := ⟨4, 0⟩ } }
+]
+
+theorem ok_L24059_0_resolve : allResolve L24059.act ok_L24059_0 = true := by decide +kernel
+
+/-- References from L321212 to L17749 that resolve (chunk 0). -/
+def ok_L17749_0 : List Ref := [
+  { src := ⟨38, 0⟩, line := 3, tgt := { art := ⟨30, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨38, 0⟩, line := 4, tgt := { art := ⟨30, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L17749_0_resolve : allResolve L17749.act ok_L17749_0 = true := by decide +kernel
+
+/-- References from L321212 to L23259 that resolve (chunk 0). -/
+def ok_L23259_0 : List Ref := [
+  { src := ⟨47, 0⟩, line := 20, tgt := { art := ⟨46, 0⟩ } }
+]
+
+theorem ok_L23259_0_resolve : allResolve L23259.act ok_L23259_0 = true := by decide +kernel
+
+/-- References from L321212 to L46409 that resolve (chunk 0). -/
+def ok_L46409_0 : List Ref := [
+  { src := ⟨90, 0⟩, line := 42, tgt := { art := ⟨6, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L46409_0_resolve : allResolve L46409.act ok_L46409_0 = true := by decide +kernel
 
 end UaLaw.Refs.L321212

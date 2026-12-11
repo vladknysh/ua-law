@@ -1,4 +1,5 @@
 import UaLaw.Acts.KTM
+import UaLaw.Acts.L512022
 
 set_option maxRecDepth 100000
 
@@ -230,5 +231,12 @@ def broken_KTM : List (Ref × Fault) := [
 ]
 
 theorem broken_KTM_fail : allFail KTM.act broken_KTM = true := by decide +kernel
+
+/-- References from KTM to L512022 that resolve (chunk 0). -/
+def ok_L512022_0 : List Ref := [
+  { src := ⟨191, 0⟩, line := 3, tgt := { art := ⟨4, 0⟩ } }
+]
+
+theorem ok_L512022_0_resolve : allResolve L512022.act ok_L512022_0 = true := by decide +kernel
 
 end UaLaw.Refs.KTM

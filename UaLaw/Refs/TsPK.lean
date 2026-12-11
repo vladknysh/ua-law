@@ -1,7 +1,10 @@
 import UaLaw.Acts.TsPK
+import UaLaw.Acts.L75648
+import UaLaw.Acts.L198377
 import UaLaw.Acts.SK
 import UaLaw.Acts.KK
 import UaLaw.Acts.KPK
+import UaLaw.Acts.L433082
 
 set_option maxRecDepth 100000
 
@@ -588,6 +591,32 @@ def ok_TsPK_1 : List Ref := [
 
 theorem ok_TsPK_1_resolve : allResolve TsPK.act ok_TsPK_1 = true := by decide +kernel
 
+/-- References from TsPK to L75648 that resolve (chunk 0). -/
+def ok_L75648_0 : List Ref := [
+  { src := ⟨150, 0⟩, line := 20, tgt := { art := ⟨77, 0⟩ } },
+  { src := ⟨150, 0⟩, line := 31, tgt := { art := ⟨77, 0⟩ } },
+  { src := ⟨150, 0⟩, line := 33, tgt := { art := ⟨77, 0⟩ } },
+  { src := ⟨150, 0⟩, line := 33, tgt := { art := ⟨77, 0⟩ } }
+]
+
+theorem ok_L75648_0_resolve : allResolve L75648.act ok_L75648_0 = true := by decide +kernel
+
+/-- References from TsPK to L198377 that resolve (chunk 0). -/
+def ok_L198377_0 : List Ref := [
+  { src := ⟨150, 0⟩, line := 40, tgt := { art := ⟨64, 0⟩ } },
+  { src := ⟨350, 9⟩, line := 3, tgt := { art := ⟨134, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨350, 9⟩, line := 3, tgt := { art := ⟨134, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨350, 9⟩, line := 3, tgt := { art := ⟨134, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨350, 12⟩, line := 3, tgt := { art := ⟨134, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨350, 12⟩, line := 3, tgt := { art := ⟨134, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨350, 12⟩, line := 3, tgt := { art := ⟨134, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨430, 0⟩, line := 10, tgt := { art := ⟨134, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨430, 0⟩, line := 10, tgt := { art := ⟨134, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨430, 0⟩, line := 10, tgt := { art := ⟨134, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } }
+]
+
+theorem ok_L198377_0_resolve : allResolve L198377.act ok_L198377_0 = true := by decide +kernel
+
 /-- References from TsPK to SK that resolve (chunk 0). -/
 def ok_SK_0 : List Ref := [
   { src := ⟨240, 0⟩, line := 10, tgt := { art := ⟨111, 0⟩, part := ⟨2, 0⟩ } },
@@ -626,5 +655,14 @@ def broken_KPK : List (Ref × Fault) := [
 ]
 
 theorem broken_KPK_fail : allFail KPK.act broken_KPK = true := by decide +kernel
+
+/-- References from TsPK to L433082 that resolve (chunk 0). -/
+def ok_L433082_0 : List Ref := [
+  { src := ⟨290, 0⟩, line := 19, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨290, 0⟩, line := 22, tgt := { art := ⟨46, 0⟩, part := ⟨1, 0⟩, point := some ⟨7, 0⟩ } },
+  { src := ⟨290, 0⟩, line := 22, tgt := { art := ⟨46, 0⟩, part := ⟨1, 0⟩, point := some ⟨8, 0⟩ } }
+]
+
+theorem ok_L433082_0_resolve : allResolve L433082.act ok_L433082_0 = true := by decide +kernel
 
 end UaLaw.Refs.TsPK

@@ -1,4 +1,5 @@
 import UaLaw.Acts.L22132
+import UaLaw.Acts.L536698
 import UaLaw.Acts.SK
 
 set_option maxRecDepth 100000
@@ -30,6 +31,13 @@ def broken_L22132 : List (Ref × Fault) := [
 ]
 
 theorem broken_L22132_fail : allFail L22132.act broken_L22132 = true := by decide +kernel
+
+/-- References from L22132 to L536698 that resolve (chunk 0). -/
+def ok_L536698_0 : List Ref := [
+  { src := ⟨12, 7⟩, line := 3, tgt := { art := ⟨50, 0⟩ } }
+]
+
+theorem ok_L536698_0_resolve : allResolve L536698.act ok_L536698_0 = true := by decide +kernel
 
 /-- References from L22132 to SK that resolve (chunk 0). -/
 def ok_SK_0 : List Ref := [

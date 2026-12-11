@@ -1,10 +1,19 @@
 import UaLaw.Acts.L518260
+import UaLaw.Acts.L129651
 
 set_option maxRecDepth 100000
 
 /-! Cross-references found in Закон України "Про щомісячну грошову виплату деяким категоріям громадян". -/
 namespace UaLaw.Refs.L518260
 open UaLaw
+
+/-- References from L518260 to L129651 that resolve (chunk 0). -/
+def ok_L129651_0 : List Ref := [
+  { src := ⟨2, 0⟩, line := 12, tgt := { art := ⟨26, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨2, 0⟩, line := 12, tgt := { art := ⟨114, 0⟩, part := ⟨3, 0⟩ } }
+]
+
+theorem ok_L129651_0_resolve : allResolve L129651.act ok_L129651_0 = true := by decide +kernel
 
 /-- References from L518260 to L518260 that resolve (chunk 0). -/
 def ok_L518260_0 : List Ref := [

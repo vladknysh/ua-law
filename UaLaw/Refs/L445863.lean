@@ -1,5 +1,6 @@
 import UaLaw.Acts.L445863
 import UaLaw.Acts.TsPK
+import UaLaw.Acts.L343023
 
 set_option maxRecDepth 100000
 
@@ -25,5 +26,12 @@ def ok_TsPK_0 : List Ref := [
 ]
 
 theorem ok_TsPK_0_resolve : allResolve TsPK.act ok_TsPK_0 = true := by decide +kernel
+
+/-- References from L445863 to L343023 that resolve (chunk 0). -/
+def ok_L343023_0 : List Ref := [
+  { src := ⟨25, 0⟩, line := 3, tgt := { art := ⟨6, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L343023_0_resolve : allResolve L343023.act ok_L343023_0 = true := by decide +kernel
 
 end UaLaw.Refs.L445863

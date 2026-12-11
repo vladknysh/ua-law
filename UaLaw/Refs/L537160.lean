@@ -1,4 +1,11 @@
 import UaLaw.Acts.L537160
+import UaLaw.Acts.L20487
+import UaLaw.Acts.L77675
+import UaLaw.Acts.L23101
+import UaLaw.Acts.L430842
+import UaLaw.Acts.L450665
+import UaLaw.Acts.L521759
+import UaLaw.Acts.L481085
 import UaLaw.Acts.MK
 
 set_option maxRecDepth 100000
@@ -6,6 +13,13 @@ set_option maxRecDepth 100000
 /-! Cross-references found in Закон України "Про державне регулювання виробництва і обігу спирту етилового, спиртових дистилятів, біоетанолу, алкогольних напоїв, тютюнових виробів, тютюнової сировини, рідин, що використовуються в електронних сигаретах, та пального". -/
 namespace UaLaw.Refs.L537160
 open UaLaw
+
+/-- References from L537160 to L20487 that resolve (chunk 0). -/
+def ok_L20487_0 : List Ref := [
+  { src := ⟨1, 0⟩, line := 93, tgt := { art := ⟨6, 0⟩, point := some ⟨4, 0⟩ } }
+]
+
+theorem ok_L20487_0_resolve : allResolve L20487.act ok_L20487_0 = true := by decide +kernel
 
 /-- References from L537160 to L537160 that resolve (chunk 0). -/
 def ok_L537160_0 : List Ref := [
@@ -133,6 +147,134 @@ def ok_L537160_0 : List Ref := [
 ]
 
 theorem ok_L537160_0_resolve : allResolve L537160.act ok_L537160_0 = true := by decide +kernel
+
+/-- References from L537160 to L77675 that resolve (chunk 0). -/
+def ok_L77675_0 : List Ref := [
+  { src := ⟨40, 0⟩, line := 113, tgt := { art := ⟨1, 0⟩ } },
+  { src := ⟨40, 0⟩, line := 137, tgt := { art := ⟨1, 0⟩ } },
+  { src := ⟨45, 0⟩, line := 11, tgt := { art := ⟨1, 0⟩ } },
+  { src := ⟨46, 0⟩, line := 59, tgt := { art := ⟨1, 0⟩ } },
+  { src := ⟨47, 0⟩, line := 6, tgt := { art := ⟨1, 0⟩ } },
+  { src := ⟨47, 0⟩, line := 54, tgt := { art := ⟨1, 0⟩ } }
+]
+
+theorem ok_L77675_0_resolve : allResolve L77675.act ok_L77675_0 = true := by decide +kernel
+
+/-- References from L537160 to L23101 that resolve (chunk 0). -/
+def ok_L23101_0 : List Ref := [
+  { src := ⟨40, 0⟩, line := 113, tgt := { art := ⟨1, 0⟩ } },
+  { src := ⟨40, 0⟩, line := 137, tgt := { art := ⟨1, 0⟩ } },
+  { src := ⟨45, 0⟩, line := 11, tgt := { art := ⟨1, 0⟩ } },
+  { src := ⟨46, 0⟩, line := 59, tgt := { art := ⟨1, 0⟩ } },
+  { src := ⟨47, 0⟩, line := 6, tgt := { art := ⟨1, 0⟩ } },
+  { src := ⟨47, 0⟩, line := 54, tgt := { art := ⟨1, 0⟩ } }
+]
+
+theorem ok_L23101_0_resolve : allResolve L23101.act ok_L23101_0 = true := by decide +kernel
+
+/-- References from L537160 to L430842 that resolve (chunk 0). -/
+def ok_L430842_0 : List Ref := [
+  { src := ⟨40, 0⟩, line := 114, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } },
+  { src := ⟨40, 0⟩, line := 136, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } },
+  { src := ⟨45, 0⟩, line := 12, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } },
+  { src := ⟨46, 0⟩, line := 58, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } },
+  { src := ⟨47, 0⟩, line := 5, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } },
+  { src := ⟨47, 0⟩, line := 55, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } }
+]
+
+theorem ok_L430842_0_resolve : allResolve L430842.act ok_L430842_0 = true := by decide +kernel
+
+/-- References from L537160 to L450665 that resolve (chunk 0). -/
+def ok_L450665_0 : List Ref := [
+  { src := ⟨43, 0⟩, line := 76, tgt := { art := ⟨21, 1⟩ } },
+  { src := ⟨46, 0⟩, line := 64, tgt := { art := ⟨21, 0⟩ } }
+]
+
+theorem ok_L450665_0_resolve : allResolve L450665.act ok_L450665_0 = true := by decide +kernel
+
+/-- References from L537160 to L521759 that resolve (chunk 0). -/
+def ok_L521759_0 : List Ref := [
+  { src := ⟨61, 0⟩, line := 3, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 4, tgt := { art := ⟨1, 0⟩, part := ⟨1, 0⟩, point := some ⟨24, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 5, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 5, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 5, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 5, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 5, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨5, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 5, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨6, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 5, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨7, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 5, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨8, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 5, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨9, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 5, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨10, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 5, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨11, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 5, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨12, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 5, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨13, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 5, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨14, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨15, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨16, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨17, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨18, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨19, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨20, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨21, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨22, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨23, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨24, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨25, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨26, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨27, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨28, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨29, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨30, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨31, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨32, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨33, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨34, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨35, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨36, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨37, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨38, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨39, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨40, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨41, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨42, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨43, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨44, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 13, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 14, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 15, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 18, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨33, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 25, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 25, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨20, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 25, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨21, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 25, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨22, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 26, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨33, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 29, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨33, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 29, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨34, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 29, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨35, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 29, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨36, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 29, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨37, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 29, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨38, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 29, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨39, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 29, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨40, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 32, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨33, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 32, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨34, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 32, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨35, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 32, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨36, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 32, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨37, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 32, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨38, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 32, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨39, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 32, tgt := { art := ⟨1, 0⟩, part := ⟨2, 0⟩, point := some ⟨40, 0⟩ } }
+]
+
+theorem ok_L521759_0_resolve : allResolve L521759.act ok_L521759_0 = true := by decide +kernel
+
+/-- References from L537160 to L481085 that resolve (chunk 0). -/
+def ok_L481085_0 : List Ref := [
+  { src := ⟨61, 0⟩, line := 22, tgt := { art := ⟨1, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } }
+]
+
+theorem ok_L481085_0_resolve : allResolve L481085.act ok_L481085_0 = true := by decide +kernel
 
 /-- References from L537160 to MK that resolve (chunk 0). -/
 def ok_MK_0 : List Ref := [

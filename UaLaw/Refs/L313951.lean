@@ -1,5 +1,7 @@
 import UaLaw.Acts.L313951
 import UaLaw.Acts.Konstytutsiia
+import UaLaw.Acts.L463441
+import UaLaw.Acts.L468524
 
 set_option maxRecDepth 100000
 
@@ -198,5 +200,29 @@ def ok_L313951_0 : List Ref := [
 ]
 
 theorem ok_L313951_0_resolve : allResolve L313951.act ok_L313951_0 = true := by decide +kernel
+
+/-- References from L313951 to L463441 that resolve (chunk 0). -/
+def ok_L463441_0 : List Ref := [
+  { src := ⟨208, 1⟩, line := 7, tgt := { art := ⟨8, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨208, 1⟩, line := 7, tgt := { art := ⟨8, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨208, 1⟩, line := 7, tgt := { art := ⟨8, 0⟩, part := ⟨1, 0⟩, point := some ⟨8, 0⟩ } },
+  { src := ⟨208, 1⟩, line := 7, tgt := { art := ⟨8, 0⟩, part := ⟨1, 0⟩, point := some ⟨9, 0⟩ } }
+]
+
+theorem ok_L463441_0_resolve : allResolve L463441.act ok_L463441_0 = true := by decide +kernel
+
+/-- References from L313951 to L468524 that resolve (chunk 0). -/
+def ok_L468524_0 : List Ref := [
+  { src := ⟨208, 4⟩, line := 8, tgt := { art := ⟨10, 5⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨208, 5⟩, line := 3, tgt := { art := ⟨10, 2⟩ } },
+  { src := ⟨208, 5⟩, line := 9, tgt := { art := ⟨10, 2⟩ } },
+  { src := ⟨208, 5⟩, line := 12, tgt := { art := ⟨10, 2⟩ } },
+  { src := ⟨208, 5⟩, line := 14, tgt := { art := ⟨10, 2⟩ } },
+  { src := ⟨208, 5⟩, line := 16, tgt := { art := ⟨10, 2⟩ } },
+  { src := ⟨208, 5⟩, line := 17, tgt := { art := ⟨10, 2⟩ } },
+  { src := ⟨208, 5⟩, line := 18, tgt := { art := ⟨10, 2⟩ } }
+]
+
+theorem ok_L468524_0_resolve : allResolve L468524.act ok_L468524_0 = true := by decide +kernel
 
 end UaLaw.Refs.L313951

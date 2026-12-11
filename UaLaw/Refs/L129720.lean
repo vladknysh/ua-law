@@ -1,4 +1,5 @@
 import UaLaw.Acts.L129720
+import UaLaw.Acts.L20722
 
 set_option maxRecDepth 100000
 
@@ -37,5 +38,24 @@ def ok_L129720_0 : List Ref := [
 ]
 
 theorem ok_L129720_0_resolve : allResolve L129720.act ok_L129720_0 = true := by decide +kernel
+
+/-- References from L129720 to L20722 that resolve (chunk 0). -/
+def ok_L20722_0 : List Ref := [
+  { src := ⟨15, 1⟩, line := 6, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩, point := some ⟨19, 0⟩ } },
+  { src := ⟨15, 1⟩, line := 6, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩, point := some ⟨20, 0⟩ } },
+  { src := ⟨15, 1⟩, line := 6, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩, point := some ⟨21, 0⟩ } },
+  { src := ⟨15, 1⟩, line := 6, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩, point := some ⟨22, 0⟩ } },
+  { src := ⟨15, 1⟩, line := 6, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩, point := some ⟨23, 0⟩ } },
+  { src := ⟨15, 1⟩, line := 6, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩, point := some ⟨24, 0⟩ } },
+  { src := ⟨15, 1⟩, line := 6, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩, point := some ⟨25, 0⟩ } },
+  { src := ⟨15, 1⟩, line := 7, tgt := { art := ⟨7, 0⟩, part := ⟨2, 0⟩, point := some ⟨11, 0⟩ } },
+  { src := ⟨15, 1⟩, line := 7, tgt := { art := ⟨7, 0⟩, part := ⟨2, 0⟩, point := some ⟨12, 0⟩ } },
+  { src := ⟨15, 1⟩, line := 7, tgt := { art := ⟨7, 0⟩, part := ⟨2, 0⟩, point := some ⟨13, 0⟩ } },
+  { src := ⟨15, 1⟩, line := 7, tgt := { art := ⟨7, 0⟩, part := ⟨2, 0⟩, point := some ⟨14, 0⟩ } },
+  { src := ⟨15, 1⟩, line := 7, tgt := { art := ⟨7, 0⟩, part := ⟨2, 0⟩, point := some ⟨15, 0⟩ } },
+  { src := ⟨15, 1⟩, line := 7, tgt := { art := ⟨7, 0⟩, part := ⟨2, 0⟩, point := some ⟨16, 0⟩ } }
+]
+
+theorem ok_L20722_0_resolve : allResolve L20722.act ok_L20722_0 = true := by decide +kernel
 
 end UaLaw.Refs.L129720

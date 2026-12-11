@@ -1,5 +1,9 @@
 import UaLaw.Acts.L12889
 import UaLaw.Acts.KK
+import UaLaw.Acts.L521966
+import UaLaw.Acts.L433082
+import UaLaw.Acts.L198377
+import UaLaw.Acts.L481085
 
 set_option maxRecDepth 100000
 
@@ -61,5 +65,43 @@ def ok_KK_0 : List Ref := [
 ]
 
 theorem ok_KK_0_resolve : allResolve KK.act ok_KK_0 = true := by decide +kernel
+
+/-- References from L12889 to L521966 that resolve (chunk 0). -/
+def ok_L521966_0 : List Ref := [
+  { src := ⟨8, 0⟩, line := 51, tgt := { art := ⟨56, 0⟩, part := ⟨11, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 52, tgt := { art := ⟨56, 0⟩, part := ⟨11, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 52, tgt := { art := ⟨56, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 52, tgt := { art := ⟨56, 0⟩, part := ⟨4, 0⟩ } }
+]
+
+theorem ok_L521966_0_resolve : allResolve L521966.act ok_L521966_0 = true := by decide +kernel
+
+/-- References from L12889 to L433082 that resolve (chunk 0). -/
+def ok_L433082_0 : List Ref := [
+  { src := ⟨12, 0⟩, line := 7, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨12, 0⟩, line := 7, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨12, 0⟩, line := 8, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨12, 0⟩, line := 8, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } }
+]
+
+theorem ok_L433082_0_resolve : allResolve L433082.act ok_L433082_0 = true := by decide +kernel
+
+/-- References from L12889 to L198377 that resolve (chunk 0). -/
+def ok_L198377_0 : List Ref := [
+  { src := ⟨25, 0⟩, line := 51, tgt := { art := ⟨102, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 52, tgt := { art := ⟨97, 0⟩, part := ⟨4, 0⟩ } }
+]
+
+theorem ok_L198377_0_resolve : allResolve L198377.act ok_L198377_0 = true := by decide +kernel
+
+/-- References from L12889 to L481085 that resolve (chunk 0). -/
+def ok_L481085_0 : List Ref := [
+  { src := ⟨25, 2⟩, line := 11, tgt := { art := ⟨6, 1⟩, part := ⟨11, 0⟩ } },
+  { src := ⟨25, 2⟩, line := 11, tgt := { art := ⟨6, 1⟩, part := ⟨12, 0⟩ } },
+  { src := ⟨25, 2⟩, line := 11, tgt := { art := ⟨6, 1⟩, part := ⟨13, 0⟩ } },
+  { src := ⟨25, 2⟩, line := 11, tgt := { art := ⟨6, 1⟩, part := ⟨14, 0⟩ } }
+]
+
+theorem ok_L481085_0_resolve : allResolve L481085.act ok_L481085_0 = true := by decide +kernel
 
 end UaLaw.Refs.L12889

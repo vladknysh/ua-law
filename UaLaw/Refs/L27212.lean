@@ -1,4 +1,5 @@
 import UaLaw.Acts.L27212
+import UaLaw.Acts.L9419
 import UaLaw.Acts.BK
 
 set_option maxRecDepth 100000
@@ -6,6 +7,18 @@ set_option maxRecDepth 100000
 /-! Cross-references found in Закон України "Про столицю України - місто-герой Київ". -/
 namespace UaLaw.Refs.L27212
 open UaLaw
+
+/-- References from L27212 to L9419 that resolve (chunk 0). -/
+def ok_L9419_0 : List Ref := [
+  { src := ⟨14, 0⟩, line := 6, tgt := { art := ⟨50, 0⟩ } },
+  { src := ⟨14, 0⟩, line := 6, tgt := { art := ⟨56, 0⟩ } },
+  { src := ⟨15, 0⟩, line := 4, tgt := { art := ⟨55, 0⟩ } },
+  { src := ⟨15, 0⟩, line := 4, tgt := { art := ⟨56, 0⟩ } },
+  { src := ⟨23, 0⟩, line := 4, tgt := { art := ⟨78, 0⟩ } },
+  { src := ⟨23, 0⟩, line := 5, tgt := { art := ⟨79, 0⟩ } }
+]
+
+theorem ok_L9419_0_resolve : allResolve L9419.act ok_L9419_0 = true := by decide +kernel
 
 /-- References from L27212 to L27212 that resolve (chunk 0). -/
 def ok_L27212_0 : List Ref := [

@@ -63,7 +63,9 @@ export function parseLines(id: string, src: { text: string; where: Where }[], ti
   for (const l of all) {
     // A quoted block follows a colon ("… викласти в такій редакції:"); a line that merely starts with a
     // quote ("Азербайджан Хава Йоллари" та …, a wrapped line in the 2011 budget) is not one.
-    if (!quoted && /^["«“„]/.test(l.text) && /:$/.test(lines.at(-1)?.text ?? "")) quoted = true;
+    // A definition ('"технології" включає …') closes its quote mid-line and goes on: not a quoted block.
+    const definition = /^["«“„][^"«»“”„]{1,120}["»”]\s+[^\s.;,"»”]/.test(l.text);
+    if (!quoted && !definition && /^["«“„]/.test(l.text) && /:$/.test(lines.at(-1)?.text ?? "")) quoted = true;
     if (!quoted) lines.push(l);
     else if (/["»”][.;,]?$/.test(l.text)) quoted = false;
   }

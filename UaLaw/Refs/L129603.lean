@@ -1,4 +1,5 @@
 import UaLaw.Acts.L129603
+import UaLaw.Acts.L129651
 import UaLaw.Acts.KZpP
 
 set_option maxRecDepth 100000
@@ -64,6 +65,20 @@ def ok_L129603_0 : List Ref := [
 ]
 
 theorem ok_L129603_0_resolve : allResolve L129603.act ok_L129603_0 = true := by decide +kernel
+
+/-- References from L129603 to L129651 that resolve (chunk 0). -/
+def ok_L129651_0 : List Ref := [
+  { src := ⟨49, 0⟩, line := 42, tgt := { art := ⟨88, 0⟩ } },
+  { src := ⟨61, 0⟩, line := 21, tgt := { art := ⟨56, 0⟩ } },
+  { src := ⟨62, 0⟩, line := 8, tgt := { art := ⟨26, 0⟩ } },
+  { src := ⟨62, 0⟩, line := 10, tgt := { art := ⟨29, 0⟩ } },
+  { src := ⟨62, 0⟩, line := 10, tgt := { art := ⟨26, 0⟩ } },
+  { src := ⟨62, 0⟩, line := 12, tgt := { art := ⟨56, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨66, 0⟩, line := 11, tgt := { art := ⟨26, 0⟩ } },
+  { src := ⟨66, 0⟩, line := 13, tgt := { art := ⟨74, 0⟩ } }
+]
+
+theorem ok_L129651_0_resolve : allResolve L129651.act ok_L129651_0 = true := by decide +kernel
 
 /-- References from L129603 to KZpP that resolve (chunk 0). -/
 def ok_KZpP_0 : List Ref := [

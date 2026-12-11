@@ -1,5 +1,7 @@
 import UaLaw.Acts.L475887
 import UaLaw.Acts.Konstytutsiia
+import UaLaw.Acts.L86267
+import UaLaw.Acts.L77675
 
 set_option maxRecDepth 100000
 
@@ -70,5 +72,20 @@ def ok_L475887_0 : List Ref := [
 ]
 
 theorem ok_L475887_0_resolve : allResolve L475887.act ok_L475887_0 = true := by decide +kernel
+
+/-- References from L475887 to L86267 that resolve (chunk 0). -/
+def ok_L86267_0 : List Ref := [
+  { src := ⟨37, 0⟩, line := 10, tgt := { art := ⟨2, 0⟩ } }
+]
+
+theorem ok_L86267_0_resolve : allResolve L86267.act ok_L86267_0 = true := by decide +kernel
+
+/-- References from L475887 to L77675 that resolve (chunk 0). -/
+def ok_L77675_0 : List Ref := [
+  { src := ⟨37, 0⟩, line := 23, tgt := { art := ⟨1, 0⟩ } },
+  { src := ⟨37, 0⟩, line := 28, tgt := { art := ⟨1, 0⟩ } }
+]
+
+theorem ok_L77675_0_resolve : allResolve L77675.act ok_L77675_0 = true := by decide +kernel
 
 end UaLaw.Refs.L475887

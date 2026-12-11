@@ -1,4 +1,5 @@
 import UaLaw.Acts.L307636
+import UaLaw.Acts.L20242
 import UaLaw.Acts.TsK
 
 set_option maxRecDepth 100000
@@ -35,6 +36,13 @@ def ok_L307636_0 : List Ref := [
 ]
 
 theorem ok_L307636_0_resolve : allResolve L307636.act ok_L307636_0 = true := by decide +kernel
+
+/-- References from L307636 to L20242 that resolve (chunk 0). -/
+def ok_L20242_0 : List Ref := [
+  { src := ⟨14, 0⟩, line := 3, tgt := { art := ⟨6, 0⟩ } }
+]
+
+theorem ok_L20242_0_resolve : allResolve L20242.act ok_L20242_0 = true := by decide +kernel
 
 /-- References from L307636 to TsK that resolve (chunk 0). -/
 def ok_TsK_0 : List Ref := [

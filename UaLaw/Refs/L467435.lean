@@ -1,4 +1,7 @@
 import UaLaw.Acts.L467435
+import UaLaw.Acts.L512022
+import UaLaw.Acts.L120250
+import UaLaw.Acts.L214141
 
 set_option maxRecDepth 100000
 
@@ -193,5 +196,45 @@ def broken_L467435 : List (Ref × Fault) := [
 ]
 
 theorem broken_L467435_fail : allFail L467435.act broken_L467435 = true := by decide +kernel
+
+/-- References from L467435 to L512022 that resolve (chunk 0). -/
+def ok_L512022_0 : List Ref := [
+  { src := ⟨12, 0⟩, line := 9, tgt := { art := ⟨4, 0⟩ } }
+]
+
+theorem ok_L512022_0_resolve : allResolve L512022.act ok_L512022_0 = true := by decide +kernel
+
+/-- References from L467435 to L120250 that resolve (chunk 0). -/
+def ok_L120250_0 : List Ref := [
+  { src := ⟨21, 0⟩, line := 83, tgt := { art := ⟨9, 1⟩ } },
+  { src := ⟨21, 0⟩, line := 83, tgt := { art := ⟨9, 2⟩ } },
+  { src := ⟨30, 0⟩, line := 46, tgt := { art := ⟨9, 7⟩ } },
+  { src := ⟨58, 1⟩, line := 14, tgt := { art := ⟨9, 1⟩ } },
+  { src := ⟨58, 1⟩, line := 15, tgt := { art := ⟨9, 1⟩ } },
+  { src := ⟨58, 1⟩, line := 16, tgt := { art := ⟨9, 6⟩ } },
+  { src := ⟨58, 1⟩, line := 17, tgt := { art := ⟨9, 6⟩ } },
+  { src := ⟨58, 1⟩, line := 18, tgt := { art := ⟨9, 6⟩ } },
+  { src := ⟨63, 0⟩, line := 24, tgt := { art := ⟨9, 1⟩, part := ⟨23, 0⟩ } },
+  { src := ⟨63, 0⟩, line := 24, tgt := { art := ⟨9, 1⟩, part := ⟨23, 0⟩ } },
+  { src := ⟨65, 0⟩, line := 95, tgt := { art := ⟨9, 3⟩ } },
+  { src := ⟨71, 0⟩, line := 41, tgt := { art := ⟨9, 3⟩ } },
+  { src := ⟨71, 0⟩, line := 42, tgt := { art := ⟨9, 3⟩ } },
+  { src := ⟨71, 0⟩, line := 44, tgt := { art := ⟨9, 3⟩ } },
+  { src := ⟨71, 0⟩, line := 54, tgt := { art := ⟨9, 1⟩ } },
+  { src := ⟨71, 0⟩, line := 54, tgt := { art := ⟨9, 2⟩ } },
+  { src := ⟨71, 0⟩, line := 54, tgt := { art := ⟨9, 3⟩ } },
+  { src := ⟨71, 0⟩, line := 56, tgt := { art := ⟨9, 1⟩ } },
+  { src := ⟨71, 0⟩, line := 56, tgt := { art := ⟨9, 2⟩ } },
+  { src := ⟨71, 0⟩, line := 56, tgt := { art := ⟨9, 3⟩ } }
+]
+
+theorem ok_L120250_0_resolve : allResolve L120250.act ok_L120250_0 = true := by decide +kernel
+
+/-- References from L467435 to L214141 that resolve (chunk 0). -/
+def ok_L214141_0 : List Ref := [
+  { src := ⟨43, 0⟩, line := 18, tgt := { art := ⟨11, 0⟩ } }
+]
+
+theorem ok_L214141_0_resolve : allResolve L214141.act ok_L214141_0 = true := by decide +kernel
 
 end UaLaw.Refs.L467435

@@ -1,5 +1,6 @@
 import UaLaw.Acts.TsK
 import UaLaw.Acts.SK
+import UaLaw.Acts.L518308
 import UaLaw.Acts.ZK
 
 set_option maxRecDepth 100000
@@ -322,6 +323,13 @@ def ok_SK_0 : List Ref := [
 ]
 
 theorem ok_SK_0_resolve : allResolve SK.act ok_SK_0 = true := by decide +kernel
+
+/-- References from TsK to L518308 that resolve (chunk 0). -/
+def ok_L518308_0 : List Ref := [
+  { src := ⟨250, 0⟩, line := 7, tgt := { art := ⟨48, 0⟩ } }
+]
+
+theorem ok_L518308_0_resolve : allResolve L518308.act ok_L518308_0 = true := by decide +kernel
 
 /-- References from TsK to ZK that resolve (chunk 0). -/
 def ok_ZK_0 : List Ref := [

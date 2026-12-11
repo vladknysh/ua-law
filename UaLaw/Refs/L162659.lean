@@ -1,4 +1,10 @@
 import UaLaw.Acts.L162659
+import UaLaw.Acts.L57563
+import UaLaw.Acts.L16459
+import UaLaw.Acts.L23047
+import UaLaw.Acts.L136780
+import UaLaw.Acts.L8999
+import UaLaw.Acts.L325
 
 set_option maxRecDepth 100000
 
@@ -106,5 +112,49 @@ def broken_L162659 : List (Ref × Fault) := [
 ]
 
 theorem broken_L162659_fail : allFail L162659.act broken_L162659 = true := by decide +kernel
+
+/-- References from L162659 to L57563 that resolve (chunk 0). -/
+def ok_L57563_0 : List Ref := [
+  { src := ⟨7, 0⟩, line := 3, tgt := { art := ⟨1, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨75, 0⟩, line := 8, tgt := { art := ⟨3, 0⟩ } }
+]
+
+theorem ok_L57563_0_resolve : allResolve L57563.act ok_L57563_0 = true := by decide +kernel
+
+/-- References from L162659 to L16459 that resolve (chunk 0). -/
+def ok_L16459_0 : List Ref := [
+  { src := ⟨29, 0⟩, line := 3, tgt := { art := ⟨28, 0⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L16459_0_resolve : allResolve L16459.act ok_L16459_0 = true := by decide +kernel
+
+/-- References from L162659 to L23047 that resolve (chunk 0). -/
+def ok_L23047_0 : List Ref := [
+  { src := ⟨59, 0⟩, line := 22, tgt := { art := ⟨16, 0⟩ } }
+]
+
+theorem ok_L23047_0_resolve : allResolve L23047.act ok_L23047_0 = true := by decide +kernel
+
+/-- References from L162659 to L136780 that resolve (chunk 0). -/
+def ok_L136780_0 : List Ref := [
+  { src := ⟨60, 0⟩, line := 6, tgt := { art := ⟨67, 0⟩ } },
+  { src := ⟨65, 0⟩, line := 4, tgt := { art := ⟨72, 0⟩ } }
+]
+
+theorem ok_L136780_0_resolve : allResolve L136780.act ok_L136780_0 = true := by decide +kernel
+
+/-- References from L162659 to L8999 that resolve (chunk 0). -/
+def ok_L8999_0 : List Ref := [
+  { src := ⟨75, 0⟩, line := 5, tgt := { art := ⟨2, 0⟩, point := some ⟨4, 0⟩ } }
+]
+
+theorem ok_L8999_0_resolve : allResolve L8999.act ok_L8999_0 = true := by decide +kernel
+
+/-- References from L162659 to L325 that provably fail, each with its fault. -/
+def broken_L325 : List (Ref × Fault) := [
+  ({ src := ⟨75, 0⟩, line := 7, tgt := { art := ⟨21, 0⟩, part := ⟨4, 0⟩ } }, .partRepealed)
+]
+
+theorem broken_L325_fail : allFail L325.act broken_L325 = true := by decide +kernel
 
 end UaLaw.Refs.L162659

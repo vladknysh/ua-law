@@ -1,4 +1,6 @@
 import UaLaw.Acts.L521966
+import UaLaw.Acts.L22817
+import UaLaw.Acts.L23047
 
 set_option maxRecDepth 100000
 
@@ -198,5 +200,21 @@ def ok_L521966_0 : List Ref := [
 ]
 
 theorem ok_L521966_0_resolve : allResolve L521966.act ok_L521966_0 = true := by decide +kernel
+
+/-- References from L521966 to L22817 that resolve (chunk 0). -/
+def ok_L22817_0 : List Ref := [
+  { src := ⟨14, 1⟩, line := 4, tgt := { art := ⟨43, 2⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨14, 1⟩, line := 5, tgt := { art := ⟨43, 2⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨14, 1⟩, line := 8, tgt := { art := ⟨43, 2⟩, part := ⟨2, 0⟩ } }
+]
+
+theorem ok_L22817_0_resolve : allResolve L22817.act ok_L22817_0 = true := by decide +kernel
+
+/-- References from L521966 to L23047 that resolve (chunk 0). -/
+def ok_L23047_0 : List Ref := [
+  { src := ⟨14, 1⟩, line := 7, tgt := { art := ⟨9, 0⟩ } }
+]
+
+theorem ok_L23047_0_resolve : allResolve L23047.act ok_L23047_0 = true := by decide +kernel
 
 end UaLaw.Refs.L521966

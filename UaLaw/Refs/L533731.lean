@@ -1,10 +1,36 @@
 import UaLaw.Acts.L533731
+import UaLaw.Acts.L132587
+import UaLaw.Acts.L513640
+import UaLaw.Acts.L462169
+import UaLaw.Acts.L433082
 
 set_option maxRecDepth 100000
 
 /-! Cross-references found in Закон України "Про лобіювання". -/
 namespace UaLaw.Refs.L533731
 open UaLaw
+
+/-- References from L533731 to L132587 that resolve (chunk 0). -/
+def ok_L132587_0 : List Ref := [
+  { src := ⟨3, 0⟩, line := 20, tgt := { art := ⟨6, 0⟩ } }
+]
+
+theorem ok_L132587_0_resolve : allResolve L132587.act ok_L132587_0 = true := by decide +kernel
+
+/-- References from L533731 to L513640 that resolve (chunk 0). -/
+def ok_L513640_0 : List Ref := [
+  { src := ⟨3, 0⟩, line := 20, tgt := { art := ⟨15, 0⟩ } }
+]
+
+theorem ok_L513640_0_resolve : allResolve L513640.act ok_L513640_0 = true := by decide +kernel
+
+/-- References from L533731 to L462169 that resolve (chunk 0). -/
+def ok_L462169_0 : List Ref := [
+  { src := ⟨3, 0⟩, line := 20, tgt := { art := ⟨15, 0⟩ } },
+  { src := ⟨3, 0⟩, line := 20, tgt := { art := ⟨16, 0⟩ } }
+]
+
+theorem ok_L462169_0_resolve : allResolve L462169.act ok_L462169_0 = true := by decide +kernel
 
 /-- References from L533731 to L533731 that resolve (chunk 0). -/
 def ok_L533731_0 : List Ref := [
@@ -78,5 +104,12 @@ def ok_L533731_0 : List Ref := [
 ]
 
 theorem ok_L533731_0_resolve : allResolve L533731.act ok_L533731_0 = true := by decide +kernel
+
+/-- References from L533731 to L433082 that resolve (chunk 0). -/
+def ok_L433082_0 : List Ref := [
+  { src := ⟨10, 0⟩, line := 10, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } }
+]
+
+theorem ok_L433082_0_resolve : allResolve L433082.act ok_L433082_0 = true := by decide +kernel
 
 end UaLaw.Refs.L533731
