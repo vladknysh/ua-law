@@ -124,3 +124,6 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 35. [x] Audit 8 (unseen 30 dead-law hits): 22 held (73%, the honest number). Filters added: status 9 titles are not
     dead, amendment lists, acts repealed except named articles (header note), "розроблено на підставі". 277 dead refs,
     83 in laws; 64/69 still flagged hold across all 100 audited (optimistic). Audit 5 was wrong on D10 (art. 10 of 698-XII is dead).
+36. [x] Audit 9 (independent agent, 12 of today's newest claims): 11 confirmed, 0 refuted, 1 unverifiable (coal gap may be
+    covered by a Cabinet act not in the archive). Caveats added: 142-IX wording, KUpAP 221 restated in 2011 with the dead
+    reference kept, sick-pay veteran case likely resolves to 50%.
