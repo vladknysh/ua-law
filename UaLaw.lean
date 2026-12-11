@@ -10,6 +10,8 @@ import UaLaw.Rules.SickPay
 import UaLaw.Rules.Maternity
 import UaLaw.Rules.Probation
 import UaLaw.Rules.Criminal
+import UaLaw.Rules.SingleTax
+import UaLaw.Rules.IncomeTax
 import UaLaw.Acts.Konstytutsiia
 import UaLaw.Refs.Konstytutsiia
 import UaLaw.Acts.KZpP
