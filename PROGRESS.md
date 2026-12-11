@@ -113,7 +113,8 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
     refuses ids outside the archive (an unknown id used to fall through to a live fetch). Laws: 118 broken refs.
 
 ## In flight (subagents, started 16:20 UTC; the parent integrates)
-31. [ ] Audit 7: fresh 30-sample of dead-law hits in laws after filters (build/audit7-claims.md → /tmp/ua-law-audit7.md).
+31. [x] Audit 7: 20 of 30 dead-law hits held. Filters: acts whose own term ran out (51, only when the title is
+    time-bound), instructions about the old law. 45/49 on both audited samples (optimistic). 308 dead refs, 94 in laws.
 32. [ ] Unscoped references in codes (712): classify, propose a safe rule (/tmp/ua-law-unscoped.md).
 33. [ ] Benefit rules in Lean (sick-leave %, maternity leave, probation), worktree branch; parent wires roots + report.
 34. [ ] Procedural deadlines diverging across TsPK/HPK/KAS (tools/terms.ts), worktree branch; parent verifies + report.

@@ -3,7 +3,7 @@
 // Writes build/deadlaws.json.
 //   node tools/deadlaws.ts
 import { readFileSync, writeFileSync } from "node:fs";
-import { ACTS, laws, titleKey } from "./acts.ts";
+import { ACTS, adopted, laws, titleKey } from "./acts.ts";
 import { norm, showNo } from "./corpus.ts";
 import { readArchived, readArchivedOld } from "./html.ts";
 import { loadAct } from "./rada.ts";
@@ -37,17 +37,46 @@ for (const r of cards) {
   dead.set(k, [...(dead.get(k) ?? []), { nreg: r.nreg!, status: r.status! }]);
 }
 
+const TODAY = "20261211";
+const dates = adopted();
+const MONTHS = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
+/** The end of an act's own term, as yyyymmdd, when its title or opening says it (see the call site). */
+function expiry(title: string, body: string, adoptedOn: string): string | undefined {
+  // Terms found in the opening text only count for acts whose title says they are time-bound: a permanent law can
+  // open with a term for one part (the technology parks law gives each park 15 years; a forest law's 10-year ban).
+  const timeBound = /програм|економічн\S* зон|режим інвестиційн|мораторі|особлив\S* порядок місцевого|вибор|\d{4}/i.test(title);
+  const text = timeBound ? body : title;
+  const date = (m: RegExpMatchArray | null) => m && MONTHS.includes(m[2]!) ? `${m[3]}${String(MONTHS.indexOf(m[2]!) + 1).padStart(2, "0")}${m[1]!.padStart(2, "0")}` : undefined;
+  // "на період до 1 січня 2020 року", "на строк до 31 грудня 2022 року"
+  const d = date(text.match(/(?:на період|терміном|на строк|строком|діє)\s+до\s+(\d{1,2})\s+(\p{L}+)\s+(\d{4})\s+року/u));
+  if (d) return d;
+  // "Термін виконання Програми - 2000-2005 роки", "на 2004-2010 роки", "на період до 2010 року"
+  const y = text.match(/(?:[Тт]ермін виконання [Пп]рограми\s*[-–]\s*|на\s+)\d{4}\s*[-–]\s*(\d{4})\s+рок/) ?? text.match(/на період до (\d{4}) року/) ?? title.match(/до (\d{4}) року/);
+  if (y) return `${y[1]}1231`;
+  // "на період 20 років", "на строк 25 років", "терміном на 5 років", counted from adoption.
+  const n = text.match(/(?:на період|на строк|терміном(?: на)?|строком(?: на)?)\s+(\d+)\s+рок/);
+  if (n && adoptedOn) return `${Number(adoptedOn.slice(0, 4)) + Number(n[1])}${adoptedOn.slice(4)}`;
+  // A law for one election: "… виборів народних депутатів України 28 жовтня 2012 року".
+  if (/вибор|референдум/.test(title)) return date(title.match(/(\d{1,2})\s+(\p{L}+)\s+(\d{4})\s+року/u));
+}
+
 // "Закону України "Про міліцію"", "Законом "Про …"", also «…».
 const REF = /Закон\S*(?:\s+України)?\s+["«“]([^"»”]{5,300})["»”]/g;
 type Hit = { rada: string; art: string; where: string; title: string; dead: { nreg: string; status: string }[]; quote: string };
 const hits: Hit[] = [];
 let scanned = 0, cited = 0;
+const spentActs: { rada: string; end: string; title: string }[] = [];
 const liveCited = new Set<string>();
 for (const spec of [...ACTS, ...laws()]) {
   // 80731-10 is the Administrative Offences Code frozen as of 7 May 2017; the code in force is 8073-10.
   if (spec.rada === "80731-10" || (!readArchived(spec.rada) && !readArchivedOld(spec.rada))) continue;
   const { act, whereOf } = await loadAct(spec.id, spec.rada, spec.titled);
   scanned++;
+  // An act whose own term has run out is spent, and so are its references: a programme for "2000-2005 роки", an
+  // economic zone created "на період до 1 січня 2020 року", a regime "на строк до 31 грудня 2022 року".
+  const head = [spec.title, ...act.arts.flatMap((a) => a.lines).slice(0, 40)].join(" ");
+  const end = expiry(spec.title, head, dates.get(spec.rada) ?? "");
+  if (end && end < TODAY) { spentActs.push({ rada: spec.rada, end, title: spec.title }); continue; }
   for (const a of act.arts) {
     // Final provisions repeal old laws by name ("визнати такими, що втратили чинність: Закон …"): not references.
     if (a.excluded || FINAL.test(a.title)) continue;
@@ -56,14 +85,14 @@ for (const spec of [...ACTS, ...laws()]) {
     a.lines.forEach((raw, i) => {
       if (i === 0) return;
       const text = norm(raw).replace(/\{[^}]*\}/g, " ");
-      if (/(?:втратил\S* чинність|[Сс]касовується дія)[^.]*:\s*$/.test(text)) { repealList = true; return; }
+      if (/(?:втрати?л?\S* чинність|[Сс]касовується дія)[^.]*:\s*$/.test(text)) { repealList = true; return; }
       if (repealList && (/^(?:\d+\)|[а-яіїєґ]|Закон|Постанов|Указ|Декрет)/.test(text.trim()))) return;
       repealList = false;
       if (/ \| від /.test(raw) || /^З\s?А\s?К\s?О\s?Н/.test(raw.trim())) return; // the page title and heading
       // Text that deals with the old law on purpose ("а після втрати ним чинності", "що діяв до …") is not a stale reference.
       // So are repeal lists ("Скасовується дія: …"), amending instructions ("слова … замінити словами …"), text bound
       // to the cited law's own term ("протягом строку їх дії") and the act's own title (whole-text laws keep it).
-      if (/втратил\S* чинність|втрачає чинність|втрат\S* (?:ним |нею )?чинност|що діяв|що діяли|до набрання чинності|[Сс]касовується дія|замінити словами|виключити|протягом строку (?:її|його|їх) дії/.test(text)) return;
+      if (/втрати?л?\S* чинність|втрачає чинність|втрат\S* (?:ним |нею )?чинност|що діяв|що діяли|до набрання чинності|[Сс]касовується дія|замінити словами|виключити|протягом строку (?:її|його|їх) дії|а з дати|з дня набрання чинності Законом/.test(text)) return;
       if (i <= 2 && titleKey(text).includes(titleKey(spec.title.replace(/^Закон України /, "")))) return;
       for (const m of text.matchAll(REF)) {
         cited++;
@@ -100,8 +129,8 @@ theorem flagged_dead : flagged.all (fun t => dead.contains t && !live.contains t
 end UaLaw.DeadLaws
 `;
 writeFileSync(`${ROOT}UaLaw/DeadLaws.lean`, lean);
-writeFileSync(`${ROOT}build/deadlaws.json`, JSON.stringify({ scanned, cited, hits }, null, 1));
-console.log(`${scanned} acts, ${cited} references to laws by title, ${hits.length} to a law no longer in force`);
+writeFileSync(`${ROOT}build/deadlaws.json`, JSON.stringify({ scanned, cited, spentActs, hits }, null, 1));
+console.log(`${scanned} acts (${spentActs.length} spent: their own term has run out), ${cited} references to laws by title, ${hits.length} to a law no longer in force`);
 const by = new Map<string, Hit[]>();
 for (const h of hits) by.set(h.title, [...(by.get(h.title) ?? []), h]);
 for (const [t, hs] of [...by].sort((a, b) => b[1].length - a[1].length))
