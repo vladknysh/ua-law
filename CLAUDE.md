@@ -41,6 +41,7 @@ node tools/para.ts 1264-12 n555 2     # print paragraphs of an archived act by a
 node tools/borrowed.ts                # definitions borrowed from another act ("у значенні, наведеному в Законі …"): does that act have the term?
 node tools/chapters.ts                # references to chapters and sections ("главою 39 цього Кодексу"): UaLaw/Chapters.lean
 node tools/penalties.ts [--check]     # KUpAP and KK: graver forms never punished more lightly (UaLaw/Rules/Penalties.lean; notes: docs/penalties-notes.md)
+node tools/rules-deferral.ts          # quote check for UaLaw/Rules/Deferral (mobilisation deferrals; notes: docs/deferral-rules-notes.md)
 node tools/failed.ts                  # amendments the Rada passed that the editors could not apply ("внести неможливо")
 node tools/periods.ts                 # date ladders ("з … по …") with gaps or overlaps
 PATH=$HOME/.elan/bin:$PATH lake build # prove everything (about 1 min)

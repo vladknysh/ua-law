@@ -17,6 +17,7 @@ import UaLaw.Borrowed
 import UaLaw.Chapters
 import UaLaw.Cases.Night
 import UaLaw.Rules.Penalties
+import UaLaw.Rules.Deferral
 import UaLaw.Acts.Konstytutsiia
 import UaLaw.Refs.Konstytutsiia
 import UaLaw.Acts.KZpP
