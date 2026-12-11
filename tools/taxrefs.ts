@@ -102,9 +102,11 @@ for (const spec of [...ACTS, ...laws()]) {
 // Cabinet resolutions (build/sec/, tools/secfetch.ts): the same patterns. They have no articles; each paragraph counts.
 let resolutions = 0;
 const before = refs.length;
+const rada = new Set([...ACTS.map((a) => a.rada), ...laws().map((l) => l.rada)]);
 for (const file of secFiles()) {
-  resolutions++;
   const nreg = file.slice(0, -5).replace(/_/g, "/");
+  if (rada.has(nreg)) continue;
+  resolutions++;
   for (const l of secLines(file)) {
     const text = norm(l.text).replace(/\{[^}]*\}/g, " ").replace(/"[^"]*"/g, " ");
     const base = { rada: nreg, art: "", where: l.anchor };

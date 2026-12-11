@@ -69,7 +69,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       try {
         // curl, not fetch: Node's fetch failed on about one request in five here (reused sockets the portal had closed).
         const tmp = `${fileOf(c.nreg)}.part`;
-        const r = spawnSync("curl", ["-sS", "-A", "OpenData", "--max-time", "90", "-o", tmp, "-w", "%{http_code}", `https://data.rada.gov.ua/laws/show/${encodeURIComponent(c.nreg)}`], { encoding: "utf8" });
+        const r = spawnSync("curl", ["-sS", "-A", "OpenData", "--max-time", "90", "-o", tmp, "-w", "%{http_code}", `https://data.rada.gov.ua/laws/show/${encodeURI(c.nreg)}`], { encoding: "utf8" });
         const html = existsSync(tmp) ? readFileSync(tmp, "utf8") : "";
         if (r.status !== 0 || r.stdout !== "200" || html.includes("Human Verification")) throw new Error(`curl ${r.status} HTTP ${r.stdout} ${r.stderr.trim()}`);
         renameSync(tmp, fileOf(c.nreg));

@@ -53,7 +53,8 @@ const files = readdirSync(SEC).filter((f) => f.endsWith(".html")).sort();
 for (const file of files) {
   const nregF = file.slice(0, -5);
   const c = card.get(nregF);
-  if (!c) continue;
+  // Acts of the Rada itself (sampled by tools/graphdead.ts) are already checked by gen.ts.
+  if (!c || c.organ === "1") continue;
   const lines = secLines(file);
   const docNo: No = { n: docs.push(c.nreg) - 1, s: 0 };
   // One pseudo-article: a resolution has numbered points, not articles; only references naming an act count.
