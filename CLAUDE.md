@@ -7,7 +7,8 @@ The official text of each act becomes Lean values; Lean's kernel proves which cr
 
 - `tools/` TypeScript run directly by Node (type stripping, no build step).
   - `acts.ts` the acts we check (Rada register number, how each act names itself and is named by others).
-  - `rada.ts` fetches `data.rada.gov.ua/laws/show/<id>.txt` (cached in `build/rada/`, 6 s between requests, User-Agent `OpenData`) and splits it into articles.
+  - `html.ts` reads the Rada's bulk archive (build/ogd: cards.csv, texts.csv, texts/ from texts.zip): HTML with exact superscripts ("297^1") and paragraph anchors.
+  - `rada.ts` splits an act into articles; falls back to `data.rada.gov.ua/laws/show/<id>.txt` (cached in `build/rada/`, 6 s between requests, User-Agent `OpenData`).
   - `flat.ts` decodes numbers whose superscript the TXT lost ("Стаття 2971" is 297¹).
   - `corpus.ts` parses one article into parts (частини) and points (пункти).
   - `refs.ts` finds references ("пунктом 1 частини першої статті 40 цього Кодексу").
@@ -18,7 +19,13 @@ The official text of each act becomes Lean values; Lean's kernel proves which cr
 ## Commands
 
 ```sh
-node tools/gen.ts                    # regenerate Lean + findings (fetches missing acts)
+node tools/refresh.ts --download     # re-pull the Rada archive, regenerate everything, diff the findings
+node tools/gen.ts                    # regenerate Lean + findings for codes and laws (from build/ogd)
+node tools/tax.ts                    # Tax Code model (decimal paths, розділ XX)
+node tools/rules.ts                  # leave rules: verbatim quotes + UaLaw/Rules/Leave.lean
+node tools/cites.ts 4651-17 219 2    # who cites a provision (before repealing it)
+node tools/blame.ts                  # which repealing acts left references dangling
+node tools/art.ts 4651-17 428        # one article as parsed, next to its paragraphs
 PATH=$HOME/.elan/bin:$PATH lake build # prove everything (about 1 min)
 pnpm typecheck
 ```
