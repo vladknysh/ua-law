@@ -34,6 +34,9 @@ const paras: P[] = [];
 const seen = new Set<string>();
 for (const s of [...ACTS, ...laws()]) {
   if (seen.has(s.rada) || (!readArchived(s.rada) && !readArchivedOld(s.rada))) continue;
+  // Laws for one year ("Про Державний бюджет України на 2009 рік") repeat last year's rule with new numbers
+  // by design: 65 such pairs, no conflicts. Left out.
+  if (/на \d{4}(-\d{4})? р/.test(s.title)) continue;
   seen.add(s.rada);
   const { act, whereOf } = await loadAct(s.id, s.rada, s.titled);
   for (const a of act.arts) {

@@ -76,5 +76,6 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
     in 76 acts, +23 repeal stubs, 1 false finding gone (2000 budget art. 32), nothing real lost. Was: Old-layout notes: format-1 texts write editorial notes in parentheses ("( Положення статті 32 … визнано
     неконституційними … )", 2000 budget p143), so the parser misses Constitutional Court rulings and repeals there.
     Treat a whole-paragraph parenthesised note that cites a law or ruling like a brace note; rerun gen, diff, hand-check.
-21. [ ] Rerun tools/defs.ts and tools/dupes.ts over the full corpus (they ran on 778 acts before coverage reached
+21. [x] Full corpus: defs 2,477 acts, 5,185 definitions, still 0 doubles; dupes 19,230 paragraphs, 11 pairs (both
+    reported conflicts kept); 65 new pairs were all one-year laws (budgets), now skipped by design. Was: Rerun tools/defs.ts and tools/dupes.ts over the full corpus (they ran on 778 acts before coverage reached
     2,477) and hand-check every new double definition or cross-act number conflict.
