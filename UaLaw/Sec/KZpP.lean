@@ -7,8 +7,8 @@ namespace UaLaw.Sec.KZpP
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨4, 0⟩, line := 379, tgt := { art := ⟨46, 0⟩ } },
-  { src := ⟨4, 0⟩, line := 381, tgt := { art := ⟨94, 0⟩, part := ⟨1, 0⟩ } }
+  { src := ⟨10, 0⟩, line := 379, tgt := { art := ⟨46, 0⟩ } },
+  { src := ⟨10, 0⟩, line := 381, tgt := { art := ⟨94, 0⟩, part := ⟨1, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve KZpP.act ok_0 = true := by decide +kernel
 

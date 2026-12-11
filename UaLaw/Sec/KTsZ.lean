@@ -7,13 +7,19 @@ namespace UaLaw.Sec.KTsZ
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨11, 0⟩, line := 65, tgt := { art := ⟨118, 1⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨11, 0⟩, line := 67, tgt := { art := ⟨118, 1⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨11, 0⟩, line := 72, tgt := { art := ⟨118, 1⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨11, 0⟩, line := 72, tgt := { art := ⟨118, 3⟩ } },
-  { src := ⟨11, 0⟩, line := 76, tgt := { art := ⟨118, 3⟩, part := ⟨5, 0⟩ } },
-  { src := ⟨11, 0⟩, line := 77, tgt := { art := ⟨118, 4⟩ } },
-  { src := ⟨11, 0⟩, line := 79, tgt := { art := ⟨118, 1⟩, part := ⟨4, 0⟩ } }
+  { src := ⟨5, 0⟩, line := 7, tgt := { art := ⟨8, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨5, 0⟩, line := 26, tgt := { art := ⟨8, 0⟩ } },
+  { src := ⟨5, 0⟩, line := 84, tgt := { art := ⟨72, 0⟩ } },
+  { src := ⟨5, 0⟩, line := 291, tgt := { art := ⟨30, 0⟩ } },
+  { src := ⟨5, 0⟩, line := 298, tgt := { art := ⟨75, 0⟩ } },
+  { src := ⟨5, 0⟩, line := 311, tgt := { art := ⟨79, 0⟩ } },
+  { src := ⟨18, 0⟩, line := 65, tgt := { art := ⟨118, 1⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨18, 0⟩, line := 67, tgt := { art := ⟨118, 1⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨18, 0⟩, line := 72, tgt := { art := ⟨118, 1⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨18, 0⟩, line := 72, tgt := { art := ⟨118, 3⟩ } },
+  { src := ⟨18, 0⟩, line := 76, tgt := { art := ⟨118, 3⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨18, 0⟩, line := 77, tgt := { art := ⟨118, 4⟩ } },
+  { src := ⟨18, 0⟩, line := 79, tgt := { art := ⟨118, 1⟩, part := ⟨4, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve KTsZ.act ok_0 = true := by decide +kernel
 

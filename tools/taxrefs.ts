@@ -8,7 +8,7 @@ import { ACTS, adopted, laws } from "./acts.ts";
 import { norm, parseNo, showNo, type No } from "./corpus.ts";
 import { readArchived, readArchivedOld } from "./html.ts";
 import { loadAct } from "./rada.ts";
-import { secFiles, secLines } from "./secfetch.ts";
+import { cards, secFiles, secLines } from "./secfetch.ts";
 
 const ROOT = new URL("../", import.meta.url).pathname;
 const TAX = "2755-17";
@@ -102,10 +102,11 @@ for (const spec of [...ACTS, ...laws()]) {
 // Cabinet resolutions (build/sec/, tools/secfetch.ts): the same patterns. They have no articles; each paragraph counts.
 let resolutions = 0;
 const before = refs.length;
+const cabinet = new Map(cards().map((c) => [c.nreg, c.organ]));
 const rada = new Set([...ACTS.map((a) => a.rada), ...laws().map((l) => l.rada)]);
 for (const file of secFiles()) {
   const nreg = file.slice(0, -5).replace(/_/g, "/");
-  if (rada.has(nreg)) continue;
+  if (rada.has(nreg) || cabinet.get(nreg) !== "2") continue;
   resolutions++;
   for (const l of secLines(file)) {
     const text = norm(l.text).replace(/\{[^}]*\}/g, " ").replace(/"[^"]*"/g, " ");

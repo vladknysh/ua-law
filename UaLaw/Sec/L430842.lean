@@ -7,12 +7,14 @@ namespace UaLaw.Sec.L430842
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨7, 0⟩, line := 297, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨7, 0⟩, line := 299, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨7, 0⟩, line := 301, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } },
-  { src := ⟨7, 0⟩, line := 514, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } },
-  { src := ⟨7, 0⟩, line := 520, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } },
-  { src := ⟨14, 0⟩, line := 173, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } }
+  { src := ⟨14, 0⟩, line := 297, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨14, 0⟩, line := 299, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨14, 0⟩, line := 301, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } },
+  { src := ⟨14, 0⟩, line := 514, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } },
+  { src := ⟨14, 0⟩, line := 520, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } },
+  { src := ⟨21, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } },
+  { src := ⟨21, 0⟩, line := 55, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } },
+  { src := ⟨23, 0⟩, line := 173, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } }
 ]
 theorem ok_0_resolve : allResolve L430842.act ok_0 = true := by decide +kernel
 
