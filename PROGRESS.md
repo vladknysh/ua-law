@@ -111,3 +111,9 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 30. [x] Audit 6 (independent agent, random 40 of 121 law findings): 38 confirmed (95%). Fixed both misreads ("кодексу
     УРСР/УСРР" is the Soviet code; a numbered part re-added after its repeal note replaces the stub). tools/art.ts now
     refuses ids outside the archive (an unknown id used to fall through to a live fetch). Laws: 118 broken refs.
+
+## In flight (subagents, started 16:20 UTC; the parent integrates)
+31. [ ] Audit 7: fresh 30-sample of dead-law hits in laws after filters (build/audit7-claims.md → /tmp/ua-law-audit7.md).
+32. [ ] Unscoped references in codes (712): classify, propose a safe rule (/tmp/ua-law-unscoped.md).
+33. [ ] Benefit rules in Lean (sick-leave %, maternity leave, probation), worktree branch; parent wires roots + report.
+34. [ ] Procedural deadlines diverging across TsPK/HPK/KAS (tools/terms.ts), worktree branch; parent verifies + report.
