@@ -106,5 +106,5 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
     part are read (719-18 now pointRepealed). Child-prisoner conflict has no practical effect (pt 7 covers all).
 28. [x] (16:12 UTC) tools/links.ts: the Rada's own deep links (#nNNN) in operative text: 1,565 of 20,178 (7.8%) point
     at an anchor the target no longer has; spot checks: restated paragraphs, amendment instructions. Report note.
-29. [x] (16:25 UTC) tools/rlinks.ts + gen: the Rada's own hyperlinks grade act resolution: 655 of 656 numbered links
+29. [x] (16:14 UTC) tools/rlinks.ts + gen: the Rada's own hyperlinks grade act resolution: 655 of 656 numbered links
     agree (1 miss: a 1991 law's "Земельного кодексу" means the 1990 code 561-12). In the report's critique answer.
