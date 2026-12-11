@@ -39,6 +39,7 @@ node tools/secfetch.ts [limit]         # overnight: Cabinet resolutions in force
 node tools/secrefs.ts                 # their references into codes and laws: UaLaw/Sec/*.lean, build/secrefs.json
 node tools/para.ts 1264-12 n555 2     # print paragraphs of an archived act by anchor
 node tools/borrowed.ts                # definitions borrowed from another act ("у значенні, наведеному в Законі …"): does that act have the term?
+node tools/chapters.ts                # references to chapters and sections ("главою 39 цього Кодексу"): UaLaw/Chapters.lean
 PATH=$HOME/.elan/bin:$PATH lake build # prove everything (about 1 min)
 pnpm typecheck
 ```
