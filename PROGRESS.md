@@ -31,3 +31,16 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
    KZpP and the Law "Про відпустки" agree. 9 of 75 shared paragraphs keep the old term "власник".
 7. [x] Bill lint, backwards: draft texts aren't in open data (only adopted-bill lists; itd.rada is WAF'd).
    tools/cites.ts (who cites X) + tools/blame.ts (40 acts left 67 refs dangling; Law 76-VIII: 11).
+
+## Next (added 10:43 UTC, after items 1 to 7 closed)
+8. [ ] Audit round 3 (the last allowed): fresh 30-sample of law refs after the round-2 fixes, same agent brief
+   (build/audit2-claims.md shows the format). Fix only clear parser patterns; update the report's precision.
+9. [ ] Rules that compute: an executable Lean function for annual leave length from the Law "Про відпустки"
+   art. 6 (age, disability group, job category), with theorems (e.g. never below 24 days, under-18 gets 31).
+   Quotes checked verbatim like tools/rules.ts.
+10. [ ] Bracket ladders from Law 1533-14 arts. 22-23 (unemployment benefit by insurance record) into
+    UaLaw/Rules/Brackets.lean; recheck the report's "same pattern" line.
+11. [ ] The 54 old-format laws (cp1251 <pre> HTML in the archive): read them via the flattened-TXT path or
+    parse the <pre>; then rerun gen and say how the counts moved.
+12. [ ] Draft (do not post) a short X thread for Vlad with made-up-free, public facts only: what was built,
+    3 verified findings with links, the precision numbers, the critique and how it's answered.
