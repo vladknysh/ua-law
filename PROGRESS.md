@@ -59,7 +59,8 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 ## Next (added 11:39 UTC)
 16. [x] tools/defs.ts: 778 acts, 5,086 definitions, 0 terms defined twice in one act (scoped "для цілей" kept apart). Negative result in the report. Was: Conflicting definitions: collect "термін - визначення" entries from the definition articles of all acts,
     group by term, and list terms defined differently in force at once. Mechanical, no LLM; check samples by hand.
-17. [ ] Duplicated rules across acts: find near-identical paragraphs in different acts (inverted index on rare
+17. [x] tools/dupes.ts: 12 cross-act pairs differing in a number/qualifier; 2 substantive, hand-checked (social housing
+    "under 16" vs Nazi-victims law "under 18"; Land Code "20 m" vs Water Code "not less than 20 m"). Was: Duplicated rules across acts: find near-identical paragraphs in different acts (inverted index on rare
     stems, as in tools/parallel.ts but corpus-wide) and diff their numbers. Hand-check every reported conflict.
 18. [ ] Lexifina's ukraine-law corpus vs the Rada archive: which editorial notes their corpus drops (we saw
     KPK 219 part 2). Count by kind; a short note they could use. Nothing is sent without Vlad.
