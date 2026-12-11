@@ -32,6 +32,7 @@ node tools/links.ts                   # the Rada's own deep links whose anchor i
 node tools/rules-benefits.ts          # quote check for SickPay, Maternity, Probation (UaLaw/Rules)
 node tools/terms.ts                   # procedural deadlines that differ across TsPK/HPK/KAS (notes: docs/terms-notes.md)
 node tools/rules-tax.ts               # quote check for UaLaw/Rules/SingleTax, IncomeTax (Tax Code; notes: docs/tax-rules-notes.md)
+node tools/rules-pension.ts           # quote check for UaLaw/Rules/Pension (Law 1058-IV art. 26; notes: docs/pension-rules-notes.md)
 node tools/rules-criminal.ts          # quote check for UaLaw/Rules/Criminal (KK arts. 12, 49)
 node tools/lexdiff.ts                  # Lexifina corpus vs the Rada archive: missing notes and text lines
 node tools/secfetch.ts [limit]         # overnight: Cabinet resolutions in force, most cited first, to build/sec (6 s apart)
