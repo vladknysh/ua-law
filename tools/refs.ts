@@ -5,7 +5,7 @@
 // a bare "статті 40" with no act named is counted as unscoped, since it may point anywhere.
 import { type No, type Art, parseNo, norm } from "./corpus.ts";
 import { ordinalWord, isTens, tensValue } from "./ordinals.ts";
-import { ACTS } from "./acts.ts";
+import { ACTS, titleKey } from "./acts.ts";
 
 /** Every checked act by the words naming it, longest first so "кримінального процесуального кодексу" beats "кримінального кодексу". */
 const NAMED: [string[], string][] = ACTS.flatMap((a) => a.names.map((n): [string[], string] => [n, a.id])).sort((x, y) => y[0].length - x[0].length);
@@ -13,7 +13,7 @@ const NAMED: [string[], string][] = ACTS.flatMap((a) => a.names.map((n): [string
 /** One item of a list: a single number, or a range "258-258^5" (both ends inclusive). */
 export type Span = { from: No; to?: No };
 /** `part = 0`: the whole article. `point = null`: no point named. */
-export type Target = { art: Span; part: number; point: Span | null };
+export type Target = { art: Span; part: No; point: Span | null };
 export type Found = { srcArt: No; line: number; act: string; tgt: Target; quote: string };
 export type Scan = { found: Found[]; unscoped: number; external: Map<string, number> };
 
@@ -60,10 +60,11 @@ function ordList(t: Tok[], i: number): [Span[], number] {
       const u = ordinalWord(w.v);
       if (u) { v = u; i++; }
     }
-    if (v === undefined && w?.k === "num") { v = Number(w.v); i++; }
-    if (v === undefined) break;
-    if (range && out.length) out.at(-1)!.to = { n: v, s: 0 };
-    else out.push({ from: { n: v, s: 0 } });
+    let no: No | undefined = v === undefined ? undefined : { n: v, s: 0 };
+    if (no === undefined && w?.k === "num") { no = parseNo(w.v); i++; } // "частини 4^1"
+    if (no === undefined) break;
+    if (range && out.length) out.at(-1)!.to = no;
+    else out.push({ from: no });
     const sep = t[i];
     if (sep && (LIST.has(sep.v) || RANGE.has(sep.v))) { range = RANGE.has(sep.v); i++; } else break;
   }
@@ -73,9 +74,16 @@ function ordList(t: Tok[], i: number): [Span[], number] {
 const startsWords = (t: Tok[], i: number, ws: string[]) => ws.every((w, k) => t[i + k]?.k === "word" && t[i + k]!.v === w);
 
 /** Which act the words at i name. `self` is this act's own "цього Кодексу/Закону". */
-function tail(t: Tok[], i: number, selfWords: string[][]): { act: string | "self" | "external" | null; label?: string } {
+function tail(t: Tok[], i: number, selfWords: string[][], quoted: string[], titles: Map<string, string>): { act: string | "self" | "external" | null; label?: string } {
   if (selfWords.some((ws) => startsWords(t, i, ws))) return { act: "self" };
   for (const [ws, id] of NAMED) if (startsWords(t, i, ws)) return { act: id };
+  // Закону України "Про відпустки": a law named by its quoted title.
+  const q = startsWords(t, i, ["закону", "україни"]) ? t[i + 2] : startsWords(t, i, ["закону"]) ? t[i + 1] : undefined;
+  const qi = q?.k === "word" ? q.v.match(/^qtitle(\d+)$/)?.[1] : undefined;
+  if (qi !== undefined) {
+    const id = titles.get(titleKey(quoted[Number(qi)]!));
+    return id ? { act: id } : { act: "external", label: "закону (не в реєстрі чинних)" };
+  }
   // "Законом", "Податкового кодексу" etc.: an act outside the set we check.
   const a = t[i], b = t[i + 1];
   if (a?.k === "word" && b?.k === "word" && (b.v === "кодексу" || a.v === "закону" || a.v === "кодексу" || a.v === "постанови" || a.v === "указу"))
@@ -84,14 +92,16 @@ function tail(t: Tok[], i: number, selfWords: string[][]): { act: string | "self
 }
 
 /** Scan one article for references. `selfAct` resolves "цього Кодексу"; "цієї статті" resolves to the article itself. */
-export function scanArticle(art: Art, selfAct: string, selfWords: string[][]): Scan {
+export function scanArticle(art: Art, selfAct: string, selfWords: string[][], titles: Map<string, string> = new Map()): Scan {
   const found: Found[] = [];
   let unscoped = 0;
   const external = new Map<string, number>();
   art.lines.forEach((raw, idx) => {
     if (idx === 0) return;
     // Editorial notes in braces cite amending laws, not provisions in force; quotes may hold other acts' words.
-    const text = norm(raw).replace(/\{[^}]*\}/g, " ").replace(/"[^"]*"/g, (m) => " ".repeat(m.length));
+    // Quoted text becomes one placeholder word ("qtitle0"), so a law's title can name the act it cites.
+    const quoted: string[] = [];
+    const text = norm(raw).replace(/\{[^}]*\}/g, " ").replace(/"([^"]*)"/g, (_m, q: string) => ` qtitle${quoted.push(q) - 1} `);
     const t = tokenize(text);
     for (let i = 0; i < t.length; i++) {
       const w = t[i]!;
@@ -122,7 +132,7 @@ export function scanArticle(art: Art, selfAct: string, selfWords: string[][]): S
         const [l, k] = numList(t, j + 1);
         if (!l.length) { i = j; continue; }
         arts = l;
-        const tl = tail(t, k, selfWords);
+        const tl = tail(t, k, selfWords, quoted, titles);
         if (tl.act === "self") act = selfAct;
         else if (tl.act === "external") { external.set(tl.label!, (external.get(tl.label!) ?? 0) + 1); i = k; continue; }
         else if (tl.act === null) { unscoped++; i = k; continue; }
@@ -131,7 +141,9 @@ export function scanArticle(art: Art, selfAct: string, selfWords: string[][]): S
       } else { i = Math.max(i, j - 1); continue; }
       const quote = text.slice(t[start]!.at, (t[j]?.at ?? text.length)).trim().slice(0, 160);
       // A part range ("частинами шостою - дев'ятою") is expanded here: parts are plain numbers.
-      const partNos = parts.length ? parts.flatMap((p) => (p.to ? Array.from({ length: Math.max(0, p.to.n - p.from.n) + 1 }, (_, k) => p.from.n + k) : [p.from.n])) : [0];
+      const partNos: No[] = parts.length
+        ? parts.flatMap((p) => (p.to ? Array.from({ length: Math.max(0, p.to.n - p.from.n) + 1 }, (_, k) => ({ n: p.from.n + k, s: 0 })) : [p.from]))
+        : [{ n: 0, s: 0 }];
       for (const a of arts)
         for (const p of partNos)
           for (const q of points.length ? points : [null])

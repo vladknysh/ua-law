@@ -91,6 +91,16 @@ export function parseArticle(file: string, text: string, flat = false): Art {
     if (!pt && !/^[a-zа-яіїєґ]/.test(l)) lastWasPoint = false;
     if (pt) {
       const raw = pt[1]!;
+      // Unnumbered style: a point that continues an earlier list (not "1)") means the capitalised lines since
+      // that list were абзаци inside it, not new parts. Fold them back into the part that holds the list.
+      if (!numbered && raw !== "1" && parts.at(-1) && !parts.at(-1)!.points.length) {
+        const k = parts.findLastIndex((p) => p.points.length || p.gone.length);
+        const last = k >= 0 ? [...parts[k]!.points, ...parts[k]!.gone.map((g) => g.no)].at(-1) : undefined;
+        if (last && parseNo(raw).n > last.n && !parts.slice(k + 1).some((p) => p.excluded)) {
+          for (const p of parts.splice(k + 1)) parts[k]!.lines.push(...p.lines);
+          pos = parts[k]!.no.n;
+        }
+      }
       let cur = parts.at(-1);
       if (!cur) parts.push((cur = { no: { n: ++pos, s: 0 }, excluded: false, points: [], lists: [], gone: [], lines: [lineNo], rawPoints: [] }));
       // A new list starts when the point follows a non-point line ("До клопотання також додаються:").

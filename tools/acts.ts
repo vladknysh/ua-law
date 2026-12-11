@@ -1,3 +1,5 @@
+import { readFileSync, existsSync } from "node:fs";
+
 // The acts we check, with their Rada register number and the words that name them in the genitive
 // ("статті 5 Кримінального кодексу України"). Order of `names` matters only for overlapping prefixes:
 // longest first is handled by sorting in names().
@@ -41,3 +43,44 @@ export const ACTS: ActSpec[] = [
   code("KTsZ", "5403-17", "Кодекс цивільного захисту України", "кодексу цивільного захисту"),
   code("KPB", "2597-19", "Кодекс України з процедур банкрутства", "кодексу україни з процедур банкрутства"),
 ];
+
+/**
+ * Every ordinary law in force from the Rada's register of primary acts (build/ogd/cards.csv:
+ * status 5 = in force, types contains 1 = law, perv 1 = ordinary act, not a treaty ratification).
+ * Codes already in ACTS are left out. Laws are named by their quoted title: Закону України "Про відпустки".
+ */
+export type LawSpec = ActSpec & { titleKey: string };
+
+/** Quotes and apostrophes vary; compare titles in one form. */
+export const titleKey = (t: string) => t.toLowerCase().replace(/[’ʼ`]/g, "'").replace(/["«»“”„]/g, "").replace(/\s+/g, " ").trim();
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let row: string[] = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]!;
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (c === '"') q = false;
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n") { row.push(cell.replace(/\r$/, "")); rows.push(row); row = []; cell = ""; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const [head, ...rest] = rows;
+  return rest.map((r) => Object.fromEntries(head!.map((h, i) => [h, r[i] ?? ""])));
+}
+
+export function laws(): LawSpec[] {
+  const file = new URL("../build/ogd/cards.csv", import.meta.url).pathname;
+  if (!existsSync(file)) return [];
+  const codes = new Set(ACTS.map((a) => a.rada));
+  return parseCsv(readFileSync(file, "utf8"))
+    .filter((r) => r.status === "5" && r.perv === "1" && r.types!.split("|").includes("1") && !codes.has(r.nreg!))
+    .map((r) => ({
+      id: `L${r.dokid}`, rada: r.nreg!, title: `Закон України "${r.nazva}"`, titled: true,
+      self: [["цього", "закону"]], names: [], titleKey: titleKey(r.nazva!),
+    }));
+}

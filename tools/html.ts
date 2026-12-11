@@ -16,7 +16,9 @@ const decode = (s: string) =>
 /** Paragraphs of an act as text lines with "^" superscripts, each with its anchor. */
 export function htmlToLines(html: string): Line[] {
   const sup = new Set<string>();
-  for (const m of html.matchAll(/([^{}]+)\{([^}]*)\}/g))
+  // Only the <style> blocks: scanning the body for "selector{…}" backtracks quadratically on long laws.
+  const css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]!).join("\n");
+  for (const m of css.matchAll(/([^{}]+)\{([^}]*)\}/g))
     if (/vertical-align:\s*super/.test(m[2]!)) for (const c of m[1]!.matchAll(/\.(rvts\d+)/g)) sup.add(c[1]!);
   const body = html.slice(html.search(/<body/i));
   const out: Line[] = [];

@@ -1,0 +1,63 @@
+/-!
+# Bracket ladders with a shared boundary
+
+Some rules sort a number into brackets: "до 1500 кілометрів", "від 1500 до 3500 кілометрів",
+"понад 3500 кілометрів". Read literally, "до N" includes N and "від N" includes N, so the boundary
+value falls into two brackets with different outcomes. The text never says which reading is meant.
+
+Each ladder below is copied by hand from the official text (paragraph anchors in the comments, found by
+tools/brackets.ts). The theorems prove, under the literal inclusive reading, that the boundary value
+gets two different outcomes. They say nothing about how courts read "до"; that is the point:
+the ambiguity is in the text, and here it is a checked fact rather than a reading.
+-/
+namespace UaLaw.Rules
+
+/-- A bracket `[lo, hi]` (both inclusive; `hi = none` means no upper bound) and its outcome. -/
+structure Bracket where
+  lo : Nat
+  hi : Option Nat
+  outcome : Nat
+  deriving DecidableEq, Repr
+
+def Bracket.covers (b : Bracket) (x : Nat) : Bool :=
+  b.lo ≤ x && (match b.hi with | none => true | some h => x ≤ h)
+
+/-- Outcomes of every bracket that covers `x`. -/
+def outcomes (ladder : List Bracket) (x : Nat) : List Nat :=
+  (ladder.filter (·.covers x)).map (·.outcome)
+
+/-- `x` gets at least two different outcomes. -/
+def ambiguousAt (ladder : List Bracket) (x : Nat) : Bool :=
+  match outcomes ladder x with
+  | a :: rest => rest.any (· != a)
+  | [] => false
+
+/-- Повітряний кодекс, ст. 104 (3393-17 #n998–#n1000): compensation in euro by flight distance in km.
+"250 євро - для рейсів дальністю до 1500 кілометрів; 400 євро - … від 1500 до 3500 кілометрів;
+600 євро - … понад 3500 кілометрів." ("понад 3500" starts at 3501.) -/
+def airCompensation : List Bracket :=
+  [⟨0, some 1500, 250⟩, ⟨1500, some 3500, 400⟩, ⟨3501, none, 600⟩]
+
+/-- A 1,500 km flight is owed both 250 € and 400 €. -/
+theorem air_1500_two_amounts : outcomes airCompensation 1500 = [250, 400] := by decide
+theorem air_ambiguous : ambiguousAt airCompensation 1500 = true := by decide
+/-- Every other distance up to 5,000 km gets exactly one amount. -/
+theorem air_only_1500 : (List.range 5001).all (fun x => (outcomes airCompensation x).length == 1 || x == 1500) = true := by
+  decide +kernel
+
+/-- Виборчий кодекс, ст. 28 (396-20 #n194–#n196): polling station size by number of voters
+(1 = малі, 2 = середні, 3 = великі). "малі - … до 500 осіб; середні - … від 500 до 1500 осіб;
+великі - … понад 1500 осіб." -/
+def pollingStationSize : List Bracket :=
+  [⟨0, some 500, 1⟩, ⟨500, some 1500, 2⟩, ⟨1501, none, 3⟩]
+
+theorem station_500_two_sizes : outcomes pollingStationSize 500 = [1, 2] := by decide
+
+/-- Водний кодекс, ст. 79 (213/95-вр #n672–#n674): river size by catchment area, in thousand km²
+(1 = малі, 2 = середні, 3 = великі). "до 2 тис.", "від 2 до 50 тис.", "понад 50 тис." -/
+def riverSize : List Bracket :=
+  [⟨0, some 2, 1⟩, ⟨2, some 50, 2⟩, ⟨51, none, 3⟩]
+
+theorem river_2k_two_sizes : outcomes riverSize 2 = [1, 2] := by decide
+
+end UaLaw.Rules

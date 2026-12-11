@@ -33,10 +33,10 @@ structure Art where
 
 abbrev Act := List Art
 
-/-- What a reference points at. `part = 0` means the whole article, `point = none` means no point named. -/
+/-- What a reference points at. `part = ⟨0, 0⟩` means the whole article, `point = none` means no point named. -/
 structure Target where
   art : No
-  part : Nat := 0
+  part : No := ⟨0, 0⟩
   point : Option No := none
   deriving DecidableEq, Repr
 
@@ -69,12 +69,14 @@ def check (act : Act) (t : Target) : Option Fault :=
   | none => some .noArticle
   | some a =>
     if a.excluded then some .articleRepealed
-    else if t.part == 0 then
+    else if t.part == ⟨0, 0⟩ then
       match t.point with
       | none => none
-      | some x => if a.parts.any (·.hasPoint x) then none else some (pointFault a.parts x)
+      -- Older laws call numbered paragraphs "пункти": "пунктом 6 цієї статті" is paragraph "6.".
+      | some x => if a.parts.any (·.hasPoint x) || a.parts.any (fun p => p.no == x && !p.excluded) then none
+        else some (pointFault a.parts x)
     else
-      match a.parts.find? (·.no == ⟨t.part, 0⟩) with
+      match a.parts.find? (·.no == t.part) with
       | none => some .noPart
       | some p =>
         if p.excluded then some .partRepealed

@@ -5,14 +5,15 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Art, type No, sameNo, showNo } from "./corpus.ts";
 import { type Found, scanArticle } from "./refs.ts";
-import { ACTS, type ActSpec } from "./acts.ts";
+import { ACTS, laws, type ActSpec } from "./acts.ts";
+import { readArchived } from "./html.ts";
 import { loadAct, type Where } from "./rada.ts";
 
 const ROOT = new URL("../", import.meta.url).pathname;
 
 type Fault = "noArticle" | "articleRepealed" | "noPart" | "partRepealed" | "noPoint" | "pointRepealed";
 /** A concrete target, as Lean sees it: one article, optionally one part and one point. */
-type One = { art: No; part: number; point: No | null };
+type One = { art: No; part: No; point: No | null };
 type Ref1 = Omit<Found, "tgt"> & { tgt: One; range?: "end" | "inside" };
 
 /** Mirror of `UaLaw.check` in Core.lean. Lean re-checks every answer, so a mismatch fails the build. */
@@ -22,12 +23,16 @@ function check(arts: Art[], t: One): Fault | null {
   if (a.excluded) return "articleRepealed";
   const has = (pts: No[], x: No) => pts.some((p) => sameNo(p, x));
   const pointFault = (ps: Art["parts"], x: No): Fault => (ps.some((p) => has(p.gone.map((g) => g.no), x)) ? "pointRepealed" : "noPoint");
-  if (t.part === 0) return t.point && !a.parts.some((p) => has(p.points, t.point!)) ? pointFault(a.parts, t.point) : null;
-  const p = a.parts.find((x) => sameNo(x.no, { n: t.part, s: 0 }));
+  // Older laws call numbered paragraphs "пункти": "пунктом 6 цієї статті" is paragraph "6.".
+  if (!t.part.n) return t.point && !a.parts.some((p) => has(p.points, t.point!) || (sameNo(p.no, t.point!) && !p.excluded)) ? pointFault(a.parts, t.point) : null;
+  const p = a.parts.find((x) => sameNo(x.no, t.part));
   if (!p) return "noPart";
   if (p.excluded) return "partRepealed";
   return t.point && !has(p.points, t.point) ? pointFault([p], t.point) : null;
 }
+
+const FINAL = /Прикінцев|Перехідн/i;
+const DECIMAL = /^\d+(?:\^\d+)?\.\d+\.?\s/;
 
 const key = (x: No) => x.n * 100000 + x.s;
 
@@ -46,7 +51,7 @@ function concrete(arts: Art[], f: Found): Ref1[] {
     if (!point) { out.push({ ...f, tgt: { art: no, part, point: null }, range }); continue; }
     if (!point.to) { out.push({ ...f, tgt: { art: no, part, point: point.from }, range }); continue; }
     const a = arts.find((x) => sameNo(x.no, no));
-    const pts = (a?.parts ?? []).filter((p) => !part || sameNo(p.no, { n: part, s: 0 })).flatMap((p) => p.points);
+    const pts = (a?.parts ?? []).filter((p) => !part.n || sameNo(p.no, part)).flatMap((p) => p.points);
     out.push({ ...f, tgt: { art: no, part, point: point.from }, range: "end" });
     for (const q of pts) if (key(q) > key(point.from) && key(q) < key(point.to)) out.push({ ...f, tgt: { art: no, part, point: q }, range: "inside" });
     out.push({ ...f, tgt: { art: no, part, point: point.to }, range: "end" });
@@ -58,13 +63,13 @@ function concrete(arts: Art[], f: Found): Ref1[] {
 function repealNote(arts: Art[], t: One, fault: Fault): string | undefined {
   const a = arts.find((x) => sameNo(x.no, t.art));
   if (fault === "articleRepealed") return a?.lines.find((l) => l.startsWith("{"));
-  const p = a?.parts.find((x) => sameNo(x.no, { n: t.part, s: 0 }));
+  const p = a?.parts.find((x) => sameNo(x.no, t.part));
   if (fault === "partRepealed") return p?.note;
   if (fault === "pointRepealed") return (p ? [p] : a?.parts ?? []).flatMap((q) => q.gone).find((g) => t.point && sameNo(g.no, t.point))?.note;
 }
 
 const leanNo = (x: No) => `⟨${x.n}, ${x.s}⟩`;
-const leanTarget = (t: One) => `{ art := ${leanNo(t.art)}, part := ${t.part}${t.point ? `, point := some ${leanNo(t.point)}` : ""} }`;
+const leanTarget = (t: One) => `{ art := ${leanNo(t.art)}${t.part.n ? `, part := ${leanNo(t.part)}` : ""}${t.point ? `, point := some ${leanNo(t.point)}` : ""} }`;
 const leanRef = (f: Ref1) => `{ src := ${leanNo(f.srcArt)}, line := ${f.line}, tgt := ${leanTarget(f.tgt)} }`;
 
 function actModule(spec: ActSpec, arts: Art[]): string {
@@ -101,15 +106,22 @@ function refsModule(spec: ActSpec, byTarget: Map<string, Bucket>): string {
 
 async function main() {
   const acts = new Map<string, { spec: ActSpec; arts: Art[]; whereOf: Map<string, Where[]>; source: string; edition?: string }>();
-  for (const spec of ACTS) {
+  // Codes always; laws only when the archive has them as HTML (54 old-format laws would need the flattened TXT).
+  const decimal: string[] = [];
+  const lawSpecs = laws().filter((l) => readArchived(l.rada));
+  for (const spec of [...ACTS, ...lawSpecs]) {
     const { act, whereOf, source, edition } = await loadAct(spec.id, spec.rada, spec.titled);
+    if (!act.arts.length) continue; // an act with no articles (a single text) has nothing to reference
+    // The Tax Code and some laws number provisions decimally ("пункт 14.1.54"): a different model, not yet built.
+    if (act.arts.filter((a) => a.lines.some((l) => DECIMAL.test(l))).length > act.arts.length * 0.1) { decimal.push(spec.rada); continue; }
     acts.set(spec.id, { spec, arts: act.arts, whereOf, source, edition });
   }
+  const titles = new Map(lawSpecs.filter((l) => acts.has(l.id)).map((l) => [l.titleKey, l.id]));
   for (const d of ["UaLaw/Acts", "UaLaw/Refs", "build"]) mkdirSync(join(ROOT, d), { recursive: true });
   const broken: Record<string, unknown>[] = [];
   const numbering: Record<string, unknown>[] = [];
   const stats: Record<string, unknown>[] = [];
-  const roots = ["UaLaw.Core"];
+  const roots = ["UaLaw.Core", "UaLaw.Rules.Brackets"];
   const whereAt = (id: string, art: No, line: number) => acts.get(id)?.whereOf.get(showNo(art))?.[line - 1];
   for (const { spec, arts } of acts.values()) {
     writeFileSync(join(ROOT, `UaLaw/Acts/${spec.id}.lean`), actModule(spec, arts));
@@ -117,8 +129,14 @@ async function main() {
     const byTarget = new Map<string, Bucket>();
     let unscoped = 0, total = 0;
     const external = new Map<string, number>();
+    arts.forEach((a, i) => {
+      if (i && sameNo(arts[i - 1]!.no, a.no) && !(arts[i - 1]!.excluded && a.excluded))
+        numbering.push({ act: spec.id, rada: spec.rada, art: showNo(a.no), part: "-", dup: ["article"], where: whereAt(spec.id, a.no, 1) });
+    });
     for (const art of arts) {
-      if (art.excluded) continue;
+      // Final and transitional provisions quote amendments to other acts ("пункт 1 … викласти в такій редакції"):
+      // their numbers belong to the quoted act, so they are neither structure nor references of this one.
+      if (art.excluded || FINAL.test(art.title)) continue;
       for (const p of art.parts) {
         const dup = [...new Set(p.lists.flatMap((at, k) => {
           const seen = p.points.slice(at, p.lists[k + 1]).map(showNo);
@@ -126,7 +144,7 @@ async function main() {
         }))];
         if (dup.length) numbering.push({ act: spec.id, rada: spec.rada, art: showNo(art.no), part: showNo(p.no), dup, where: p.lines[0] && whereAt(spec.id, art.no, p.lines[0]) });
       }
-      const scan = scanArticle(art, spec.id, spec.self);
+      const scan = scanArticle(art, spec.id, spec.self, titles);
       unscoped += scan.unscoped;
       for (const [k, v] of scan.external) external.set(k, (external.get(k) ?? 0) + v);
       for (const f0 of scan.found) {
@@ -141,7 +159,7 @@ async function main() {
           slot.bad.push({ ...f, fault });
           broken.push({
             from: spec.id, rada: spec.rada, art: showNo(f.srcArt), where: whereAt(spec.id, f.srcArt, f.line),
-            target: `${f.act} ст. ${showNo(f.tgt.art)}${f.tgt.part ? ` ч. ${f.tgt.part}` : ""}${f.tgt.point ? ` п. ${showNo(f.tgt.point)}` : ""}`,
+            target: `${f.act} ст. ${showNo(f.tgt.art)}${f.tgt.part.n ? ` ч. ${showNo(f.tgt.part)}` : ""}${f.tgt.point ? ` п. ${showNo(f.tgt.point)}` : ""}`,
             fault, range: f.range, repealedBy: repealNote(target.arts, f.tgt, fault), quote: f.quote,
           });
         }
@@ -153,9 +171,9 @@ async function main() {
     stats.push({ act: spec.id, articles: arts.length, repealed: arts.filter((a) => a.excluded).length, refs: total, broken: bad, unscoped, source: acts.get(spec.id)!.source, edition: acts.get(spec.id)!.edition, external: Object.fromEntries([...external].sort((a, b) => b[1] - a[1]).slice(0, 8)) });
   }
   writeFileSync(join(ROOT, "UaLaw.lean"), roots.map((r) => `import ${r}`).join("\n") + "\n");
-  writeFileSync(join(ROOT, "build/findings.json"), JSON.stringify({ stats, numbering, broken }, null, 1));
+  writeFileSync(join(ROOT, "build/findings.json"), JSON.stringify({ stats, numbering, broken, decimal }, null, 1));
   console.table(stats.map(({ external: _e, ...s }) => s));
-  console.log(`numbering faults: ${numbering.length}, broken refs: ${broken.length}`);
+  console.log(`numbering faults: ${numbering.length}, broken refs: ${broken.length}, skipped (decimal numbering): ${decimal.length}`);
 }
 
 await main();
