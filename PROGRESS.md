@@ -47,3 +47,10 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
     parse the <pre>; then rerun gen and say how the counts moved.
 12. [x] a private draft (6 posts, nothing posted). Was: Draft (do not post) a short X thread for Vlad with made-up-free, public facts only: what was built,
     3 verified findings with links, the precision numbers, the critique and how it's answered.
+
+## Next (added 10:46 UTC)
+13. [ ] The second decimal act (1877-15): generalise tools/tax.ts to any decimal-numbered act; add its findings.
+14. [ ] Refresh: a script that re-downloads cards.csv + texts.zip (2 requests, 6 s apart), regenerates, rebuilds,
+    and prints which findings appeared or disappeared since the last committed build/findings.json.
+15. [ ] Remaining bracket ladders into Lean (Law 3041-17 art. 11 oil depots; Law 555-15 art. 9^7), after reading
+    each article to confirm it really is one ladder.
