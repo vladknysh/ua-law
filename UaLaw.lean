@@ -1,6 +1,7 @@
 import UaLaw.Core
 import UaLaw.Rules.Brackets
 import UaLaw.Rules.Leave
+import UaLaw.Rules.AnnualLeave
 import UaLaw.Tax.PdK
 import UaLaw.Acts.Konstytutsiia
 import UaLaw.Refs.Konstytutsiia

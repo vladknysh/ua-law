@@ -35,7 +35,8 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 ## Next (added 10:43 UTC, after items 1 to 7 closed)
 8. [ ] Audit round 3 (the last allowed): fresh 30-sample of law refs after the round-2 fixes, same agent brief
    (build/audit2-claims.md shows the format). Fix only clear parser patterns; update the report's precision.
-9. [ ] Rules that compute: an executable Lean function for annual leave length from the Law "Про відпустки"
+9. [x] Done: UaLaw/Rules/AnnualLeave.lean (min 24, minors 31, step capped and monotone, 150 m depth gives two
+   answers). Was: Rules that compute: an executable Lean function for annual leave length from the Law "Про відпустки"
    art. 6 (age, disability group, job category), with theorems (e.g. never below 24 days, under-18 gets 31).
    Quotes checked verbatim like tools/rules.ts.
 10. [ ] Bracket ladders from Law 1533-14 arts. 22-23 (unemployment benefit by insurance record) into

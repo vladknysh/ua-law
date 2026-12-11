@@ -33,9 +33,20 @@ const RULES: Rule[] = [
   { topic: "maternityLeaveTotalDays", value: 126, nreg: "504/96-вр", art: "17", quote: "126 календарних днів" },
 ];
 
+// Quotes behind UaLaw/Rules/AnnualLeave.lean (hand-written Lean; only the quotes are checked here).
+const ANNUAL_LEAVE_QUOTES: Rule[] = [
+  "не менш як 24 календарних дні",
+  "24 календарних дні із збільшенням за кожних два відпрацьованих роки на 2 календарних дні, але не більше 28 календарних днів",
+  "глибиною 150 метрів і нижче, надається щорічна основна відпустка тривалістю 28 календарних днів незалежно від стажу роботи",
+  "глибиною до 150 метрів - 24 календарних дні із збільшенням на 4 календарних дні при стажі роботи на даному підприємстві 2 роки і більше",
+  "Воєнізованому особовому складу гірничорятувальних частин надається щорічна основна відпустка тривалістю 30 календарних днів",
+  "Особам з інвалідністю I і II груп надається щорічна основна відпустка тривалістю 30 календарних днів, а особам з інвалідністю III групи - 26 календарних днів",
+  "Особам віком до вісімнадцяти років надається щорічна основна відпустка тривалістю 31 календарний день",
+].map((quote) => ({ topic: "annualLeaveFn", value: 0, nreg: "504/96-вр", art: "6", quote }));
+
 const acts = { "322-08": await loadAct("KZpP", "322-08", true), "504/96-вр": await loadAct("ZproV", "504/96-вр", true) };
 const bad: string[] = [];
-for (const r of RULES) {
+for (const r of [...RULES, ...ANNUAL_LEAVE_QUOTES]) {
   const art = acts[r.nreg].act.arts.find((a) => sameNo(a.no, parseNo(r.art)));
   const text = art?.lines.join(" ").replace(/\s+/g, " ") ?? "";
   if (!art) bad.push(`${r.nreg} ст. ${r.art}: no such article`);
@@ -78,4 +89,4 @@ theorem acts_agree :
 end UaLaw.Rules.Leave
 `;
 writeFileSync(new URL("../UaLaw/Rules/Leave.lean", import.meta.url), lean);
-console.log(`${RULES.length} rules, ${new Set(RULES.map((r) => r.topic)).size} topics, all quotes found`);
+console.log(`${RULES.length} rules, ${new Set(RULES.map((r) => r.topic)).size} topics, plus ${ANNUAL_LEAVE_QUOTES.length} annual-leave quotes: all found`);
