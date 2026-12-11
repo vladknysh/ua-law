@@ -55,3 +55,11 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
     and prints which findings appeared or disappeared since the last committed build/findings.json.
 15. [x] oilDepotZone (20,000 m³: 100 or 150 m) and reRegisterMonths (5%: 6 or 12 months) in Brackets.lean. Was: Remaining bracket ladders into Lean (Law 3041-17 art. 11 oil depots; Law 555-15 art. 9^7), after reading
     each article to confirm it really is one ladder.
+
+## Next (added 11:39 UTC)
+16. [ ] Conflicting definitions: collect "термін - визначення" entries from the definition articles of all acts,
+    group by term, and list terms defined differently in force at once. Mechanical, no LLM; check samples by hand.
+17. [ ] Duplicated rules across acts: find near-identical paragraphs in different acts (inverted index on rare
+    stems, as in tools/parallel.ts but corpus-wide) and diff their numbers. Hand-check every reported conflict.
+18. [ ] Lexifina's ukraine-law corpus vs the Rada archive: which editorial notes their corpus drops (we saw
+    KPK 219 part 2). Count by kind; a short note they could use. Nothing is sent without Vlad.
