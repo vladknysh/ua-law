@@ -140,4 +140,10 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
     (explicit "№ N" wins, repealed namesakes listed apart, 9-1 is 9^1, 3^1) continues a list). Now 183 broken (codes 28, laws 155, 55 spent).
 43. [ ] Secondary legislation: tools/secfetch.ts (overnight, 6 s), tools/secrefs.ts (articles of codes/laws), taxrefs (Tax Code),
     tools/secdead.ts (links to dead acts), tools/graphdead.ts (whole-register link graph: 21,271 links from 11,317 acts in force to dead acts).
-44. [ ] Tax Code rules (single tax groups, PIT and military levy): subagent on branch t3/tax-rules.
+44. [x] Tax Code rules merged (SingleTax, IncomeTax; 70 quotes); audit 13 corrected 4 wordings. Pension rules (98 quotes),
+    deferral rules (79 quotes, audit 16), penalty ladders (946 checked, 6 exceptions, audit 15) merged.
+45. [x] Audit 12: 40/40 random law findings. Audit 11: register link graph 13% precise, rejected (DECISIONS).
+46. [x] New checks: borrowed definitions (KK art. 259/360 rest on a definition repealed in 2021), chapters (0 of 416),
+    failed amendments (13), date ladders (1788-XII art. 55 overlap), dead fine (advertising law art. 27), Lexifina taxonomy table,
+    named theorems in UaLaw/Cases/Night.lean. Audit 14: 5/5.
+47. [ ] Resolutions: fetch running overnight; alignment.ts shows 6 of 7 Cabinet alignment deadlines past (560-2024 deferral).
