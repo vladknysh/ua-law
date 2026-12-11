@@ -163,14 +163,17 @@ summary{cursor:pointer;font-weight:600;margin:10px 0}
 <h2>A bill lint, run backwards: which repeals left references behind</h2>
 <p>The Rada's open data lists bills but not their draft texts, so the pre-vote check runs on the repeal itself. <code>node tools/cites.ts 4651-17 219 2</code> lists every reference to part 2 of KPK art. 219 across all 2,452 laws and 23 acts in the main model; run before Law 3509-IX, it would have shown the one reference that now dangles. Grouping today's broken references by the act whose note removed their target:</p>
 <div class="scroll"><table><thead><tr><th>Repealing act</th><th>Date</th><th style="text-align:right">Left dangling</th><th>Where</th></tr></thead><tbody>
+<tr><td>Law 2756-VI (laws aligned with the new Tax Code)</td><td>02.12.2010</td><td style="text-align:right">12</td><td>four old budget laws still suspend Water Code art. 32, repealed by it</td></tr>
 <tr><td>Law 76-VIII (budget law)</td><td>28.12.2014</td><td style="text-align:right">11</td><td>Chernobyl law 796-12, arts. 30, 68 and more</td></tr>
+<tr><td>Law 907-IX (Budget Code)</td><td>17.09.2020</td><td style="text-align:right">7</td><td>the 2010 to 2012 budgets cite Budget Code art. 69</td></tr>
 <tr><td>Law 2464-VI</td><td>08.07.2010</td><td style="text-align:right">6</td><td>law 1058-15, art. 106</td></tr>
+<tr><td>Law 79-VIII (Budget Code)</td><td>28.12.2014</td><td style="text-align:right">4</td><td>the 2013 and 2014 budgets cite Budget Code art. 29 part 3 point 4</td></tr>
 <tr><td>Law 113-IX</td><td>19.09.2019</td><td style="text-align:right">4</td><td>law 1697-18, art. 39</td></tr>
 <tr><td>Law 1401-VIII (judicial reform)</td><td>02.06.2016</td><td style="text-align:right">3</td><td>law 794-18 (Cabinet of Ministers), 3 citations of the Constitution's art. 106 point 23</td></tr>
 <tr><td>Law 3509-IX</td><td>08.12.2023</td><td style="text-align:right">2</td><td>KPK arts. 219, 309</td></tr>
 <tr><td>Law 2810-IX</td><td>01.12.2022</td><td style="text-align:right">2</td><td>TsPK art. 290</td></tr>
 </tbody></table></div>
-<p class="note">40 acts left 67 references with a repeal note in all (<code>node tools/blame.ts</code>). Rows in laws carry the audited ~87% precision; the code rows are verified.</p>
+<p class="note">41 acts left 88 references with a repeal note in all, across every law in force (<code>node tools/blame.ts</code>). Rows in laws carry the audited ~87% precision; the code rows are verified.</p>
 </div></section>
 
 <section class="band" id="x" style="background:var(--soft)"><div class="wrap">
