@@ -16,11 +16,15 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 - [x] Bracket ladders (tools/brackets.ts, UaLaw/Rules/Brackets.lean): Air Code 104, Electoral Code 28, Water Code 79.
 
 ## Open, in order
-1. [ ] Precision audit of law findings (40-sample agent running); fix the parser patterns it finds; re-audit.
+1. [x] Law audits: round 1 21/30 refs, 0/10 numbering; round 2 26/30 refs, 5/8 numbering; patterns fixed.
+   Now 100 law refs + 5 law numbering faults, ~87% precision (measured on 30). Max 3 rounds: one left, only if
+   a parser change moves the law counts a lot.
+- [x] Tax Code: 315 articles, 4,033 provisions, 1,508 refs; 9 faults verified by hand (art. 209 cited 6x after
+   it lost force in 2017; two wrong-parent chains).
 3. [x] Report page: report/index.html ,
    source report/index.html. Republish with publish_files (slug + base_version from get_artifact) after each change.
 2. [ ] Provenance for structural repeals with no per-article note (TsK art. 1100: "§ 4 глави 74 виключено").
-5. [ ] Tax Code model (пункт 14.1.54 numbering).
+5. [ ] Tax Code: transitional provisions (розділ XX: "пункт 5 підрозділу 10 розділу XX") and rate/threshold rules.
 6. [ ] Rules layer slice, hand-encoded (no paid API): numeric terms in KZpP vs the Law "Про відпустки",
    prove agreement or a contradiction in Lean.
 7. [ ] Bill lint demo: a draft from the Rada's bill register applied to a code, references re-checked.
