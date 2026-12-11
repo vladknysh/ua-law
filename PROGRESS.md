@@ -45,5 +45,5 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
     Totals now: 23 acts in the main model (8,425 articles, 9,735 refs) + Tax Code (315 / 1,508) + 624 laws
     (19,951 articles, 19,577 refs). Earlier "laws" totals had wrongly included the codes. Was: The 54 old-format laws (cp1251 <pre> HTML in the archive): read them via the flattened-TXT path or
     parse the <pre>; then rerun gen and say how the counts moved.
-12. [ ] Draft (do not post) a short X thread for Vlad with made-up-free, public facts only: what was built,
+12. [x] a private draft (6 posts, nothing posted). Was: Draft (do not post) a short X thread for Vlad with made-up-free, public facts only: what was built,
     3 verified findings with links, the precision numbers, the critique and how it's answered.
