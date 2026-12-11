@@ -12,6 +12,7 @@ def ok_L497425_0 : List Ref := [
   { src := ⟨6, 0⟩, line := 4, tgt := { art := ⟨10, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨13, 0⟩, line := 10, tgt := { art := ⟨13, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨15, 0⟩, line := 7, tgt := { art := ⟨15, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨16, 0⟩, line := 14, tgt := { art := ⟨11, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨16, 0⟩, line := 14, tgt := { art := ⟨13, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨16, 0⟩, line := 30, tgt := { art := ⟨16, 0⟩, part := ⟨15, 0⟩ } },
   { src := ⟨16, 0⟩, line := 32, tgt := { art := ⟨16, 0⟩, part := ⟨14, 0⟩ } },

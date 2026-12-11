@@ -34,6 +34,7 @@ def ok_L42967_0 : List Ref := [
   { src := ⟨25, 0⟩, line := 6, tgt := { art := ⟨27, 0⟩ } },
   { src := ⟨25, 0⟩, line := 8, tgt := { art := ⟨27, 0⟩ } },
   { src := ⟨27, 0⟩, line := 6, tgt := { art := ⟨17, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨28, 0⟩, line := 10, tgt := { art := ⟨17, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨28, 0⟩, line := 10, tgt := { art := ⟨27, 0⟩, part := ⟨2, 0⟩ } }
 ]
 

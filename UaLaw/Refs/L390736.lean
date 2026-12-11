@@ -15,6 +15,8 @@ def ok_BK_0 : List Ref := [
   { src := ⟨11, 0⟩, line := 3, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨12, 0⟩, line := 3, tgt := { art := ⟨15, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨13, 0⟩, line := 3, tgt := { art := ⟨30, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨14, 0⟩, line := 3, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨14, 0⟩, line := 3, tgt := { art := ⟨15, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨14, 0⟩, line := 3, tgt := { art := ⟨30, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨14, 0⟩, line := 3, tgt := { art := ⟨30, 0⟩, part := ⟨4, 0⟩ } }
 ]

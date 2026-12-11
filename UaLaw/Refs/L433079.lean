@@ -181,6 +181,16 @@ theorem ok_KPK_0_resolve : allResolve KPK.act ok_KPK_0 = true := by decide +kern
 
 /-- References from L433079 to KK that resolve (chunk 0). -/
 def ok_KK_0 : List Ref := [
+  { src := ⟨86, 0⟩, line := 43, tgt := { art := ⟨111, 1⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨86, 0⟩, line := 43, tgt := { art := ⟨111, 1⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨86, 0⟩, line := 43, tgt := { art := ⟨111, 1⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨86, 0⟩, line := 43, tgt := { art := ⟨111, 1⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨86, 0⟩, line := 43, tgt := { art := ⟨111, 1⟩, part := ⟨7, 0⟩ } },
+  { src := ⟨86, 0⟩, line := 43, tgt := { art := ⟨111, 1⟩, part := ⟨8, 0⟩ } },
+  { src := ⟨86, 0⟩, line := 43, tgt := { art := ⟨109, 0⟩ } },
+  { src := ⟨86, 0⟩, line := 43, tgt := { art := ⟨110, 0⟩ } },
+  { src := ⟨86, 0⟩, line := 43, tgt := { art := ⟨110, 2⟩ } },
+  { src := ⟨86, 0⟩, line := 43, tgt := { art := ⟨111, 0⟩ } },
   { src := ⟨86, 0⟩, line := 43, tgt := { art := ⟨111, 2⟩ } },
   { src := ⟨86, 0⟩, line := 43, tgt := { art := ⟨113, 0⟩ } },
   { src := ⟨86, 0⟩, line := 43, tgt := { art := ⟨114, 0⟩ } },

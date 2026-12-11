@@ -67,6 +67,7 @@ def ok_L501789_0 : List Ref := [
   { src := ⟨22, 0⟩, line := 5, tgt := { art := ⟨22, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨22, 0⟩, line := 5, tgt := { art := ⟨22, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨23, 0⟩, line := 12, tgt := { art := ⟨24, 0⟩ } },
+  { src := ⟨23, 0⟩, line := 14, tgt := { art := ⟨3, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨23, 0⟩, line := 14, tgt := { art := ⟨4, 0⟩ } },
   { src := ⟨24, 0⟩, line := 26, tgt := { art := ⟨24, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨26, 0⟩, line := 4, tgt := { art := ⟨26, 0⟩, part := ⟨3, 0⟩ } },
@@ -306,14 +307,14 @@ def ok_L501789_0 : List Ref := [
   { src := ⟨93, 0⟩, line := 10, tgt := { art := ⟨88, 0⟩ } },
   { src := ⟨93, 0⟩, line := 10, tgt := { art := ⟨89, 0⟩ } },
   { src := ⟨93, 0⟩, line := 10, tgt := { art := ⟨90, 0⟩ } },
-  { src := ⟨95, 0⟩, line := 4, tgt := { art := ⟨84, 0⟩ } },
-  { src := ⟨95, 0⟩, line := 5, tgt := { art := ⟨92, 0⟩ } }
+  { src := ⟨95, 0⟩, line := 4, tgt := { art := ⟨84, 0⟩ } }
 ]
 
 theorem ok_L501789_0_resolve : allResolve L501789.act ok_L501789_0 = true := by decide +kernel
 
 /-- References from L501789 to L501789 that resolve (chunk 1). -/
 def ok_L501789_1 : List Ref := [
+  { src := ⟨95, 0⟩, line := 5, tgt := { art := ⟨92, 0⟩ } },
   { src := ⟨95, 0⟩, line := 6, tgt := { art := ⟨94, 0⟩ } },
   { src := ⟨95, 0⟩, line := 7, tgt := { art := ⟨95, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨95, 0⟩, line := 7, tgt := { art := ⟨82, 0⟩, part := ⟨6, 0⟩ } },

@@ -14,6 +14,8 @@ def ok_L20918_0 : List Ref := [
   { src := ⟨8, 0⟩, line := 4, tgt := { art := ⟨1, 0⟩ } },
   { src := ⟨9, 0⟩, line := 3, tgt := { art := ⟨40, 0⟩ } },
   { src := ⟨10, 0⟩, line := 6, tgt := { art := ⟨3, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨12, 0⟩, line := 16, tgt := { art := ⟨8, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨12, 0⟩, line := 16, tgt := { art := ⟨3, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨12, 0⟩, line := 16, tgt := { art := ⟨9, 0⟩ } },
   { src := ⟨24, 0⟩, line := 16, tgt := { art := ⟨30, 0⟩, part := ⟨1, 0⟩, point := some ⟨8, 1⟩ } },
   { src := ⟨29, 0⟩, line := 4, tgt := { art := ⟨29, 1⟩ } },

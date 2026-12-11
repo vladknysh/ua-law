@@ -16,6 +16,7 @@ def ok_L503718_0 : List Ref := [
   { src := ⟨16, 0⟩, line := 37, tgt := { art := ⟨35, 0⟩ } },
   { src := ⟨16, 0⟩, line := 41, tgt := { art := ⟨16, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨19, 0⟩, line := 55, tgt := { art := ⟨15, 0⟩ } },
+  { src := ⟨23, 0⟩, line := 6, tgt := { art := ⟨19, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨23, 0⟩, line := 6, tgt := { art := ⟨20, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨27, 0⟩, line := 5, tgt := { art := ⟨27, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨33, 0⟩, line := 5, tgt := { art := ⟨34, 0⟩ } },

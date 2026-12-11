@@ -88,6 +88,7 @@ def ok_KK_0 : List Ref := [
   { src := ⟨1, 0⟩, line := 4, tgt := { art := ⟨386, 0⟩ } },
   { src := ⟨1, 0⟩, line := 4, tgt := { art := ⟨396, 0⟩ } },
   { src := ⟨1, 0⟩, line := 4, tgt := { art := ⟨436, 0⟩ } },
+  { src := ⟨10, 0⟩, line := 13, tgt := { art := ⟨15, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨10, 0⟩, line := 13, tgt := { art := ⟨377, 0⟩ } },
   { src := ⟨10, 0⟩, line := 13, tgt := { art := ⟨110, 0⟩ } }
 ]

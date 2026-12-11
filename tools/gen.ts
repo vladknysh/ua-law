@@ -182,7 +182,7 @@ async function main() {
         }))];
         if (dup.length) numbering.push({ act: spec.id, rada: spec.rada, art: showNo(art.no), part: showNo(p.no), dup, where: p.lines[0] && whereAt(spec.id, art.no, p.lines[0]) });
       }
-      const scan = scanArticle(art, spec.id, spec.self, titles, !/^L\d/.test(spec.id));
+      const scan = scanArticle(art, spec.id, spec.self, titles, !/^L\d/.test(spec.id), true);
       unscoped += scan.unscoped;
       for (const [k, v] of scan.external) external.set(k, (external.get(k) ?? 0) + v);
       for (const f0 of scan.found) {

@@ -8,6 +8,7 @@ open UaLaw
 
 /-- References from L443094 to L443094 that resolve (chunk 0). -/
 def ok_L443094_0 : List Ref := [
+  { src := ⟨3, 0⟩, line := 3, tgt := { art := ⟨1, 0⟩ } },
   { src := ⟨3, 0⟩, line := 3, tgt := { art := ⟨2, 1⟩ } },
   { src := ⟨3, 0⟩, line := 3, tgt := { art := ⟨2, 0⟩ } }
 ]

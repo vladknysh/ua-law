@@ -31,6 +31,8 @@ def ok_L520318_0 : List Ref := [
   { src := ⟨7, 0⟩, line := 6, tgt := { art := ⟨5, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
   { src := ⟨7, 0⟩, line := 7, tgt := { art := ⟨5, 0⟩, part := ⟨1, 0⟩, point := some ⟨7, 0⟩ } },
   { src := ⟨7, 0⟩, line := 8, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨7, 0⟩, line := 9, tgt := { art := ⟨5, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨7, 0⟩, line := 9, tgt := { art := ⟨5, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } },
   { src := ⟨7, 0⟩, line := 9, tgt := { art := ⟨6, 0⟩, part := ⟨6, 0⟩ } },
   { src := ⟨7, 0⟩, line := 10, tgt := { art := ⟨5, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 0⟩ } },
   { src := ⟨8, 0⟩, line := 3, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },

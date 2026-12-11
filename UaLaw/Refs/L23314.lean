@@ -18,6 +18,8 @@ def ok_L23314_0 : List Ref := [
   { src := ⟨18, 2⟩, line := 81, tgt := { art := ⟨18, 2⟩, part := ⟨29, 0⟩ } },
   { src := ⟨19, 1⟩, line := 10, tgt := { art := ⟨19, 1⟩, part := ⟨1, 0⟩ } },
   { src := ⟨20, 1⟩, line := 3, tgt := { art := ⟨18, 2⟩ } },
+  { src := ⟨20, 2⟩, line := 3, tgt := { art := ⟨17, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨20, 2⟩, line := 3, tgt := { art := ⟨17, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨20, 2⟩, line := 3, tgt := { art := ⟨18, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨20, 2⟩, line := 3, tgt := { art := ⟨18, 0⟩, part := ⟨6, 0⟩ } },
   { src := ⟨20, 2⟩, line := 3, tgt := { art := ⟨18, 0⟩, part := ⟨8, 0⟩ } },

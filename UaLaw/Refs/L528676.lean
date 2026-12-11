@@ -65,6 +65,8 @@ def ok_L528676_0 : List Ref := [
   { src := ⟨15, 0⟩, line := 6, tgt := { art := ⟨6, 0⟩ } },
   { src := ⟨15, 0⟩, line := 6, tgt := { art := ⟨7, 0⟩ } },
   { src := ⟨15, 0⟩, line := 6, tgt := { art := ⟨8, 0⟩ } },
+  { src := ⟨16, 0⟩, line := 3, tgt := { art := ⟨12, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨16, 0⟩, line := 3, tgt := { art := ⟨12, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨16, 0⟩, line := 3, tgt := { art := ⟨14, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨16, 0⟩, line := 4, tgt := { art := ⟨16, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨17, 0⟩, line := 7, tgt := { art := ⟨17, 0⟩, part := ⟨2, 0⟩ } },

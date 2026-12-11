@@ -10,7 +10,10 @@ open UaLaw
 /-- References from L370179 to BK that resolve (chunk 0). -/
 def ok_BK_0 : List Ref := [
   { src := ⟨2, 0⟩, line := 3, tgt := { art := ⟨29, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨9, 0⟩, line := 16, tgt := { art := ⟨13, 0⟩, part := ⟨4, 0⟩ } }
+  { src := ⟨9, 0⟩, line := 16, tgt := { art := ⟨13, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨10, 0⟩, line := 4, tgt := { art := ⟨64, 0⟩ } },
+  { src := ⟨10, 0⟩, line := 4, tgt := { art := ⟨64, 1⟩ } },
+  { src := ⟨10, 0⟩, line := 4, tgt := { art := ⟨66, 0⟩ } }
 ]
 
 theorem ok_BK_0_resolve : allResolve BK.act ok_BK_0 = true := by decide +kernel
@@ -59,6 +62,8 @@ def ok_L370179_0 : List Ref := [
   { src := ⟨9, 0⟩, line := 18, tgt := { art := ⟨4, 0⟩, point := some ⟨13, 0⟩ } },
   { src := ⟨9, 0⟩, line := 19, tgt := { art := ⟨4, 0⟩, point := some ⟨15, 0⟩ } },
   { src := ⟨9, 0⟩, line := 20, tgt := { art := ⟨4, 0⟩, point := some ⟨16, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 21, tgt := { art := ⟨7, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 21, tgt := { art := ⟨4, 0⟩, point := some ⟨17, 0⟩ } },
   { src := ⟨9, 0⟩, line := 21, tgt := { art := ⟨8, 0⟩, point := some ⟨9, 0⟩ } },
   { src := ⟨9, 0⟩, line := 22, tgt := { art := ⟨4, 0⟩, point := some ⟨18, 0⟩ } },
   { src := ⟨9, 0⟩, line := 23, tgt := { art := ⟨4, 0⟩, point := some ⟨19, 0⟩ } },
@@ -69,6 +74,7 @@ def ok_L370179_0 : List Ref := [
   { src := ⟨9, 0⟩, line := 28, tgt := { art := ⟨4, 0⟩, point := some ⟨24, 0⟩ } },
   { src := ⟨9, 0⟩, line := 29, tgt := { art := ⟨4, 0⟩, point := some ⟨24, 0⟩ } },
   { src := ⟨9, 0⟩, line := 30, tgt := { art := ⟨4, 0⟩, point := some ⟨24, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 31, tgt := { art := ⟨4, 0⟩, point := some ⟨25, 0⟩ } },
   { src := ⟨9, 0⟩, line := 31, tgt := { art := ⟨7, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨9, 0⟩, line := 32, tgt := { art := ⟨4, 0⟩, point := some ⟨26, 0⟩ } },
   { src := ⟨9, 0⟩, line := 33, tgt := { art := ⟨4, 0⟩, point := some ⟨27, 0⟩ } },
@@ -86,14 +92,23 @@ def ok_L370179_0 : List Ref := [
   { src := ⟨9, 0⟩, line := 43, tgt := { art := ⟨8, 0⟩, point := some ⟨5, 0⟩ } },
   { src := ⟨9, 0⟩, line := 44, tgt := { art := ⟨8, 0⟩, point := some ⟨6, 0⟩ } },
   { src := ⟨9, 0⟩, line := 45, tgt := { art := ⟨8, 0⟩, point := some ⟨7, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 46, tgt := { art := ⟨7, 0⟩, point := some ⟨4, 0⟩ } },
   { src := ⟨9, 0⟩, line := 46, tgt := { art := ⟨8, 0⟩, point := some ⟨7, 0⟩ } },
   { src := ⟨9, 0⟩, line := 47, tgt := { art := ⟨8, 0⟩, point := some ⟨8, 0⟩ } },
   { src := ⟨9, 0⟩, line := 48, tgt := { art := ⟨8, 0⟩, point := some ⟨10, 0⟩ } },
   { src := ⟨9, 0⟩, line := 49, tgt := { art := ⟨8, 0⟩, point := some ⟨11, 0⟩ } },
   { src := ⟨9, 0⟩, line := 50, tgt := { art := ⟨4, 0⟩, point := some ⟨33, 0⟩ } },
   { src := ⟨9, 0⟩, line := 51, tgt := { art := ⟨7, 0⟩, point := some ⟨5, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 52, tgt := { art := ⟨4, 0⟩, point := some ⟨34, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 52, tgt := { art := ⟨4, 0⟩, point := some ⟨35, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 52, tgt := { art := ⟨4, 0⟩, point := some ⟨36, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 52, tgt := { art := ⟨4, 0⟩, point := some ⟨37, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 52, tgt := { art := ⟨4, 0⟩, point := some ⟨38, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 52, tgt := { art := ⟨4, 0⟩, point := some ⟨39, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 52, tgt := { art := ⟨4, 0⟩, point := some ⟨40, 0⟩ } },
   { src := ⟨9, 0⟩, line := 52, tgt := { art := ⟨8, 0⟩, point := some ⟨12, 0⟩ } },
   { src := ⟨10, 0⟩, line := 5, tgt := { art := ⟨11, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 3, tgt := { art := ⟨9, 0⟩, point := some ⟨48, 0⟩ } },
   { src := ⟨25, 0⟩, line := 3, tgt := { art := ⟨11, 0⟩, point := some ⟨7, 0⟩ } }
 ]
 

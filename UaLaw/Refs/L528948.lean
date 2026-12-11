@@ -8,6 +8,8 @@ open UaLaw
 
 /-- References from L528948 to L528948 that resolve (chunk 0). -/
 def ok_L528948_0 : List Ref := [
+  { src := ⟨3, 0⟩, line := 11, tgt := { art := ⟨19, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨3, 0⟩, line := 11, tgt := { art := ⟨19, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨3, 0⟩, line := 11, tgt := { art := ⟨21, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
   { src := ⟨3, 0⟩, line := 11, tgt := { art := ⟨21, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 0⟩ } },
   { src := ⟨15, 0⟩, line := 16, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩ } },

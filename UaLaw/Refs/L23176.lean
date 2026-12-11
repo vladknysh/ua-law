@@ -20,6 +20,7 @@ theorem ok_L23176_0_resolve : allResolve L23176.act ok_L23176_0 = true := by dec
 
 /-- References from L23176 to KUpAP that resolve (chunk 0). -/
 def ok_KUpAP_0 : List Ref := [
+  { src := ⟨5, 0⟩, line := 3, tgt := { art := ⟨122, 2⟩, part := ⟨1, 0⟩ } },
   { src := ⟨5, 0⟩, line := 3, tgt := { art := ⟨132, 1⟩, part := ⟨2, 0⟩ } }
 ]
 

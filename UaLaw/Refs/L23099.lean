@@ -9,6 +9,7 @@ open UaLaw
 /-- References from L23099 to L23099 that resolve (chunk 0). -/
 def ok_L23099_0 : List Ref := [
   { src := ⟨1, 0⟩, line := 18, tgt := { art := ⟨1, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨9, 0⟩, line := 12, tgt := { art := ⟨1, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨9, 0⟩, line := 12, tgt := { art := ⟨1, 1⟩ } }
 ]
 

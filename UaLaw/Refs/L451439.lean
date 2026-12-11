@@ -56,6 +56,8 @@ def ok_L451439_0 : List Ref := [
   { src := ⟨32, 0⟩, line := 7, tgt := { art := ⟨32, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨35, 0⟩, line := 16, tgt := { art := ⟨87, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨35, 1⟩, line := 4, tgt := { art := ⟨35, 1⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨40, 0⟩, line := 3, tgt := { art := ⟨22, 1⟩ } },
+  { src := ⟨40, 0⟩, line := 3, tgt := { art := ⟨22, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨40, 0⟩, line := 3, tgt := { art := ⟨44, 0⟩, part := ⟨6, 0⟩ } },
   { src := ⟨40, 0⟩, line := 7, tgt := { art := ⟨44, 0⟩, part := ⟨6, 0⟩ } },
   { src := ⟨41, 0⟩, line := 22, tgt := { art := ⟨34, 0⟩, part := ⟨2, 0⟩, point := some ⟨1, 0⟩ } },
@@ -139,6 +141,10 @@ def ok_L451439_0 : List Ref := [
   { src := ⟨91, 0⟩, line := 29, tgt := { art := ⟨91, 0⟩, part := ⟨10, 0⟩ } },
   { src := ⟨91, 0⟩, line := 29, tgt := { art := ⟨91, 0⟩, part := ⟨11, 0⟩ } },
   { src := ⟨91, 0⟩, line := 29, tgt := { art := ⟨91, 0⟩, part := ⟨13, 0⟩ } },
+  { src := ⟨91, 0⟩, line := 37, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨91, 0⟩, line := 37, tgt := { art := ⟨31, 0⟩, part := ⟨10, 0⟩ } },
+  { src := ⟨91, 0⟩, line := 37, tgt := { art := ⟨23, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨91, 0⟩, line := 37, tgt := { art := ⟨23, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨91, 0⟩, line := 37, tgt := { art := ⟨41, 0⟩, part := ⟨1, 0⟩ } }
 ]
 

@@ -308,15 +308,18 @@ def ok_L198377_0 : List Ref := [
   { src := ⟨79, 0⟩, line := 26, tgt := { art := ⟨79, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨79, 0⟩, line := 28, tgt := { art := ⟨79, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨79, 0⟩, line := 34, tgt := { art := ⟨79, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨81, 0⟩, line := 9, tgt := { art := ⟨70, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨81, 0⟩, line := 9, tgt := { art := ⟨76, 0⟩, part := ⟨7, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 3, tgt := { art := ⟨124, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 9, tgt := { art := ⟨76, 0⟩, part := ⟨7, 0⟩ } }
+  { src := ⟨82, 0⟩, line := 3, tgt := { art := ⟨124, 0⟩ } }
 ]
 
 theorem ok_L198377_0_resolve : allResolve L198377.act ok_L198377_0 = true := by decide +kernel
 
 /-- References from L198377 to L198377 that resolve (chunk 1). -/
 def ok_L198377_1 : List Ref := [
+  { src := ⟨82, 0⟩, line := 9, tgt := { art := ⟨70, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨82, 0⟩, line := 9, tgt := { art := ⟨76, 0⟩, part := ⟨7, 0⟩ } },
+  { src := ⟨83, 0⟩, line := 7, tgt := { art := ⟨70, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨83, 0⟩, line := 7, tgt := { art := ⟨76, 0⟩, part := ⟨7, 0⟩ } },
   { src := ⟨84, 0⟩, line := 9, tgt := { art := ⟨84, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨84, 0⟩, line := 25, tgt := { art := ⟨84, 0⟩, part := ⟨4, 0⟩ } },

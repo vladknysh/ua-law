@@ -10,6 +10,8 @@ open UaLaw
 /-- References from L551694 to L551694 that resolve (chunk 0). -/
 def ok_L551694_0 : List Ref := [
   { src := ⟨12, 0⟩, line := 26, tgt := { art := ⟨37, 0⟩ } },
+  { src := ⟨14, 0⟩, line := 3, tgt := { art := ⟨24, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨14, 0⟩, line := 3, tgt := { art := ⟨23, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨14, 0⟩, line := 3, tgt := { art := ⟨25, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨36, 0⟩, line := 18, tgt := { art := ⟨36, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨37, 0⟩, line := 6, tgt := { art := ⟨37, 0⟩, part := ⟨7, 0⟩ } },

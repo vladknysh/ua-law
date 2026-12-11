@@ -71,6 +71,7 @@ def ok_L537160_0 : List Ref := [
   { src := ⟨46, 0⟩, line := 62, tgt := { art := ⟨43, 0⟩, part := ⟨5, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨46, 0⟩, line := 62, tgt := { art := ⟨43, 0⟩, part := ⟨5, 0⟩, point := some ⟨6, 0⟩ } },
   { src := ⟨46, 0⟩, line := 62, tgt := { art := ⟨43, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨46, 0⟩, line := 66, tgt := { art := ⟨20, 0⟩, part := ⟨12, 0⟩ } },
   { src := ⟨46, 0⟩, line := 66, tgt := { art := ⟨21, 0⟩, part := ⟨10, 0⟩ } },
   { src := ⟨46, 0⟩, line := 79, tgt := { art := ⟨42, 0⟩, part := ⟨13, 0⟩ } },
   { src := ⟨46, 0⟩, line := 81, tgt := { art := ⟨42, 0⟩, part := ⟨14, 0⟩ } },

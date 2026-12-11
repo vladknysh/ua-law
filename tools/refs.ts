@@ -108,7 +108,7 @@ function listGap(gap: string): boolean {
 }
 
 /** Scan one article for references. `selfAct` resolves "цього Кодексу"; "цієї статті" resolves to the article itself; `bare` see below. */
-export function scanArticle(art: Art, selfAct: string, selfWords: string[][], titles: Map<string, string> = new Map(), bare = false): Scan {
+export function scanArticle(art: Art, selfAct: string, selfWords: string[][], titles: Map<string, string> = new Map(), bare = false, listTail = bare): Scan {
   const found: Found[] = [];
   let unscoped = 0;
   const external = new Map<string, number>();
@@ -130,8 +130,8 @@ export function scanArticle(art: Art, selfAct: string, selfWords: string[][], ti
     // Laws are left out: their bare references sit in amendment lists whose act is named paragraphs earlier.
     const namesNoAct = bare && !tokenize(text.toLowerCase().replace(/(?:цього|цим|цей|цьому|цієї|цією)\s+(?:кодекс|закон|конституці)\S*/g, " "))
       .some((w) => w.k === "word" && (ACT_WORD.has(w.v) || /^(кодекс|конституці|регламент|угод|договор|конвенці|указ|qtitle)/.test(w.v)));
-    // A bare reference followed, across list material only, by one that names its act takes that act: "частиною
-    // першою статті 130, статтею 161^1 (…) і статтею 173^2 Кримінального кодексу України" (codes only).
+    // With `listTail`, a bare reference followed, across list material only, by one that names its act takes that
+    // act: "частиною першою статті 130, статтею 161^1 (…) і статтею 173^2 Кримінального кодексу України".
     const pending: { start: number; end: number; found: Found[] }[] = [];
     const settle = (at: number, act: string | null) => {
       let cur = at;
@@ -182,8 +182,8 @@ export function scanArticle(art: Art, selfAct: string, selfWords: string[][], ti
         const tl = tail(t, k, selfWords, quoted, titles);
         if (tl.act !== "self") otherArt = true;
         if (tl.act === "self") act = selfAct;
-        else if (tl.act === "external") { if (bare) settle(t[start]!.at, null); external.set(tl.label!, (external.get(tl.label!) ?? 0) + 1); i = k; continue; }
-        else if (tl.act === null && !namesNoAct && !bare) { unscoped++; i = k; continue; }
+        else if (tl.act === "external") { if (listTail) settle(t[start]!.at, null); external.set(tl.label!, (external.get(tl.label!) ?? 0) + 1); i = k; continue; }
+        else if (tl.act === null && !namesNoAct && !listTail) { unscoped++; i = k; continue; }
         else if (tl.act === null && !namesNoAct) { unscoped++; act = PENDING; }
         else if (tl.act === null) act = selfAct;
         else act = tl.act;
@@ -200,7 +200,7 @@ export function scanArticle(art: Art, selfAct: string, selfWords: string[][], ti
           for (const q of points.length && !(singular && ai > 0) ? points : [null])
             here.push({ srcArt: art.no, line: idx + 1, act: act!, tgt: { art: a, part: p.no, point: q }, quote, ...(p.inside ? { partInside: true } : {}) });
       if (act === PENDING) pending.push({ start: t[start]!.at, end: t[j]?.at ?? text.length, found: here });
-      else { if (bare) settle(t[start]!.at, act); found.push(...here); }
+      else { if (listTail) settle(t[start]!.at, act); found.push(...here); }
       i = j - 1;
     }
   });

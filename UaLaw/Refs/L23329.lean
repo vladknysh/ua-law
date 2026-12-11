@@ -49,6 +49,9 @@ def ok_L23329_0 : List Ref := [
   { src := ⟨20, 0⟩, line := 72, tgt := { art := ⟨20, 0⟩, part := ⟨1, 0⟩, point := some ⟨27, 0⟩ } },
   { src := ⟨22, 0⟩, line := 19, tgt := { art := ⟨4, 0⟩ } },
   { src := ⟨22, 0⟩, line := 30, tgt := { art := ⟨22, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨22, 0⟩, line := 30, tgt := { art := ⟨20, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨22, 0⟩, line := 30, tgt := { art := ⟨20, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨22, 0⟩, line := 30, tgt := { art := ⟨20, 0⟩, point := some ⟨11, 0⟩ } },
   { src := ⟨22, 0⟩, line := 30, tgt := { art := ⟨22, 0⟩, part := ⟨1, 0⟩, point := some ⟨14, 0⟩ } },
   { src := ⟨29, 0⟩, line := 3, tgt := { art := ⟨30, 0⟩ } },
   { src := ⟨30, 0⟩, line := 3, tgt := { art := ⟨27, 0⟩, point := some ⟨1, 0⟩ } },
@@ -135,6 +138,16 @@ theorem broken_L23329_fail : allFail L23329.act broken_L23329 = true := by decid
 
 /-- References from L23329 to KK that resolve (chunk 0). -/
 def ok_KK_0 : List Ref := [
+  { src := ⟨59, 2⟩, line := 3, tgt := { art := ⟨111, 1⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨59, 2⟩, line := 3, tgt := { art := ⟨111, 1⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨59, 2⟩, line := 3, tgt := { art := ⟨111, 1⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨59, 2⟩, line := 3, tgt := { art := ⟨111, 1⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨59, 2⟩, line := 3, tgt := { art := ⟨111, 1⟩, part := ⟨7, 0⟩ } },
+  { src := ⟨59, 2⟩, line := 3, tgt := { art := ⟨111, 1⟩, part := ⟨8, 0⟩ } },
+  { src := ⟨59, 2⟩, line := 3, tgt := { art := ⟨109, 0⟩ } },
+  { src := ⟨59, 2⟩, line := 3, tgt := { art := ⟨110, 0⟩ } },
+  { src := ⟨59, 2⟩, line := 3, tgt := { art := ⟨110, 2⟩ } },
+  { src := ⟨59, 2⟩, line := 3, tgt := { art := ⟨111, 0⟩ } },
   { src := ⟨59, 2⟩, line := 3, tgt := { art := ⟨111, 2⟩ } },
   { src := ⟨59, 2⟩, line := 3, tgt := { art := ⟨113, 0⟩ } },
   { src := ⟨59, 2⟩, line := 3, tgt := { art := ⟨114, 0⟩ } },

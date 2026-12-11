@@ -27,6 +27,7 @@ def ok_L451909_0 : List Ref := [
   { src := ⟨13, 0⟩, line := 26, tgt := { art := ⟨15, 0⟩ } },
   { src := ⟨13, 0⟩, line := 36, tgt := { art := ⟨23, 0⟩ } },
   { src := ⟨13, 0⟩, line := 42, tgt := { art := ⟨12, 0⟩ } },
+  { src := ⟨16, 0⟩, line := 4, tgt := { art := ⟨14, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨16, 0⟩, line := 4, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨24, 0⟩, line := 5, tgt := { art := ⟨11, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨24, 0⟩, line := 5, tgt := { art := ⟨11, 0⟩, part := ⟨3, 0⟩ } },

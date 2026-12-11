@@ -16,6 +16,7 @@ def ok_L136780_0 : List Ref := [
   { src := ⟨23, 0⟩, line := 5, tgt := { art := ⟨23, 0⟩, point := some ⟨3, 0⟩ } },
   { src := ⟨23, 0⟩, line := 5, tgt := { art := ⟨23, 0⟩, point := some ⟨4, 0⟩ } },
   { src := ⟨25, 0⟩, line := 3, tgt := { art := ⟨14, 0⟩, point := some ⟨7, 0⟩ } },
+  { src := ⟨26, 0⟩, line := 2, tgt := { art := ⟨22, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨26, 0⟩, line := 2, tgt := { art := ⟨23, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨26, 0⟩, line := 2, tgt := { art := ⟨23, 0⟩, point := some ⟨3, 0⟩ } },
   { src := ⟨26, 0⟩, line := 2, tgt := { art := ⟨23, 0⟩, point := some ⟨4, 0⟩ } },

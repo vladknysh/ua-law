@@ -51,6 +51,7 @@ def ok_L450665_0 : List Ref := [
   { src := ⟨21, 5⟩, line := 3, tgt := { art := ⟨21, 3⟩ } },
   { src := ⟨21, 5⟩, line := 3, tgt := { art := ⟨21, 4⟩ } },
   { src := ⟨21, 5⟩, line := 5, tgt := { art := ⟨21, 5⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨21, 5⟩, line := 5, tgt := { art := ⟨21, 3⟩, part := ⟨7, 0⟩ } },
   { src := ⟨21, 5⟩, line := 5, tgt := { art := ⟨21, 4⟩, part := ⟨5, 0⟩ } },
   { src := ⟨21, 6⟩, line := 9, tgt := { art := ⟨21, 6⟩, part := ⟨1, 0⟩ } },
   { src := ⟨21, 6⟩, line := 18, tgt := { art := ⟨21, 0⟩, part := ⟨5, 0⟩ } },

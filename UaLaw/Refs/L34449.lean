@@ -36,6 +36,7 @@ def ok_L34449_0 : List Ref := [
   { src := ⟨13, 0⟩, line := 6, tgt := { art := ⟨9, 0⟩, point := some ⟨17, 0⟩ } },
   { src := ⟨13, 0⟩, line := 6, tgt := { art := ⟨9, 0⟩, point := some ⟨18, 0⟩ } },
   { src := ⟨13, 0⟩, line := 12, tgt := { art := ⟨9, 0⟩ } },
+  { src := ⟨13, 1⟩, line := 6, tgt := { art := ⟨10, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨13, 1⟩, line := 6, tgt := { art := ⟨65, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨15, 0⟩, line := 52, tgt := { art := ⟨17, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨15, 0⟩, line := 52, tgt := { art := ⟨17, 0⟩, part := ⟨5, 0⟩ } },

@@ -16,12 +16,16 @@ def ok_L4644_0 : List Ref := [
   { src := ⟨11, 0⟩, line := 5, tgt := { art := ⟨2, 0⟩ } },
   { src := ⟨11, 0⟩, line := 6, tgt := { art := ⟨2, 0⟩ } },
   { src := ⟨19, 0⟩, line := 3, tgt := { art := ⟨3, 0⟩ } },
+  { src := ⟨22, 0⟩, line := 5, tgt := { art := ⟨12, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨22, 0⟩, line := 5, tgt := { art := ⟨12, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨22, 0⟩, line := 5, tgt := { art := ⟨19, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨22, 0⟩, line := 5, tgt := { art := ⟨19, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨22, 0⟩, line := 5, tgt := { art := ⟨19, 0⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨22, 0⟩, line := 6, tgt := { art := ⟨20, 0⟩ } },
   { src := ⟨22, 0⟩, line := 6, tgt := { art := ⟨24, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨22, 0⟩, line := 6, tgt := { art := ⟨24, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨25, 0⟩, line := 3, tgt := { art := ⟨24, 0⟩ } },
+  { src := ⟨31, 0⟩, line := 4, tgt := { art := ⟨5, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨31, 0⟩, line := 4, tgt := { art := ⟨16, 0⟩, part := ⟨4, 0⟩ } }
 ]
 

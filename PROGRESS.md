@@ -127,3 +127,5 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 36. [x] Audit 9 (independent agent, 12 of today's newest claims): 11 confirmed, 0 refuted, 1 unverifiable (coal gap may be
     covered by a Cabinet act not in the archive). Caveats added: 142-IX wording, KUpAP 221 restated in 2011 with the dead
     reference kept, sick-pay veteran case likely resolves to 50%.
+37. [x] List-tail rule turned on in laws too (not the "names no act" rule): +711 refs, 1 new real fault (1058-IV art. 43
+    → art. 30 part 3, repealed by 4158-IX with the art. 36 part 8 it also cites). Links: 761/763 agree.

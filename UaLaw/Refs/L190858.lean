@@ -9,6 +9,7 @@ open UaLaw
 /-- References from L190858 to L190858 that resolve (chunk 0). -/
 def ok_L190858_0 : List Ref := [
   { src := ⟨2, 0⟩, line := 9, tgt := { art := ⟨11, 0⟩, point := some ⟨35, 0⟩ } },
+  { src := ⟨2, 0⟩, line := 26, tgt := { art := ⟨11, 0⟩, point := some ⟨30, 0⟩ } },
   { src := ⟨2, 0⟩, line := 26, tgt := { art := ⟨64, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨2, 0⟩, line := 45, tgt := { art := ⟨2, 0⟩, point := some ⟨33, 0⟩ } },
   { src := ⟨11, 0⟩, line := 26, tgt := { art := ⟨11, 0⟩, point := some ⟨35, 0⟩ } },
@@ -19,6 +20,7 @@ def ok_L190858_0 : List Ref := [
   { src := ⟨20, 0⟩, line := 5, tgt := { art := ⟨21, 0⟩, point := some ⟨3, 0⟩ } },
   { src := ⟨21, 0⟩, line := 5, tgt := { art := ⟨21, 0⟩, point := some ⟨3, 0⟩ } },
   { src := ⟨23, 0⟩, line := 3, tgt := { art := ⟨11, 0⟩, point := some ⟨6, 0⟩ } },
+  { src := ⟨24, 0⟩, line := 3, tgt := { art := ⟨20, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨24, 0⟩, line := 3, tgt := { art := ⟨21, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨24, 0⟩, line := 3, tgt := { art := ⟨21, 0⟩, point := some ⟨3, 0⟩ } },
   { src := ⟨42, 0⟩, line := 8, tgt := { art := ⟨42, 0⟩, point := some ⟨10, 0⟩ } },
@@ -80,6 +82,7 @@ def ok_L190858_0 : List Ref := [
   { src := ⟨43, 0⟩, line := 50, tgt := { art := ⟨42, 0⟩, point := some ⟨5, 0⟩ } },
   { src := ⟨43, 0⟩, line := 51, tgt := { art := ⟨42, 0⟩, point := some ⟨6, 0⟩ } },
   { src := ⟨43, 0⟩, line := 52, tgt := { art := ⟨42, 0⟩, point := some ⟨8, 0⟩ } },
+  { src := ⟨43, 0⟩, line := 53, tgt := { art := ⟨11, 0⟩, point := some ⟨5, 0⟩ } },
   { src := ⟨43, 0⟩, line := 53, tgt := { art := ⟨42, 0⟩, point := some ⟨9, 0⟩ } },
   { src := ⟨43, 0⟩, line := 54, tgt := { art := ⟨42, 0⟩, point := some ⟨10, 0⟩ } },
   { src := ⟨43, 0⟩, line := 55, tgt := { art := ⟨11, 0⟩, point := some ⟨24, 0⟩ } },

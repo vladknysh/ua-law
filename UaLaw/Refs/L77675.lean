@@ -8,7 +8,9 @@ open UaLaw
 
 /-- References from L77675 to L77675 that resolve (chunk 0). -/
 def ok_L77675_0 : List Ref := [
+  { src := ⟨1, 0⟩, line := 4, tgt := { art := ⟨6, 0⟩, part := ⟨2, 0⟩, point := some ⟨4, 0⟩ } },
   { src := ⟨1, 0⟩, line := 4, tgt := { art := ⟨50, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨1, 0⟩, line := 4, tgt := { art := ⟨6, 0⟩, part := ⟨2, 0⟩, point := some ⟨4, 0⟩ } },
   { src := ⟨1, 0⟩, line := 4, tgt := { art := ⟨50, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨7, 0⟩, line := 3, tgt := { art := ⟨6, 0⟩ } },
   { src := ⟨8, 0⟩, line := 3, tgt := { art := ⟨6, 0⟩ } },
@@ -72,6 +74,7 @@ def ok_L77675_0 : List Ref := [
   { src := ⟨31, 0⟩, line := 18, tgt := { art := ⟨58, 0⟩ } },
   { src := ⟨32, 0⟩, line := 12, tgt := { art := ⟨32, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨33, 0⟩, line := 3, tgt := { art := ⟨26, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 3, tgt := { art := ⟨10, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨33, 0⟩, line := 3, tgt := { art := ⟨25, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨34, 0⟩, line := 3, tgt := { art := ⟨34, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨37, 1⟩, line := 4, tgt := { art := ⟨37, 1⟩, part := ⟨1, 0⟩ } },
@@ -99,6 +102,7 @@ def ok_L77675_0 : List Ref := [
   { src := ⟨50, 0⟩, line := 8, tgt := { art := ⟨10, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨50, 0⟩, line := 9, tgt := { art := ⟨16, 0⟩ } },
   { src := ⟨50, 0⟩, line := 10, tgt := { art := ⟨17, 0⟩ } },
+  { src := ⟨50, 0⟩, line := 11, tgt := { art := ⟨18, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨50, 0⟩, line := 11, tgt := { art := ⟨19, 0⟩ } },
   { src := ⟨50, 0⟩, line := 11, tgt := { art := ⟨20, 0⟩ } },
   { src := ⟨50, 0⟩, line := 12, tgt := { art := ⟨18, 0⟩, part := ⟨1, 0⟩ } },

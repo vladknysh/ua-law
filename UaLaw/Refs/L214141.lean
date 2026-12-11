@@ -17,6 +17,7 @@ theorem ok_Konstytutsiia_0_resolve : allResolve Konstytutsiia.act ok_Konstytutsi
 
 /-- References from L214141 to L214141 that resolve (chunk 0). -/
 def ok_L214141_0 : List Ref := [
+  { src := ⟨3, 0⟩, line := 27, tgt := { art := ⟨11, 2⟩, part := ⟨8, 0⟩ } },
   { src := ⟨3, 0⟩, line := 27, tgt := { art := ⟨14, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨3, 0⟩, line := 27, tgt := { art := ⟨14, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨5, 0⟩, line := 90, tgt := { art := ⟨11, 7⟩ } },

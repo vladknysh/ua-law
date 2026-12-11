@@ -23,6 +23,7 @@ theorem ok_L429584_0_resolve : allResolve L429584.act ok_L429584_0 = true := by 
 
 /-- References from L429584 to BK that resolve (chunk 0). -/
 def ok_BK_0 : List Ref := [
+  { src := ⟨70, 0⟩, line := 28, tgt := { art := ⟨16, 0⟩ } },
   { src := ⟨70, 0⟩, line := 28, tgt := { art := ⟨116, 0⟩, part := ⟨1, 0⟩, point := some ⟨27, 0⟩ } }
 ]
 

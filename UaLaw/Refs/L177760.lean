@@ -28,6 +28,7 @@ def ok_L177760_0 : List Ref := [
   { src := ⟨60, 0⟩, line := 5, tgt := { art := ⟨60, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨60, 0⟩, line := 5, tgt := { art := ⟨16, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨61, 0⟩, line := 4, tgt := { art := ⟨61, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨62, 0⟩, line := 3, tgt := { art := ⟨60, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨62, 0⟩, line := 3, tgt := { art := ⟨61, 0⟩ } },
   { src := ⟨66, 0⟩, line := 3, tgt := { art := ⟨67, 0⟩ } },
   { src := ⟨66, 0⟩, line := 3, tgt := { art := ⟨67, 1⟩ } },

@@ -45,8 +45,16 @@ theorem ok_L21161_0_resolve : allResolve L21161.act ok_L21161_0 = true := by dec
 
 /-- References from L21161 to KK that resolve (chunk 0). -/
 def ok_KK_0 : List Ref := [
+  { src := ⟨8, 0⟩, line := 15, tgt := { art := ⟨255, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨8, 0⟩, line := 15, tgt := { art := ⟨255, 1⟩ } },
   { src := ⟨8, 0⟩, line := 15, tgt := { art := ⟨255, 2⟩ } },
+  { src := ⟨8, 0⟩, line := 16, tgt := { art := ⟨111, 1⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 16, tgt := { art := ⟨111, 1⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 16, tgt := { art := ⟨111, 1⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 16, tgt := { art := ⟨111, 1⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 16, tgt := { art := ⟨111, 1⟩, part := ⟨7, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 16, tgt := { art := ⟨111, 1⟩, part := ⟨8, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 16, tgt := { art := ⟨111, 0⟩ } },
   { src := ⟨8, 0⟩, line := 16, tgt := { art := ⟨111, 2⟩ } },
   { src := ⟨8, 0⟩, line := 16, tgt := { art := ⟨113, 0⟩ } },
   { src := ⟨8, 0⟩, line := 16, tgt := { art := ⟨114, 0⟩ } },

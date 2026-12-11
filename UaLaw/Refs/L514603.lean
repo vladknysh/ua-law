@@ -18,11 +18,13 @@ theorem ok_Konstytutsiia_0_resolve : allResolve Konstytutsiia.act ok_Konstytutsi
 
 /-- References from L514603 to KZpP that resolve (chunk 0). -/
 def ok_KZpP_0 : List Ref := [
+  { src := ⟨3, 0⟩, line := 4, tgt := { art := ⟨32, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨3, 0⟩, line := 4, tgt := { art := ⟨103, 0⟩ } },
   { src := ⟨5, 0⟩, line := 4, tgt := { art := ⟨43, 0⟩ } },
   { src := ⟨5, 0⟩, line := 5, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },
   { src := ⟨8, 0⟩, line := 4, tgt := { art := ⟨54, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨8, 0⟩, line := 4, tgt := { art := ⟨54, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨12, 0⟩, line := 11, tgt := { art := ⟨79, 0⟩, part := ⟨7, 0⟩ } },
   { src := ⟨12, 0⟩, line := 11, tgt := { art := ⟨80, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨16, 0⟩, line := 11, tgt := { art := ⟨265, 0⟩ } }
 ]

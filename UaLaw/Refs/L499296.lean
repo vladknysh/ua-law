@@ -68,6 +68,8 @@ def ok_L499296_0 : List Ref := [
   { src := ⟨38, 0⟩, line := 7, tgt := { art := ⟨38, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨38, 0⟩, line := 9, tgt := { art := ⟨38, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨38, 0⟩, line := 13, tgt := { art := ⟨38, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨39, 0⟩, line := 3, tgt := { art := ⟨4, 0⟩, part := ⟨2, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨39, 0⟩, line := 3, tgt := { art := ⟨4, 0⟩, part := ⟨2, 0⟩, point := some ⟨4, 0⟩ } },
   { src := ⟨39, 0⟩, line := 3, tgt := { art := ⟨9, 0⟩, part := ⟨2, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨39, 0⟩, line := 3, tgt := { art := ⟨9, 0⟩, part := ⟨2, 0⟩, point := some ⟨3, 0⟩ } },
   { src := ⟨40, 0⟩, line := 6, tgt := { art := ⟨42, 0⟩ } },

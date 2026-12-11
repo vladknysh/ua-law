@@ -12,6 +12,7 @@ def ok_Konstytutsiia_0 : List Ref := [
   { src := ⟨7, 0⟩, line := 8, tgt := { art := ⟨111, 0⟩ } },
   { src := ⟨7, 0⟩, line := 8, tgt := { art := ⟨151, 0⟩ } },
   { src := ⟨7, 0⟩, line := 11, tgt := { art := ⟨137, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 5, tgt := { art := ⟨85, 0⟩, part := ⟨1, 0⟩, point := some ⟨28, 0⟩ } },
   { src := ⟨8, 0⟩, line := 5, tgt := { art := ⟨137, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨10, 5⟩, line := 3, tgt := { art := ⟨149, 1⟩ } },
   { src := ⟨31, 0⟩, line := 4, tgt := { art := ⟨149, 1⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },

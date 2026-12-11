@@ -9,11 +9,13 @@ open UaLaw
 
 /-- References from L220255 to L220255 that resolve (chunk 0). -/
 def ok_L220255_0 : List Ref := [
+  { src := ⟨2, 0⟩, line := 25, tgt := { art := ⟨8, 0⟩, point := some ⟨30, 0⟩ } },
   { src := ⟨2, 0⟩, line := 25, tgt := { art := ⟨59, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨2, 0⟩, line := 44, tgt := { art := ⟨2, 0⟩, point := some ⟨32, 0⟩ } },
   { src := ⟨12, 0⟩, line := 3, tgt := { art := ⟨11, 0⟩ } },
   { src := ⟨19, 0⟩, line := 5, tgt := { art := ⟨20, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨22, 0⟩, line := 3, tgt := { art := ⟨8, 0⟩, point := some ⟨6, 0⟩ } },
+  { src := ⟨23, 0⟩, line := 3, tgt := { art := ⟨19, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨23, 0⟩, line := 3, tgt := { art := ⟨20, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨39, 0⟩, line := 8, tgt := { art := ⟨39, 0⟩, point := some ⟨10, 0⟩ } },
   { src := ⟨40, 0⟩, line := 4, tgt := { art := ⟨8, 0⟩, point := some ⟨1, 0⟩ } },
@@ -57,6 +59,7 @@ def ok_L220255_0 : List Ref := [
   { src := ⟨40, 0⟩, line := 36, tgt := { art := ⟨8, 0⟩, point := some ⟨21, 0⟩ } },
   { src := ⟨40, 0⟩, line := 37, tgt := { art := ⟨8, 0⟩, point := some ⟨22, 0⟩ } },
   { src := ⟨40, 0⟩, line := 38, tgt := { art := ⟨8, 0⟩, point := some ⟨23, 0⟩ } },
+  { src := ⟨40, 0⟩, line := 39, tgt := { art := ⟨8, 0⟩, point := some ⟨35, 0⟩ } },
   { src := ⟨40, 0⟩, line := 39, tgt := { art := ⟨39, 0⟩, point := some ⟨7, 0⟩ } },
   { src := ⟨40, 0⟩, line := 40, tgt := { art := ⟨20, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨40, 0⟩, line := 41, tgt := { art := ⟨20, 0⟩, point := some ⟨2, 0⟩ } },
@@ -68,6 +71,7 @@ def ok_L220255_0 : List Ref := [
   { src := ⟨40, 0⟩, line := 47, tgt := { art := ⟨39, 0⟩, point := some ⟨5, 0⟩ } },
   { src := ⟨40, 0⟩, line := 48, tgt := { art := ⟨39, 0⟩, point := some ⟨6, 0⟩ } },
   { src := ⟨40, 0⟩, line := 49, tgt := { art := ⟨39, 0⟩, point := some ⟨8, 0⟩ } },
+  { src := ⟨40, 0⟩, line := 50, tgt := { art := ⟨8, 0⟩, point := some ⟨5, 0⟩ } },
   { src := ⟨40, 0⟩, line := 50, tgt := { art := ⟨39, 0⟩, point := some ⟨9, 0⟩ } },
   { src := ⟨40, 0⟩, line := 51, tgt := { art := ⟨39, 0⟩, point := some ⟨10, 0⟩ } },
   { src := ⟨40, 0⟩, line := 52, tgt := { art := ⟨8, 0⟩, point := some ⟨24, 0⟩ } },

@@ -106,6 +106,7 @@ def ok_L467859_0 : List Ref := [
   { src := ⟨49, 0⟩, line := 6, tgt := { art := ⟨49, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨49, 0⟩, line := 11, tgt := { art := ⟨49, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨50, 0⟩, line := 11, tgt := { art := ⟨50, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨52, 0⟩, line := 3, tgt := { art := ⟨42, 0⟩, part := ⟨2, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨52, 0⟩, line := 3, tgt := { art := ⟨55, 0⟩ } },
   { src := ⟨52, 0⟩, line := 5, tgt := { art := ⟨52, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨54, 0⟩, line := 3, tgt := { art := ⟨54, 0⟩, part := ⟨2, 0⟩ } },

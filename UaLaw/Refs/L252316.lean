@@ -8,6 +8,7 @@ open UaLaw
 
 /-- References from L252316 to L252316 that resolve (chunk 0). -/
 def ok_L252316_0 : List Ref := [
+  { src := ⟨2, 0⟩, line := 25, tgt := { art := ⟨7, 0⟩, point := some ⟨29, 0⟩ } },
   { src := ⟨2, 0⟩, line := 25, tgt := { art := ⟨52, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨2, 0⟩, line := 44, tgt := { art := ⟨2, 0⟩, point := some ⟨32, 0⟩ } },
   { src := ⟨7, 0⟩, line := 45, tgt := { art := ⟨33, 0⟩ } },
@@ -83,6 +84,8 @@ def ok_L252316_0 : List Ref := [
   { src := ⟨37, 0⟩, line := 44, tgt := { art := ⟨36, 0⟩, point := some ⟨4, 0⟩ } },
   { src := ⟨37, 0⟩, line := 44, tgt := { art := ⟨36, 0⟩, point := some ⟨5, 0⟩ } },
   { src := ⟨37, 0⟩, line := 45, tgt := { art := ⟨36, 0⟩, point := some ⟨6, 0⟩ } },
+  { src := ⟨37, 0⟩, line := 46, tgt := { art := ⟨19, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨37, 0⟩, line := 46, tgt := { art := ⟨7, 0⟩, point := some ⟨5, 0⟩ } },
   { src := ⟨37, 0⟩, line := 46, tgt := { art := ⟨36, 0⟩, point := some ⟨8, 0⟩ } },
   { src := ⟨37, 0⟩, line := 47, tgt := { art := ⟨36, 0⟩, point := some ⟨9, 0⟩ } },
   { src := ⟨37, 0⟩, line := 48, tgt := { art := ⟨7, 0⟩, point := some ⟨23, 0⟩ } },
@@ -102,6 +105,7 @@ def ok_L252316_0 : List Ref := [
   { src := ⟨37, 0⟩, line := 61, tgt := { art := ⟨7, 0⟩, point := some ⟨35, 0⟩ } },
   { src := ⟨37, 0⟩, line := 62, tgt := { art := ⟨36, 0⟩, point := some ⟨11, 0⟩ } },
   { src := ⟨37, 0⟩, line := 63, tgt := { art := ⟨7, 0⟩, point := some ⟨38, 0⟩ } },
+  { src := ⟨37, 0⟩, line := 64, tgt := { art := ⟨7, 0⟩, point := some ⟨43, 0⟩ } },
   { src := ⟨37, 0⟩, line := 64, tgt := { art := ⟨36, 0⟩, point := some ⟨14, 0⟩ } },
   { src := ⟨37, 0⟩, line := 65, tgt := { art := ⟨7, 0⟩, point := some ⟨40, 0⟩ } },
   { src := ⟨37, 0⟩, line := 67, tgt := { art := ⟨7, 0⟩, point := some ⟨43, 0⟩ } },

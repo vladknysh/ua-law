@@ -49,6 +49,8 @@ def ok_L23292_0 : List Ref := [
   { src := ⟨18, 0⟩, line := 27, tgt := { art := ⟨18, 0⟩, part := ⟨3, 0⟩, point := some ⟨8, 0⟩ } },
   { src := ⟨18, 0⟩, line := 27, tgt := { art := ⟨18, 0⟩, part := ⟨3, 0⟩, point := some ⟨11, 0⟩ } },
   { src := ⟨18, 0⟩, line := 27, tgt := { art := ⟨18, 0⟩, part := ⟨3, 0⟩, point := some ⟨13, 0⟩ } },
+  { src := ⟨23, 0⟩, line := 5, tgt := { art := ⟨9, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨23, 0⟩, line := 5, tgt := { art := ⟨8, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨23, 0⟩, line := 5, tgt := { art := ⟨10, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨23, 0⟩, line := 21, tgt := { art := ⟨17, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨23, 0⟩, line := 25, tgt := { art := ⟨26, 0⟩ } },

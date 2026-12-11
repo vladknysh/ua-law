@@ -42,6 +42,8 @@ def ok_L28159_0 : List Ref := [
   { src := ⟨19, 0⟩, line := 10, tgt := { art := ⟨19, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨19, 0⟩, line := 10, tgt := { art := ⟨14, 0⟩ } },
   { src := ⟨19, 0⟩, line := 10, tgt := { art := ⟨16, 0⟩ } },
+  { src := ⟨24, 0⟩, line := 4, tgt := { art := ⟨18, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨24, 0⟩, line := 4, tgt := { art := ⟨2, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨24, 0⟩, line := 4, tgt := { art := ⟨21, 0⟩ } }
 ]
 

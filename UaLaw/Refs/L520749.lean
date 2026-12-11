@@ -69,6 +69,7 @@ def ok_L520749_0 : List Ref := [
   { src := ⟨13, 0⟩, line := 21, tgt := { art := ⟨13, 0⟩, part := ⟨7, 0⟩ } },
   { src := ⟨13, 0⟩, line := 28, tgt := { art := ⟨13, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨13, 0⟩, line := 30, tgt := { art := ⟨13, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨13, 0⟩, line := 32, tgt := { art := ⟨7, 0⟩ } },
   { src := ⟨13, 0⟩, line := 32, tgt := { art := ⟨8, 0⟩ } },
   { src := ⟨14, 0⟩, line := 4, tgt := { art := ⟨14, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨14, 0⟩, line := 4, tgt := { art := ⟨13, 0⟩, part := ⟨1, 0⟩ } },

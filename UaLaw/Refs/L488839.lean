@@ -176,6 +176,8 @@ def ok_L488839_0 : List Ref := [
   { src := ⟨53, 0⟩, line := 19, tgt := { art := ⟨53, 0⟩, part := ⟨2, 0⟩, point := some ⟨3, 0⟩ } },
   { src := ⟨53, 0⟩, line := 19, tgt := { art := ⟨53, 0⟩, part := ⟨2, 0⟩, point := some ⟨4, 0⟩ } },
   { src := ⟨53, 0⟩, line := 19, tgt := { art := ⟨53, 0⟩, part := ⟨2, 0⟩, point := some ⟨5, 0⟩ } },
+  { src := ⟨56, 1⟩, line := 15, tgt := { art := ⟨31, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨56, 1⟩, line := 15, tgt := { art := ⟨7, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨56, 1⟩, line := 15, tgt := { art := ⟨34, 0⟩ } },
   { src := ⟨56, 1⟩, line := 29, tgt := { art := ⟨47, 0⟩ } },
   { src := ⟨56, 1⟩, line := 32, tgt := { art := ⟨17, 0⟩, part := ⟨1, 0⟩ } }

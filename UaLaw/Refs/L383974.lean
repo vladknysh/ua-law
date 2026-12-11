@@ -102,11 +102,18 @@ theorem broken_L383974_fail : allFail L383974.act broken_L383974 = true := by de
 
 /-- References from L383974 to KZpP that resolve (chunk 0). -/
 def ok_KZpP_0 : List Ref := [
+  { src := ⟨24, 1⟩, line := 14, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨24, 1⟩, line := 14, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨26, 0⟩, line := 6, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨26, 0⟩, line := 6, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨26, 1⟩, line := 5, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨26, 1⟩, line := 5, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨27, 0⟩, line := 15, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨27, 0⟩, line := 15, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨29, 0⟩, line := 18, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨29, 0⟩, line := 18, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨47, 0⟩, line := 12, tgt := { art := ⟨38, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨47, 0⟩, line := 12, tgt := { art := ⟨36, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨47, 0⟩, line := 12, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨50, 0⟩, line := 17, tgt := { art := ⟨41, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } },
   { src := ⟨50, 0⟩, line := 24, tgt := { art := ⟨41, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } }

@@ -26,6 +26,7 @@ def ok_L126400_0 : List Ref := [
   { src := ⟨57, 0⟩, line := 3, tgt := { art := ⟨35, 0⟩ } },
   { src := ⟨66, 0⟩, line := 23, tgt := { art := ⟨68, 0⟩ } },
   { src := ⟨66, 0⟩, line := 33, tgt := { art := ⟨68, 0⟩ } },
+  { src := ⟨68, 0⟩, line := 15, tgt := { art := ⟨32, 0⟩, part := ⟨6, 0⟩ } },
   { src := ⟨68, 0⟩, line := 15, tgt := { art := ⟨66, 0⟩, part := ⟨13, 0⟩ } }
 ]
 

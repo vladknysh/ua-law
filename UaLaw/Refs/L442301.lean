@@ -11,6 +11,7 @@ def ok_L442301_0 : List Ref := [
   { src := ⟨12, 0⟩, line := 4, tgt := { art := ⟨11, 0⟩ } },
   { src := ⟨12, 0⟩, line := 4, tgt := { art := ⟨13, 0⟩ } },
   { src := ⟨12, 0⟩, line := 6, tgt := { art := ⟨11, 0⟩, part := ⟨1, 0⟩, point := some ⟨7, 0⟩ } },
+  { src := ⟨13, 0⟩, line := 22, tgt := { art := ⟨11, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨13, 0⟩, line := 22, tgt := { art := ⟨12, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨13, 0⟩, line := 22, tgt := { art := ⟨12, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨13, 0⟩, line := 22, tgt := { art := ⟨12, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },

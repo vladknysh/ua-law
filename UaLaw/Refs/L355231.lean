@@ -85,6 +85,7 @@ def ok_L355231_0 : List Ref := [
   { src := ⟨14, 0⟩, line := 42, tgt := { art := ⟨14, 0⟩, part := ⟨1, 0⟩, point := some ⟨28, 2⟩ } },
   { src := ⟨14, 0⟩, line := 42, tgt := { art := ⟨14, 0⟩, part := ⟨1, 0⟩, point := some ⟨28, 3⟩ } },
   { src := ⟨14, 0⟩, line := 42, tgt := { art := ⟨14, 0⟩, part := ⟨1, 0⟩, point := some ⟨29, 0⟩ } },
+  { src := ⟨16, 0⟩, line := 7, tgt := { art := ⟨7, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨16, 0⟩, line := 7, tgt := { art := ⟨13, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨17, 0⟩, line := 4, tgt := { art := ⟨7, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨17, 0⟩, line := 14, tgt := { art := ⟨24, 0⟩ } },
