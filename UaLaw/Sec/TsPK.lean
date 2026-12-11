@@ -7,21 +7,8 @@ namespace UaLaw.Sec.TsPK
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨82, 0⟩, line := 4, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 45, tgt := { art := ⟨5, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 45, tgt := { art := ⟨14, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 45, tgt := { art := ⟨79, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 45, tgt := { art := ⟨101, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 45, tgt := { art := ⟨103, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 45, tgt := { art := ⟨111, 0⟩ } },
-  { src := ⟨95, 0⟩, line := 202, tgt := { art := ⟨296, 0⟩ } }
+  { src := ⟨255, 0⟩, line := 663, tgt := { art := ⟨290, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve TsPK.act ok_0 = true := by decide +kernel
-
-def broken : List (Ref × Fault) := [
-  ({ src := ⟨82, 0⟩, line := 45, tgt := { art := ⟨15, 1⟩ } }, .noArticle),
-  ({ src := ⟨82, 0⟩, line := 45, tgt := { art := ⟨243, 17⟩ } }, .noArticle)
-]
-theorem broken_fail : allFail TsPK.act broken = true := by decide +kernel
 
 end UaLaw.Sec.TsPK

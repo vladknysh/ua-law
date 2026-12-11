@@ -9,7 +9,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Art, type No, norm, showNo } from "./corpus.ts";
 import { scanArticle } from "./refs.ts";
-import { ACTS, adopted, laws } from "./acts.ts";
+import { ACTS, actNo, adopted, deadTitles, laws, orgnums } from "./acts.ts";
 import { readArchived, readArchivedOld } from "./html.ts";
 import { loadAct } from "./rada.ts";
 import { check, concrete, repealNote, restated, type Fault, type One, type Ref1 } from "./check.ts";
@@ -33,22 +33,24 @@ function resolvesFlat(arts: Art[], t: One): boolean {
 }
 
 // Target acts: the same models gen.ts builds.
-const targets = new Map<string, { rada: string; title: string; arts: Art[] }>();
+const targets = new Map<string, { rada: string; title: string; arts: Art[]; titleKey?: string }>();
 const lawSpecs = laws().filter((l) => readArchived(l.rada) || readArchivedOld(l.rada));
 for (const spec of [...ACTS, ...lawSpecs]) {
   if (TAX_MODEL.includes(spec.rada)) continue;
   const { act } = await loadAct(spec.id, spec.rada, spec.titled);
-  if (act.arts.length) targets.set(spec.id, { rada: spec.rada, title: spec.title, arts: act.arts });
+  if (act.arts.length) targets.set(spec.id, { rada: spec.rada, title: spec.title, arts: act.arts, titleKey: "titleKey" in spec ? (spec.titleKey as string) : undefined });
 }
 const titles = new Map(lawSpecs.filter((l) => targets.has(l.id)).map((l) => [l.titleKey, l.id]));
 const dates = adopted();
 const card = new Map(cards().map((c) => [c.nreg.replace(/\//g, "_"), c]));
-const edition = new Map(readFileSync(`${ROOT}build/all/doc.txt`, "latin1").split("\n").map((l) => l.split("\t")).map((f) => [f[0]!, f[8]?.trim() ?? ""]));
+// Adoption date of each document: the organs field "2:20030118:93" (issuer:date:number).
+const adoption = new Map(readFileSync(`${ROOT}build/all/doc.txt`, "latin1").split("\n").map((l) => l.split("\t")).map((f) => [f[0]!, f[5]?.split(":")[1] ?? ""]));
 
 type Hit = Ref1 & { doc: string; where: string; fault: Fault };
 const ok = new Map<string, Ref1[]>(), bad = new Map<string, Hit[]>();
 const docs: string[] = [];
-let total = 0, flat = 0, predecessor = 0, otherNreg = 0, withRefs = 0;
+let total = 0, flat = 0, predecessor = 0, otherNreg = 0, withRefs = 0, namesake = 0;
+const dead = deadTitles(), orgnum = orgnums();
 const files = readdirSync(SEC).filter((f) => f.endsWith(".html")).sort();
 for (const file of files) {
   const nregF = file.slice(0, -5);
@@ -60,7 +62,7 @@ for (const file of files) {
   // One pseudo-article: a resolution has numbered points, not articles; only references naming an act count.
   const art: Art = { no: docNo, file, title: "", excluded: false, numbered: false, parts: [], lines: ["# Стаття 0", ...lines.map((l) => l.text)] };
   const scan = scanArticle(art, "__self__", [], titles, false, true);
-  const ed = edition.get(c.dokid) ?? "";
+  const adoptedOn = adoption.get(c.dokid) ?? "";
   let any = false;
   for (const f0 of scan.found) {
     const t = targets.get(f0.act);
@@ -69,8 +71,17 @@ for (const file of files) {
     const at = line.indexOf(f0.quote.slice(0, 40));
     const bracket = at >= 0 ? line.slice(at + f0.quote.length, at + f0.quote.length + 120).match(/^[^()]{0,90}?\(\s*(\d[^\s()]*)\s*\)/) : null;
     if (bracket && bracket[1]!.toLowerCase() !== t.rada.toLowerCase()) { otherNreg++; continue; }
+    // An explicit number after the name wins over the title ("… від 28 липня 2022 року № 2469-IX").
+    const no = at >= 0 ? line.slice(at + f0.quote.length, at + f0.quote.length + 300).match(/^(?:(?!статт)[^;.]){0,200}?від\s+\d{1,2}(?:\.\d{2}\.\d{4}|\s+[а-яі']+\s+\d{4})\s*(?:року|р\.)?\s*№\s*([\dА-ЯІЇЄA-Z\/-]+[\dА-ЯІЇЄA-Z])/i) : null;
+    if (no && orgnum.get(t.rada) && actNo(no[1]!) !== orgnum.get(t.rada)) { otherNreg++; continue; }
     const tDate = [dates.get(t.rada) ?? "", restated(t.rada)].sort().at(-1)!;
-    if (ed && ed < tDate) { predecessor++; continue; }
+    // The paragraph's own date: the latest date in its notes ("{Пункт 5 із змінами, внесеними згідно з Постановою … від
+    // 06.02.2006}"), else the resolution's adoption. A 2003 paragraph never touched since cites the 2002 Customs Code,
+    // however recently other parts of the resolution changed.
+    const para = [lines[f0.line - 2]?.text ?? "", lines[f0.line - 1]?.text.startsWith("{") ? lines[f0.line - 1]!.text : ""].join(" ");
+    const noted = [...para.matchAll(/\{[^}]*\}/g)].flatMap((m) => [...m[0].matchAll(/від\s+(\d{2})\.(\d{2})\.(\d{4})/g)].map((d) => `${d[3]}${d[2]}${d[1]}`)).sort().at(-1);
+    const paraDate = noted ?? adoptedOn;
+    if (paraDate && paraDate < tDate) { predecessor++; continue; }
     for (const f of concrete(t.arts, f0)) {
       const fault = check(t.arts, f.tgt);
       if (fault && f.partInside) continue;
@@ -78,6 +89,10 @@ for (const file of files) {
       const where = lines[f.line - 2]?.anchor ?? "";
       if (!fault) { (ok.get(f.act) ?? ok.set(f.act, []).get(f.act)!).push(f); continue; }
       if (resolvesFlat(t.arts, f.tgt)) { flat++; total--; continue; }
+      // A title a repealed law also carried most likely means that law (as in gen.ts): listed apart.
+      // Only when the paragraph is older than the law in force: a 2017 paragraph citing "Про державну службу" can only
+      // mean the 2015 law, not its 1993 namesake.
+      if (t.titleKey && dead.has(t.titleKey) && paraDate < (dates.get(t.rada) ?? "")) { namesake++; total--; continue; }
       (bad.get(f.act) ?? bad.set(f.act, []).get(f.act)!).push({ ...f, doc: c.nreg, where, fault });
     }
   }
@@ -106,5 +121,5 @@ const broken = [...bad.entries()].flatMap(([tid, hs]) => hs.map((h) => ({
   doc: h.doc, where: h.where, target: `${tid} ст. ${showNo(h.tgt.art)}${h.tgt.part.n ? ` ч. ${showNo(h.tgt.part)}` : ""}${h.tgt.point ? ` п. ${showNo(h.tgt.point)}` : ""}`,
   rada: targets.get(tid)!.rada, fault: h.fault, repealedBy: repealNote(targets.get(tid)!.arts, h.tgt, h.fault), quote: h.quote,
 })));
-writeFileSync(`${ROOT}build/secrefs.json`, JSON.stringify({ resolutions: docs.length, withRefs, refs: total, flat, predecessor, otherNreg, docs, broken }, null, 1));
-console.log(`${docs.length} resolutions, ${withRefs} cite a code or law by article: ${total} references, ${broken.length} broken; ${flat} ambiguous (lost superscript), ${predecessor} predecessor, ${otherNreg} bracketed other act`);
+writeFileSync(`${ROOT}build/secrefs.json`, JSON.stringify({ resolutions: docs.length, withRefs, refs: total, flat, predecessor, otherNreg, namesake, docs, broken }, null, 1));
+console.log(`${docs.length} resolutions, ${withRefs} cite a code or law by article: ${total} references, ${broken.length} broken; ${flat} ambiguous (lost superscript), ${predecessor} predecessor, ${otherNreg} bracketed or numbered other act, ${namesake} to a title a repealed law also carried`);

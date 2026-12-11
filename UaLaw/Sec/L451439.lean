@@ -7,22 +7,27 @@ namespace UaLaw.Sec.L451439
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨10, 0⟩, line := 379, tgt := { art := ⟨5, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨10, 0⟩, line := 381, tgt := { art := ⟨5, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨16, 0⟩, line := 216, tgt := { art := ⟨3, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨16, 0⟩, line := 216, tgt := { art := ⟨3, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨16, 0⟩, line := 219, tgt := { art := ⟨3, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨16, 0⟩, line := 262, tgt := { art := ⟨46, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨16, 0⟩, line := 425, tgt := { art := ⟨46, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨25, 0⟩, line := 7, tgt := { art := ⟨22, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨37, 0⟩, line := 393, tgt := { art := ⟨17, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨50, 0⟩, line := 45, tgt := { art := ⟨51, 0⟩, part := ⟨7, 0⟩, point := some ⟨1, 0⟩ } },
-  { src := ⟨50, 0⟩, line := 174, tgt := { art := ⟨34, 0⟩, part := ⟨2, 0⟩, point := some ⟨3, 0⟩ } }
+  { src := ⟨60, 0⟩, line := 379, tgt := { art := ⟨5, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨60, 0⟩, line := 381, tgt := { art := ⟨5, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨93, 0⟩, line := 216, tgt := { art := ⟨3, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨93, 0⟩, line := 216, tgt := { art := ⟨3, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨93, 0⟩, line := 219, tgt := { art := ⟨3, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨93, 0⟩, line := 262, tgt := { art := ⟨46, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨93, 0⟩, line := 425, tgt := { art := ⟨46, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨131, 0⟩, line := 6, tgt := { art := ⟨46, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨137, 0⟩, line := 7, tgt := { art := ⟨22, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨161, 0⟩, line := 19, tgt := { art := ⟨46, 0⟩ } },
+  { src := ⟨188, 0⟩, line := 393, tgt := { art := ⟨17, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨231, 0⟩, line := 45, tgt := { art := ⟨51, 0⟩, part := ⟨7, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨231, 0⟩, line := 174, tgt := { art := ⟨34, 0⟩, part := ⟨2, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨269, 0⟩, line := 182, tgt := { art := ⟨9, 1⟩ } },
+  { src := ⟨269, 0⟩, line := 250, tgt := { art := ⟨11, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L451439.act ok_0 = true := by decide +kernel
 
 def broken : List (Ref × Fault) := [
-  ({ src := ⟨16, 0⟩, line := 242, tgt := { art := ⟨6, 0⟩, part := ⟨4, 0⟩ } }, .partRepealed)
+  ({ src := ⟨93, 0⟩, line := 242, tgt := { art := ⟨6, 0⟩, part := ⟨4, 0⟩ } }, .partRepealed),
+  ({ src := ⟨269, 0⟩, line := 8, tgt := { art := ⟨44, 0⟩, part := ⟨11, 0⟩ } }, .noPart)
 ]
 theorem broken_fail : allFail L451439.act broken = true := by decide +kernel
 

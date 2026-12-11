@@ -7,10 +7,19 @@ namespace UaLaw.Sec.TsK
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨21, 0⟩, line := 378, tgt := { art := ⟨623, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨21, 0⟩, line := 382, tgt := { art := ⟨22, 0⟩ } },
-  { src := ⟨21, 0⟩, line := 390, tgt := { art := ⟨22, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨70, 0⟩, line := 504, tgt := { art := ⟨75, 0⟩ } }
+  { src := ⟨19, 0⟩, line := 7, tgt := { art := ⟨49, 0⟩ } },
+  { src := ⟨40, 0⟩, line := 411, tgt := { art := ⟨331, 0⟩ } },
+  { src := ⟨40, 0⟩, line := 454, tgt := { art := ⟨331, 0⟩ } },
+  { src := ⟨40, 0⟩, line := 454, tgt := { art := ⟨332, 0⟩ } },
+  { src := ⟨101, 0⟩, line := 343, tgt := { art := ⟨74, 0⟩ } },
+  { src := ⟨118, 0⟩, line := 378, tgt := { art := ⟨623, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨118, 0⟩, line := 382, tgt := { art := ⟨22, 0⟩ } },
+  { src := ⟨118, 0⟩, line := 390, tgt := { art := ⟨22, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨139, 0⟩, line := 38, tgt := { art := ⟨884, 0⟩ } },
+  { src := ⟨187, 0⟩, line := 283, tgt := { art := ⟨245, 0⟩ } },
+  { src := ⟨187, 0⟩, line := 284, tgt := { art := ⟨245, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨277, 0⟩, line := 298, tgt := { art := ⟨849, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨345, 0⟩, line := 504, tgt := { art := ⟨75, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve TsK.act ok_0 = true := by decide +kernel
 

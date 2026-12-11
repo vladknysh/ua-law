@@ -7,7 +7,8 @@ namespace UaLaw.Sec.KPK
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨76, 0⟩, line := 1741, tgt := { art := ⟨100, 0⟩, part := ⟨3, 0⟩ } }
+  { src := ⟨346, 0⟩, line := 211, tgt := { art := ⟨100, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨366, 0⟩, line := 1741, tgt := { art := ⟨100, 0⟩, part := ⟨3, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve KPK.act ok_0 = true := by decide +kernel
 
