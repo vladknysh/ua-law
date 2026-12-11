@@ -77,7 +77,7 @@ summary{cursor:pointer;font-weight:600;margin:10px 0}
 <div class="fg"><b>25 yrs</b><span>the oldest: KZpP still cites art. 49³, gone since 2001</span></div>
 </div>
 </div></header>
-<nav class="nav" aria-label="Sections"><a href="#">↑</a><a href="#timeline">Timeline</a><a href="#faults">Faults</a><a href="#tax">Tax Code</a><a href="#brackets">Brackets</a><a href="#rules">Rules</a><a href="#laws">Laws</a><a href="#lint">Lint</a><a href="#x">On X</a><a href="#how">How</a><a href="#open">Open</a></nav>
+<nav class="nav" aria-label="Sections"><a href="#">↑</a><a href="#timeline">Timeline</a><a href="#faults">Faults</a><a href="#tax">Tax Code</a><a href="#brackets">Brackets</a><a href="#rules">Rules</a><a href="#laws">Laws</a><a href="#deadlaws">Dead laws</a><a href="#lint">Lint</a><a href="#x">On X</a><a href="#how">How</a><a href="#open">Open</a></nav>
 
 <section class="band" id="timeline"><div class="wrap">
 <h2 id="timeline-h">Most broke when the target was repealed and the citing text wasn't updated</h2>
@@ -157,6 +157,21 @@ summary{cursor:pointer;font-weight:600;margin:10px 0}
 <p>Three random samples of 30, each audited by an independent agent against the official HTML: <b>21, 26 and 22 real</b>. Each round's misses became parser fixes; after the third, 6 of its 8 misses no longer appear, and the other 2 are judgment calls (a range that starts at a repealed point on purpose; a law about a past period citing an article that existed then). So treat each row below as a lead, roughly 3 in 4 to 9 in 10 likely real, not as a verified fault. The audits stop here: three rounds is the limit set for this work.</p>
 <details><summary>All 124 broken references in laws, with links</summary><div class="scroll"><table class="stack"><thead><tr><th>Where</th><th>Cites</th><th>Fault</th></tr></thead><tbody id="lawrows"></tbody></table></div></details>
 <p class="note">The one other decimally numbered act, the law on state agricultural policy (1877-15), runs through the Tax Code model: 187 provisions, 18 references, no faults. Bare references with no act named ("статті 12") count as the code's own only in a paragraph that names no act at all: 878 more references in the codes, no new faults once two parser fixes landed (a part re-added after its repeal; "частина четверта статті 185³, 185¹⁰" as part 4 of the first article only). 712 stay unchecked, and in laws they stay out: there they mostly sit in amendment lists whose act is named paragraphs earlier (trying it produced 834 false faults).</p>
+</div></section>
+
+<section class="band" id="deadlaws" style="padding-top:0"><div class="wrap">
+<h2>Codes that still cite laws repealed years ago</h2>
+<p>A law named by its quoted title ("Закону України "Про електроенергетику"") can be checked against the register: <code>tools/deadlaws.ts</code> flags a title that only laws no longer in force carry. Of 8,896 such references in all 2,477 acts, 346 name a dead law; 210 of those are in spent annual budgets. In the codes, each checked by hand:</p>
+<div class="scroll"><table><thead><tr><th>Code, article</th><th>Cites</th><th>Gone since</th></tr></thead><tbody>
+<tr><td><a href="https://zakon.rada.gov.ua/laws/show/4651-17#n6620">Criminal Procedure Code, art. 170</a></td><td>art. 15¹ of the Law "Про електроенергетику" (575/97-ВР)</td><td>1 Jul 2019</td></tr>
+<tr><td><a href="https://zakon.rada.gov.ua/laws/show/8073-10#n2536">Administrative Offences Code, arts. 166⁵, 166²⁰</a></td><td>terms "as defined in" the Law "Про платіжні системи та переказ коштів в Україні" (2346-III)</td><td>1 Aug 2022</td></tr>
+<tr><td><a href="https://zakon.rada.gov.ua/laws/show/396-20#n480">Electoral Code, art. 51</a></td><td>Law "Про порядок висвітлення діяльності органів державної влади … засобами масової інформації" (539/97-ВР)</td><td>31 Mar 2023</td></tr>
+<tr><td><a href="https://zakon.rada.gov.ua/laws/show/2755-17#n3741">Tax Code, subpoint 165.1.1 area</a></td><td>Law "Про забезпечення санітарного та епідемічного благополуччя населення" (4004-XII)</td><td>1 Oct 2023</td></tr>
+<tr><td><a href="https://zakon.rada.gov.ua/laws/show/2755-17#n4826">Tax Code, art. 197</a></td><td>Law "Про особливості приватизації майна в агропромисловому комплексі" (290/96-ВР)</td><td>7 Mar 2018</td></tr>
+<tr><td><a href="https://zakon.rada.gov.ua/laws/show/2341-14#n4207">Criminal Code, art. 96¹⁰⁻¹ part 7</a></td><td>a term "as defined in" the Law "Про державно-приватне партнерство" (2404-VI)</td><td>31 Oct 2025</td></tr>
+<tr><td><a href="https://zakon.rada.gov.ua/laws/show/2456-17#n4152">Budget Code, art. 2</a></td><td>same law, in the definition of contingent obligations</td><td>31 Oct 2025</td></tr>
+</tbody></table></div>
+<p class="note">Dates are from each law's history in the register (the entry that ends its force). One more hit is deliberate and not counted: Tax Code art. 140 names the TV and radio law and adds "а після втрати ним чинності", then the media law. The 128 hits in ordinary laws are being audited by an independent agent before they are reported.</p>
 </div></section>
 
 <section class="band" id="lint" style="padding-top:0"><div class="wrap">
