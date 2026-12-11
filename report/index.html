@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ukrainian law in Lean</title>
+<meta name="claude:search" content="A findings report on Ukrainian legislation checked with the Lean 4 theorem prover. It lists cross-references in Ukraine's codes that point at repealed or missing provisions, each linked to the official text, with a timeline of how long each has been broken, bracket ladders whose boundary value gets two outcomes, and how the check works. Similar to a legal audit or a linter report for statutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an audit report, dense and exact
+   IDEA an auditor's findings sheet: the defect list is the product, each line traceable to the source
+   PICTURE a timeline: every broken reference as a bar from the day its target was repealed to today
+   COLOUR white, ink #101418, warm yellow slab behind the key figure, slate; red marks "broken"
+   TYPE Manrope 800 for titles and figures, Manrope 400/600 for text
+   LAYOUT figure-first: title, key figures, the timeline full width; table below; narrow: stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--muted:light-dark(#5a6573,#9aa5b2);--line:light-dark(#e3e7ec,#26303a);--slab:light-dark(#ffd84a,#6b5a12);--red:light-dark(#d0342c,#ff6b5e);--soft:light-dark(#f5f7f9,#161d24);--link:light-dark(#1d4ed8,#8ab4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.06;letter-spacing:-.02em;font-weight:800;margin:0 0 14px;text-wrap:balance;max-width:22ch}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15;letter-spacing:-.01em;font-weight:800;margin:0 0 10px;text-wrap:balance}
+.lede{font-size:18px;max-width:70ch;margin:0 0 12px}
+.prov{color:var(--muted);font-size:14px;margin:0;max-width:90ch}
+.nav{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:18px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none;font-size:14px;font-weight:600}
+.nav a{flex:none;text-decoration:none;color:var(--ink)}
+h2,h3{scroll-margin-top:64px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin:22px 0 6px}
+.fg{border-top:2px solid var(--ink);padding-top:8px}
+.fg b{display:block;font-size:clamp(28px,3.6vw,40px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.fg span{font-size:14px;color:var(--muted)}
+.fg.key b{background:var(--slab);display:inline-block;padding:0 8px;margin-left:-8px}
+.tl{margin-top:18px}
+.tl .row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tl .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl .track{position:relative;height:16px}
+.tl .bar{position:absolute;top:3px;height:10px;background:var(--red);border-radius:2px}
+.tl .yr{position:absolute;top:-1px;font-size:12px;color:var(--muted);white-space:nowrap;transform:translateX(calc(-100% - 6px))}
+.axis{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;font-size:12px;color:var(--muted)}
+.axis .ticks{position:relative;height:18px}
+.axis .ticks span{position:absolute;transform:translateX(-50%)}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--muted);border-bottom:2px solid var(--ink);padding:8px 10px 6px 0;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}
+td q{font-style:italic;quotes:"«" "»"}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.tag.r{color:var(--red)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26em),1fr));gap:28px}
+.ladder{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ladder h3{margin:0 0 8px;font-size:17px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.step b{white-space:nowrap}
+.hit{background:var(--slab);padding:0 4px}
+pre{background:var(--soft);padding:12px 14px;border-radius:8px;font-size:13px;overflow-x:auto}
+code{overflow-wrap:anywhere;font-size:.92em}
+ul{padding-left:1.2em}li{margin:4px 0}
+.open li b{font-weight:700}
+@media(max-width:600px){.tl .row,.axis{grid-template-columns:minmax(0,8.5em) minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 6.5em}.stack td::before{content:attr(data-l);float:left;width:6em;margin-left:-6.5em;color:var(--muted);font-size:12px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>22 references in Ukraine's codes point at law that no longer exists</h1>
+<p class="lede">Lexifina's US idea, applied to Ukraine: the official text of the Constitution and 23 codes became Lean 4 values, and Lean's kernel checks every cross-reference. 9,737 resolve. 22 point at an article, part or point that was repealed, struck down by the Constitutional Court, or never existed, and 4 places number two different things the same. Every one was checked by hand and by an independent agent against the Verkhovna Rada's own text.</p>
+<p class="prov">As of 11 Dec 2026 · source: the Rada's open-data archive of current texts (<code>data.rada.gov.ua/ogd/zak/perv</code>), editions from 2020 to 28 Nov 2026 · repo <code>~/workspace/personal/ua-law</code> · nothing on X does this for Ukraine yet (searched 11 Dec).</p>
+<div class="figs">
+<div class="fg"><b>24</b><span>acts: the Constitution and 23 codes</span></div>
+<div class="fg"><b>8,359</b><span>articles parsed into Lean</span></div>
+<div class="fg"><b>9,737</b><span>references the kernel proves resolve</span></div>
+<div class="fg key"><b>22</b><span>broken references, all verified</span></div>
+<div class="fg"><b>25 yrs</b><span>the oldest: KZpP still cites art. 49³, gone since 2001</span></div>
+</div>
+</div></header>
+<nav class="nav" aria-label="Sections"><a href="#">↑</a><a href="#timeline">Timeline</a><a href="#faults">Faults</a><a href="#brackets">Brackets</a><a href="#laws">Laws</a><a href="#x">On X</a><a href="#how">How</a><a href="#open">Open</a></nav>
+
+<section class="band" id="timeline"><div class="wrap">
+<h2 id="timeline-h">Most broke when the target was repealed and the citing text wasn't updated</h2>
+<p class="note">Each bar runs from the date of the law (or court ruling) that removed the target to today. Bars without a repeal note are missing from the timeline and listed in the table.</p>
+<div class="tl" id="tl"></div>
+<div class="axis"><span></span><div class="ticks" id="ticks"></div></div>
+</div></section>
+
+<section class="band" id="faults" style="padding-top:0"><div class="wrap">
+<h2>The 22, each linked to the sentence on zakon.rada.gov.ua</h2>
+<p class="note">"Repealed": a note in the official text names the law that removed the target. "Missing": the target isn't there and no note explains it; three of these name the wrong part of an article (the points they mean sit in the next part).</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Where it says it</th><th>What it cites</th><th>Fault</th><th>Why</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h3 style="margin-top:28px">Numbering faults</h3>
+<ul>
+<li><a href="https://zakon.rada.gov.ua/laws/show/322-08#n232">KZpP art. 40, part 1</a>: two different grounds for dismissal are both point 13 (Economic Security Bureau attestation, and conviction for crimes against national security); there is no point 9.</li>
+<li><a href="https://zakon.rada.gov.ua/laws/show/4651-17#n2538">KPK art. 284, parts 1 and 2</a>: points 3¹ and 1¹ each appear twice, because Laws 2617-VIII and 187-IX inserted the same point and the consolidated text keeps both copies.</li>
+<li><a href="https://zakon.rada.gov.ua/laws/show/8073-10#n1306">KUpAP art. 163</a>: a heading "Стаття 163" repealed in 2001 sits directly above a live article 163.</li>
+</ul>
+</div></section>
+
+<section class="band" id="brackets" style="background:var(--soft)"><div class="wrap">
+<h2>Three ladders give the boundary value two outcomes</h2>
+<p class="lede" style="font-size:16px">After @dtsbourg's check of French law: where a rule sorts a number into brackets, read "до N" and "від N" literally (both include N) and the boundary lands in two brackets. Lean proves it in <code>UaLaw/Rules/Brackets.lean</code>, including that 1,500 km is the only ambiguous distance up to 5,000 km. Whether courts read "до" as exclusive is a separate question; the text doesn't say.</p>
+<div class="two">
+<div class="ladder"><h3><a href="https://zakon.rada.gov.ua/laws/show/3393-17#n998">Air Code art. 104</a>: delay compensation</h3>
+<div class="step"><span>до 1500 км</span><b>250 €</b></div><div class="step"><span>від <span class="hit">1500</span> до 3500 км</span><b>400 €</b></div><div class="step"><span>понад 3500 км</span><b>600 €</b></div>
+<p class="note">A 1,500 km flight: 250 € or 400 €. (EU Reg. 261/2004 says "1500 km or less".)</p></div>
+<div class="ladder"><h3><a href="https://zakon.rada.gov.ua/laws/show/396-20#n194">Electoral Code art. 28</a>: polling station size</h3>
+<div class="step"><span>малі: до 500 виборців</span><b>small</b></div><div class="step"><span>середні: від <span class="hit">500</span> до 1500</span><b>medium</b></div><div class="step"><span>великі: понад 1500</span><b>large</b></div>
+<p class="note">A station with exactly 500 voters is small and medium.</p></div>
+<div class="ladder"><h3><a href="https://zakon.rada.gov.ua/laws/show/213/95-вр#n672">Water Code art. 79</a>: river size</h3>
+<div class="step"><span>малі: до 2 тис. км²</span><b>small</b></div><div class="step"><span>середні: від <span class="hit">2</span> до 50 тис. км²</span><b>medium</b></div><div class="step"><span>великі: понад 50 тис. км²</span><b>large</b></div>
+<p class="note">A 2,000 km² catchment is small and medium.</p></div>
+</div>
+<p class="note">Same pattern, not yet in Lean: unemployment benefit by insurance record (Law 1533-14 arts. 22–23: "до 3 років", "від 3 до 6 років"…), oil depot categories (Law 3041-17 art. 11), renewable share (Law 555-15 art. 9⁷).</p>
+</div></section>
+
+<section class="band" id="laws"><div class="wrap">
+<h2>Laws in force: 604 acts parsed, findings not yet audited</h2>
+<p>The same pipeline runs over every ordinary law in force in the Rada's register (777; 723 in the archive's HTML; 604 have articles and the usual numbering). That is 27,893 articles and 29,162 references, which Lean checks too. It reports 168 broken references and 30 numbering faults. <b>Don't quote these yet:</b> laws vary more in layout than codes, and every parser fix so far has cut the count (700 → 285 → 168). A 40-item random sample is with an independent auditor; its precision goes here.</p>
+<p class="note">Left out on purpose: the Tax Code and one other act number provisions decimally ("пункт 14.1.54") and need their own model; 54 laws exist only as old-format text.</p>
+</div></section>
+
+<section class="band" id="x" style="background:var(--soft)"><div class="wrap">
+<h2>On X: 30+ countries copied Lexifina in a week; critics say Lean only signs off a lookup</h2>
+<div class="two">
+<div><ul>
+<li>Lexifina formalised US federal law (302,443 sections) on 7 Dec. Copies followed for Canada, the Netherlands, Sweden, Japan, Italy, Switzerland, Germany, Poland and more; <a href="https://x.com/lszoszk/status/2131281243073400982">one map</a> counts 138 projects in 45 countries.</li>
+<li>Almost all share our design: a script turns statutes into data, Lean's <code>decide</code> checks each reference.</li>
+<li>Deeper work: typed executable rules with theorems (<a href="https://x.com/val_strch/status/2131036458509054126">EU law</a>), a solver over thresholds (<a href="https://x.com/dtsbourg/status/2131098870218150110">France</a>), tax forms (<a href="https://x.com/PramaanaLabs/status/2131119068396785842">Pramaana</a>).</li>
+</ul></div>
+<div><ul>
+<li><b>The critique:</b> "The proof certifies a table lookup, not the parsing that produced the reference" (<a href="https://x.com/sanjaygsub/status/2130538560193462572">@sanjaygsub</a>). Canada's dead-reference count fell from 2,854 to 547 after readers found parser errors.</li>
+<li><b>Our answer:</b> the same. Lean guarantees the verdicts match the parsed structure; whether the structure matches the law is checked by hand and by an adversarial agent (24 of 28 first-pass claims held; the 4 that fell taught the parser).</li>
+<li>Switzerland reported 87.8% audited precision; that is the number our law findings still need.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+<h2>How it works, and how to check it</h2>
+<ol>
+<li>Download the Rada's archive of current texts (one 47 MB zip). Its HTML keeps superscripts, so article 297¹ is exact; the plain-text API flattens it to "2971".</li>
+<li>Parse each act into articles, parts and points, including repeal notes (<code>{Статтю 147 виключено…}</code>) and Constitutional Court markers (<code>/*</code>).</li>
+<li>Find references that name their act: "цього Кодексу", "цієї статті", "Кримінального кодексу України", <code>Закону України "Про …"</code>. A bare "статті 40" is skipped (1,074 in the codes).</li>
+<li>Emit Lean: one module per act, and theorems that every listed reference resolves and every broken one fails with its stated fault. <code>decide +kernel</code>, no <code>sorry</code>, no <code>native_decide</code>.</li>
+</ol>
+<pre>cd ~/workspace/personal/ua-law
+node tools/gen.ts                       # parse, find references, write Lean + build/findings.json (6 s)
+PATH=$HOME/.elan/bin:$PATH lake build   # 2,424 jobs, about 2 min on the MacBook
+node tools/art.ts 4651-17 428           # print one article as parsed, next to its paragraphs</pre>
+</div></section>
+
+<section class="band" id="open" style="padding-top:0"><div class="wrap">
+<h2>Still open</h2>
+<ul class="open">
+<li><b>Precision of the law findings</b>: audit running; fix what it finds, re-audit, then publish the list.</li>
+<li><b>Tax Code</b>: needs a model for decimal provisions. It is where the X projects found the most semantic bugs.</li>
+<li><b>Rules layer</b>: KZpP chapter V and the Law "Про відпустки" restate 75 paragraphs; numbers agree, but 9 of the Law's copies still say "власник" where the Code now says "роботодавець".</li>
+<li><b>Bill lint</b>: apply a draft bill to a code and re-run the checks before it passes.</li>
+<li>Telling the Rada: nothing has been reported to anyone.</li>
+</ul>
+</div></section>
+
+<script>
+{
+const F=[
+["KZpP","Кодекс законів про працю","322-08","7","n48","art. 37","repealed","Law 1254-VI","2009-04-14","статтях 37 і 41"],
+["KZpP","Кодекс законів про працю","322-08","240¹","n1282","art. 49³","repealed","Law 2213-III","2001-01-01","статтею 49³"],
+["TsK","Цивільний кодекс","435-15","137","n777","art. 147","repealed","Law 2275-VIII","2018-02-06","статті 147"],
+["TsK","Цивільний кодекс","435-15","1104","n5190","art. 1100","repealed","§ 4 of ch. 74 removed by Law 1591-IX","2022-08-01","статтею 1100"],
+["KPK","Кримінальний процесуальний кодекс","4651-17","183","n1784","art. 176 part 8","struck down","Constitutional Court 4-р(II)/2026","2026-06-24","частинами шостою та восьмою статті 176"],
+["KPK","Кримінальний процесуальний кодекс","4651-17","219","n5665","art. 219 part 2","repealed","Law 3509-IX","2023-12-08","частиною другою цієї статті"],
+["KPK","Кримінальний процесуальний кодекс","4651-17","297¹","n5121","KK art. 368²","repealed","Law 3233-IX","2023-07-13","… 368, 368², 368³ …"],
+["KPK","Кримінальний процесуальний кодекс","4651-17","309","n6145","art. 284 part 9","repealed","Law 3509-IX","2023-12-08","частини дев'ятої статті 284"],
+["KPK","Кримінальний процесуальний кодекс","4651-17","428","n3529","art. 428 part 1 point 2","missing","part 1 has no points; they are in part 2","","пунктом 2 частини першої цієї статті"],
+["KPK","Кримінальний процесуальний кодекс","4651-17","568","n4364","art. 100 part 6 point 5","missing","part 6 has points 1 to 4 only","","пунктом 5 частини шостої статті 100"],
+["TsPK","Цивільний процесуальний кодекс","1618-15","290","n9851","KPK art. 284 part 1 point 4","repealed","Law 2810-IX (cited twice)","2022-12-01","пунктів 3, 4, 5, 8, 10 частини першої статті 284"],
+["HPK","Господарський процесуальний кодекс","1798-12","153","n2658","art. 152 part 1 point 9","repealed","Law 460-IX","2020-01-15","пунктами 1, 2, 2¹, 8, 9"],
+["MK","Митний кодекс","4495-17","58","n941","art. 58 part 22","repealed","Law 141-IX","2019-10-02","частиною двадцять другою цієї статті"],
+["MK","Митний кодекс","4495-17","243","n2023","art. 238 part 1 point 11","repealed (range end)","Law 202-IX","2019-10-17","пунктах 8-11"],
+["BK","Бюджетний кодекс","2456-17","52","n2821","art. 23 part 9","repealed (range end)","Law 293-IX","2019-11-14","частинами шостою - дев'ятою статті 23"],
+["BK","Бюджетний кодекс","2456-17","123","n1817","art. 64 part 1 point 16³","missing","points run 16, 16¹, 16² (repealed)","","пунктом 16³"],
+["BK","Бюджетний кодекс","2456-17","123","n1817","art. 116 part 1 point 10¹","missing","points go from 10 to 11","","пунктом 10¹"],
+["ZhK","Житловий кодекс","5464-10","145","n692","art. 144 part 5","repealed","Law 2215-IX","2022-04-21","частиною п'ятою статті 144"],
+["KpN","Кодекс про надра","132/94-вр","13","n1088","art. 13 part 8 point 3","missing","the list is in part 10; parts 8–9 were added later","","пункті 3 частини восьмої цієї статті"],
+["PK","Повітряний кодекс","3393-17","72","n679","art. 16 part 1 point 5","missing","part 1 has no points; point 5 is in part 2","","пунктом 5 частини першої статті 16"],
+["KTM","Кодекс торговельного мореплавства","176/95-вр","31","n166","art. 30","repealed","Law 1054-IX","2020-12-03","статті 30"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url=(r,a)=>"https://zakon.rada.gov.ua/laws/show/"+encodeURI(r)+"#"+a;
+document.getElementById("rows").innerHTML=F.map(f=>`<tr><td data-l="Where"><a href="${url(f[2],f[4])}">${esc(f[0])} art. ${esc(f[3])}</a><br><q>${esc(f[9])}</q></td><td data-l="Cites">${esc(f[5])}</td><td data-l="Fault"><span class="tag r">${esc(f[6])}</span></td><td data-l="Why">${esc(f[7])}${f[8]?", "+esc(f[8].split("-").reverse().join(".")):""}</td></tr>`).join("");
+const today=new Date(2026,11,11),y0=2000,span=(today.getFullYear()+today.getMonth()/12)-y0;
+const pos=d=>{const t=new Date(d+"T12:00:00");return ((t.getFullYear()+t.getMonth()/12+t.getDate()/365)-y0)/span*100};
+const dated=F.filter(f=>f[8]).sort((a,b)=>a[8].localeCompare(b[8]));
+document.getElementById("tl").innerHTML=dated.map(f=>{const p=pos(f[8]);return `<div class="row"><span class="lab">${esc(f[0])} ${esc(f[3])} → ${esc(f[5])}</span><div class="track"><span class="bar" style="left:${p}%;right:0"></span>${p>12?`<span class="yr" style="left:${p}%">${f[8].slice(0,4)}</span>`:""}</div></div>`}).join("");
+document.getElementById("ticks").innerHTML=[2000,2005,2010,2015,2020,2025].map(y=>`<span style="left:${(y-y0)/span*100}%">${y}</span>`).join("");
+}
+</script>
+</body>
+</html>

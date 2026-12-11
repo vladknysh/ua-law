@@ -17,7 +17,8 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 
 ## Open, in order
 1. [ ] Precision audit of law findings (40-sample agent running); fix the parser patterns it finds; re-audit.
-3. [ ] Report page (insights deck format, see ~/.claude/CLAUDE.md "Insights reports"), published as an artifact.
+3. [x] Report page: report/index.html ,
+   source report/index.html. Republish with publish_files (slug + base_version from get_artifact) after each change.
 2. [ ] Provenance for structural repeals with no per-article note (TsK art. 1100: "§ 4 глави 74 виключено").
 5. [ ] Tax Code model (пункт 14.1.54 numbering).
 6. [ ] Rules layer slice, hand-encoded (no paid API): numeric terms in KZpP vs the Law "Про відпустки",
