@@ -3,7 +3,8 @@
 // Article headings are decoded as the strictly increasing sequence with the smallest jumps (see decodeHeadings).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { type Act, type Art, norm, parseArticle, showNo } from "./corpus.ts";
+import { type Act, type Art, norm, parseArticle, parseNo, showNo } from "./corpus.ts";
+import { readArchived } from "./html.ts";
 import { decodeSeq as decodeHeadings } from "./flat.ts";
 
 const CACHE = new URL("../build/rada/", import.meta.url).pathname;
@@ -26,59 +27,76 @@ export async function fetchAct(id: string): Promise<string> {
 
 /** Structural headings (book, section, chapter, paragraph) end the article before them. */
 const STRUCT = /^(Книга|КНИГА|Розділ|РОЗДІЛ|Глава|ГЛАВА|Підрозділ|ПІДРОЗДІЛ|Параграф|§)\s|^[А-ЯІЇЄҐ0-9 ,.'"«»()-]{12,}$/;
-// "Стаття 9610-1." is 96¹⁰⁻¹: a third level, stored as s = 10 * 100 + 1.
-const HEAD = /^Стаття (\d+)(?:-(\d+))?\.\s*(.*)$/;
-const EXCL_NOTE = /^\{Статт[юя] (\d+) (?:виключено|втратила чинність)/;
+// HTML: "Стаття 297^1." (exact). TXT: "Стаття 2971." (flattened) or "Стаття 9610-1." (96¹⁰⁻¹).
+const HEAD = /^Стаття (\d+(?:\^[\d.]+)?)(?:-(\d+))?\.\s*(.*)$/;
+const EXCL_NOTE = /^\{Статт[юя] (\d+(?:\^[\d.]+)?) (?:виключено|втратила чинність)/;
 
-export type Origin = { act: string; txt: string; base: number[] };
+/** Where each synthetic article line came from: a paragraph anchor ("n7213") or a TXT line number. */
+export type Where = string;
 
 /**
- * Split the official text into articles and parse each like a corpus file.
+ * Split an act's lines into articles and parse each like a corpus file.
  * `titled`: codes put the title on the heading line; the Constitution puts the first part there.
- * Returns the act plus, per article, the TXT line of each of its synthetic lines (for provenance).
+ * `flat`: numbers lost their superscripts (TXT source) and are decoded; HTML numbers are exact.
+ * Returns the act plus, per article, where each of its synthetic lines came from.
  */
-export function parseRada(id: string, text: string, titled: boolean): { act: Act; lineOf: Map<string, number[]> } {
+export function parseLines(id: string, src: { text: string; where: Where }[], titled: boolean, flat: boolean): { act: Act; whereOf: Map<string, Where[]> } {
   // norm(): the official text has typos like a Latin "C" in "Cтаття 309" (Customs Code), which would hide a heading.
-  const lines = norm(text.replace(/\r/g, "")).split("\n");
+  const lines = src.map((l) => ({ text: norm(l.text).trim(), where: l.where }));
   // Headings, plus notes standing in for a repealed article ("{Статтю 147 виключено на підставі Закону № …}").
   const events: { at: number; raw: string; extra?: number; rest: string; note?: string }[] = [];
   lines.forEach((l, i) => {
-    const m = l.match(HEAD);
+    const m = l.text.match(HEAD);
     if (m) return void events.push({ at: i, raw: m[1]!, extra: m[2] ? Number(m[2]) : 0, rest: m[3]! });
-    const x = norm(l.trim()).match(EXCL_NOTE);
-    if (x) events.push({ at: i, raw: x[1]!, rest: "", note: l.trim() });
+    const x = l.text.match(EXCL_NOTE);
+    if (x) events.push({ at: i, raw: x[1]!, rest: "", note: l.text });
   });
-  const decoded = decodeHeadings(events.map((h) => h.raw));
+  const decoded = flat ? decodeHeadings(events.map((h) => h.raw)) : events.map((e) => parseNo(e.raw));
   const heads = events.filter((e) => !e.note);
   const nos = decoded.flatMap((no, k) => (events[k]!.note ? [] : [events[k]!.extra ? { n: no.n, s: no.s * 100 + events[k]!.extra! } : no]));
   const stubs = events.flatMap((e, k) => (e.note ? [{ no: decoded[k]!, note: e.note, at: e.at }] : []));
-  const lineOf = new Map<string, number[]>();
+  const whereOf = new Map<string, Where[]>();
   const arts: Art[] = heads.map((h, k) => {
     const no = nos[k]!;
     const end = heads[k + 1]?.at ?? lines.length;
     const body: string[] = [];
-    // origin[i] is the TXT line (1-based) of synthetic line i+1: heading, [empty title], then body lines.
-    const origin: number[] = titled ? [h.at + 1] : [h.at + 1, h.at + 1];
-    if (h.rest) { body.push(h.rest); origin.push(h.at + 1); }
+    const here = lines[h.at]!.where;
+    // origin[i] is where synthetic line i+1 came from: heading, [empty title], then body lines.
+    const origin: Where[] = titled ? [here] : [here, here];
+    if (h.rest) { body.push(h.rest); origin.push(here); }
     for (let i = h.at + 1; i < end; i++) {
-      const l = lines[i]!.trim();
+      const l = lines[i]!.text;
       if (STRUCT.test(l)) break;
       if (!l) continue;
       body.push(l);
-      origin.push(i + 1);
+      origin.push(lines[i]!.where);
     }
     const label = showNo(no);
     const md = [`# Стаття ${label}`, ...(titled ? [] : [""]), ...body];
-    const art = parseArticle(`${id}#${label}`, md.join("\n"), true);
-    lineOf.set(label, origin);
+    const art = parseArticle(`${id}#${label}`, md.join("\n"), flat);
+    whereOf.set(label, origin);
     return art;
   });
   for (const st of stubs) {
     if (arts.some((a) => a.no.n === st.no.n && a.no.s === st.no.s)) continue;
     const label = showNo(st.no);
     arts.push({ no: st.no, file: `${id}#${label}`, title: "", excluded: true, numbered: false, parts: [], lines: [`# Стаття ${label}`, st.note] });
-    lineOf.set(label, [st.at + 1, st.at + 1]);
+    whereOf.set(label, [lines[st.at]!.where, lines[st.at]!.where]);
   }
   arts.sort((a, b) => a.no.n - b.no.n || a.no.s - b.no.s);
-  return { act: { id, dir: id, arts }, lineOf };
+  return { act: { id, dir: id, arts }, whereOf };
+}
+
+/** Load an act: the archive's HTML when it has the act in HTML5, else the plain TXT (flattened numbers). */
+export async function loadAct(id: string, nreg: string, titled: boolean): Promise<{ act: Act; whereOf: Map<string, Where[]>; source: "html" | "txt"; edition?: string }> {
+  const html = readArchived(nreg);
+  if (html) return { ...parseLines(id, html.lines.map((l) => ({ text: l.text, where: l.anchor })), titled, false), source: "html", edition: html.datred };
+  const txt = (await fetchAct(nreg)).replace(/\r/g, "").split("\n").map((text, i) => ({ text, where: `L${i + 1}` }));
+  return { ...parseLines(id, txt, titled, true), source: "txt" };
+}
+
+/** TXT entry point kept for tools that read the plain text directly (parallel.ts). */
+export function parseRada(id: string, text: string, titled: boolean) {
+  const { act, whereOf } = parseLines(id, text.replace(/\r/g, "").split("\n").map((t, i) => ({ text: t, where: `L${i + 1}` })), titled, true);
+  return { act, lineOf: whereOf };
 }

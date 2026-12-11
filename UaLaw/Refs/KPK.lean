@@ -18,7 +18,7 @@ def ok_KPK_0 : List Ref := [
   { src := ⟨31, 0⟩, line := 3, tgt := { art := ⟨31, 0⟩, part := 2 } },
   { src := ⟨31, 0⟩, line := 3, tgt := { art := ⟨31, 0⟩, part := 3 } },
   { src := ⟨31, 0⟩, line := 25, tgt := { art := ⟨35, 0⟩, part := 3 } },
-  { src := ⟨32, 0⟩, line := 3, tgt := { art := ⟨331, 0⟩, part := 0 } },
+  { src := ⟨32, 0⟩, line := 3, tgt := { art := ⟨33, 1⟩, part := 0 } },
   { src := ⟨32, 0⟩, line := 7, tgt := { art := ⟨32, 0⟩, part := 1 } },
   { src := ⟨33, 0⟩, line := 11, tgt := { art := ⟨459, 0⟩, part := 3, point := some ⟨1, 0⟩ } },
   { src := ⟨33, 0⟩, line := 11, tgt := { art := ⟨459, 0⟩, part := 3, point := some ⟨3, 0⟩ } },

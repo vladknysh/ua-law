@@ -1051,11 +1051,11 @@ def ok_KPK_0 : List Ref := [
 
 theorem ok_KPK_0_resolve : allResolve KPK.act ok_KPK_0 = true := by decide +kernel
 
-/-- References from KK to KUpAP that provably fail, each with its fault. -/
-def broken_KUpAP : List (Ref × Fault) := [
-  ({ src := ⟨389, 2⟩, line := 5, tgt := { art := ⟨1832, 0⟩, part := 0 } }, .noArticle)
+/-- References from KK to KUpAP that resolve (chunk 0). -/
+def ok_KUpAP_0 : List Ref := [
+  { src := ⟨389, 2⟩, line := 5, tgt := { art := ⟨183, 2⟩, part := 0 } }
 ]
 
-theorem broken_KUpAP_fail : allFail KUpAP.act broken_KUpAP = true := by decide +kernel
+theorem ok_KUpAP_0_resolve : allResolve KUpAP.act ok_KUpAP_0 = true := by decide +kernel
 
 end UaLaw.Refs.KK

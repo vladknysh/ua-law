@@ -24,9 +24,6 @@ def ok_BK_0 : List Ref := [
   { src := ⟨4, 0⟩, line := 9, tgt := { art := ⟨1, 0⟩, part := 0 } },
   { src := ⟨4, 0⟩, line := 23, tgt := { art := ⟨27, 0⟩, part := 0 } },
   { src := ⟨10, 0⟩, line := 7, tgt := { art := ⟨24, 0⟩, part := 2 } },
-  { src := ⟨10, 31⟩, line := 3, tgt := { art := ⟨24, 2⟩, part := 2, point := some ⟨1, 0⟩ } },
-  { src := ⟨10, 31⟩, line := 3, tgt := { art := ⟨24, 2⟩, part := 4 } },
-  { src := ⟨10, 32⟩, line := 29, tgt := { art := ⟨10, 32⟩, part := 1 } },
   { src := ⟨13, 0⟩, line := 35, tgt := { art := ⟨51, 0⟩, part := 9 } },
   { src := ⟨13, 0⟩, line := 48, tgt := { art := ⟨57, 0⟩, part := 2 } },
   { src := ⟨13, 0⟩, line := 49, tgt := { art := ⟨57, 0⟩, part := 2 } },
@@ -81,7 +78,7 @@ def ok_BK_0 : List Ref := [
   { src := ⟨24, 2⟩, line := 27, tgt := { art := ⟨24, 2⟩, part := 2, point := some ⟨1, 0⟩ } },
   { src := ⟨24, 2⟩, line := 27, tgt := { art := ⟨23, 0⟩, part := 4 } },
   { src := ⟨24, 2⟩, line := 27, tgt := { art := ⟨24, 2⟩, part := 3, point := some ⟨2, 0⟩ } },
-  { src := ⟨24, 2⟩, line := 27, tgt := { art := ⟨10, 31⟩, part := 2 } },
+  { src := ⟨24, 2⟩, line := 27, tgt := { art := ⟨103, 1⟩, part := 2 } },
   { src := ⟨24, 2⟩, line := 27, tgt := { art := ⟨108, 0⟩, part := 6 } },
   { src := ⟨24, 3⟩, line := 5, tgt := { art := ⟨29, 0⟩, part := 3, point := some ⟨7, 4⟩ } },
   { src := ⟨24, 4⟩, line := 5, tgt := { art := ⟨29, 0⟩, part := 3, point := some ⟨13, 3⟩ } },
@@ -309,16 +306,16 @@ def ok_BK_0 : List Ref := [
   { src := ⟨75, 0⟩, line := 18, tgt := { art := ⟨93, 0⟩, part := 0 } },
   { src := ⟨75, 0⟩, line := 23, tgt := { art := ⟨75, 0⟩, part := 5 } },
   { src := ⟨75, 0⟩, line := 23, tgt := { art := ⟨75, 0⟩, part := 6 } },
-  { src := ⟨75, 0⟩, line := 23, tgt := { art := ⟨75, 0⟩, part := 8 } }
+  { src := ⟨75, 0⟩, line := 23, tgt := { art := ⟨75, 0⟩, part := 8 } },
+  { src := ⟨75, 0⟩, line := 23, tgt := { art := ⟨75, 0⟩, part := 9 } },
+  { src := ⟨76, 0⟩, line := 29, tgt := { art := ⟨17, 0⟩, part := 0 } },
+  { src := ⟨76, 0⟩, line := 39, tgt := { art := ⟨55, 0⟩, part := 0 } }
 ]
 
 theorem ok_BK_0_resolve : allResolve BK.act ok_BK_0 = true := by decide +kernel
 
 /-- References from BK to BK that resolve (chunk 1). -/
 def ok_BK_1 : List Ref := [
-  { src := ⟨75, 0⟩, line := 23, tgt := { art := ⟨75, 0⟩, part := 9 } },
-  { src := ⟨76, 0⟩, line := 29, tgt := { art := ⟨17, 0⟩, part := 0 } },
-  { src := ⟨76, 0⟩, line := 39, tgt := { art := ⟨55, 0⟩, part := 0 } },
   { src := ⟨77, 0⟩, line := 3, tgt := { art := ⟨75, 0⟩, part := 9 } },
   { src := ⟨77, 0⟩, line := 3, tgt := { art := ⟨75, 0⟩, part := 10 } },
   { src := ⟨77, 0⟩, line := 14, tgt := { art := ⟨93, 0⟩, part := 3 } },
@@ -361,14 +358,17 @@ def ok_BK_1 : List Ref := [
   { src := ⟨98, 0⟩, line := 5, tgt := { art := ⟨66, 0⟩, part := 1, point := some ⟨1, 1⟩ } },
   { src := ⟨98, 0⟩, line := 6, tgt := { art := ⟨66, 0⟩, part := 1, point := some ⟨1, 0⟩ } },
   { src := ⟨99, 0⟩, line := 7, tgt := { art := ⟨64, 0⟩, part := 1, point := some ⟨1, 0⟩ } },
+  { src := ⟨103, 1⟩, line := 3, tgt := { art := ⟨24, 2⟩, part := 2, point := some ⟨1, 0⟩ } },
+  { src := ⟨103, 1⟩, line := 3, tgt := { art := ⟨24, 2⟩, part := 4 } },
+  { src := ⟨103, 2⟩, line := 29, tgt := { art := ⟨103, 2⟩, part := 1 } },
   { src := ⟨103, 3⟩, line := 3, tgt := { art := ⟨103, 3⟩, part := 2 } },
-  { src := ⟨103, 6⟩, line := 4, tgt := { art := ⟨10, 32⟩, part := 1 } },
-  { src := ⟨103, 6⟩, line := 4, tgt := { art := ⟨10, 32⟩, part := 1, point := some ⟨1, 0⟩ } },
-  { src := ⟨103, 6⟩, line := 4, tgt := { art := ⟨10, 32⟩, part := 1, point := some ⟨2, 0⟩ } },
-  { src := ⟨103, 6⟩, line := 4, tgt := { art := ⟨10, 32⟩, part := 1, point := some ⟨3, 0⟩ } },
-  { src := ⟨103, 6⟩, line := 4, tgt := { art := ⟨10, 32⟩, part := 1, point := some ⟨4, 0⟩ } },
-  { src := ⟨103, 6⟩, line := 4, tgt := { art := ⟨10, 32⟩, part := 1, point := some ⟨5, 0⟩ } },
-  { src := ⟨103, 6⟩, line := 4, tgt := { art := ⟨10, 32⟩, part := 1, point := some ⟨6, 0⟩ } },
+  { src := ⟨103, 6⟩, line := 4, tgt := { art := ⟨103, 2⟩, part := 1 } },
+  { src := ⟨103, 6⟩, line := 4, tgt := { art := ⟨103, 2⟩, part := 1, point := some ⟨1, 0⟩ } },
+  { src := ⟨103, 6⟩, line := 4, tgt := { art := ⟨103, 2⟩, part := 1, point := some ⟨2, 0⟩ } },
+  { src := ⟨103, 6⟩, line := 4, tgt := { art := ⟨103, 2⟩, part := 1, point := some ⟨3, 0⟩ } },
+  { src := ⟨103, 6⟩, line := 4, tgt := { art := ⟨103, 2⟩, part := 1, point := some ⟨4, 0⟩ } },
+  { src := ⟨103, 6⟩, line := 4, tgt := { art := ⟨103, 2⟩, part := 1, point := some ⟨5, 0⟩ } },
+  { src := ⟨103, 6⟩, line := 4, tgt := { art := ⟨103, 2⟩, part := 1, point := some ⟨6, 0⟩ } },
   { src := ⟨103, 6⟩, line := 6, tgt := { art := ⟨90, 0⟩, part := 1, point := some ⟨3, 0⟩ } },
   { src := ⟨112, 0⟩, line := 4, tgt := { art := ⟨78, 0⟩, part := 2 } },
   { src := ⟨116, 0⟩, line := 16, tgt := { art := ⟨13, 0⟩, part := 9 } },
@@ -433,8 +433,8 @@ theorem ok_BK_1_resolve : allResolve BK.act ok_BK_1 = true := by decide +kernel
 /-- References from BK to BK that provably fail, each with its fault. -/
 def broken_BK : List (Ref × Fault) := [
   ({ src := ⟨52, 0⟩, line := 11, tgt := { art := ⟨23, 0⟩, part := 9 } }, .partRepealed),
-  ({ src := ⟨123, 0⟩, line := 5, tgt := { art := ⟨64, 0⟩, part := 1, point := some ⟨163, 0⟩ } }, .noPoint),
-  ({ src := ⟨123, 0⟩, line := 5, tgt := { art := ⟨116, 0⟩, part := 1, point := some ⟨101, 0⟩ } }, .noPoint)
+  ({ src := ⟨123, 0⟩, line := 5, tgt := { art := ⟨64, 0⟩, part := 1, point := some ⟨16, 3⟩ } }, .noPoint),
+  ({ src := ⟨123, 0⟩, line := 5, tgt := { art := ⟨116, 0⟩, part := 1, point := some ⟨10, 1⟩ } }, .noPoint)
 ]
 
 theorem broken_BK_fail : allFail BK.act broken_BK = true := by decide +kernel
@@ -448,12 +448,12 @@ def ok_ZK_0 : List Ref := [
 
 theorem ok_ZK_0_resolve : allResolve ZK.act ok_ZK_0 = true := by decide +kernel
 
-/-- References from BK to KUpAP that provably fail, each with its fault. -/
-def broken_KUpAP : List (Ref × Fault) := [
-  ({ src := ⟨29, 0⟩, line := 172, tgt := { art := ⟨132, 1⟩, part := 2 } }, .noPart),
-  ({ src := ⟨29, 0⟩, line := 182, tgt := { art := ⟨1322, 0⟩, part := 0 } }, .noArticle)
+/-- References from BK to KUpAP that resolve (chunk 0). -/
+def ok_KUpAP_0 : List Ref := [
+  { src := ⟨29, 0⟩, line := 172, tgt := { art := ⟨132, 1⟩, part := 2 } },
+  { src := ⟨29, 0⟩, line := 182, tgt := { art := ⟨132, 2⟩, part := 0 } }
 ]
 
-theorem broken_KUpAP_fail : allFail KUpAP.act broken_KUpAP = true := by decide +kernel
+theorem ok_KUpAP_0_resolve : allResolve KUpAP.act ok_KUpAP_0 = true := by decide +kernel
 
 end UaLaw.Refs.BK

@@ -33,7 +33,7 @@ def ok_KTM_0 : List Ref := [
   { src := ⟨14, 0⟩, line := 4, tgt := { art := ⟨40, 0⟩, part := 0 } },
   { src := ⟨27, 0⟩, line := 5, tgt := { art := ⟨27, 0⟩, part := 1 } },
   { src := ⟨27, 0⟩, line := 5, tgt := { art := ⟨27, 0⟩, part := 2 } },
-  { src := ⟨27, 0⟩, line := 80, tgt := { art := ⟨26, 0⟩, part := 3 } },
+  { src := ⟨27, 0⟩, line := 72, tgt := { art := ⟨26, 0⟩, part := 3 } },
   { src := ⟨35, 0⟩, line := 14, tgt := { art := ⟨15, 0⟩, part := 1, point := some ⟨1, 0⟩ } },
   { src := ⟨35, 0⟩, line := 14, tgt := { art := ⟨15, 0⟩, part := 1, point := some ⟨3, 0⟩ } },
   { src := ⟨39, 0⟩, line := 3, tgt := { art := ⟨35, 0⟩, part := 0 } },

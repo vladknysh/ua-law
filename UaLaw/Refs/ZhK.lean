@@ -11,7 +11,6 @@ def ok_ZhK_0 : List Ref := [
   { src := ⟨8, 0⟩, line := 3, tgt := { art := ⟨7, 0⟩, part := 2 } },
   { src := ⟨14, 0⟩, line := 13, tgt := { art := ⟨15, 0⟩, part := 0 } },
   { src := ⟨40, 0⟩, line := 3, tgt := { art := ⟨40, 0⟩, part := 2 } },
-  { src := ⟨40, 0⟩, line := 11, tgt := { art := ⟨40, 0⟩, part := 0, point := some ⟨2, 0⟩ } },
   { src := ⟨40, 0⟩, line := 11, tgt := { art := ⟨40, 0⟩, part := 0, point := some ⟨4, 0⟩ } },
   { src := ⟨42, 0⟩, line := 3, tgt := { art := ⟨114, 0⟩, part := 1 } },
   { src := ⟨44, 0⟩, line := 3, tgt := { art := ⟨40, 0⟩, part := 0, point := some ⟨4, 0⟩ } },
@@ -89,6 +88,7 @@ theorem ok_ZhK_0_resolve : allResolve ZhK.act ok_ZhK_0 = true := by decide +kern
 
 /-- References from ZhK to ZhK that provably fail, each with its fault. -/
 def broken_ZhK : List (Ref × Fault) := [
+  ({ src := ⟨40, 0⟩, line := 11, tgt := { art := ⟨40, 0⟩, part := 0, point := some ⟨2, 0⟩ } }, .pointRepealed),
   ({ src := ⟨145, 0⟩, line := 7, tgt := { art := ⟨144, 0⟩, part := 5 } }, .partRepealed)
 ]
 

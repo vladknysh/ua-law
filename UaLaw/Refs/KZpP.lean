@@ -186,7 +186,7 @@ def ok_KZpP_0 : List Ref := [
   { src := ⟨252, 0⟩, line := 11, tgt := { art := ⟨49, 4⟩, part := 3 } },
   { src := ⟨252, 6⟩, line := 4, tgt := { art := ⟨40, 0⟩, part := 0 } },
   { src := ⟨252, 6⟩, line := 4, tgt := { art := ⟨41, 0⟩, part := 0 } },
-  { src := ⟨265, 0⟩, line := 13, tgt := { art := ⟨211, 0⟩, part := 0 } },
+  { src := ⟨265, 0⟩, line := 13, tgt := { art := ⟨21, 1⟩, part := 0 } },
   { src := ⟨265, 0⟩, line := 16, tgt := { art := ⟨265, 0⟩, part := 2 } },
   { src := ⟨265, 0⟩, line := 17, tgt := { art := ⟨265, 0⟩, part := 2 } },
   { src := ⟨265, 0⟩, line := 19, tgt := { art := ⟨265, 0⟩, part := 2 } },
