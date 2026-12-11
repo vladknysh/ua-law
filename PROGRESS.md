@@ -135,3 +135,9 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 40. [x] a private draft: 26 code faults, 5 deadlines, 8 code citations of dead laws, each linked. Not sent.
 41. [x] (21:17 UTC) UaLaw/Rules/Criminal.lean: KK art. 12 gravity and art. 49 limitation, 32 quotes verified; overlapping fine ceilings,
     part 7 lowers a class when prison is added, 3,000/3,001 and 25,000/25,001 limitation jumps, disciplinary-battalion gap. lake build ok.
+42. [x] (21:56 UTC) Bug: law titles in quotes never resolved ("qtitle0" split by the tokenizer). Fixed: +2,186 references, +50 broken.
+    Also a definitions list read as a quoted block swallowed arts. 32-69 of 1264-12. Audit 10: 38 of 50 confirmed; its 4 rules added
+    (explicit "№ N" wins, repealed namesakes listed apart, 9-1 is 9^1, 3^1) continues a list). Now 183 broken (codes 28, laws 155, 55 spent).
+43. [ ] Secondary legislation: tools/secfetch.ts (overnight, 6 s), tools/secrefs.ts (articles of codes/laws), taxrefs (Tax Code),
+    tools/secdead.ts (links to dead acts), tools/graphdead.ts (whole-register link graph: 21,271 links from 11,317 acts in force to dead acts).
+44. [ ] Tax Code rules (single tax groups, PIT and military levy): subagent on branch t3/tax-rules.
