@@ -104,5 +104,5 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 27. [x] (16:15 UTC) Audit 4 (independent agent, 44 claims): 41 confirmed. The 3 refuted are now filtered: bracketed
     register numbers name the act (53 refs skipped, all checked), whole-act restatement dates; point notes without a
     part are read (719-18 now pointRepealed). Child-prisoner conflict has no practical effect (pt 7 covers all).
-28. [x] (16:20 UTC) tools/links.ts: the Rada's own deep links (#nNNN) in operative text: 1,565 of 20,178 (7.8%) point
+28. [x] (16:12 UTC) tools/links.ts: the Rada's own deep links (#nNNN) in operative text: 1,565 of 20,178 (7.8%) point
     at an anchor the target no longer has; spot checks: restated paragraphs, amendment instructions. Report note.
