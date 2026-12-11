@@ -129,3 +129,6 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
     reference kept, sick-pay veteran case likely resolves to 50%.
 37. [x] List-tail rule turned on in laws too (not the "names no act" rule): +711 refs, 1 new real fault (1058-IV art. 43
     → art. 30 part 3, repealed by 4158-IX with the art. 36 part 8 it also cites). Links: 761/763 agree.
+38. [x] (17:05 UTC) node tools/refresh.ts from scratch: 0 new, 0 gone, generated Lean byte-identical, lake build ok (9,928 jobs).
+39. [x] Report "Open" split into "your call" (Rada, Lexifina note, X thread, repo public, secondary legislation) and work;
+    X draft: 26 code faults, a deadlines post.
