@@ -6,6 +6,9 @@ import UaLaw.Tax.PdK
 import UaLaw.Tax.AgroPolicy
 import UaLaw.Tax.FromActs
 import UaLaw.DeadLaws
+import UaLaw.Rules.SickPay
+import UaLaw.Rules.Maternity
+import UaLaw.Rules.Probation
 import UaLaw.Acts.Konstytutsiia
 import UaLaw.Refs.Konstytutsiia
 import UaLaw.Acts.KZpP
