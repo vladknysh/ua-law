@@ -1,5 +1,4 @@
 import UaLaw.Acts.L75146
-import UaLaw.Acts.LK
 import UaLaw.Acts.VK
 import UaLaw.Acts.KpN
 
@@ -71,14 +70,6 @@ def ok_L75146_0 : List Ref := [
 ]
 
 theorem ok_L75146_0_resolve : allResolve L75146.act ok_L75146_0 = true := by decide +kernel
-
-/-- References from L75146 to LK that resolve (chunk 0). -/
-def ok_LK_0 : List Ref := [
-  { src := ⟨60, 0⟩, line := 5, tgt := { art := ⟨91, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨60, 0⟩, line := 5, tgt := { art := ⟨91, 0⟩, part := ⟨3, 0⟩ } }
-]
-
-theorem ok_LK_0_resolve : allResolve LK.act ok_LK_0 = true := by decide +kernel
 
 /-- References from L75146 to VK that provably fail, each with its fault. -/
 def broken_VK : List (Ref × Fault) := [

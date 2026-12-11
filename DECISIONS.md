@@ -37,6 +37,9 @@
 - A law without "Стаття" headings splits at "1.", "2.", … in sequence: such laws call those paragraphs articles.
 - A reference in a text last edited before its target act was adopted is skipped (it meant the predecessor act).
   Adoption date alone was tried and lost a verified finding (TsPK 2004 cites KPK 2012 via later amendments).
+- Two more "which act is meant" rules, from audit 4: a bracketed register number after the act's name ("( 2542-14 )")
+  wins over the name, and a text last edited before its target was restated as a whole ("{Кодекс в редакції Закону
+  … від 08.02.2006}") cites the old numbering and is skipped.
 - Secondary legislation (Cabinet resolutions) is out: not in this register. Japan and the Netherlands include theirs.
 
 ## Bare references stay unchecked (2026-12-11, measured)

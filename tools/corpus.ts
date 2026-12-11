@@ -107,8 +107,9 @@ export function parseArticle(file: string, text: string, flat = false): Art {
       continue;
     }
     const gp = l.match(EXCL_POINT);
-    if (gp?.[1] && gp[2]) {
-      const k = ordinal(gp[2]);
+    // "{Пункт 10 статті 11 виключено …}" names no part: the point belongs to the list just above.
+    if (gp?.[1]) {
+      const k = gp[2] ? ordinal(gp[2]) : undefined;
       const part = parts.find((p) => sameNo(p.no, { n: k ?? -1, s: 0 })) ?? parts.at(-1);
       for (const raw of gp[1].split(/, | і | та /)) {
         const [a, b] = raw.split("-");

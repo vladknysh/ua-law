@@ -101,3 +101,6 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 26. [x] (added and done 16:05 UTC) tools/deadlaws.ts + UaLaw/DeadLaws.lean: references by quoted title to laws no longer
     in force. 8,785 refs, 330 dead: 210 budgets, 8 codes (all verified), 112 in 74 laws. Audit 5 (independent agent,
     40 law hits): 27 held; filters from its refutations; 25/32 on the same sample after. Report section "Dead laws".
+27. [x] (16:15 UTC) Audit 4 (independent agent, 44 claims): 41 confirmed. The 3 refuted are now filtered: bracketed
+    register numbers name the act (53 refs skipped, all checked), whole-act restatement dates; point notes without a
+    part are read (719-18 now pointRepealed). Child-prisoner conflict has no practical effect (pt 7 covers all).

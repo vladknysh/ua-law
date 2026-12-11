@@ -1,5 +1,4 @@
 import UaLaw.Acts.L54318
-import UaLaw.Acts.LK
 
 set_option maxRecDepth 100000
 
@@ -39,12 +38,5 @@ def ok_L54318_0 : List Ref := [
 ]
 
 theorem ok_L54318_0_resolve : allResolve L54318.act ok_L54318_0 = true := by decide +kernel
-
-/-- References from L54318 to LK that provably fail, each with its fault. -/
-def broken_LK : List (Ref × Fault) := [
-  ({ src := ⟨16, 0⟩, line := 5, tgt := { art := ⟨90, 0⟩, part := ⟨3, 0⟩ } }, .noPart)
-]
-
-theorem broken_LK_fail : allFail LK.act broken_LK = true := by decide +kernel
 
 end UaLaw.Refs.L54318

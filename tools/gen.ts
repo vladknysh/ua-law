@@ -3,7 +3,7 @@
 // Writes UaLaw/Acts/<Id>.lean (structure), UaLaw/Refs/<Id>.lean (reference proofs), UaLaw.lean (root).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { type Art, type No, ord, sameNo, showNo } from "./corpus.ts";
+import { type Art, type No, norm, ord, sameNo, showNo } from "./corpus.ts";
 import { type Found, scanArticle } from "./refs.ts";
 import { ACTS, adopted, laws, type ActSpec } from "./acts.ts";
 import { readArchived, readArchivedOld } from "./html.ts";
@@ -36,6 +36,18 @@ const FINAL = /^(Прикінцеві|Перехідні|Прикінцеві т
 const TAX_MODEL = ["2755-17", "1877-15"];
 
 const key = ord;
+
+/** When an act was restated as a whole ("{Кодекс в редакції Закону № 3404-IV від 08.02.2006}"), as yyyymmdd. A text
+ * last edited before that cites the old numbering (the 2000 budget's "статті 90 Лісового кодексу"). */
+const restatedCache = new Map<string, string>();
+function restated(nreg: string): string {
+  if (!restatedCache.has(nreg)) {
+    const src = readArchived(nreg) ?? readArchivedOld(nreg);
+    const m = src?.lines.slice(0, 40).map((l) => l.text.match(/^\{(?:Кодекс|Закон|Конституцію)\s+в редакції Закону № \S+ від (\d\d)\.(\d\d)\.(\d{4})/)).find(Boolean);
+    restatedCache.set(nreg, m ? `${m[3]}${m[2]}${m[1]}` : "");
+  }
+  return restatedCache.get(nreg)!;
+}
 
 /**
  * Turn a reference with ranges into concrete targets. A range "258-258^5" covers every article that
@@ -126,7 +138,7 @@ async function main() {
   const titles = new Map(lawSpecs.filter((l) => acts.has(l.id)).map((l) => [l.titleKey, l.id]));
   for (const d of ["UaLaw/Acts", "UaLaw/Refs", "build"]) mkdirSync(join(ROOT, d), { recursive: true });
   const dates = adopted();
-  let predecessor = 0;
+  let predecessor = 0, otherNreg = 0;
   const broken: Record<string, unknown>[] = [];
   const index: string[][] = [];
   const numbering: Record<string, unknown>[] = [];
@@ -161,6 +173,14 @@ async function main() {
       for (const f0 of scan.found) {
         const target = acts.get(f0.act);
         if (!target) continue;
+        // Older texts give the cited act's register number in brackets: "статтями 64, 66, 69 Бюджетного кодексу
+        // України ( 2542-14 )". A different number than the act we resolved means another act (here the 2001 code).
+        if (f0.act !== spec.id) {
+          const line = norm(art.lines[f0.line - 1] ?? "");
+          const at = line.indexOf(f0.quote.slice(0, 40));
+          const bracket = at >= 0 ? line.slice(at + f0.quote.length, at + f0.quote.length + 120).match(/^[^()]{0,90}?\(\s*(\d[^\s()]*)\s*\)/) : null;
+          if (bracket && bracket[1]!.toLowerCase() !== target.spec.rada.toLowerCase()) { otherNreg++; continue; }
+        }
         // A text last edited before the act it names was adopted meant that act's predecessor: the 2006
         // budget's "Митного кодексу" is the 2002 Customs Code. Not checkable here. (Adoption dates alone are
         // not enough: the 2004 Civil Procedure Code cites the 2012 Criminal Procedure Code via amendments.)
@@ -168,7 +188,7 @@ async function main() {
         // can't mean an act adopted later: the 2008 and 2010 budgets cite the 2001 Budget Code, not the 2010 one.
         const edition = acts.get(spec.id)!.edition;
         const year = spec.title.match(/на (\d{4}) рік/)?.[1];
-        const tDate = dates.get(target.spec.rada) ?? "";
+        const tDate = [dates.get(target.spec.rada) ?? "", restated(target.spec.rada)].sort().at(-1)!;
         if ((edition && edition < tDate) || (year && `${year}1231` < tDate)) { predecessor++; continue; }
         for (const f of concrete(target.arts, f0)) {
           total++;
@@ -199,6 +219,7 @@ async function main() {
   const inForce = ACTS.length + allLaws.length;
   writeFileSync(join(ROOT, "build/coverage.json"), JSON.stringify({ inForce, checked: acts.size, decimal, skipped }, null, 1));
   console.log(`references to an act adopted after the citing text (meant its predecessor, skipped): ${predecessor}`);
+  console.log(`references whose bracketed register number names another act (skipped): ${otherNreg}`);
   console.log(`coverage: ${acts.size} + ${decimal.length} decimal (tools/tax.ts) of ${inForce} acts in force; not checked: ${skipped.length}`);
   writeFileSync(join(ROOT, "build/findings.json"), JSON.stringify({ stats, numbering, broken, decimal }, null, 1));
   console.table(stats.map(({ external: _e, ...s }) => s));

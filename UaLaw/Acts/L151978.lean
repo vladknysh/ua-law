@@ -28,7 +28,7 @@ def act : Act := [
   { no := ⟨20, 0⟩, excluded := true, parts := [] },
   { no := ⟨21, 0⟩, parts := [{ no := ⟨1, 0⟩ }, { no := ⟨2, 0⟩ }, { no := ⟨3, 0⟩, excluded := true }] },
   { no := ⟨22, 0⟩, parts := [{ no := ⟨1, 0⟩ }, { no := ⟨2, 0⟩ }] },
-  { no := ⟨23, 0⟩, parts := [{ no := ⟨1, 0⟩ }, { no := ⟨3, 0⟩ }] }
+  { no := ⟨23, 0⟩, parts := [{ no := ⟨1, 0⟩, gone := [⟨2, 0⟩] }, { no := ⟨3, 0⟩ }] }
 ]
 
 end UaLaw.L151978

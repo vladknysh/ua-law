@@ -74,7 +74,7 @@ theorem ok_L415607_0_resolve : allResolve L415607.act ok_L415607_0 = true := by 
 
 /-- References from L415607 to L415607 that provably fail, each with its fault. -/
 def broken_L415607 : List (Ref × Fault) := [
-  ({ src := ⟨11, 0⟩, line := 28, tgt := { art := ⟨11, 0⟩, point := some ⟨10, 0⟩ } }, .noPoint)
+  ({ src := ⟨11, 0⟩, line := 28, tgt := { art := ⟨11, 0⟩, point := some ⟨10, 0⟩ } }, .pointRepealed)
 ]
 
 theorem broken_L415607_fail : allFail L415607.act broken_L415607 = true := by decide +kernel

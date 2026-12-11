@@ -1,5 +1,4 @@
 import UaLaw.Acts.L115707
-import UaLaw.Acts.LK
 import UaLaw.Acts.VK
 
 set_option maxRecDepth 100000
@@ -70,14 +69,6 @@ def ok_L115707_0 : List Ref := [
 ]
 
 theorem ok_L115707_0_resolve : allResolve L115707.act ok_L115707_0 = true := by decide +kernel
-
-/-- References from L115707 to LK that resolve (chunk 0). -/
-def ok_LK_0 : List Ref := [
-  { src := ⟨63, 0⟩, line := 7, tgt := { art := ⟨91, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨63, 0⟩, line := 7, tgt := { art := ⟨91, 0⟩, part := ⟨3, 0⟩ } }
-]
-
-theorem ok_LK_0_resolve : allResolve LK.act ok_LK_0 = true := by decide +kernel
 
 /-- References from L115707 to VK that provably fail, each with its fault. -/
 def broken_VK : List (Ref × Fault) := [

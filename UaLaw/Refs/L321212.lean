@@ -1,5 +1,4 @@
 import UaLaw.Acts.L321212
-import UaLaw.Acts.BK
 
 set_option maxRecDepth 100000
 
@@ -141,24 +140,5 @@ def ok_L321212_0 : List Ref := [
 ]
 
 theorem ok_L321212_0_resolve : allResolve L321212.act ok_L321212_0 = true := by decide +kernel
-
-/-- References from L321212 to BK that resolve (chunk 0). -/
-def ok_BK_0 : List Ref := [
-  { src := ⟨2, 0⟩, line := 49, tgt := { art := ⟨29, 0⟩ } },
-  { src := ⟨26, 0⟩, line := 4, tgt := { art := ⟨23, 0⟩, part := ⟨6, 0⟩ } },
-  { src := ⟨34, 0⟩, line := 27, tgt := { art := ⟨64, 0⟩ } },
-  { src := ⟨34, 0⟩, line := 27, tgt := { art := ⟨66, 0⟩ } },
-  { src := ⟨49, 0⟩, line := 3, tgt := { art := ⟨64, 0⟩ } }
-]
-
-theorem ok_BK_0_resolve : allResolve BK.act ok_BK_0 = true := by decide +kernel
-
-/-- References from L321212 to BK that provably fail, each with its fault. -/
-def broken_BK : List (Ref × Fault) := [
-  ({ src := ⟨34, 0⟩, line := 27, tgt := { art := ⟨69, 0⟩ } }, .articleRepealed),
-  ({ src := ⟨49, 0⟩, line := 3, tgt := { art := ⟨69, 0⟩ } }, .articleRepealed)
-]
-
-theorem broken_BK_fail : allFail BK.act broken_BK = true := by decide +kernel
 
 end UaLaw.Refs.L321212

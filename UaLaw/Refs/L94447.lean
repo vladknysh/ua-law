@@ -1,6 +1,5 @@
 import UaLaw.Acts.L94447
 import UaLaw.Acts.KpN
-import UaLaw.Acts.LK
 import UaLaw.Acts.VK
 import UaLaw.Acts.ZK
 
@@ -72,14 +71,6 @@ def broken_KpN : List (Ref × Fault) := [
 ]
 
 theorem broken_KpN_fail : allFail KpN.act broken_KpN = true := by decide +kernel
-
-/-- References from L94447 to LK that resolve (chunk 0). -/
-def ok_LK_0 : List Ref := [
-  { src := ⟨55, 0⟩, line := 10, tgt := { art := ⟨91, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨55, 0⟩, line := 10, tgt := { art := ⟨91, 0⟩, part := ⟨3, 0⟩ } }
-]
-
-theorem ok_LK_0_resolve : allResolve LK.act ok_LK_0 = true := by decide +kernel
 
 /-- References from L94447 to VK that provably fail, each with its fault. -/
 def broken_VK : List (Ref × Fault) := [

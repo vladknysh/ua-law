@@ -263,10 +263,10 @@ theorem ok_L129651_0_resolve : allResolve L129651.act ok_L129651_0 = true := by 
 
 /-- References from L129651 to L129651 that provably fail, each with its fault. -/
 def broken_L129651 : List (Ref × Fault) := [
-  ({ src := ⟨15, 0⟩, line := 9, tgt := { art := ⟨14, 0⟩, point := some ⟨4, 0⟩ } }, .noPoint),
+  ({ src := ⟨15, 0⟩, line := 9, tgt := { art := ⟨14, 0⟩, point := some ⟨4, 0⟩ } }, .pointRepealed),
   ({ src := ⟨20, 0⟩, line := 5, tgt := { art := ⟨11, 0⟩, point := some ⟨17, 0⟩ } }, .noPoint),
   ({ src := ⟨20, 0⟩, line := 5, tgt := { art := ⟨11, 0⟩, point := some ⟨18, 0⟩ } }, .noPoint),
-  ({ src := ⟨20, 0⟩, line := 19, tgt := { art := ⟨14, 0⟩, point := some ⟨4, 0⟩ } }, .noPoint),
+  ({ src := ⟨20, 0⟩, line := 19, tgt := { art := ⟨14, 0⟩, point := some ⟨4, 0⟩ } }, .pointRepealed),
   ({ src := ⟨27, 0⟩, line := 10, tgt := { art := ⟨42, 0⟩, part := ⟨1, 0⟩ } }, .partRepealed),
   ({ src := ⟨43, 0⟩, line := 5, tgt := { art := ⟨36, 0⟩, part := ⟨8, 0⟩ } }, .partRepealed),
   ({ src := ⟨106, 0⟩, line := 13, tgt := { art := ⟨106, 0⟩, part := ⟨9, 0⟩ } }, .partRepealed),

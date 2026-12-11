@@ -12,7 +12,7 @@ def act : Act := [
   { no := ⟨4, 0⟩, excluded := true, parts := [] },
   { no := ⟨5, 0⟩, excluded := true, parts := [] },
   { no := ⟨6, 0⟩, excluded := true, parts := [] },
-  { no := ⟨7, 0⟩, parts := [{ no := ⟨1, 0⟩ }, { no := ⟨3, 0⟩, points := [⟨1, 0⟩, ⟨2, 0⟩, ⟨3, 0⟩, ⟨4, 0⟩, ⟨5, 0⟩, ⟨6, 0⟩] }] }
+  { no := ⟨7, 0⟩, parts := [{ no := ⟨1, 0⟩, gone := [⟨2, 0⟩] }, { no := ⟨3, 0⟩, points := [⟨1, 0⟩, ⟨2, 0⟩, ⟨3, 0⟩, ⟨4, 0⟩, ⟨5, 0⟩, ⟨6, 0⟩] }] }
 ]
 
 end UaLaw.L79301
