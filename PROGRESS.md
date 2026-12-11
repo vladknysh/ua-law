@@ -9,13 +9,16 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 - [x] 9,173 references checked, Lean proves each verdict (80 theorems, `lake build` about 1 min).
 - [x] First fault list: 27 broken references, 3 numbering faults (build/findings.json).
 
+- [x] Codes' findings verified by hand and by an independent refutation agent: 24 of 28 held; the 4 that fell
+  were a stale KUpAP source (80731-10 is frozen in 2017; now 8073-10) and a range end overstated.
+- [x] Switched to the Rada's bulk HTML archive (build/ogd): exact superscripts, paragraph anchors, one download.
+- [x] Laws in force: 604 acts, 27,893 articles, 29,162 references, 838 reference theorems; 168 broken refs, 34 numbering.
+- [x] Bracket ladders (tools/brackets.ts, UaLaw/Rules/Brackets.lean): Air Code 104, Electoral Code 28, Water Code 79.
+
 ## Open, in order
-1. [ ] Verify each finding by hand against the official text; drop parser artefacts; write `findings/verified.md`.
-   Get an independent agent to try to refute each verified one.
-2. [ ] Provenance for structural repeals with no per-article note (TsK art. 1100: "§ 4 глави 74 виключено").
+1. [ ] Precision audit of law findings (40-sample agent running); fix the parser patterns it finds; re-audit.
 3. [ ] Report page (insights deck format, see ~/.claude/CLAUDE.md "Insights reports"), published as an artifact.
-4. [ ] Laws in force (about 6,600): bulk list from the portal (a background agent is looking), then a tmux
-   fetcher at 6 s/request in session `ua-law`, window `fetch`. Add "цього Закону" self-references.
+2. [ ] Provenance for structural repeals with no per-article note (TsK art. 1100: "§ 4 глави 74 виключено").
 5. [ ] Tax Code model (пункт 14.1.54 numbering).
 6. [ ] Rules layer slice, hand-encoded (no paid API): numeric terms in KZpP vs the Law "Про відпустки",
    prove agreement or a contradiction in Lean.
