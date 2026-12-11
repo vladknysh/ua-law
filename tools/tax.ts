@@ -83,6 +83,78 @@ const CH = 400;
 const chunks: string[] = [];
 for (let c = 0; c * CH < ok.length; c++)
   chunks.push(`def ok_${c} : List DRef := [\n  ${ok.slice(c * CH, (c + 1) * CH).map(leanRef).join(",\n  ")}\n]\ntheorem ok_${c}_resolve : dAllResolve code ok_${c} = true := by decide +kernel\n`);
+// Розділ XX: підрозділи of numbered items, and references "пункт 44 підрозділу 4 розділу XX" from anywhere in the code.
+const xxAt = src.lines.findIndex((l) => /^(Розділ|РОЗДІЛ) [XХ]{2}\b/.test(l.text));
+type Sub = { no: No; items: Map<string, No>; gone: Map<string, No> };
+const subs: Sub[] = [];
+for (const l of src.lines.slice(xxAt).map((x) => ({ ...x, text: norm(x.text) }))) {
+  const h = l.text.match(/^Підрозділ (\d+(?:\^\d+)?)\./i);
+  if (h) { subs.push({ no: parseNo(h[1]!), items: new Map(), gone: new Map() }); continue; }
+  const sub = subs.at(-1);
+  if (!sub) continue;
+  const g = l.text.match(/^\{Пункт(?:и)?\s+(\d+(?:\^\d+)?(?:(?:\s*[-–,]\s*|\s+і\s+|\s+та\s+)\d+(?:\^\d+)?)*)\s+підрозділу[^}]*?(?:виключено|втратив(?:ли)? чинність)/);
+  if (g) {
+    for (const piece of g[1]!.split(/\s*,\s*|\s+і\s+|\s+та\s+/)) {
+      const [x, y] = piece.split(/\s*[-–]\s*/);
+      if (y && !x!.includes("^") && !y.includes("^")) for (let k = Number(x); k <= Number(y); k++) sub.gone.set(String(k), { n: k, s: 0 });
+      else { const no = parseNo(x!); sub.gone.set(showNo(no), no); }
+    }
+    continue;
+  }
+  if (l.text.startsWith("{")) continue;
+  const it = l.text.match(/^(\d+(?:\^\d+)?)\.\s/);
+  if (it) { const no = parseNo(it[1]!); sub.items.set(showNo(no), no); }
+}
+type XRef = { where: string; sub: No; item?: No; quote: string };
+const xrefs: XRef[] = [];
+const xre = /(?:(?:під)?пункт[а-яії]*\s+(\d+(?:\^\d+)?)\s+)?підрозділ[а-яії]*\s+(\d+(?:\^\d+)?)\s+розділу\s+[XХ]{2}(\s+"[^"]*")?(\s+[\p{L}]+\s*[\p{L}]*)?/gu;
+// Inside розділ XX: "пунктом 5 цього підрозділу" (the current підрозділ) and "підрозділу 10 цього розділу".
+const inner = /(?:(?:під)?пункт[а-яії]*\s+(\d+(?:\^\d+)?)\s+цього\s+підрозділу)|(?:(?:(?:під)?пункт[а-яії]*\s+(\d+(?:\^\d+)?)\s+)?підрозділ[а-яії]*\s+(\d+(?:\^\d+)?)\s+цього\s+розділу)/gu;
+let curSub: No | undefined;
+src.lines.forEach((x, i) => {
+  if (i < xxAt) return;
+  const t = norm(x.text);
+  const h = t.match(/^Підрозділ (\d+(?:\^\d+)?)\./i);
+  if (h) { curSub = parseNo(h[1]!); return; }
+  if (!curSub || t.startsWith("{")) return;
+  for (const r of t.replace(/\{[^}]*\}/g, " ").replace(/"[^"]*"/g, " ").matchAll(inner)) {
+    if (r[1]) xrefs.push({ where: x.anchor, sub: curSub, item: parseNo(r[1]), quote: r[0].slice(0, 100) });
+    else xrefs.push({ where: x.anchor, sub: parseNo(r[3]!), item: r[2] ? parseNo(r[2]) : undefined, quote: r[0].slice(0, 100) });
+  }
+});
+for (const l of src.lines.map((x) => ({ ...x, text: norm(x.text) }))) {
+  const body = l.text.replace(/\{[^}]*\}/g, " ");
+  for (const r of body.matchAll(xre)) {
+    const after = (r[4] ?? "").toLowerCase();
+    if (/закон|кодекс/.test(after) && !/цього\s+кодекс/.test(after)) continue;
+    // "підпункт 3 пункту 5 підрозділу 10" names a sub-item of item 5; we check the item.
+    xrefs.push({ where: l.anchor, sub: parseNo(r[2]!), item: r[1] ? parseNo(r[1]) : undefined, quote: r[0].slice(0, 100) });
+  }
+}
+type XFault = "missing" | "repealed";
+const xcheck = (r: XRef): XFault | null => {
+  const s = subs.find((x) => x.no.n === r.sub.n && x.no.s === r.sub.s);
+  if (!s) return "missing";
+  if (!r.item || s.items.has(showNo(r.item))) return null;
+  return s.gone.has(showNo(r.item)) ? "repealed" : "missing";
+};
+const xok: XRef[] = [], xbad: (XRef & { fault: XFault })[] = [];
+for (const r of xrefs) { const f = xcheck(r); if (f) xbad.push({ ...r, fault: f }); else xok.push(r); }
+const leanX = (r: XRef) => `{ line := "${r.where}", sub := ${leanNo(r.sub)}${r.item ? `, item := some ${leanNo(r.item)}` : ""} }`;
+const xxLean = `
+def xx : List Sub := [
+${subs.map((x) => `  { no := ${leanNo(x.no)}, items := [${[...x.items.values()].map(leanNo).join(", ")}]${x.gone.size ? `, gone := [${[...x.gone.values()].map(leanNo).join(", ")}]` : ""} }`).join(",\n")}
+]
+def xok : List XRef := [
+  ${xok.map(leanX).join(",\n  ")}
+]
+theorem xok_resolve : xAllResolve xx xok = true := by decide +kernel
+def xbroken : List (XRef × DFault) := [
+  ${xbad.map((b) => `(${leanX(b)}, .${b.fault})`).join(",\n  ")}
+]
+theorem xbroken_fail : xAllFail xx xbroken = true := by decide +kernel
+`;
+
 const lean = `import UaLaw.Tax.Core
 
 set_option maxRecDepth 200000
@@ -100,14 +172,19 @@ def broken : List (DRef × DFault) := [
   ${bad.map((b) => `(${leanRef(b)}, .${b.fault})`).join(",\n  ")}
 ]
 theorem broken_fail : dAllFail code broken = true := by decide +kernel
+${xxLean}
 
 end UaLaw.Tax.PdK
 `;
 mkdirSync(`${ROOT}UaLaw/Tax`, { recursive: true });
 writeFileSync(`${ROOT}UaLaw/Tax/PdK.lean`, lean);
 writeFileSync(`${ROOT}build/tax.json`, JSON.stringify({ edition: src.datred, articles: arts.length, provisions: arts.reduce((s, a) => s + a.paths.size, 0), refs: refs.length,
+  xx: { subsections: subs.length, items: subs.reduce((n, x) => n + x.items.size, 0), refs: xrefs.length, broken: xbad.map((b) => ({ where: b.where, sub: showNo(b.sub), item: b.item && showNo(b.item), fault: b.fault, quote: b.quote })) },
   broken: bad.map((b) => ({ where: b.where, path: show(b.path), parent: b.parent && show(b.parent), art: b.art && showNo(b.art), fault: b.fault, quote: b.quote })) }, null, 1));
 const c: Record<string, number> = {};
 for (const b of bad) c[b.fault] = (c[b.fault] ?? 0) + 1;
 console.log(`articles ${arts.length}, provisions ${arts.reduce((s, a) => s + a.paths.size, 0)}, refs ${refs.length}, broken ${bad.length}`, c);
 for (const b of bad.slice(0, 30)) console.log(` ${b.fault} #${b.where} ${show(b.path)} | ${b.quote}`);
+
+console.log(`розділ XX: ${subs.length} підрозділів, ${subs.reduce((n, x) => n + x.items.size, 0)} items, ${xrefs.length} refs, broken ${xbad.length}`);
+for (const b of xbad) console.log(` ${b.fault} #${b.where} | ${b.quote}`);

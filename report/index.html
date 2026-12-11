@@ -99,15 +99,16 @@ summary{cursor:pointer;font-weight:600;margin:10px 0}
 </div></section>
 
 <section class="band" id="tax" style="padding-top:0"><div class="wrap">
-<h2>Tax Code: a repealed regime still cited six times, and two wrong parents</h2>
+<h2>Tax Code: a regime repealed in 2017 still cited six times, and two wrong parents</h2>
 <p>The Tax Code addresses provisions by path ("підпункт 14.1.54 пункту 14.1 статті 14"), so it has its own model (<code>UaLaw/Tax</code>): 315 articles, 4,033 provisions, 1,508 internal references, all checked by Lean. The path names its own parents, which allows a check the other codes can't have.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Where it says it</th><th>What it cites</th><th>Fault</th></tr></thead><tbody>
 <tr><td data-l="Where"><a href="https://zakon.rada.gov.ua/laws/show/2755-17#n12783">art. 200¹.2</a>, six paragraphs</td><td data-l="Cites"><q>пункті 209.19 статті 209</q></td><td data-l="Fault"><span class="tag r">repealed</span> art. 209 (the agricultural VAT regime) lost force on 1 Jan 2017</td></tr>
 <tr><td data-l="Where"><a href="https://zakon.rada.gov.ua/laws/show/2755-17#n23223">art. 170</a></td><td data-l="Cites"><q>підпункту 170.7.8 пункту 170.8</q></td><td data-l="Fault"><span class="tag r">wrong parent</span> 170.7.8 belongs to 170.7</td></tr>
 <tr><td data-l="Where"><a href="https://zakon.rada.gov.ua/laws/show/2755-17#n18698">art. 141</a></td><td data-l="Cites"><q>підпунктом 141.4.2 пункту 141.2</q></td><td data-l="Fault"><span class="tag r">wrong parent</span> 141.4.2 belongs to 141.4</td></tr>
 <tr><td data-l="Where"><a href="https://zakon.rada.gov.ua/laws/show/2755-17#n12762">art. 164</a></td><td data-l="Cites"><q>підпункті 164.2.19</q></td><td data-l="Fault"><span class="tag r">repealed</span> by Law 466-IX, 16.01.2020</td></tr>
+<tr><td data-l="Where"><a href="https://zakon.rada.gov.ua/laws/show/2755-17#n8293">розділ XX</a>, three rate provisions</td><td data-l="Cites"><q>пункті 15 підрозділу 10 цього розділу</q> (the software-industry regime)</td><td data-l="Fault"><span class="tag r">repealed</span> by Law 71-VIII, 28.12.2014; moot, the rates are for 2013 to 2015</td></tr>
 </tbody></table></div>
-<p class="note">Checked by hand against the official text. Not yet modelled: references in the transitional provisions (розділ XX), which use "пункт 5 підрозділу 10 розділу XX".</p>
+<p class="note">Checked by hand against the official text. Розділ XX (transitional provisions) has its own model: 14 підрозділи, 454 items, 122 references. The bracket scan found no ambiguous ladders in the Tax Code's rates.</p>
 </div></section>
 
 <section class="band" id="brackets" style="background:var(--soft)"><div class="wrap">

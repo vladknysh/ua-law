@@ -52,3 +52,36 @@ def dAllResolve (code : List DArt) (rs : List DRef) : Bool := rs.all (dcheck cod
 def dAllFail (code : List DArt) (rs : List (DRef × DFault)) : Bool := rs.all fun (r, f) => dcheck code r == some f
 
 end UaLaw.Tax
+
+/-!
+## Transitional provisions (розділ XX)
+
+Розділ XX is split into підрозділи, each a list of numbered items: "пункт 44 підрозділу 4 розділу XX".
+-/
+namespace UaLaw.Tax
+
+/-- One підрозділ of розділ XX: its items, and items a note says were repealed. -/
+structure Sub where
+  no : No
+  items : List No
+  gone : List No := []
+  deriving Repr
+
+/-- "пункт 44 підрозділу 4 розділу XX" (`item = some 44`) or "підрозділ 4 розділу XX" (`item = none`). -/
+structure XRef where
+  line : String
+  sub : No
+  item : Option No := none
+  deriving Repr
+
+def xcheck (xx : List Sub) (r : XRef) : Option DFault :=
+  match xx.find? (·.no == r.sub) with
+  | none => some .missing
+  | some s => match r.item with
+    | none => none
+    | some i => if s.items.contains i then none else if s.gone.contains i then some .repealed else some .missing
+
+def xAllResolve (xx : List Sub) (rs : List XRef) : Bool := rs.all (xcheck xx · |>.isNone)
+def xAllFail (xx : List Sub) (rs : List (XRef × DFault)) : Bool := rs.all fun (r, f) => xcheck xx r == some f
+
+end UaLaw.Tax

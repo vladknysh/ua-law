@@ -25,7 +25,8 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
    source report/index.html. Republish with publish_files (slug + base_version from get_artifact) after each change.
 2. [x] Structural repeals: a chapter/paragraph/section repeal note between two surviving articles makes the
    missing numbers repealed stubs with that note (TsK 1100 → § 4 гл. 74, Law 1591-IX). 10 such notes in the codes.
-5. [ ] Tax Code: transitional provisions (розділ XX: "пункт 5 підрозділу 10 розділу XX") and rate/threshold rules.
+5. [x] Tax Code розділ XX: 14 підрозділи, 454 items, 122 refs proved; 3 cite item 15 of підрозділ 10 (IT regime,
+   repealed 2014; moot). Bracket scan found no ambiguous rate ladders in the Tax Code.
 6. [ ] Rules layer slice, hand-encoded (no paid API): numeric terms in KZpP vs the Law "Про відпустки",
    prove agreement or a contradiction in Lean.
 7. [ ] Bill lint demo: a draft from the Rada's bill register applied to a code, references re-checked.
