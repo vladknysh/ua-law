@@ -240,6 +240,17 @@ summary{cursor:pointer;font-weight:600;margin:10px 0}
 <li>Switzerland reported 87.8% audited precision. Ours: codes 28 of 28 verified; laws 40 of 40 in the latest audit (12, after the title fix), 38 of 40 (95%) in audit 6, after 21, 26 and 22 of 30 in the first three, and, for the findings full coverage added, 30 of 30 after an independent audit (41 of 44 claims including numbering and conflicts; the 3 refuted are now filtered).</li>
 </ul></div>
 </div>
+<h3>In Lexifina's own error taxonomy</h3>
+<p>Lexifina's global-law project sorts drafting errors into kinds (<code>docs/lexifina-taxonomy.md</code>, saved 12 Dec); its Ukraine repository has not run its detectors yet. Ours, by their kinds, for acts in force (laws for a past year left out):</p>
+<div class="scroll"><table><thead><tr><th>Kind</th><th style="text-align:right">Ukraine (this)</th><th>Checked how</th></tr></thead><tbody>
+<tr><td>A1 reference to a repealed or missing provision of the same act</td><td style="text-align:right">107</td><td>every row by hand or audit (codes); laws 40 of 40 on the latest random audit</td></tr>
+<tr><td>A2 dead sanction (a fine resting on a missing provision)</td><td style="text-align:right">1</td><td>by hand (advertising law art. 27)</td></tr>
+<tr><td>A3 reference to a provision never enacted</td><td style="text-align:right">2</td><td>by hand (concession law art. 55¹, cited by two acts); the advertising fine also fits here</td></tr>
+<tr><td>A4 broken reference to another act</td><td style="text-align:right">21 + 2</td><td>21 article references, 2 borrowed definitions, by hand</td></tr>
+<tr><td>D1 the same rule with different numbers in two acts</td><td style="text-align:right">3 + 5</td><td>3 across acts, 5 deadlines across the procedural codes, by hand and audit</td></tr>
+<tr><td>E3 duplicate numbering</td><td style="text-align:right">8</td><td>by hand</td></tr>
+</tbody></table></div>
+<p class="note">Lexifina reports 25 confirmed cases across all its corpora and 74,301 unreviewed flags; the numbers are not directly comparable (one country here, all of it reviewed or audited by sample).</p>
 <h3>Parity: the measure is the share of the national register checked</h3>
 <p>Each country project reports one corpus number, and in every case it is the whole body of law in force from the official source. Ukraine now matches that: every act in force in the Rada's register of primary acts.</p>
 <div class="scroll"><table><thead><tr><th>Project</th><th>Scope</th><th style="text-align:right">Acts</th><th style="text-align:right">References</th></tr></thead><tbody>
