@@ -51,7 +51,15 @@ export function parseArticle(file: string, text: string, flat = false): Art {
   let pos = 0;
   let lastWasPoint = false;
   for (let i = title ? 1 : 0; i < body.length; i++) {
-    const l = body[i]!.trim();
+    let l = body[i]!.trim();
+    // The Rada prefixes text ruled on by the Constitutional Court with "/*". Fully struck text
+    // ("визнано такою, що не відповідає Конституції …" without "в тім, що"/"в частині") no longer applies.
+    let struck: string | undefined;
+    if (l.startsWith("/*")) {
+      l = l.slice(2).trim();
+      const note = l.match(/\{[^}]*\}/)?.[0] ?? "";
+      if (/не відповіда/.test(note) && !/в тім, що|в частині|Окремі приписи/.test(note)) struck = note;
+    }
     const lineNo = i + 2;
     if (!l) continue;
     if (/^Примітк/.test(l)) break;
@@ -84,7 +92,8 @@ export function parseArticle(file: string, text: string, flat = false): Art {
       if (!cur) parts.push((cur = { no: { n: ++pos, s: 0 }, excluded: false, points: [], lists: [], gone: [], lines: [lineNo], rawPoints: [] }));
       // A new list starts when the point follows a non-point line ("До клопотання також додаються:").
       if (!cur.lists.length || (!lastWasPoint && raw === "1")) cur.lists.push(cur.points.length);
-      cur.points.push(parseNo(raw));
+      if (struck) cur.gone.push({ no: parseNo(raw), note: struck });
+      else cur.points.push(parseNo(raw));
       lastWasPoint = true;
       (cur.rawPoints ??= []).push(raw);
       continue;
@@ -96,7 +105,7 @@ export function parseArticle(file: string, text: string, flat = false): Art {
       const pn = l.match(PART_NUM);
       if (pn) {
         const pno = parseNo(pn[2] ? `${pn[1]}-${pn[2]}` : pn[1]!);
-        parts.push({ no: pno, excluded: false, points: [], lists: [], gone: [], lines: [lineNo], raw: pn[2] ? undefined : pn[1] });
+        parts.push({ no: pno, excluded: !!struck, points: [], lists: [], gone: [], lines: [lineNo], raw: pn[2] ? undefined : pn[1], note: struck });
         if (!pno.s) pos = pno.n;
       } else parts.at(-1)?.lines.push(lineNo);
     } else {

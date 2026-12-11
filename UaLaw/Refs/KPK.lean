@@ -1151,7 +1151,7 @@ theorem ok_KPK_3_resolve : allResolve KPK.act ok_KPK_3 = true := by decide +kern
 
 /-- References from KPK to KPK that provably fail, each with its fault. -/
 def broken_KPK : List (Ref × Fault) := [
-  ({ src := ⟨183, 0⟩, line := 3, tgt := { art := ⟨176, 0⟩, part := 8 } }, .noPart),
+  ({ src := ⟨183, 0⟩, line := 3, tgt := { art := ⟨176, 0⟩, part := 8 } }, .partRepealed),
   ({ src := ⟨219, 0⟩, line := 24, tgt := { art := ⟨219, 0⟩, part := 2 } }, .partRepealed),
   ({ src := ⟨309, 0⟩, line := 26, tgt := { art := ⟨284, 0⟩, part := 9 } }, .partRepealed),
   ({ src := ⟨428, 0⟩, line := 9, tgt := { art := ⟨428, 0⟩, part := 1, point := some ⟨2, 0⟩ } }, .noPoint),

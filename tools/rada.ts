@@ -38,7 +38,8 @@ export type Origin = { act: string; txt: string; base: number[] };
  * Returns the act plus, per article, the TXT line of each of its synthetic lines (for provenance).
  */
 export function parseRada(id: string, text: string, titled: boolean): { act: Act; lineOf: Map<string, number[]> } {
-  const lines = text.replace(/\r/g, "").split("\n");
+  // norm(): the official text has typos like a Latin "C" in "Cтаття 309" (Customs Code), which would hide a heading.
+  const lines = norm(text.replace(/\r/g, "")).split("\n");
   // Headings, plus notes standing in for a repealed article ("{Статтю 147 виключено на підставі Закону № …}").
   const events: { at: number; raw: string; extra?: number; rest: string; note?: string }[] = [];
   lines.forEach((l, i) => {

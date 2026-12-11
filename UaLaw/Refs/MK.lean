@@ -849,12 +849,12 @@ def ok_MK_2 : List Ref := [
   { src := ⟨305, 0⟩, line := 16, tgt := { art := ⟨306, 0⟩, part := 3 } },
   { src := ⟨305, 0⟩, line := 17, tgt := { art := ⟨250, 0⟩, part := 1 } },
   { src := ⟨305, 0⟩, line := 20, tgt := { art := ⟨252, 1⟩, part := 1 } },
-  { src := ⟨308, 0⟩, line := 17, tgt := { art := ⟨31, 0⟩, part := 0 } },
-  { src := ⟨308, 0⟩, line := 21, tgt := { art := ⟨315, 4⟩, part := 0 } },
-  { src := ⟨308, 0⟩, line := 31, tgt := { art := ⟨317, 1⟩, part := 3 } },
-  { src := ⟨308, 0⟩, line := 31, tgt := { art := ⟨55, 0⟩, part := 11 } },
-  { src := ⟨308, 0⟩, line := 32, tgt := { art := ⟨55, 0⟩, part := 11 } },
-  { src := ⟨308, 0⟩, line := 32, tgt := { art := ⟨55, 0⟩, part := 7 } },
+  { src := ⟨309, 0⟩, line := 6, tgt := { art := ⟨31, 0⟩, part := 0 } },
+  { src := ⟨309, 0⟩, line := 10, tgt := { art := ⟨315, 4⟩, part := 0 } },
+  { src := ⟨309, 0⟩, line := 20, tgt := { art := ⟨317, 1⟩, part := 3 } },
+  { src := ⟨309, 0⟩, line := 20, tgt := { art := ⟨55, 0⟩, part := 11 } },
+  { src := ⟨309, 0⟩, line := 21, tgt := { art := ⟨55, 0⟩, part := 11 } },
+  { src := ⟨309, 0⟩, line := 21, tgt := { art := ⟨55, 0⟩, part := 7 } },
   { src := ⟨310, 0⟩, line := 11, tgt := { art := ⟨94, 0⟩, part := 7 } },
   { src := ⟨310, 0⟩, line := 12, tgt := { art := ⟨94, 0⟩, part := 7 } },
   { src := ⟨310, 0⟩, line := 12, tgt := { art := ⟨316, 0⟩, part := 0 } },
@@ -1044,6 +1044,7 @@ def ok_MK_3 : List Ref := [
   { src := ⟨379, 0⟩, line := 12, tgt := { art := ⟨108, 0⟩, part := 0 } },
   { src := ⟨379, 0⟩, line := 12, tgt := { art := ⟨95, 0⟩, part := 0 } },
   { src := ⟨381, 0⟩, line := 5, tgt := { art := ⟨95, 0⟩, part := 0 } },
+  { src := ⟨381, 0⟩, line := 8, tgt := { art := ⟨309, 0⟩, part := 0 } },
   { src := ⟨382, 0⟩, line := 3, tgt := { art := ⟨319, 0⟩, part := 0 } },
   { src := ⟨382, 0⟩, line := 4, tgt := { art := ⟨382, 0⟩, part := 1 } },
   { src := ⟨383, 0⟩, line := 3, tgt := { art := ⟨319, 0⟩, part := 0 } },
@@ -1225,14 +1226,14 @@ def ok_MK_3 : List Ref := [
   { src := ⟨455, 0⟩, line := 28, tgt := { art := ⟨455, 0⟩, part := 1 } },
   { src := ⟨455, 1⟩, line := 8, tgt := { art := ⟨455, 1⟩, part := 2 } },
   { src := ⟨455, 1⟩, line := 16, tgt := { art := ⟨455, 1⟩, part := 2 } },
-  { src := ⟨455, 2⟩, line := 6, tgt := { art := ⟨455, 2⟩, part := 2 } },
-  { src := ⟨460, 0⟩, line := 3, tgt := { art := ⟨481, 1⟩, part := 0 } }
+  { src := ⟨455, 2⟩, line := 6, tgt := { art := ⟨455, 2⟩, part := 2 } }
 ]
 
 theorem ok_MK_3_resolve : allResolve MK.act ok_MK_3 = true := by decide +kernel
 
 /-- References from MK to MK that resolve (chunk 4). -/
 def ok_MK_4 : List Ref := [
+  { src := ⟨460, 0⟩, line := 3, tgt := { art := ⟨481, 1⟩, part := 0 } },
   { src := ⟨460, 0⟩, line := 3, tgt := { art := ⟨268, 0⟩, part := 0 } },
   { src := ⟨460, 0⟩, line := 5, tgt := { art := ⟨483, 0⟩, part := 0 } },
   { src := ⟨462, 0⟩, line := 4, tgt := { art := ⟨461, 0⟩, part := 0, point := some ⟨3, 0⟩ } },
@@ -1356,8 +1357,7 @@ theorem ok_MK_4_resolve : allResolve MK.act ok_MK_4 = true := by decide +kernel
 /-- References from MK to MK that provably fail, each with its fault. -/
 def broken_MK : List (Ref × Fault) := [
   ({ src := ⟨58, 0⟩, line := 55, tgt := { art := ⟨58, 0⟩, part := 22 } }, .partRepealed),
-  ({ src := ⟨243, 0⟩, line := 18, tgt := { art := ⟨238, 0⟩, part := 1, point := some ⟨8, 11⟩ } }, .noPoint),
-  ({ src := ⟨381, 0⟩, line := 8, tgt := { art := ⟨309, 0⟩, part := 0 } }, .noArticle)
+  ({ src := ⟨243, 0⟩, line := 18, tgt := { art := ⟨238, 0⟩, part := 1, point := some ⟨8, 11⟩ } }, .noPoint)
 ]
 
 theorem broken_MK_fail : allFail MK.act broken_MK = true := by decide +kernel
