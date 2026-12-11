@@ -72,7 +72,8 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
     KPK 219 part 2). Count by kind; a short note they could use. Nothing is sent without Vlad.
 
 ## Next (added 12:43 UTC)
-20. [ ] Old-layout notes: format-1 texts write editorial notes in parentheses ("( Положення статті 32 … визнано
+20. [x] html.ts reads "( … виключено … )" notes in format-1 texts as braces, also when glued to a heading: 325 notes
+    in 76 acts, +23 repeal stubs, 1 false finding gone (2000 budget art. 32), nothing real lost. Was: Old-layout notes: format-1 texts write editorial notes in parentheses ("( Положення статті 32 … визнано
     неконституційними … )", 2000 budget p143), so the parser misses Constitutional Court rulings and repeals there.
     Treat a whole-paragraph parenthesised note that cites a law or ruling like a brace note; rerun gen, diff, hand-check.
 21. [ ] Rerun tools/defs.ts and tools/dupes.ts over the full corpus (they ran on 778 acts before coverage reached

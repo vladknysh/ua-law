@@ -32,19 +32,13 @@ def ok_L54318_0 : List Ref := [
   { src := ⟨41, 0⟩, line := 5, tgt := { art := ⟨5, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨41, 0⟩, line := 6, tgt := { art := ⟨46, 0⟩ } },
   { src := ⟨41, 0⟩, line := 11, tgt := { art := ⟨42, 0⟩ } },
+  { src := ⟨55, 0⟩, line := 4, tgt := { art := ⟨32, 0⟩ } },
   { src := ⟨60, 0⟩, line := 5, tgt := { art := ⟨24, 0⟩ } },
   { src := ⟨60, 0⟩, line := 5, tgt := { art := ⟨46, 0⟩ } },
   { src := ⟨60, 0⟩, line := 6, tgt := { art := ⟨24, 0⟩ } }
 ]
 
 theorem ok_L54318_0_resolve : allResolve L54318.act ok_L54318_0 = true := by decide +kernel
-
-/-- References from L54318 to L54318 that provably fail, each with its fault. -/
-def broken_L54318 : List (Ref × Fault) := [
-  ({ src := ⟨55, 0⟩, line := 4, tgt := { art := ⟨32, 0⟩ } }, .noArticle)
-]
-
-theorem broken_L54318_fail : allFail L54318.act broken_L54318 = true := by decide +kernel
 
 /-- References from L54318 to LK that provably fail, each with its fault. -/
 def broken_LK : List (Ref × Fault) := [

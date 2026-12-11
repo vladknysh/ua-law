@@ -76,8 +76,19 @@ export function readArchivedOld(nreg: string): { lines: Line[]; datred: string }
   if (!row || row.format !== "1" || !existsSync(`${OGD}texts/${row.file}`)) return undefined;
   // And the reverse: a few format-1 files are UTF-8 (Law 2278-VI).
   const buf = readFileSync(`${OGD}texts/${row.file}`);
-  return { lines: brLines(new TextDecoder(utf8(buf) ? "utf-8" : "windows-1251").decode(buf)), datred: row.datred };
+  const lines = brLines(new TextDecoder(utf8(buf) ? "utf-8" : "windows-1251").decode(buf));
+  // This layout writes editorial notes in parentheses: "( Пункт 30 статті 12 виключено на підставі Закону N … )".
+  // Rewritten as the braces the newer layout uses, so repeals and Constitutional Court rulings are read the same way.
+  // A note can also open the heading's paragraph: "( Положення статті 32 … неконституційними … ) Стаття 32. …".
+  const out = lines.flatMap((l): Line[] => {
+    const m = l.text.match(/^\(\s*(.*?)\s*\)(?:\s+(Стаття \d.*))?$/);
+    if (!m || !OLD_NOTE.test(m[1]!)) return [l];
+    return [{ ...l, text: `{${m[1]}}` }, ...(m[2] ? [{ ...l, text: m[2] }] : [])];
+  });
+  return { lines: out, datred: row.datred };
 }
+
+const OLD_NOTE = /виключено|втратил?и? чинність|втрачає чинність|неконституційн|зупинено|в редакції|із змінами|доповнено/;
 
 function brLines(raw: string): Line[] {
   const paras: string[] = [];
