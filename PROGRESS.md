@@ -88,3 +88,8 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
     detected (an абзац under 3¹ split the run) and is back: only "1)" starts a new list now. Roman-numeral section
     headings now end an article (800-17). Laws listed in the report. Was: Recheck the 7 numbering faults (2 in codes, 5 in laws) against the official HTML after today's parser changes;
     drop any that a parser change explains, and note each real one with its anchor in the report.
+
+## Next (added 15:39 UTC)
+24. [ ] References from laws into the Tax Code's decimal paths ("підпункту 14.1.54 пункту 14.1 статті 14 Податкового
+    кодексу України") are not checked: the main model skips the Tax Code. Collect them from all laws, check them
+    against the tax model's paths (dcheck), prove in Lean, hand-check every fault.
