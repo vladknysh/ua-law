@@ -79,3 +79,9 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 21. [x] Full corpus: defs 2,477 acts, 5,185 definitions, still 0 doubles; dupes 19,230 paragraphs, 11 pairs (both
     reported conflicts kept); 65 new pairs were all one-year laws (budgets), now skipped by design. Was: Rerun tools/defs.ts and tools/dupes.ts over the full corpus (they ran on 778 acts before coverage reached
     2,477) and hand-check every new double definition or cross-act number conflict.
+
+## Next (added 15:37 UTC)
+22. [ ] Coal-miner pensions: judge the Tax Code art. 165 (#n3744) vs Mining Law 1127-14 art. 43 (#n293) pair by
+    reading both articles in full. If the Tax Code really lacks the combined-service variant, add it to the report.
+23. [ ] Recheck the 7 numbering faults (2 in codes, 5 in laws) against the official HTML after today's parser changes;
+    drop any that a parser change explains, and note each real one with its anchor in the report.
