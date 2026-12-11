@@ -49,6 +49,8 @@
 - Retried 11 Dec with a narrower rule: in codes only, a bare reference is the code's own when its paragraph names
   no act at all (no "кодекс", "закон", quoted title, …). +878 references, 0 new faults after two parser fixes.
   In laws the same rule gave 834 false faults (amendment lists name the act paragraphs earlier), so laws stay out.
+- Later the same day: a bare reference takes the act named at the end of its own list (checking only list material,
+  whole brackets allowed, between them), and "names no act" matches whole act words. Codes: 712 → 114 unscoped.
 
 ## Source: the bulk HTML archive, not the TXT (2026-12-11)
 - Chosen: data.rada.gov.ua/ogd/zak/perv/text/texts.zip (one 47 MB download, 3,068 current texts).

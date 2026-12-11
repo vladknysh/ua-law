@@ -199,6 +199,8 @@ def ok_TsK_0 : List Ref := [
   { src := ⟨1057, 1⟩, line := 7, tgt := { art := ⟨1057, 1⟩, part := ⟨1, 0⟩ } },
   { src := ⟨1058, 0⟩, line := 4, tgt := { art := ⟨633, 0⟩ } },
   { src := ⟨1058, 0⟩, line := 6, tgt := { art := ⟨1058, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨1058, 0⟩, line := 6, tgt := { art := ⟨1059, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨1058, 0⟩, line := 6, tgt := { art := ⟨1060, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨1062, 0⟩, line := 4, tgt := { art := ⟨388, 0⟩ } },
   { src := ⟨1063, 0⟩, line := 5, tgt := { art := ⟨28, 0⟩ } },
   { src := ⟨1063, 0⟩, line := 5, tgt := { art := ⟨90, 0⟩ } },

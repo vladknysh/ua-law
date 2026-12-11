@@ -17,17 +17,29 @@ def ok_BK_0 : List Ref := [
   { src := ⟨2, 0⟩, line := 106, tgt := { art := ⟨24, 5⟩, part := ⟨3, 0⟩, point := some ⟨3, 0⟩ } },
   { src := ⟨2, 0⟩, line := 106, tgt := { art := ⟨24, 5⟩, part := ⟨3, 0⟩, point := some ⟨4, 0⟩ } },
   { src := ⟨2, 0⟩, line := 106, tgt := { art := ⟨24, 5⟩, part := ⟨3, 0⟩, point := some ⟨5, 0⟩ } },
+  { src := ⟨2, 0⟩, line := 126, tgt := { art := ⟨66, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨2, 0⟩, line := 126, tgt := { art := ⟨66, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 1⟩ } },
+  { src := ⟨2, 0⟩, line := 126, tgt := { art := ⟨64, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨2, 0⟩, line := 126, tgt := { art := ⟨64, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 2⟩ } },
+  { src := ⟨2, 0⟩, line := 126, tgt := { art := ⟨64, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 3⟩ } },
+  { src := ⟨2, 0⟩, line := 126, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩, point := some ⟨13, 14⟩ } },
+  { src := ⟨2, 0⟩, line := 126, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩, point := some ⟨13, 15⟩ } },
+  { src := ⟨2, 0⟩, line := 126, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩, point := some ⟨13, 16⟩ } },
   { src := ⟨2, 0⟩, line := 126, tgt := { art := ⟨71, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 2⟩ } },
   { src := ⟨3, 0⟩, line := 4, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨3, 0⟩, line := 5, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨3, 0⟩, line := 8, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨4, 0⟩, line := 9, tgt := { art := ⟨1, 0⟩ } },
   { src := ⟨4, 0⟩, line := 23, tgt := { art := ⟨27, 0⟩ } },
+  { src := ⟨10, 0⟩, line := 7, tgt := { art := ⟨23, 0⟩, part := ⟨6, 0⟩ } },
   { src := ⟨10, 0⟩, line := 7, tgt := { art := ⟨24, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨13, 0⟩, line := 35, tgt := { art := ⟨51, 0⟩, part := ⟨9, 0⟩ } },
   { src := ⟨13, 0⟩, line := 48, tgt := { art := ⟨57, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨13, 0⟩, line := 49, tgt := { art := ⟨57, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨13, 0⟩, line := 50, tgt := { art := ⟨16, 0⟩, part := ⟨8, 0⟩ } },
   { src := ⟨13, 0⟩, line := 50, tgt := { art := ⟨78, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨13, 0⟩, line := 50, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩, point := some ⟨13, 0⟩ } },
+  { src := ⟨13, 0⟩, line := 50, tgt := { art := ⟨15, 0⟩, part := ⟨3, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨13, 0⟩, line := 50, tgt := { art := ⟨69, 1⟩, part := ⟨1, 0⟩, point := some ⟨12, 0⟩ } },
   { src := ⟨14, 0⟩, line := 3, tgt := { art := ⟨72, 0⟩ } },
   { src := ⟨14, 0⟩, line := 8, tgt := { art := ⟨72, 0⟩ } },
@@ -42,6 +54,8 @@ def ok_BK_0 : List Ref := [
   { src := ⟨16, 0⟩, line := 53, tgt := { art := ⟨15, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨17, 0⟩, line := 35, tgt := { art := ⟨30, 0⟩, part := ⟨4, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨17, 0⟩, line := 41, tgt := { art := ⟨16, 0⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨18, 0⟩, line := 12, tgt := { art := ⟨64, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨18, 0⟩, line := 12, tgt := { art := ⟨64, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 1⟩ } },
   { src := ⟨18, 0⟩, line := 12, tgt := { art := ⟨66, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨22, 0⟩, line := 11, tgt := { art := ⟨22, 0⟩, part := ⟨2, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨22, 0⟩, line := 12, tgt := { art := ⟨22, 0⟩, part := ⟨2, 0⟩, point := some ⟨2, 0⟩ } },
@@ -107,6 +121,13 @@ def ok_BK_0 : List Ref := [
   { src := ⟨29, 0⟩, line := 31, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨29, 0⟩, line := 33, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩, point := some ⟨3, 0⟩ } },
   { src := ⟨29, 0⟩, line := 61, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨29, 0⟩, line := 61, tgt := { art := ⟨64, 1⟩, part := ⟨1, 0⟩, point := some ⟨13, 0⟩ } },
+  { src := ⟨29, 0⟩, line := 61, tgt := { art := ⟨64, 0⟩, part := ⟨1, 0⟩, point := some ⟨37, 0⟩ } },
+  { src := ⟨29, 0⟩, line := 61, tgt := { art := ⟨64, 0⟩, part := ⟨1, 0⟩, point := some ⟨37, 1⟩ } },
+  { src := ⟨29, 0⟩, line := 61, tgt := { art := ⟨64, 0⟩, part := ⟨1, 0⟩, point := some ⟨37, 2⟩ } },
+  { src := ⟨29, 0⟩, line := 61, tgt := { art := ⟨64, 0⟩, part := ⟨1, 0⟩, point := some ⟨38, 0⟩ } },
+  { src := ⟨29, 0⟩, line := 61, tgt := { art := ⟨64, 0⟩, part := ⟨1, 0⟩, point := some ⟨38, 1⟩ } },
+  { src := ⟨29, 0⟩, line := 61, tgt := { art := ⟨64, 0⟩, part := ⟨1, 0⟩, point := some ⟨39, 0⟩ } },
   { src := ⟨29, 0⟩, line := 61, tgt := { art := ⟨66, 0⟩, part := ⟨1, 0⟩, point := some ⟨26, 0⟩ } },
   { src := ⟨29, 0⟩, line := 61, tgt := { art := ⟨66, 0⟩, part := ⟨1, 0⟩, point := some ⟨27, 0⟩ } },
   { src := ⟨29, 0⟩, line := 63, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩, point := some ⟨7, 6⟩ } },
@@ -115,6 +136,7 @@ def ok_BK_0 : List Ref := [
   { src := ⟨29, 0⟩, line := 63, tgt := { art := ⟨64, 1⟩, part := ⟨1, 0⟩, point := some ⟨14, 0⟩ } },
   { src := ⟨29, 0⟩, line := 65, tgt := { art := ⟨64, 0⟩, part := ⟨1, 0⟩, point := some ⟨36, 1⟩ } },
   { src := ⟨29, 0⟩, line := 65, tgt := { art := ⟨64, 1⟩, part := ⟨1, 0⟩, point := some ⟨9, 0⟩ } },
+  { src := ⟨29, 0⟩, line := 70, tgt := { art := ⟨64, 0⟩, part := ⟨1, 0⟩, point := some ⟨36, 3⟩ } },
   { src := ⟨29, 0⟩, line := 70, tgt := { art := ⟨64, 1⟩, part := ⟨1, 0⟩, point := some ⟨11, 0⟩ } },
   { src := ⟨29, 0⟩, line := 74, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩, point := some ⟨5, 1⟩ } },
   { src := ⟨29, 0⟩, line := 74, tgt := { art := ⟨64, 0⟩, part := ⟨1, 0⟩, point := some ⟨21, 0⟩ } },
@@ -134,6 +156,7 @@ def ok_BK_0 : List Ref := [
   { src := ⟨29, 0⟩, line := 74, tgt := { art := ⟨66, 0⟩, part := ⟨1, 0⟩, point := some ⟨21, 1⟩ } },
   { src := ⟨29, 0⟩, line := 74, tgt := { art := ⟨66, 0⟩, part := ⟨1, 0⟩, point := some ⟨25, 0⟩ } },
   { src := ⟨29, 0⟩, line := 74, tgt := { art := ⟨66, 0⟩, part := ⟨1, 0⟩, point := some ⟨25, 1⟩ } },
+  { src := ⟨29, 0⟩, line := 76, tgt := { art := ⟨64, 0⟩, part := ⟨1, 0⟩, point := some ⟨36, 2⟩ } },
   { src := ⟨29, 0⟩, line := 76, tgt := { art := ⟨64, 1⟩, part := ⟨1, 0⟩, point := some ⟨10, 0⟩ } },
   { src := ⟨29, 0⟩, line := 87, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩, point := some ⟨13, 15⟩ } },
   { src := ⟨29, 0⟩, line := 99, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩, point := some ⟨10, 0⟩ } },
@@ -195,6 +218,8 @@ def ok_BK_0 : List Ref := [
   { src := ⟨30, 0⟩, line := 57, tgt := { art := ⟨30, 0⟩, part := ⟨3, 0⟩, point := some ⟨3, 0⟩ } },
   { src := ⟨30, 0⟩, line := 58, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩, point := some ⟨13, 4⟩ } },
   { src := ⟨30, 0⟩, line := 60, tgt := { art := ⟨30, 0⟩, part := ⟨3, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨30, 0⟩, line := 61, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩, point := some ⟨14, 0⟩ } },
+  { src := ⟨30, 0⟩, line := 61, tgt := { art := ⟨15, 0⟩, part := ⟨3, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨30, 0⟩, line := 61, tgt := { art := ⟨30, 0⟩, part := ⟨3, 0⟩, point := some ⟨5, 0⟩ } },
   { src := ⟨30, 0⟩, line := 62, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩, point := some ⟨13, 1⟩ } },
   { src := ⟨30, 0⟩, line := 64, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩, point := some ⟨6, 1⟩ } },
@@ -226,6 +251,7 @@ def ok_BK_0 : List Ref := [
   { src := ⟨33, 1⟩, line := 3, tgt := { art := ⟨75, 2⟩ } },
   { src := ⟨36, 0⟩, line := 7, tgt := { art := ⟨35, 0⟩ } },
   { src := ⟨40, 0⟩, line := 6, tgt := { art := ⟨17, 0⟩ } },
+  { src := ⟨41, 0⟩, line := 5, tgt := { art := ⟨16, 0⟩, part := ⟨6, 0⟩ } },
   { src := ⟨41, 0⟩, line := 5, tgt := { art := ⟨23, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨41, 0⟩, line := 5, tgt := { art := ⟨41, 0⟩, part := ⟨2, 0⟩, point := some ⟨4, 0⟩ } },
   { src := ⟨41, 0⟩, line := 5, tgt := { art := ⟨41, 0⟩, part := ⟨2, 0⟩, point := some ⟨5, 0⟩ } },
@@ -283,7 +309,13 @@ def ok_BK_0 : List Ref := [
   { src := ⟨67, 0⟩, line := 14, tgt := { art := ⟨69, 1⟩ } },
   { src := ⟨67, 1⟩, line := 6, tgt := { art := ⟨29, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨67, 1⟩, line := 6, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨67, 1⟩, line := 6, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩, point := some ⟨13, 14⟩ } },
+  { src := ⟨67, 1⟩, line := 6, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩, point := some ⟨13, 14⟩ } }
+]
+
+theorem ok_BK_0_resolve : allResolve BK.act ok_BK_0 = true := by decide +kernel
+
+/-- References from BK to BK that resolve (chunk 1). -/
+def ok_BK_1 : List Ref := [
   { src := ⟨67, 1⟩, line := 6, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩, point := some ⟨13, 15⟩ } },
   { src := ⟨67, 1⟩, line := 6, tgt := { art := ⟨29, 0⟩, part := ⟨3, 0⟩, point := some ⟨13, 16⟩ } },
   { src := ⟨67, 1⟩, line := 6, tgt := { art := ⟨29, 0⟩, part := ⟨2, 0⟩, point := some ⟨22, 0⟩ } },
@@ -304,18 +336,13 @@ def ok_BK_0 : List Ref := [
   { src := ⟨67, 1⟩, line := 14, tgt := { art := ⟨87, 0⟩, part := ⟨1, 0⟩, point := some ⟨15, 0⟩ } },
   { src := ⟨67, 1⟩, line := 14, tgt := { art := ⟨87, 0⟩, part := ⟨1, 0⟩, point := some ⟨17, 0⟩ } },
   { src := ⟨67, 1⟩, line := 14, tgt := { art := ⟨87, 0⟩, part := ⟨1, 0⟩, point := some ⟨21, 0⟩ } },
+  { src := ⟨67, 1⟩, line := 17, tgt := { art := ⟨73, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨69, 1⟩, line := 4, tgt := { art := ⟨71, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨69, 1⟩, line := 11, tgt := { art := ⟨29, 0⟩, part := ⟨2, 0⟩, point := some ⟨16, 1⟩ } },
   { src := ⟨70, 0⟩, line := 3, tgt := { art := ⟨89, 0⟩ } },
   { src := ⟨70, 0⟩, line := 3, tgt := { art := ⟨90, 0⟩ } },
   { src := ⟨70, 0⟩, line := 3, tgt := { art := ⟨91, 0⟩ } },
-  { src := ⟨71, 0⟩, line := 9, tgt := { art := ⟨17, 0⟩ } }
-]
-
-theorem ok_BK_0_resolve : allResolve BK.act ok_BK_0 = true := by decide +kernel
-
-/-- References from BK to BK that resolve (chunk 1). -/
-def ok_BK_1 : List Ref := [
+  { src := ⟨71, 0⟩, line := 9, tgt := { art := ⟨17, 0⟩ } },
   { src := ⟨71, 0⟩, line := 25, tgt := { art := ⟨69, 1⟩, part := ⟨1, 0⟩, point := some ⟨10, 0⟩ } },
   { src := ⟨71, 0⟩, line := 25, tgt := { art := ⟨69, 1⟩, part := ⟨1, 0⟩, point := some ⟨11, 0⟩ } },
   { src := ⟨71, 0⟩, line := 33, tgt := { art := ⟨69, 1⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
@@ -347,6 +374,7 @@ def ok_BK_1 : List Ref := [
   { src := ⟨78, 0⟩, line := 5, tgt := { art := ⟨43, 0⟩ } },
   { src := ⟨78, 0⟩, line := 18, tgt := { art := ⟨78, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨78, 0⟩, line := 31, tgt := { art := ⟨52, 0⟩ } },
+  { src := ⟨79, 0⟩, line := 3, tgt := { art := ⟨16, 0⟩, part := ⟨6, 0⟩ } },
   { src := ⟨79, 0⟩, line := 3, tgt := { art := ⟨23, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨79, 0⟩, line := 7, tgt := { art := ⟨41, 0⟩, part := ⟨2, 0⟩, point := some ⟨3, 0⟩ } },
   { src := ⟨79, 0⟩, line := 7, tgt := { art := ⟨41, 0⟩, part := ⟨2, 0⟩, point := some ⟨4, 0⟩ } },
@@ -477,6 +505,7 @@ theorem ok_ZK_0_resolve : allResolve ZK.act ok_ZK_0 = true := by decide +kernel
 
 /-- References from BK to KUpAP that resolve (chunk 0). -/
 def ok_KUpAP_0 : List Ref := [
+  { src := ⟨29, 0⟩, line := 172, tgt := { art := ⟨122, 2⟩, part := ⟨2, 0⟩ } },
   { src := ⟨29, 0⟩, line := 172, tgt := { art := ⟨132, 1⟩, part := ⟨2, 0⟩ } },
   { src := ⟨29, 0⟩, line := 182, tgt := { art := ⟨132, 2⟩ } }
 ]

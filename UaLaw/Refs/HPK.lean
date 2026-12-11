@@ -119,6 +119,7 @@ def ok_HPK_0 : List Ref := [
   { src := ⟨137, 0⟩, line := 41, tgt := { art := ⟨137, 0⟩, part := ⟨9, 0⟩ } },
   { src := ⟨140, 0⟩, line := 10, tgt := { art := ⟨139, 0⟩ } },
   { src := ⟨140, 0⟩, line := 11, tgt := { art := ⟨6, 0⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨142, 0⟩, line := 3, tgt := { art := ⟨226, 0⟩, part := ⟨1, 0⟩, point := some ⟨7, 0⟩ } },
   { src := ⟨142, 0⟩, line := 3, tgt := { art := ⟨231, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
   { src := ⟨142, 0⟩, line := 3, tgt := { art := ⟨231, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 0⟩ } },
   { src := ⟨142, 0⟩, line := 3, tgt := { art := ⟨231, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } },
@@ -307,14 +308,14 @@ def ok_HPK_0 : List Ref := [
   { src := ⟨263, 0⟩, line := 12, tgt := { art := ⟨42, 0⟩ } },
   { src := ⟨263, 0⟩, line := 13, tgt := { art := ⟨165, 0⟩, part := ⟨10, 0⟩ } },
   { src := ⟨265, 0⟩, line := 5, tgt := { art := ⟨42, 0⟩ } },
-  { src := ⟨266, 0⟩, line := 4, tgt := { art := ⟨42, 0⟩ } },
-  { src := ⟨266, 0⟩, line := 10, tgt := { art := ⟨191, 0⟩, part := ⟨5, 0⟩ } }
+  { src := ⟨266, 0⟩, line := 4, tgt := { art := ⟨42, 0⟩ } }
 ]
 
 theorem ok_HPK_0_resolve : allResolve HPK.act ok_HPK_0 = true := by decide +kernel
 
 /-- References from HPK to HPK that resolve (chunk 1). -/
 def ok_HPK_1 : List Ref := [
+  { src := ⟨266, 0⟩, line := 10, tgt := { art := ⟨191, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨267, 0⟩, line := 13, tgt := { art := ⟨267, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 0⟩ } },
   { src := ⟨267, 0⟩, line := 13, tgt := { art := ⟨267, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } },
   { src := ⟨270, 0⟩, line := 6, tgt := { art := ⟨270, 0⟩, part := ⟨10, 0⟩ } },
@@ -347,6 +348,7 @@ def ok_HPK_1 : List Ref := [
   { src := ⟨278, 0⟩, line := 4, tgt := { art := ⟨23, 0⟩ } },
   { src := ⟨278, 0⟩, line := 5, tgt := { art := ⟨278, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨278, 0⟩, line := 6, tgt := { art := ⟨231, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨281, 0⟩, line := 3, tgt := { art := ⟨34, 0⟩ } },
   { src := ⟨283, 0⟩, line := 3, tgt := { art := ⟨240, 0⟩ } },
   { src := ⟨285, 0⟩, line := 3, tgt := { art := ⟨242, 0⟩ } },
   { src := ⟨287, 0⟩, line := 4, tgt := { art := ⟨287, 0⟩, part := ⟨3, 0⟩ } },
@@ -390,6 +392,10 @@ def ok_HPK_1 : List Ref := [
   { src := ⟨297, 0⟩, line := 5, tgt := { art := ⟨42, 0⟩ } },
   { src := ⟨298, 0⟩, line := 4, tgt := { art := ⟨42, 0⟩ } },
   { src := ⟨298, 0⟩, line := 9, tgt := { art := ⟨191, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨300, 0⟩, line := 7, tgt := { art := ⟨310, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨300, 0⟩, line := 7, tgt := { art := ⟨310, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨300, 0⟩, line := 7, tgt := { art := ⟨310, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨300, 0⟩, line := 7, tgt := { art := ⟨310, 0⟩, part := ⟨1, 0⟩, point := some ⟨8, 0⟩ } },
   { src := ⟨300, 0⟩, line := 7, tgt := { art := ⟨313, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨301, 0⟩, line := 3, tgt := { art := ⟨300, 0⟩ } },
   { src := ⟨301, 0⟩, line := 9, tgt := { art := ⟨301, 0⟩, part := ⟨4, 0⟩ } },
@@ -429,6 +435,7 @@ def ok_HPK_1 : List Ref := [
   { src := ⟨313, 0⟩, line := 4, tgt := { art := ⟨23, 0⟩ } },
   { src := ⟨313, 0⟩, line := 5, tgt := { art := ⟨313, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨313, 0⟩, line := 6, tgt := { art := ⟨231, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨314, 0⟩, line := 3, tgt := { art := ⟨34, 0⟩ } },
   { src := ⟨315, 0⟩, line := 25, tgt := { art := ⟨240, 0⟩ } },
   { src := ⟨318, 0⟩, line := 3, tgt := { art := ⟨242, 0⟩ } },
   { src := ⟨321, 0⟩, line := 4, tgt := { art := ⟨320, 0⟩, part := ⟨2, 0⟩, point := some ⟨1, 0⟩ } },

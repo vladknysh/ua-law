@@ -115,7 +115,8 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 ## In flight (subagents, started 16:20 UTC; the parent integrates)
 31. [x] Audit 7: 20 of 30 dead-law hits held. Filters: acts whose own term ran out (51, only when the title is
     time-bound), instructions about the old law. 45/49 on both audited samples (optimistic). 308 dead refs, 94 in laws.
-32. [ ] Unscoped references in codes (712): classify, propose a safe rule (/tmp/ua-law-unscoped.md).
+32. [x] Two rules from the research agent (20/20 each): a bare ref takes the act at the end of its list; whole act
+    words for "names no act". Codes: unscoped 712 → 114, +1,469 refs, 4 new real faults verified (KUpAP 221, 255 ×2; ZhK 123).
 33. [x] Merged: UaLaw/Rules/SickPay, Maternity, Probation + tools/rules-benefits.ts (28 quotes ok). Sick pay ladder
     (1105-XIV art. 17) gives 3 and 5 years two answers; veteran in quarantine gets 50% or 100%. Wired into gen roots.
 34. [ ] Procedural deadlines diverging across TsPK/HPK/KAS (tools/terms.ts), worktree branch; parent verifies + report.

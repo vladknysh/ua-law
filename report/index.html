@@ -66,14 +66,14 @@ summary{cursor:pointer;font-weight:600;margin:10px 0}
 </head>
 <body>
 <header class="band"><div class="wrap">
-<h1>22 references in Ukraine's codes point at law that no longer exists</h1>
-<p class="lede">Lexifina's US idea, applied to Ukraine: the official text of every law in force, 2,477 acts from the Constitution and all 23 codes to the last ratification, became Lean 4 values, and Lean's kernel checks every cross-reference it can attribute to an act: 33,647 of them. In the Constitution and codes alone, 12,120, including the Tax Code's. 22 in the codes and 9 in the Tax Code point at an article, part or point that was repealed, struck down by the Constitutional Court, or never existed, and 3 places give two points the same number. Every one was checked by hand against the Verkhovna Rada's own text; the code findings also by an independent agent told to refute them.</p>
+<h1>26 references in Ukraine's codes point at law that no longer exists</h1>
+<p class="lede">Lexifina's US idea, applied to Ukraine: the official text of every law in force, 2,477 acts from the Constitution and all 23 codes to the last ratification, became Lean 4 values, and Lean's kernel checks every cross-reference it can attribute to an act: 35,116 of them. In the Constitution and codes alone, 13,589, including the Tax Code's. 26 in the codes and 9 in the Tax Code point at an article, part or point that was repealed, struck down by the Constitutional Court, or never existed, and 3 places give two points the same number. Every one was checked by hand against the Verkhovna Rada's own text; the code findings also by an independent agent told to refute them.</p>
 <p class="prov">As of 11 Dec 2026 · source: the Rada's open-data archive of current texts (<code>data.rada.gov.ua/ogd/zak/perv</code>), editions from 2020 to 28 Nov 2026 · repo <code>~/workspace/personal/ua-law</code> · nothing on X does this for Ukraine yet (searched 11 Dec).</p>
 <div class="figs">
 <div class="fg key"><b>100%</b><span>of the Rada's register of acts in force: all 2,477 checked</span></div>
 <div class="fg"><b>35,654</b><span>articles parsed into Lean</span></div>
-<div class="fg"><b>33,647</b><span>references the kernel checks</span></div>
-<div class="fg key"><b>22</b><span>broken references in the codes, all verified</span></div>
+<div class="fg"><b>35,116</b><span>references the kernel checks</span></div>
+<div class="fg key"><b>26</b><span>broken references in the codes, all verified</span></div>
 <div class="fg"><b>25 yrs</b><span>the oldest: KZpP still cites art. 49³, gone since 2001</span></div>
 </div>
 </div></header>
@@ -87,7 +87,7 @@ summary{cursor:pointer;font-weight:600;margin:10px 0}
 </div></section>
 
 <section class="band" id="faults" style="padding-top:0"><div class="wrap">
-<h2>The 22, each linked to the sentence on zakon.rada.gov.ua</h2>
+<h2>The 26, each linked to the sentence on zakon.rada.gov.ua</h2>
 <p class="note">"Repealed": a note in the official text names the law that removed the target. "Missing": the target isn't there and no note explains it; three of these name the wrong part of an article (the points they mean sit in the next part).</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Where it says it</th><th>What it cites</th><th>Fault</th><th>Why</th></tr></thead><tbody id="rows"></tbody></table></div>
 <h3 style="margin-top:28px">Numbering faults</h3>
@@ -163,7 +163,7 @@ summary{cursor:pointer;font-weight:600;margin:10px 0}
 <p class="note">References in a text last edited before the act it names was adopted (the 2006 budget's "Митного кодексу" is the 2002 Customs Code) are skipped, and so are references in a law for one year ("на 2008 рік") to an act adopted after that year, references whose bracketed register number names another act (53, all checked: 51 to the 2001 Budget Code), and references from texts last edited before the target was restated as a whole: 67 in all.</p>
 <p>Three random samples of 30, each audited by an independent agent against the official HTML: <b>21, 26 and 22 real</b>. Each round's misses became parser fixes; after the third, 6 of its 8 misses no longer appear, and the other 2 are judgment calls (a range that starts at a repealed point on purpose; a law about a past period citing an article that existed then). A later random sample of 40, after the full-coverage fixes, found 38 real (below): treat each row as very likely real, not certain.</p>
 <details><summary>All 118 broken references in laws, with links</summary><div class="scroll"><table class="stack"><thead><tr><th>Where</th><th>Cites</th><th>Fault</th></tr></thead><tbody id="lawrows"></tbody></table></div></details>
-<p class="note">The one other decimally numbered act, the law on state agricultural policy (1877-15), runs through the Tax Code model: 187 provisions, 18 references, no faults. Bare references with no act named ("статті 12") count as the code's own only in a paragraph that names no act at all: 878 more references in the codes, no new faults once two parser fixes landed (a part re-added after its repeal; "частина четверта статті 185³, 185¹⁰" as part 4 of the first article only). 712 stay unchecked, and in laws they stay out: there they mostly sit in amendment lists whose act is named paragraphs earlier (trying it produced 834 false faults).</p>
+<p class="note">The one other decimally numbered act, the law on state agricultural policy (1877-15), runs through the Tax Code model: 187 provisions, 18 references, no faults. Bare references with no act named ("статті 12") are attributed in the codes by two rules: a bare reference takes the act named at the end of its own list ("частиною першою статті 130, статтею 161^1 (…) і статтею 173^2 Кримінального кодексу"), and otherwise counts as the code's own when its paragraph names no act (matching whole act words: "законодавства" and "незаконне" are not acts). That adds 2,347 references in the codes over the day, leaves 114 unattributed, and found 4 more real faults (above). An independent agent proposed both rules and hand-checked 20 of each, all correct. In laws they stay out for now: there bare references sit in amendment lists whose act is named paragraphs earlier.</p>
 </div></section>
 
 <section class="band" id="deadlaws" style="padding-top:0"><div class="wrap">
@@ -217,13 +217,13 @@ summary{cursor:pointer;font-weight:600;margin:10px 0}
 <div><ul>
 <li><b>The critique:</b> "The proof certifies a table lookup, not the parsing that produced the reference" (<a href="https://x.com/sanjaygsub/status/2130538560193462572">@sanjaygsub</a>). Canada's dead-reference count fell from 2,854 to 547 after readers found parser errors.</li>
 <li><b>Our answer:</b> the same. Lean guarantees the verdicts match the parsed structure; whether the structure matches the law is checked by hand and by an adversarial agent (24 of 28 first-pass claims held; the 4 that fell taught the parser). A check that needs no auditor: the Rada's editors hyperlink many references to the act they mean, so their links grade our act resolution for free. On the 656 references where a numbered link sits on the same words, we pick the same act 655 times; the one miss is a 1991 law whose "статтею 84 Земельного кодексу" the Rada links to the 1990 Land Code (<code>build/linkeval.json</code>).</li>
-<li>Switzerland reported 87.8% audited precision. Ours: codes 22 of 22 verified; laws 38 of 40 (95%) in the latest audit, after 21, 26 and 22 of 30 in the first three, and, for the findings full coverage added, 30 of 30 after an independent audit (41 of 44 claims including numbering and conflicts; the 3 refuted are now filtered).</li>
+<li>Switzerland reported 87.8% audited precision. Ours: codes 26 of 26 verified; laws 38 of 40 (95%) in the latest audit, after 21, 26 and 22 of 30 in the first three, and, for the findings full coverage added, 30 of 30 after an independent audit (41 of 44 claims including numbering and conflicts; the 3 refuted are now filtered).</li>
 </ul></div>
 </div>
 <h3>Parity: the measure is the share of the national register checked</h3>
 <p>Each country project reports one corpus number, and in every case it is the whole body of law in force from the official source. Ukraine now matches that: every act in force in the Rada's register of primary acts.</p>
 <div class="scroll"><table><thead><tr><th>Project</th><th>Scope</th><th style="text-align:right">Acts</th><th style="text-align:right">References</th></tr></thead><tbody>
-<tr><td>Ukraine (this)</td><td>all laws and codes in force, Rada register</td><td style="text-align:right">2,477</td><td style="text-align:right">33,647</td></tr>
+<tr><td>Ukraine (this)</td><td>all laws and codes in force, Rada register</td><td style="text-align:right">2,477</td><td style="text-align:right">35,116</td></tr>
 <tr><td><a href="https://x.com/JulianD58219936/status/2131158712765063414">Germany</a></td><td>federal statutes</td><td style="text-align:right">6,153</td><td style="text-align:right">220k</td></tr>
 <tr><td><a href="https://x.com/eightman999/status/2130693243033768305">Japan</a></td><td>e-Gov: laws, cabinet and ministry orders</td><td style="text-align:right">9,582</td><td style="text-align:right">1.2M</td></tr>
 <tr><td><a href="https://x.com/GustavFredr/status/2131037889052246389">Sweden</a></td><td>statute book</td><td style="text-align:right">11,437</td><td style="text-align:right">n/a</td></tr>
@@ -275,6 +275,10 @@ node tools/art.ts 4651-17 428           # print one article as parsed, next to i
 <script>
 {
 const F=[
+["KUpAP","Кодекс України про адміністративні правопорушення","8073-10","221","n3768","art. 181 part 3","repealed","Law 1334-VI","2009-05-15","частинами першою, другою і третьою статті 181"],
+["KUpAP","Кодекс України про адміністративні правопорушення","8073-10","255","n4178","art. 186²","repealed","Law 3504-IV","2006-02-23","статті … 185^7, 186^2, 186^4"],
+["KUpAP","Кодекс України про адміністративні правопорушення","8073-10","255","n4178","art. 186⁴","repealed","Law 3504-IV","2006-02-23","статті … 186^2, 186^4"],
+["ZhK","Житловий кодекс","5464-10","123","n572","art. 85","repealed","Law 2215-IX (which also amended art. 123)","2022-04-21","статтями 73 - 76, 79 - 83, 85, 90"],
 ["KZpP","Кодекс законів про працю","322-08","7","n48","art. 37","repealed","Law 1254-VI","2009-04-14","статтях 37 і 41"],
 ["KZpP","Кодекс законів про працю","322-08","240¹","n1282","art. 49³","repealed","Law 2213-III","2001-01-01","статтею 49³"],
 ["TsK","Цивільний кодекс","435-15","137","n777","art. 147","repealed","Law 2275-VIII","2018-02-06","статті 147"],
