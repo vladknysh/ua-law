@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { type Art, type No, ord, sameNo, showNo } from "./corpus.ts";
 import { type Found, scanArticle } from "./refs.ts";
 import { ACTS, laws, type ActSpec } from "./acts.ts";
-import { readArchived } from "./html.ts";
+import { readArchived, readArchivedOld } from "./html.ts";
 import { loadAct, type Where } from "./rada.ts";
 
 const ROOT = new URL("../", import.meta.url).pathname;
@@ -108,7 +108,7 @@ async function main() {
   const acts = new Map<string, { spec: ActSpec; arts: Art[]; whereOf: Map<string, Where[]>; source: string; edition?: string }>();
   // Codes always; laws only when the archive has them as HTML (54 old-format laws would need the flattened TXT).
   const decimal: string[] = [];
-  const lawSpecs = laws().filter((l) => readArchived(l.rada));
+  const lawSpecs = laws().filter((l) => readArchived(l.rada) || readArchivedOld(l.rada));
   for (const spec of [...ACTS, ...lawSpecs]) {
     const { act, whereOf, source, edition } = await loadAct(spec.id, spec.rada, spec.titled);
     if (!act.arts.length) continue; // an act with no articles (a single text) has nothing to reference

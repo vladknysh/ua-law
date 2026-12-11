@@ -58,3 +58,21 @@ export function readArchived(nreg: string): { lines: Line[]; datred: string } | 
   if (!row || row.format !== "2" || !existsSync(`${OGD}texts/${row.file}`)) return undefined;
   return { lines: htmlToLines(readFileSync(`${OGD}texts/${row.file}`, "utf8")), datred: row.datred };
 }
+
+/**
+ * The archive's old format (54 laws in force): cp1251, one <pre> of hard-wrapped lines ending in <br>,
+ * a paragraph starting at an indented line. No anchors (`where` is "p<n>", the paragraph's ordinal)
+ * and no superscripts, so numbers are flattened as in the TXT.
+ */
+export function readArchivedOld(nreg: string): { lines: Line[]; datred: string } | undefined {
+  const row = textIndex().get(nreg);
+  if (!row || row.format !== "1" || !existsSync(`${OGD}texts/${row.file}`)) return undefined;
+  const raw = new TextDecoder("windows-1251").decode(readFileSync(`${OGD}texts/${row.file}`));
+  const paras: string[] = [];
+  for (const l of raw.split(/<br>\s*\n?|\n/i)) {
+    const text = decode(l.replace(/<[^>]+>/g, ""));
+    if (/^\s{3,}\S/.test(text) || !paras.length) paras.push(text.trim());
+    else paras[paras.length - 1] += " " + text.trim();
+  }
+  return { lines: paras.map((t) => t.replace(/\s+/g, " ").trim()).filter(Boolean).map((text, i) => ({ text, anchor: `p${i + 1}` })), datred: row.datred };
+}

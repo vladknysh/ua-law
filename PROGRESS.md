@@ -41,7 +41,9 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
    Quotes checked verbatim like tools/rules.ts.
 10. [x] Done: benefitDays/benefitPercent in Brackets.lean; 3, 6, 12, 18, 24 years each get two answers. Was: Bracket ladders from Law 1533-14 arts. 22-23 (unemployment benefit by insurance record) into
     UaLaw/Rules/Brackets.lean; recheck the report's "same pattern" line.
-11. [ ] The 54 old-format laws (cp1251 <pre> HTML in the archive): read them via the flattened-TXT path or
+11. [x] Done: readArchivedOld (cp1251 <pre>, flattened numbers): +43 acts, 339 articles, 47 refs, 0 faults.
+    Totals now: 23 acts in the main model (8,425 articles, 9,735 refs) + Tax Code (315 / 1,508) + 624 laws
+    (19,951 articles, 19,577 refs). Earlier "laws" totals had wrongly included the codes. Was: The 54 old-format laws (cp1251 <pre> HTML in the archive): read them via the flattened-TXT path or
     parse the <pre>; then rerun gen and say how the counts moved.
 12. [ ] Draft (do not post) a short X thread for Vlad with made-up-free, public facts only: what was built,
     3 verified findings with links, the precision numbers, the critique and how it's answered.

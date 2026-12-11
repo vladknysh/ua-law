@@ -4,7 +4,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Act, type Art, norm, ord, parseArticle, parseNo, showNo } from "./corpus.ts";
-import { readArchived } from "./html.ts";
+import { readArchived, readArchivedOld } from "./html.ts";
 import { decodeSeq as decodeHeadings } from "./flat.ts";
 
 const CACHE = new URL("../build/rada/", import.meta.url).pathname;
@@ -123,9 +123,11 @@ export function parseLines(id: string, src: { text: string; where: Where }[], ti
 }
 
 /** Load an act: the archive's HTML when it has the act in HTML5, else the plain TXT (flattened numbers). */
-export async function loadAct(id: string, nreg: string, titled: boolean): Promise<{ act: Act; whereOf: Map<string, Where[]>; source: "html" | "txt"; edition?: string }> {
+export async function loadAct(id: string, nreg: string, titled: boolean): Promise<{ act: Act; whereOf: Map<string, Where[]>; source: "html" | "html-old" | "txt"; edition?: string }> {
   const html = readArchived(nreg);
   if (html) return { ...parseLines(id, html.lines.map((l) => ({ text: l.text, where: l.anchor })), titled, false), source: "html", edition: html.datred };
+  const old = readArchivedOld(nreg);
+  if (old) return { ...parseLines(id, old.lines.map((l) => ({ text: l.text, where: l.anchor })), titled, true), source: "html-old", edition: old.datred };
   const txt = (await fetchAct(nreg)).replace(/\r/g, "").split("\n").map((text, i) => ({ text, where: `L${i + 1}` }));
   return { ...parseLines(id, txt, titled, true), source: "txt" };
 }
