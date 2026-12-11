@@ -169,6 +169,12 @@ async function main() {
             from: spec.id, rada: spec.rada, art: showNo(f.srcArt), where: whereAt(spec.id, f.srcArt, f.line),
             target: `${f.act} ст. ${showNo(f.tgt.art)}${f.tgt.part.n ? ` ч. ${showNo(f.tgt.part)}` : ""}${f.tgt.point ? ` п. ${showNo(f.tgt.point)}` : ""}`,
             fault, range: f.range, repealedBy: repealNote(target.arts, f.tgt, fault), quote: f.quote,
+            // A point missing from the named part but present in another part of the same article: likely the part
+            // number is wrong (a drafting slip, or parts inserted above it later). Audit 12, claims 30 and 37.
+            ...(fault === "noPoint" && f.tgt.point && f.tgt.part.n ? (() => {
+              const other = target.arts.find((a) => sameNo(a.no, f.tgt.art))?.parts.filter((p) => !p.excluded && p.points.some((q) => sameNo(q, f.tgt.point!)));
+              return other?.length === 1 ? { likelyPart: showNo(other[0]!.no) } : {};
+            })() : {}),
             // A law for a past year ("Про Державний бюджет України на 2006 рік") no longer applies: a real fault, but moot.
             ...(year && Number(year) < new Date().getFullYear() ? { spent: true } : {}),
           });
