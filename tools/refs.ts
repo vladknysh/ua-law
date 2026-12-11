@@ -4,6 +4,10 @@
 // a bare "статті 40" with no act named is counted as unscoped, since it may point anywhere.
 import { type No, type Art, parseNo, norm } from "./corpus.ts";
 import { ordinalWord, isTens, tensValue } from "./ordinals.ts";
+import { ACTS } from "./acts.ts";
+
+/** Every checked act by the words naming it, longest first so "кримінального процесуального кодексу" beats "кримінального кодексу". */
+const NAMED: [string[], string][] = ACTS.flatMap((a) => a.names.map((n): [string[], string] => [n, a.id])).sort((x, y) => y[0].length - x[0].length);
 
 export type Target = { art: No; part: number; point: No | null };
 export type Found = { srcArt: No; line: number; act: string; tgt: Target; quote: string };
@@ -18,16 +22,6 @@ const tokenize = (s: string): Tok[] =>
 
 const LIST = new Set([",", "і", "й", "та", "або", "чи"]);
 const RANGE = new Set(["-", "–", "—", "по"]);
-
-/** Codes in the corpus, by the words that name them in the genitive. Longest first. */
-export const NAMED: [string[], string][] = [
-  [["кримінального", "процесуального", "кодексу"], "kryminalnyi-protsesualnyi-kodeks"],
-  [["цивільного", "процесуального", "кодексу"], "tsyvilnyi-protsesualnyi-kodeks"],
-  [["кодексу", "законів", "про", "працю"], "kodeks-zakoniv-pro-pratsiu"],
-  [["кримінального", "кодексу"], "kryminalnyi-kodeks"],
-  [["цивільного", "кодексу"], "tsyvilnyi-kodeks"],
-  [["конституції", "україни"], "konstytutsiia"],
-];
 
 type ListItem = { v: number | No; range: boolean };
 
@@ -62,7 +56,12 @@ function ordList(t: Tok[], i: number): [ListItem[], number] {
       const u = ordinalWord(w.v);
       if (u) { v = u; i++; }
     }
-    if (v === undefined && w?.k === "num") { v = Number(w.v); i++; }
+    if (v === undefined && w?.k === "num") {
+      // "частинами 1-4": numeric parts, possibly an unspaced range.
+      const [a, b] = w.v.split("-").map(Number);
+      i++;
+      if (b !== undefined && b > a!) { out.push({ v: a!, range }); v = b; range = true; } else v = a!;
+    }
     if (v === undefined) break;
     out.push({ v, range });
     const sep = t[i];
@@ -95,6 +94,7 @@ const startsWords = (t: Tok[], i: number, ws: string[]) => ws.every((w, k) => t[
 function tail(t: Tok[], i: number, selfWords: string[][]): { act: string | "self" | "external" | null; label?: string } {
   if (selfWords.some((ws) => startsWords(t, i, ws))) return { act: "self" };
   for (const [ws, id] of NAMED) if (startsWords(t, i, ws)) return { act: id };
+  // "Законом", "Податкового кодексу" etc.: an act outside the set we check.
   const a = t[i], b = t[i + 1];
   if (a?.k === "word" && b?.k === "word" && (b.v === "кодексу" || a.v === "закону" || a.v === "кодексу" || a.v === "постанови" || a.v === "указу"))
     return { act: "external", label: `${a.v} ${b.v}` };

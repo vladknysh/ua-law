@@ -21,6 +21,8 @@ structure Part where
   no : No
   excluded : Bool := false
   points : List No := []
+  /-- Points repealed by a note ("{Пункт 4 … виключено …}"). -/
+  gone : List No := []
   deriving DecidableEq, Repr
 
 structure Art where
@@ -52,9 +54,14 @@ inductive Fault where
   | noPart
   | partRepealed
   | noPoint
+  | pointRepealed
   deriving DecidableEq, Repr
 
 def Part.hasPoint (p : Part) (x : No) : Bool := p.points.contains x
+
+/-- Why point `x` is missing from the parts searched: repealed by a note, or never there. -/
+def pointFault (ps : List Part) (x : No) : Fault :=
+  if ps.any (·.gone.contains x) then .pointRepealed else .noPoint
 
 /-- Resolve a target against an act. A point with no part named may sit in any part. -/
 def check (act : Act) (t : Target) : Option Fault :=
@@ -65,7 +72,7 @@ def check (act : Act) (t : Target) : Option Fault :=
     else if t.part == 0 then
       match t.point with
       | none => none
-      | some x => if a.parts.any (·.hasPoint x) then none else some .noPoint
+      | some x => if a.parts.any (·.hasPoint x) then none else some (pointFault a.parts x)
     else
       match a.parts.find? (·.no == ⟨t.part, 0⟩) with
       | none => some .noPart
@@ -73,7 +80,7 @@ def check (act : Act) (t : Target) : Option Fault :=
         if p.excluded then some .partRepealed
         else match t.point with
           | none => none
-          | some x => if p.hasPoint x then none else some .noPoint
+          | some x => if p.hasPoint x then none else some (pointFault [p] x)
 
 /-- Every reference in the list resolves. -/
 def allResolve (act : Act) (rs : List Ref) : Bool := rs.all (check act ·.tgt |>.isNone)

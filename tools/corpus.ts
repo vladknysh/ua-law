@@ -3,17 +3,21 @@
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { ordinal } from "./ordinals.ts";
+import { decodeSeq, readings } from "./flat.ts";
 
-export type No = { n: number; s: number };
-export type Part = { no: No; excluded: boolean; points: No[]; lines: number[] };
+export type { No } from "./flat.ts";
+import type { No } from "./flat.ts";
+/** `gone`: points repealed by a note ("{Пункт 4 частини першої статті 284 виключено …}"), with the note. */
+export type Part = { no: No; excluded: boolean; points: No[]; lists: number[]; gone: { no: No; note: string }[]; lines: number[]; raw?: string; rawPoints?: string[]; note?: string };
 export type Art = { no: No; file: string; title: string; excluded: boolean; numbered: boolean; parts: Part[]; lines: string[] };
 export type Act = { id: string; dir: string; arts: Art[] };
 
+/** "111-1" → ⟨111, 1⟩; a third level "96-10-1" → ⟨96, 1001⟩ (s = second * 100 + third). */
 export const parseNo = (raw: string): No => {
-  const [n, s] = raw.split("-");
-  return { n: Number(n), s: s ? Number(s) : 0 };
+  const [n, s, t] = raw.split("-");
+  return { n: Number(n), s: s ? Number(s) * (t ? 100 : 1) + (t ? Number(t) : 0) : 0 };
 };
-export const showNo = (x: No) => (x.s ? `${x.n}-${x.s}` : `${x.n}`);
+export const showNo = (x: No) => (x.s >= 100 ? `${x.n}-${Math.floor(x.s / 100)}-${x.s % 100}` : x.s ? `${x.n}-${x.s}` : `${x.n}`);
 export const sameNo = (a: No, b: No) => a.n === b.n && a.s === b.s;
 
 /** Apostrophes vary in the source ('’ʼ) and some notes use a Latin "C" in "Cтаттю": normalise both. */
@@ -22,12 +26,17 @@ export const norm = (s: string) => s.replace(/[’ʼ`]/g, "'").replace(/\bC(?=[�
 const PART_NUM = /^(\d+)(?:-(\d+))?\.\s/;
 const POINT_NUM = /^(\d+)(?:-(\d+))?\)\s?/;
 const EXCL_PART = /^\{Частин[уи] ([\p{L}' ]+?) (?:статті \S+ )?(?:виключено|втратила чинність)/u;
+const EXCL_POINT = /^\{Пункт(?:и)? (\d+(?:(?:-|, | і | та )\d+)*) (?:частини ([\p{L}' ]+?) )?(?:статті \S+ )?(?:виключено|втратив чинність)/u;
 const EXCL_ART = /^\{\s*Статт(?:ю|я) [\d-]+ (?:виключено|втратила чинність)/;
 
 /** Split one article file into parts and points. Text after "Примітка" is notes, not parts. */
-export function parseArticle(file: string, text: string): Art {
+/**
+ * `flat`: the text comes from the Rada's TXT, where superscripts are lost ("31)" is point 3¹),
+ * so part and point numbers are decoded as increasing sequences (see rada.ts decodeHeadings).
+ */
+export function parseArticle(file: string, text: string, flat = false): Art {
   const lines = norm(text).split("\n");
-  const head = lines[0]?.match(/^# Стаття (\d+(?:-\d+)?)/);
+  const head = lines[0]?.match(/^# Стаття (\d+(?:-\d+){0,2})/);
   if (!head?.[1]) throw new Error(`no article heading in ${file}`);
   const no = parseNo(head[1]);
   const body = lines.slice(1);
@@ -35,9 +44,12 @@ export function parseArticle(file: string, text: string): Art {
   const title = body[0] && !body[0].startsWith("{") && !/[.:;,-]\s*$/.test(body[0]) && !POINT_NUM.test(body[0]) && !PART_NUM.test(body[0]) ? body[0] : "";
   const excluded = lines.slice(1).filter((l) => l.trim()).every((l) => l.startsWith("{")) &&
     lines.slice(1).some((l) => EXCL_ART.test(l));
-  const numbered = body.slice(title ? 1 : 0).some((l) => PART_NUM.test(l));
+  const main = body.slice(title ? 1 : 0);
+  const noteAt = main.findIndex((l) => /^Примітк/.test(l.trim()));
+  const numbered = (noteAt < 0 ? main : main.slice(0, noteAt)).some((l) => PART_NUM.test(l));
   const parts: Part[] = [];
   let pos = 0;
+  let lastWasPoint = false;
   for (let i = title ? 1 : 0; i < body.length; i++) {
     const l = body[i]!.trim();
     const lineNo = i + 2;
@@ -47,29 +59,56 @@ export function parseArticle(file: string, text: string): Art {
     if (ex?.[1]) {
       const k = ordinal(ex[1]);
       if (k && !parts.some((p) => sameNo(p.no, { n: k, s: 0 }))) {
-        parts.push({ no: { n: k, s: 0 }, excluded: true, points: [], lines: [lineNo] });
+        parts.push({ no: { n: k, s: 0 }, excluded: true, points: [], lists: [], gone: [], lines: [lineNo], note: l });
         pos = Math.max(pos, k);
       }
       continue;
     }
+    const gp = l.match(EXCL_POINT);
+    if (gp?.[1] && gp[2]) {
+      const k = ordinal(gp[2]);
+      const part = parts.find((p) => sameNo(p.no, { n: k ?? -1, s: 0 })) ?? parts.at(-1);
+      for (const raw of gp[1].split(/, | і | та /)) {
+        const [a, b] = raw.split("-");
+        // Flattened: "162" may be 16²; keep every reading so a reference to any of them is classed as repealed.
+        const nums = b && Number(b) > Number(a) ? Array.from({ length: Number(b) - Number(a) + 1 }, (_, k) => String(Number(a) + k)) : [raw];
+        for (const r of nums) for (const no of flat && !r.includes("-") ? readings(r) : [parseNo(r)]) part?.gone.push({ no, note: l });
+      }
+    }
     if (l.startsWith("{")) continue;
     const pt = l.match(POINT_NUM);
+    if (!pt && !/^[a-zа-яіїєґ]/.test(l)) lastWasPoint = false;
     if (pt) {
-      const cur = parts.at(-1);
-      if (cur) cur.points.push(parseNo(pt[2] ? `${pt[1]}-${pt[2]}` : pt[1]!));
-      else parts.push({ no: { n: ++pos, s: 0 }, excluded: false, points: [parseNo(pt[2] ? `${pt[1]}-${pt[2]}` : pt[1]!)], lines: [lineNo] });
+      const raw = pt[2] ? `${pt[1]}-${pt[2]}` : pt[1]!;
+      let cur = parts.at(-1);
+      if (!cur) parts.push((cur = { no: { n: ++pos, s: 0 }, excluded: false, points: [], lists: [], gone: [], lines: [lineNo], rawPoints: [] }));
+      // A new list starts when the point follows a non-point line ("До клопотання також додаються:").
+      if (!cur.lists.length || (!lastWasPoint && raw === "1")) cur.lists.push(cur.points.length);
+      cur.points.push(parseNo(raw));
+      lastWasPoint = true;
+      (cur.rawPoints ??= []).push(raw);
       continue;
     }
+    // A line in lower case continues what came before: an абзац of a point, or a sanction
+    // ("тягне за собою …", "карається …") under its part. New parts start with a capital letter.
+    if (/^[a-zа-яіїєґ]/.test(l) && parts.length) { parts.at(-1)!.lines.push(lineNo); continue; }
     if (numbered) {
       const pn = l.match(PART_NUM);
       if (pn) {
         const pno = parseNo(pn[2] ? `${pn[1]}-${pn[2]}` : pn[1]!);
-        parts.push({ no: pno, excluded: false, points: [], lines: [lineNo] });
+        parts.push({ no: pno, excluded: false, points: [], lists: [], gone: [], lines: [lineNo], raw: pn[2] ? undefined : pn[1] });
         if (!pno.s) pos = pno.n;
       } else parts.at(-1)?.lines.push(lineNo);
     } else {
-      parts.push({ no: { n: ++pos, s: 0 }, excluded: false, points: [], lines: [lineNo] });
+      parts.push({ no: { n: ++pos, s: 0 }, excluded: false, points: [], lists: [], gone: [], lines: [lineNo] });
     }
+  }
+  if (flat) {
+    if (numbered) {
+      const live = parts.filter((p) => p.raw);
+      decodeSeq(live.map((p) => p.raw!)).forEach((x, k) => (live[k]!.no = x));
+    }
+    for (const p of parts) if (p.rawPoints?.every((r) => !r.includes("-"))) p.points = decodeSeq(p.rawPoints);
   }
   return { no, file, title, excluded, numbered, parts, lines };
 }
