@@ -70,3 +70,10 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
     (all), TsK (395/723) and the Constitution (77/159), 0 of 11,801 in laws. Draft in a private draft, not sent.
     Side find: 32 archive files labelled cp1251 are UTF-8; fixed, +157 articles. Was: Lexifina's ukraine-law corpus vs the Rada archive: which editorial notes their corpus drops (we saw
     KPK 219 part 2). Count by kind; a short note they could use. Nothing is sent without Vlad.
+
+## Next (added 12:43 UTC)
+20. [ ] Old-layout notes: format-1 texts write editorial notes in parentheses ("( Положення статті 32 … визнано
+    неконституційними … )", 2000 budget p143), so the parser misses Constitutional Court rulings and repeals there.
+    Treat a whole-paragraph parenthesised note that cites a law or ruling like a brace note; rerun gen, diff, hand-check.
+21. [ ] Rerun tools/defs.ts and tools/dupes.ts over the full corpus (they ran on 778 acts before coverage reached
+    2,477) and hand-check every new double definition or cross-act number conflict.
