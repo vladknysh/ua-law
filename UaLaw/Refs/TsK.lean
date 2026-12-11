@@ -303,7 +303,7 @@ theorem ok_TsK_0_resolve : allResolve TsK.act ok_TsK_0 = true := by decide +kern
 /-- References from TsK to TsK that provably fail, each with its fault. -/
 def broken_TsK : List (Ref × Fault) := [
   ({ src := ⟨137, 0⟩, line := 7, tgt := { art := ⟨147, 0⟩ } }, .articleRepealed),
-  ({ src := ⟨1104, 0⟩, line := 4, tgt := { art := ⟨1100, 0⟩ } }, .noArticle)
+  ({ src := ⟨1104, 0⟩, line := 4, tgt := { art := ⟨1100, 0⟩ } }, .articleRepealed)
 ]
 
 theorem broken_TsK_fail : allFail TsK.act broken_TsK = true := by decide +kernel

@@ -62,7 +62,7 @@ function concrete(arts: Art[], f: Found): Ref1[] {
 /** The note that repealed what a reference points at, if any: "{Статтю 147 виключено на підставі Закону № 2275-VIII від 06.02.2018}". */
 function repealNote(arts: Art[], t: One, fault: Fault): string | undefined {
   const a = arts.find((x) => sameNo(x.no, t.art));
-  if (fault === "articleRepealed") return a?.lines.find((l) => l.startsWith("{"));
+  if (fault === "articleRepealed") return a?.lines.find((l) => l.includes("{"));
   const p = a?.parts.find((x) => sameNo(x.no, t.part));
   if (fault === "partRepealed") return p?.note;
   if (fault === "pointRepealed") return (p ? [p] : a?.parts ?? []).flatMap((q) => q.gone).find((g) => t.point && sameNo(g.no, t.point))?.note;

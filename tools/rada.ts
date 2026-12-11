@@ -33,6 +33,7 @@ const STRUCT = /^["«“„](?:Стаття|Розділ|РОЗДІЛ|Глава
 // HTML: "Стаття 297^1." (exact). TXT: "Стаття 2971." (flattened) or "Стаття 9610-1." (96¹⁰⁻¹).
 // Also "I. Стаття 1." (a heading after a section number on the same line).
 const HEAD = /^(?:[IVXLC]+\.\s+)?Стаття (\d+(?:\^[\d.]+)?)(?:-(\d+))?\.\s*(.*)$/;
+const STRUCT_REPEAL = /^(?:§\s*\d+(?:\^\d+)?\.?\s*)?(?:(?:ГЛАВА|Глава|РОЗДІЛ|Розділ|Параграф)\s+[\dIVXLC^А-Я-]+\.?\s*)?\{\s*(?:Параграф|Главу|Глава|Розділ|Підрозділ)[^}]*(?:виключено|втратив|втратила)/;
 const EXCL_NOTE = /^\{Статт[юя] (\d+(?:\^[\d.]+)?) (?:виключено|втратила чинність)/;
 
 /** Where each synthetic article line came from: a paragraph anchor ("n7213") or a TXT line number. */
@@ -102,6 +103,21 @@ export function parseLines(id: string, src: { text: string; where: Where }[], ti
   }
   // Same number twice (it happens: Law 448/96-ВР has a repealed and a live article 12): the live one first,
   // so lookups (here and in Lean's `find?`) resolve to it. gen.ts reports the duplicate.
+  // Whole chapters, paragraphs or sections repealed in one note ("§ 4. {Параграф 4 глави 74 виключено …}")
+  // take their articles with them, with no per-article note. When such a note sits between two surviving
+  // articles, every plain number missing between them is a repealed stub carrying that note.
+  lines.forEach((l, i) => {
+    if (!STRUCT_REPEAL.test(l.text)) return;
+    const before = heads.filter((h) => h.at < i).at(-1), after = heads.find((h) => h.at > i);
+    if (!before || !after) return;
+    const a = parseNo(before.raw).n, b = parseNo(after.raw).n;
+    for (let n = a + 1; n < b && b - a < 200; n++) {
+      if (arts.some((x) => x.no.n === n && !x.no.s)) continue;
+      const label = String(n);
+      arts.push({ no: { n, s: 0 }, file: `${id}#${label}`, title: "", excluded: true, numbered: false, parts: [], lines: [`# Стаття ${label}`, l.text] });
+      whereOf.set(label, [l.where, l.where]);
+    }
+  });
   arts.sort((a, b) => ord(a.no) - ord(b.no) || Number(a.excluded) - Number(b.excluded));
   return { act: { id, dir: id, arts }, whereOf };
 }

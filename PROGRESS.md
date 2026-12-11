@@ -23,7 +23,8 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
    it lost force in 2017; two wrong-parent chains).
 3. [x] Report page: report/index.html ,
    source report/index.html. Republish with publish_files (slug + base_version from get_artifact) after each change.
-2. [ ] Provenance for structural repeals with no per-article note (TsK art. 1100: "§ 4 глави 74 виключено").
+2. [x] Structural repeals: a chapter/paragraph/section repeal note between two surviving articles makes the
+   missing numbers repealed stubs with that note (TsK 1100 → § 4 гл. 74, Law 1591-IX). 10 such notes in the codes.
 5. [ ] Tax Code: transitional provisions (розділ XX: "пункт 5 підрозділу 10 розділу XX") and rate/threshold rules.
 6. [ ] Rules layer slice, hand-encoded (no paid API): numeric terms in KZpP vs the Law "Про відпустки",
    prove agreement or a contradiction in Lean.

@@ -10,6 +10,10 @@ def act : Act := [
   { no := ⟨2, 0⟩, parts := [{ no := ⟨1, 0⟩ }, { no := ⟨2, 0⟩ }, { no := ⟨3, 0⟩ }, { no := ⟨4, 0⟩ }, { no := ⟨5, 0⟩ }] },
   { no := ⟨3, 0⟩, parts := [{ no := ⟨1, 0⟩ }, { no := ⟨2, 0⟩ }, { no := ⟨3, 0⟩ }, { no := ⟨4, 0⟩ }, { no := ⟨5, 0⟩ }] },
   { no := ⟨3, 1⟩, parts := [{ no := ⟨1, 0⟩ }, { no := ⟨2, 0⟩ }, { no := ⟨3, 0⟩ }, { no := ⟨4, 0⟩ }, { no := ⟨5, 0⟩ }, { no := ⟨6, 0⟩ }] },
+  { no := ⟨4, 0⟩, excluded := true, parts := [] },
+  { no := ⟨5, 0⟩, excluded := true, parts := [] },
+  { no := ⟨6, 0⟩, excluded := true, parts := [] },
+  { no := ⟨7, 0⟩, excluded := true, parts := [] },
   { no := ⟨8, 0⟩, parts := [{ no := ⟨1, 0⟩ }, { no := ⟨2, 0⟩, excluded := true }] },
   { no := ⟨9, 0⟩, excluded := true, parts := [] },
   { no := ⟨10, 0⟩, parts := [{ no := ⟨1, 0⟩ }, { no := ⟨2, 0⟩ }, { no := ⟨3, 0⟩ }] }

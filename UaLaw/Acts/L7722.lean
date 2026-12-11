@@ -15,6 +15,7 @@ def act : Act := [
   { no := ⟨7, 0⟩, excluded := true, parts := [] },
   { no := ⟨8, 0⟩, excluded := true, parts := [] },
   { no := ⟨9, 0⟩, parts := [{ no := ⟨1, 0⟩, excluded := true }, { no := ⟨2, 0⟩ }, { no := ⟨3, 0⟩ }, { no := ⟨4, 0⟩, excluded := true }] },
+  { no := ⟨10, 0⟩, excluded := true, parts := [] },
   { no := ⟨11, 1⟩, parts := [{ no := ⟨1, 0⟩, points := [⟨1, 0⟩, ⟨2, 0⟩, ⟨3, 0⟩, ⟨4, 0⟩, ⟨5, 0⟩, ⟨6, 0⟩, ⟨7, 0⟩] }, { no := ⟨2, 0⟩, points := [⟨1, 0⟩, ⟨2, 0⟩, ⟨3, 0⟩, ⟨4, 0⟩, ⟨5, 0⟩] }, { no := ⟨3, 0⟩ }] },
   { no := ⟨12, 0⟩, parts := [{ no := ⟨1, 0⟩ }, { no := ⟨2, 0⟩, excluded := true }, { no := ⟨3, 0⟩ }] },
   { no := ⟨13, 0⟩, parts := [{ no := ⟨1, 0⟩ }, { no := ⟨2, 0⟩ }, { no := ⟨3, 0⟩ }, { no := ⟨4, 0⟩ }] },
