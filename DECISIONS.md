@@ -1,6 +1,6 @@
 # Decisions
 
-## Source: the Rada's official TXT, not Lexifina's corpus (2026-12-11)
+## Source: the Rada's official text, not Lexifina's corpus (2026-12-11; TXT superseded by the archive below)
 - Chosen: `data.rada.gov.ua/laws/show/<id>.txt`, the current edition.
 - Lost: Lexifina's `ukraine-law` repo. It is split per article and versioned, but it drops some editorial notes:
   KPK art. 219 shows parts 1 and 3 with no trace that part 2 was repealed by Law 3509-IX. Without the note we
@@ -21,13 +21,14 @@
 
 ## Only references that name their act (2026-12-11)
 - "статті 40 цього Кодексу", "частиною другою цієї статті", "статті 5 Кримінального кодексу України" are checked.
-  A bare "статті 40" (485 of them) is counted as unscoped and skipped: it may point at a law named earlier.
+  A bare "статті 40" (1,074 in the codes) is counted as unscoped and skipped: it may point at a law named earlier.
 
 ## TypeScript for tools, run by Node's type stripping (2026-12-11)
 - Lexifina uses Python. Vlad's stack is TS; Node 26 runs `.ts` directly, so no build step.
 
-## Not yet: the Tax Code (2026-12-11)
-- Податковий кодекс numbers provisions "14.1.54" (пункт, підпункт) instead of parts and points. It needs its own model.
+## The Tax Code gets its own model (2026-12-11)
+- Податковий кодекс numbers provisions "14.1.54" (пункт, підпункт). UaLaw/Tax models paths; a reference
+  also names its parents ("підпункт 14.1.212 пункту 14.1 статті 14"), so the chain itself is checked.
 
 ## Bare references stay unchecked (2026-12-11, measured)
 - Tried: treat "статтею 12" with no act named as a self-reference in codes. It added 45 faults, and the
