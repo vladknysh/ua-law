@@ -21,6 +21,7 @@ import UaLaw.Rules.Deferral
 import UaLaw.Rules.WorkTime
 import UaLaw.Rules.Election
 import UaLaw.Rules.ConstNumbers
+import UaLaw.Rules.Thresholds
 import UaLaw.Acts.Konstytutsiia
 import UaLaw.Refs.Konstytutsiia
 import UaLaw.Acts.KZpP
