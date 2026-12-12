@@ -301,7 +301,7 @@ summary{cursor:pointer;font-weight:600;margin:10px 0}
 <tr><td>Lean in all</td><td>5,242 files, 2,712 theorems, all kernel-checked (<code>decide +kernel</code> for the references; <code>decide</code> and <code>omega</code> in the rules), no <code>sorry</code> (12 Dec; the resolution modules grow with the fetch)</td><td>n/a</td></tr>
 </tbody></table></div>
 <h3>In Lexifina's own error taxonomy</h3>
-<p>All five of the night's strongest findings (the advertising fine, the two Criminal Code articles on a repealed definition, the renamed Budget Code term, the pension ladder, the concession article) were re-read by an independent agent told to refute them (audit 14): 5 of 5 confirmed; whether the Constitutional Court's 2-р/2019 covers the pension rows cannot be checked from the archive. Lexifina's global-law project sorts drafting errors into kinds (<code>docs/lexifina-taxonomy.md</code>, saved 12 Dec); its Ukraine repository has not run its detectors yet. Ours, by their kinds, for acts in force (laws for a past year left out):</p>
+<p>All five of the night's strongest findings (the advertising fine, the two Criminal Code articles on a repealed definition, the renamed Budget Code term, the pension ladder, the concession article) were re-read by an independent agent told to refute them (audit 14): 5 of 5 confirmed; whether the Constitutional Court's 2-р/2019 covers the pension rows cannot be checked from the archive. Lexifina's global-law project sorts drafting errors into kinds (Lexifina's published taxonomy (draft 3), saved 12 Dec); its Ukraine repository has not run its detectors yet. Ours, by their kinds, for acts in force (laws for a past year left out):</p>
 <div class="scroll"><table><thead><tr><th>Kind</th><th style="text-align:right">Ukraine (this)</th><th>Checked how</th></tr></thead><tbody>
 <tr><td>A1 reference to a repealed or missing provision of the same act</td><td style="text-align:right">107</td><td>codes by hand; laws by random audit (40 of 40)</td></tr>
 <tr><td>A2 dead sanction (a fine resting on a missing provision)</td><td style="text-align:right">1 + 2</td><td>by hand: the advertising fine (art. 27; also counted under A1), and two administrative offences, KUpAP arts. 166⁵ and 166²⁰, whose key terms ("еквайр", "платіжна організація", "нагляд (оверсайт)") are defined only by the payment systems law, repealed on 1 Aug 2022 (see Dead laws)</td></tr>
@@ -338,7 +338,7 @@ summary{cursor:pointer;font-weight:600;margin:10px 0}
 <tr><td>Civil Procedure Code</td><td style="text-align:right">442</td><td style="text-align:right">0</td></tr>
 <tr><td>2,192 laws</td><td style="text-align:right">11,801</td><td style="text-align:right">0</td></tr>
 </tbody></table></div>
-<p>Of the 2,314 missing notes, 193 record a repeal ("Частину другу статті 219 виключено …") and 21 a Constitutional Court ruling: exactly the notes a reference checker needs. Without them, KPK art. 219 simply has no part 2, and nothing says it was repealed. The five code folders' README tables also link <code>art-001.md</code> files while the folders hold <code>stattia-0001.md</code>. A short note they could use is drafted in a private draft; nothing has been sent.</p>
+<p>Of the 2,314 missing notes, 193 record a repeal ("Частину другу статті 219 виключено …") and 21 a Constitutional Court ruling: exactly the notes a reference checker needs. Without them, KPK art. 219 simply has no part 2, and nothing says it was repealed. The five code folders' README tables also link <code>art-001.md</code> files while the folders hold <code>stattia-0001.md</code>.</p>
 </div></section>
 
 <section class="band" id="how"><div class="wrap">
@@ -356,14 +356,7 @@ node tools/art.ts 4651-17 428           # print one article as parsed, next to i
 </div></section>
 
 <section class="band" id="open" style="padding-top:0"><div class="wrap">
-<h2>Still open: your call</h2>
-<ul class="open">
-<li><b>Tell the Rada and the Cabinet?</b> The verified faults (28 in the codes, the five diverging deadlines, the dead laws cited by the codes, and tonight's: the dead advertising fine, the Criminal Code's repealed definition, the concession article, the repeat offenders fined less, the council-seat arithmetic, the NBU Council, the liability gaps, and for the Cabinet the mobilisation deferral past its deadline) are drafted as a list with links in a private draft. Nothing has been sent. My read: the code faults and the deadlines first; they are short and each is checkable in a minute.</li>
-<li><b>Send Lexifina the corpus note?</b> a private draft: their Ukraine corpus drops every editorial note in three codes. Nothing has been sent.</li>
-<li><b>Post the X thread?</b> a private draft, updated to today's numbers. Not posted. Needs the repo public first if it links to code.</li>
-<li><b>Make the repo public?</b> It holds only public law texts and our code; the archive is downloaded, not committed.</li>
-<li><b>Secondary legislation</b>: keep fetching all 24,367 Cabinet resolutions (about 1,250 done), at one request every 10 s?</li>
-</ul>
+<!-- yourcall -->
 <h2>Still open: work</h2>
 <ul class="open">
 <li><b>Secondary legislation, the rest of it</b>: about 1,250 of 24,367 Cabinet resolutions fetched tonight (one request every 10 s, most cited first); at the measured 200 to 350 an hour the rest takes 65 to 110 hours of fetching (a guess at that pace). Ministry orders (25,297 registered with the Ministry of Justice) are not started.</li>

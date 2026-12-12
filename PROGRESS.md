@@ -21,8 +21,7 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
    a parser change moves the law counts a lot.
 - [x] Tax Code: 315 articles, 4,033 provisions, 1,508 refs; 9 faults verified by hand (art. 209 cited 6x after
    it lost force in 2017; two wrong-parent chains).
-3. [x] Report page: report/index.html ,
-   source report/index.html. Republish with publish_files (slug + base_version from get_artifact) after each change.
+3. [x] Report page: report/index.html.
 2. [x] Structural repeals: a chapter/paragraph/section repeal note between two surviving articles makes the
    missing numbers repealed stubs with that note (TsK 1100 → § 4 гл. 74, Law 1591-IX). 10 such notes in the codes.
 5. [x] Tax Code розділ XX: 14 підрозділи, 454 items, 122 refs proved; 3 cite item 15 of підрозділ 10 (IT regime,
