@@ -124,3 +124,11 @@
   each is bridged by a transitional rule or delays something that replaces nothing. The strongest cases are proved closed.
 - Lost: same-title successors in the register (6 of 6 false: the cards miss intermediate laws), and comparing a code
   article "виключено" by one law with one added by another (needs the amending laws' texts, which are not on disk).
+
+## Double sanctions: pairs, not a detector (12 Dec 2026)
+- Chosen (UaLaw/Rules/DoubleSanction.lean, tools/rules-double.ts): eight hand-picked pairs of administrative and
+  financial fines for one act, each amount quoted; Lean computes who can be fined twice and the combined maximum. A pair
+  is a candidate only when no text links the two fines ("незалежно від", "не звільняє").
+- Lost: an automatic pairing of every КУпАП article with Tax Code articles by word overlap (the Thresholds experience:
+  too many false pairs to read), and treating Constitution art. 61 as barring any double fine (it bars two liabilities
+  "одного виду" only, and ПК 111.1 lists administrative and financial as different kinds).
