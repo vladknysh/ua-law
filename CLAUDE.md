@@ -56,6 +56,7 @@ node tools/sameday.ts                 # provisions changed by two laws passed th
 node tools/periods.ts                 # date ladders ("з … по …") with gaps or overlaps
 node tools/textgaps.ts                # replaced currency (D2), past end dates (B3), spent tasks (E4), garbled text (E5); checks UaLaw/Cases/TextGaps.lean quotes (notes: docs/textgaps-notes.md)
 node tools/reserved.ts [--open]       # Cabinet resolutions that set fees or sanctions art. 92 reserves to laws: build/reserved.json, quote check for UaLaw/Cases/Reserved (hand verdicts: tools/reserved-review.json; notes: docs/reserved-notes.md)
+node tools/repealgap.ts               # repeal before replacement (E1): repeals timed before the repealing act starts, register cards; checks UaLaw/Cases/RepealGap.lean quotes (notes: docs/repealgap-notes.md)
 PATH=$HOME/.elan/bin:$PATH lake build # prove everything (about 1 min)
 pnpm typecheck
 ```

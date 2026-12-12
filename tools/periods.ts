@@ -29,8 +29,10 @@ for (const spec of [...ACTS, ...laws()]) {
     // end ("по" inclusive or "до" exclusive) to keep the comparison simple.
     const rs: { from: number; to: number; incl: boolean; line: number; text: string }[] = [];
     a.lines.slice(1).forEach((raw, i) => {
-      const t = norm(raw);
-      if (t.startsWith("{")) return;
+      // A paragraph can open with editorial notes and carry the rule after them ("{У період дії воєнного стану …} Право
+      // на …"): 72 such paragraphs (build/textgaps.json, E5 note-glued). Drop the leading notes, read the rest.
+      const t = norm(raw).replace(/^(?:\{[^{}]*\}\s*)+/, "");
+      if (!t || t.startsWith("{")) return;
       for (const m of t.matchAll(RANGE)) {
         const from = day(m, 1), to = day(m, 7);
         if (!(to > from)) continue;
