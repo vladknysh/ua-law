@@ -40,8 +40,8 @@ const UNIT_RE: [Unit, string][] = [
 const unitOf = (u: string): Unit => UNIT_RE.find(([, re]) => new RegExp(`^(?:${re})$`).test(u))![0];
 const ABS = new RegExp(`(?:від (${N}) до )?(${N}) (${UNIT_RE.map(([, r]) => r).join("|")})`, "g");
 /** A percentage and the words after it that name its base ("вартості цих товарів"): up to nine words, ending
- * before a bound ("але не більше …"), an alternative ("або 25 відсотків …") or the clause's end. */
-const PCT = new RegExp(`(?:від (${N}) до )?(${N}) відсот[а-яіїє]*(?=((?: (?!але |або |не |за кожн)[^ ;:\\n]+){1,9}))`, "g");
+ * before a bound ("але не більше …"), an alternative ("або 25 відсотків …"), "з конфіскацією" or the clause's end. */
+const PCT = new RegExp(`(?:від (${N}) до )?(${N}) відсот[а-яіїє]*(?=((?: (?!але |або |не |за кожн|з конфіскац)[^ ;:\\n]+){1,9}))`, "g");
 /** A multiple of a sum: "у подвійному розмірі сум, що були використані …", "в розмірі вартості відчуженого майна". */
 const TIMES = /(?:у |в )(подвійному |потрійному )?розмірі (сум,? що були використані|вартості відчуженого майна)/g;
 

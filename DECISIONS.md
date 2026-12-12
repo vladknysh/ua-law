@@ -67,3 +67,10 @@
 - Rejected: counting links.csv "refers to" edges from acts in force to acts no longer in force (21,271 after filters).
   Audit 11 read a random 40 against the texts: 5 real (13%). Inventories, spent acts, appointments, court decisions
   and stale edges dominate. Filters fitted on that sample might reach about 50%, untested.
+
+## Penalty units are never converted (12 Dec 2026)
+- Chosen (tools/penalties2.ts, Customs and Tax Code): compare fines only within one unit and, for percentages, one base
+  (value of goods, the tax, the invoice's VAT, …); floors and caps of a percentage count as amounts in their own unit.
+- Rejected: converting hryvnias, МЗП, ПМ and НМДГ into one scale. МЗП and ПМ are "встановленого законом на 1 січня"
+  each year, and a percentage depends on the case, so any conversion picks a year and a case. Ladders with no unit in
+  common are listed as not compared instead.
