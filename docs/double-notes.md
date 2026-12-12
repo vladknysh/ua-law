@@ -163,3 +163,20 @@ against court practice.
 * 3817-IX ст. 73: the same.
 * КУпАП 155^1 and 164: no mention of a financial fine, the Tax Code or 265/95-вр.
 * ПК ст. 127 still repealed.
+
+## Audit 28 (independent, adversarial)
+
+No claim refuted. Corrections:
+- The reason ПК 111.3 does not reach 265/95-вр and 3817-IX fines is not ПК 109.1 (its "(у випадках, прямо
+  передбачених цим Кодексом)" qualifies "винне", not the scope). It is ПК 14.1.265 #n779, 109.2 #n2352 and the title of
+  art. 112 #n2361, which set "податкове правопорушення" apart from "порушення іншого законодавства". The 109.1 context
+  row in tools/rules-double.ts carries the old rationale; read it with this note.
+- ПК 111.1 #n2356 and 111.2 para. 2 #n17913 apply the financial, administrative and criminal kinds to breaches of
+  "іншого законодавства, контроль за дотриманням якого покладено на контролюючі органи": a general design text that
+  covers 265/95-вр and 3817-IX, though not a "не звільняє" clause tying the two fines together.
+- Pair 4 has a territorial limit: 265/95-вр розділ II п. 14 #n484 exempts sales on occupied and combat territories from
+  that law but not from КУпАП 155^1, so only one fine falls there. A temporary ФОП rate (п. 15 #n490) expired 31.07.2025.
+- "No pair is barred" holds for Ukrainian texts only. From memory, not checked here: the ECHR's ne bis in idem case
+  law (Protocol 7 art. 4; Engel, Zolotukhin, A and B v Norway) looks at substance, not at what a state calls the kinds,
+  and could bar pairing a large КУпАП 164 fine with a 3817-IX fine.
+- Amounts: 5 random rows and the pair 5 and 6 maxima (59,941; 423,115 UAH) recomputed and confirmed.
