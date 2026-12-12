@@ -427,7 +427,7 @@ theorem floors_fit (vs : List Nat) (m : Nat) (hm0 : 0 < m) (hm : m ≤ vs.sum / 
 lower quota against the exact share holds always (`lower_quota`). The upper quota against the exact share can
 fail because ст. 183 ч. 4 floors the quota: a 10-seat council, votes 4, 2, 34. All three pass (2 of 40 is exactly
 5 percent). The pool is 7, the quota 40 / 7 = 5 instead of 5.71, so the third party's whole quotas are 6 and it wins
-the last remainder seat on the votes tie-break: 7 pool seats against an exact share of 5.95 (upper quota 6). -/
+the last remainder seat on the votes tie-break: 7 proportional seats (under the reading that subtracts the guaranteed seats) against an exact share of 5.95 (upper quota 6). -/
 theorem upper_quota_fails :
     totals (council 10) [pv 4, pv 2, pv 34] = .ok [1, 1, 8] ∧ quota (council 10) [pv 4, pv 2, pv 34] = 5 ∧
     34 * 7 / 40 + 1 < 8 - 1 := by decide +kernel

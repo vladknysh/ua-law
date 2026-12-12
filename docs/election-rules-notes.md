@@ -93,7 +93,7 @@ parameter sets.
   because a rounded-down quota only raises a party's whole quotas.
 * `upper_quota_fails` (measured): the upper quota can fail. A 10-seat council, votes 4, 2 and 34: the pool is 7, the
   quota is 5 instead of 5.71, the third party's whole quotas are already 6, and it wins the last remainder seat on
-  the votes tie-break. It gets 7 pool seats; its exact share is 5.95, so the upper quota is 6. (The second party has
+  the votes tie-break. It gets 7 proportional seats (under the reading that subtracts the guaranteed seats); its exact share is 5.95, so the upper quota is 6. (The second party has
   exactly 5 percent and passes.)
 * At Rada scale no upper-quota violation turned up: 0 in 499 993 random elections of 2 to 7 parties with up to
   5 million votes each (measured by a scratch search, not committed; not a proof).
