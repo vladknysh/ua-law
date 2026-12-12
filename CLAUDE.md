@@ -65,3 +65,6 @@ pnpm typecheck
 - No paid AI API calls without asking Vlad first.
 - Commit before trying an experiment. Restoring a file from git (`git checkout <file>`) drops uncommitted fixes
   too: that silently undid the audit round-2 fixes once, and round 3 found the same bugs again.
+- The repo is public (github.com/vladknysh/ua-law). `drafts/` (unsent letters, the X thread, the report's "your call"
+  box) and `vendor/` (third-party corpora, Lexifina's taxonomy) are gitignored and must stay out of every commit.
+  `report/index.html` holds `<!-- yourcall -->` where the private box is inserted only for the private copy.
