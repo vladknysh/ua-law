@@ -67,15 +67,17 @@ def kopecks (krb : Nat) : Nat × Bool :=
   (krb * kopecksPerHryvnia / krbPerHryvnia, krb * kopecksPerHryvnia % krbPerHryvnia == 0)
 
 /-- Law "Про пенсійне забезпечення" (1788-XII), art. 79 (laws/show/1788-12#n639): pensions are rounded to the
-karbovanets. The rounding unit is a thousandth of a kopeck, so read as written the rule rounds nothing. -/
+karbovanets. The rounding unit is a thousandth of a kopeck. Dead words, not a live rule: since 2017 the act only
+grants the right to a long-service pension and amounts are computed under 1058-IV (audit 26). -/
 def pensionRounding : Quote := ⟨"1788-12", "n639",
   "частина карбованця менше п’ятдесяти копійок не враховується, а п’ятдесят копійок і більше округлюється до карбованця"⟩
 theorem pension_rounding_unit_below_kopeck : belowKopeck 1 := by decide
 
 /-- Law "Про приватизацію державного житлового фонду" (2482-XII), art. 4 (laws/show/2482-12#n44): a housing cheque is
-worth 12 thousand karbovanets per citizen, which is 12 kopecks. -/
+worth 12 thousand karbovanets per citizen, which is 12 kopecks, "subject to periodic indexation" by the Cabinet; free
+privatisation is measured in square metres, so this is a dead-currency word, not an operative amount (audit 26). -/
 def housingCheque : Quote := ⟨"2482-12", "n44",
-  "з розрахунку на кожного громадянина України - 12 тис. карбованців"⟩
+  "з розрахунку на кожного громадянина України - 12 тис. карбованців. Ця сума підлягає періодичній індексації"⟩
 theorem housing_cheque_12_kopecks : kopecks 12000 = (12, true) := by decide
 
 /-- Chornobyl law (796-XII), art. 54 (laws/show/796-12#n529): the earnings cap for 1986-1990 work in the exclusion zone,
@@ -112,8 +114,8 @@ def kasProsecutors2021 : Dated := ⟨⟨"2747-15", "n12736",
   "Тимчасово, до 1 вересня 2021 року, рішення кадрової комісії Офісу Генерального прокурора"⟩, 20210901⟩
 
 /-- E4. Land Code, transitional point 6 (laws/show/2768-14#n1926): holders of permanent use rights "повинні до
-1 січня 2008 року переоформити" them into ownership or lease. The deadline is 18 years gone; the duty still binds, and
-the Constitutional Court (5-рп/2005) struck it only as far as it was unfunded. -/
+1 січня 2008 року переоформити" them into ownership or lease. The deadline is 18 years gone. Audit 26 refuted reading it as binding: the
+paragraph's own note says the duty lost force (5-рп/2005) "в частині зобов'язання переоформити", so this is spent text. -/
 def landReregistration : Dated := ⟨⟨"2768-14", "n1926",
   "повинні до 1 січня 2008 року переоформити у встановленому порядку право власності або право оренди на них"⟩, 20080101⟩
 
@@ -134,8 +136,9 @@ The word is doubled and no article is named. -/
 def vyk239 : Quote := ⟨"396-20", "n3313",
   "у порядку, встановленому частиною частиною десятою цього Кодексу."⟩
 theorem vyk239_doubled : hasDoubled vyk239 = true := by decide +kernel
-/-- …the rule it means, art. 239 part 10, exists: the fix is "частиною десятою цієї статті". -/
-theorem vyk239_part10_exists : check VyK.act { art := ⟨239, 0⟩, part := ⟨10, 0⟩ } = none := by decide +kernel
+/-- …the rule it means is art. 36 part 10 (art. 167 part 8 cites the same rule as "частиною десятою статті 36 цього
+Кодексу"; art. 239 part 10 is about recalling an observer, audit 26). It exists: the fix is "частиною десятою статті 36". -/
+theorem vyk239_means_art36_part10 : check VyK.act { art := ⟨36, 0⟩, part := ⟨10, 0⟩ } = none := by decide +kernel
 
 /-- Law "Про географічні зазначення спиртних напоїв" (2800-IX), art. 17 part 3 (laws/show/2800-20#n312): "статті статті 61". -/
 def spirits : Quote := ⟨"2800-20", "n312", "частини дев’ятої статті статті 61 Закону України"⟩

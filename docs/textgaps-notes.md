@@ -137,3 +137,20 @@ ends is a guess).
   coupon-karbovanets. **Foreign roubles**: Russian and Belarusian roubles are live currencies (2121-14 #n2934 on
   exchanging them is itself a B3 hit: "Тимчасово, до 31 грудня 2024 року").
 - **Budget laws for past years**: spent as a whole, already counted elsewhere; not B3, E4 or D2 defects.
+
+## Audit 26 (independent, adversarial)
+
+1 refuted, 4 qualified, 3 confirmed. Changes made:
+- Land Code X.6 (2768-14#n1926): refuted as binding. The paragraph's own note says the re-registration duty lost force
+  (5-рп/2005), so it is spent text, not a live duty. Dropped from the strongest hits.
+- Electoral Code art. 239 part 9: the doubled word and missing article are real, but the rule meant is art. 36 part 10
+  (art. 167 part 8 cites it that way), not art. 239 part 10. Lean now proves `vyk239_means_art36_part10`.
+- 1788-12 art. 79 and 2482-12 art. 4: real dead-currency words, but neither amount is operative (the first act no longer
+  computes amounts; the cheque is indexed and privatisation is in square metres). Verdicts changed to descriptive, so D2
+  has 1 operative amount in live acts, not 3.
+- 3166-17#n137: the archive HTML closes the note with markup, so only a brace-tracking parser (ours) misreads points 14
+  to 18. Cosmetic.
+- 2704-19 art. 33 part 7 ("року року") and 1058-15 art. 27 part 3 (the 2017 cap still printed): confirmed.
+- Precision rechecked: B3 8 of 10 real, 1 borderline; E4 relative deadlines 5 of 5. Two method gaps: "з … по" date
+  ranges can slip through the exclusion (2755-17#n8488), and B3 ignores the Rada's "/* … */" marks for text a
+  Constitutional Court decision affected.
