@@ -45,6 +45,7 @@ node tools/penalties.ts [--check]     # KUpAP and KK: graver forms never punishe
 node tools/rules-deferral.ts          # quote check for UaLaw/Rules/Deferral (mobilisation deferrals; notes: docs/deferral-rules-notes.md)
 node tools/rules-worktime.ts          # quote check for UaLaw/Rules/WorkTime (Labour Code vs the martial-law regime; notes: docs/worktime-rules-notes.md)
 node tools/rules-election.ts          # quote check for UaLaw/Rules/Election (Electoral Code seat allocation; notes: docs/election-rules-notes.md)
+node tools/constnum.ts [--check]      # numbers the Constitution sets vs the laws that implement them (UaLaw/Rules/ConstNumbers.lean; notes: docs/constnum-notes.md)
 node tools/failed.ts                  # amendments the Rada passed that the editors could not apply ("внести неможливо")
 node tools/periods.ts                 # date ladders ("з … по …") with gaps or overlaps
 PATH=$HOME/.elan/bin:$PATH lake build # prove everything (about 1 min)

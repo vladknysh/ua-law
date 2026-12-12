@@ -20,6 +20,7 @@ import UaLaw.Rules.Penalties
 import UaLaw.Rules.Deferral
 import UaLaw.Rules.WorkTime
 import UaLaw.Rules.Election
+import UaLaw.Rules.ConstNumbers
 import UaLaw.Acts.Konstytutsiia
 import UaLaw.Refs.Konstytutsiia
 import UaLaw.Acts.KZpP
