@@ -117,3 +117,10 @@
 - Lost: searching every act in the archive for an uncited delegation by shared rare words and amounts. Loose thresholds
   matched nearly everything wrongly; strict ones missed the plainest case (Decree 7-93 delegates visa fees in a table
   whose subject and "Кабінет" clause sit in separate cells). Measured on the 58 open candidates of 12 Dec.
+
+## Repeal before replacement (E1): a negative result, kept as a check (12 Dec 2026)
+- Chosen (tools/repealgap.ts, UaLaw/Cases/RepealGap.lean): compare each repeal's effective date only with its own
+  repealer's start date and with the replacement's commencement in the same act; every hit read by hand. 0 of 20 real:
+  each is bridged by a transitional rule or delays something that replaces nothing. The strongest cases are proved closed.
+- Lost: same-title successors in the register (6 of 6 false: the cards miss intermediate laws), and comparing a code
+  article "виключено" by one law with one added by another (needs the amending laws' texts, which are not on disk).
