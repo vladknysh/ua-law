@@ -8,8 +8,8 @@ open UaLaw
 
 def ok_0 : List Ref := [
   { src := ⟨15, 0⟩, line := 263, tgt := { art := ⟨14, 0⟩ } },
-  { src := ⟨128, 0⟩, line := 252, tgt := { art := ⟨14, 0⟩ } },
-  { src := ⟨591, 0⟩, line := 1569, tgt := { art := ⟨23, 0⟩, part := ⟨3, 0⟩ } }
+  { src := ⟨132, 0⟩, line := 252, tgt := { art := ⟨14, 0⟩ } },
+  { src := ⟨622, 0⟩, line := 1569, tgt := { art := ⟨23, 0⟩, part := ⟨3, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L427963.act ok_0 = true := by decide +kernel
 

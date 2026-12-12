@@ -7,12 +7,12 @@ namespace UaLaw.Sec.L234658
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨343, 0⟩, line := 23, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨343, 0⟩, line := 23, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨343, 0⟩, line := 36, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨343, 0⟩, line := 45, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨343, 0⟩, line := 53, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨379, 0⟩, line := 7, tgt := { art := ⟨5, 0⟩, part := ⟨2, 0⟩ } }
+  { src := ⟨361, 0⟩, line := 23, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨361, 0⟩, line := 23, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨361, 0⟩, line := 36, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨361, 0⟩, line := 45, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨361, 0⟩, line := 53, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨401, 0⟩, line := 7, tgt := { art := ⟨5, 0⟩, part := ⟨2, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L234658.act ok_0 = true := by decide +kernel
 

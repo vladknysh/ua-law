@@ -13,7 +13,7 @@ import { ACTS, actNo, adopted, deadTitles, laws, orgnums } from "./acts.ts";
 import { readArchived, readArchivedOld } from "./html.ts";
 import { loadAct } from "./rada.ts";
 import { check, concrete, repealNote, restated, type Fault, type One, type Ref1 } from "./check.ts";
-import { cards, secLines } from "./secfetch.ts";
+import { cards, plain, secLines } from "./secfetch.ts";
 
 const ROOT = new URL("../", import.meta.url).pathname;
 const SEC = `${ROOT}build/sec/`;
@@ -50,6 +50,8 @@ const adoption = new Map(readFileSync(`${ROOT}build/all/doc.txt`, "latin1").spli
 type Hit = Ref1 & { doc: string; where: string; fault: Fault; basis: boolean };
 const ok = new Map<string, Ref1[]>(), bad = new Map<string, Hit[]>();
 const docs: string[] = [];
+let linked = 0, agree = 0;
+const disagree: Record<string, string>[] = [];
 let total = 0, flat = 0, predecessor = 0, otherNreg = 0, withRefs = 0, namesake = 0, amending = 0;
 const dead = deadTitles(), orgnum = orgnums();
 const files = readdirSync(SEC).filter((f) => f.endsWith(".html")).sort();
@@ -63,6 +65,17 @@ for (const file of files) {
   // Rules of Procedure from 2009 and 2011).
   if (/^Про внесення змін/i.test(titleOf.get(c.dokid) ?? "")) { amending++; continue; }
   const lines = secLines(file);
+  // The editors' links per paragraph anchor: <a href="/go/2232-12">статті 10 - 1</a>.
+  const linksAt = new Map<string, { nreg: string; text: string }[]>();
+  {
+    const html = readFileSync(join(SEC, file), "utf8");
+    let at = "";
+    for (const m of html.slice(html.search(/<body/i)).matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
+      at = m[1]!.match(/<a name="?(n\d+)"?/)?.[1] ?? at;
+      for (const a of m[1]!.matchAll(/<a href="\/go\/([^"#]+)[^"]*"[^>]*>([\s\S]*?)<\/a>/gi))
+        (linksAt.get(at) ?? linksAt.set(at, []).get(at)!).push({ nreg: decodeURIComponent(a[1]!), text: a[2]!.replace(/<[^>]+>/g, "") });
+    }
+  }
   const docNo: No = { n: docs.push(c.nreg) - 1, s: 0 };
   // One pseudo-article: a resolution has numbered points, not articles; only references naming an act count.
   const art: Art = { no: docNo, file, title: "", excluded: false, numbered: false, parts: [], lines: ["# Стаття 0", ...lines.map((l) => l.text)] };
@@ -74,6 +87,10 @@ for (const file of files) {
   for (const f0 of scan.found) {
     const t = targets.get(f0.act);
     if (!t) continue;
+    // Grade the act we picked against the editors' own link on the same words, when there is one.
+    const anchor = lines[f0.line - 2]?.anchor ?? "";
+    const link = (linksAt.get(anchor) ?? []).find((x) => /\d/.test(x.text) && plain(f0.quote).toLowerCase().replace(/\^/g, "").startsWith(plain(x.text).toLowerCase().replace(/\^/g, "").replace(/\s+/g, " ").trim()));
+    if (link) { linked++; if (link.nreg.toLowerCase() === t.rada.toLowerCase()) agree++; else disagree.push({ doc: c.nreg, where: anchor, quote: f0.quote, ours: t.rada, rada: link.nreg }); }
     const line = norm(art.lines[f0.line - 1] ?? "");
     const at = line.indexOf(f0.quote.slice(0, 40));
     const bracket = at >= 0 ? line.slice(at + f0.quote.length, at + f0.quote.length + 120).match(/^[^()]{0,90}?\(\s*(\d[^\s()]*)\s*\)/) : null;
@@ -131,5 +148,6 @@ const broken = [...bad.entries()].flatMap(([tid, hs]) => hs.map((h) => ({
   doc: h.doc, where: h.where, target: `${tid} ст. ${showNo(h.tgt.art)}${h.tgt.part.n ? ` ч. ${showNo(h.tgt.part)}` : ""}${h.tgt.point ? ` п. ${showNo(h.tgt.point)}` : ""}`,
   rada: targets.get(tid)!.rada, fault: h.fault, basis: h.basis, repealedBy: repealNote(targets.get(tid)!.arts, h.tgt, h.fault), quote: h.quote,
 })));
-writeFileSync(`${ROOT}build/secrefs.json`, JSON.stringify({ resolutions: docs.length, amending, withRefs, refs: total, flat, predecessor, otherNreg, namesake, docs, broken }, null, 1));
+writeFileSync(`${ROOT}build/secrefs.json`, JSON.stringify({ resolutions: docs.length, amending, linkEval: { linked, agree, disagree }, withRefs, refs: total, flat, predecessor, otherNreg, namesake, docs, broken }, null, 1));
+console.log(`act resolution vs the editors' links: ${agree} of ${linked} agree`);
 console.log(`${docs.length} resolutions (${amending} amending acts skipped), ${withRefs} cite a code or law by article: ${total} references, ${broken.length} broken; ${flat} ambiguous (lost superscript), ${predecessor} predecessor, ${otherNreg} bracketed or numbered other act, ${namesake} to a title a repealed law also carried`);

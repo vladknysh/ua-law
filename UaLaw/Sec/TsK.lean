@@ -7,24 +7,24 @@ namespace UaLaw.Sec.TsK
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨44, 0⟩, line := 7, tgt := { art := ⟨49, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 411, tgt := { art := ⟨331, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 454, tgt := { art := ⟨331, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 454, tgt := { art := ⟨332, 0⟩ } },
-  { src := ⟨124, 0⟩, line := 103, tgt := { art := ⟨606, 0⟩ } },
-  { src := ⟨223, 0⟩, line := 343, tgt := { art := ⟨74, 0⟩ } },
-  { src := ⟨259, 0⟩, line := 378, tgt := { art := ⟨623, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨259, 0⟩, line := 382, tgt := { art := ⟨22, 0⟩ } },
-  { src := ⟨259, 0⟩, line := 390, tgt := { art := ⟨22, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨307, 0⟩, line := 38, tgt := { art := ⟨884, 0⟩ } },
-  { src := ⟨398, 0⟩, line := 283, tgt := { art := ⟨245, 0⟩ } },
-  { src := ⟨398, 0⟩, line := 284, tgt := { art := ⟨245, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨451, 0⟩, line := 261, tgt := { art := ⟨1268, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨451, 0⟩, line := 262, tgt := { art := ⟨1277, 0⟩ } },
-  { src := ⟨582, 0⟩, line := 298, tgt := { art := ⟨849, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨629, 0⟩, line := 354, tgt := { art := ⟨92, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨648, 0⟩, line := 267, tgt := { art := ⟨207, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨707, 0⟩, line := 504, tgt := { art := ⟨75, 0⟩ } }
+  { src := ⟨46, 0⟩, line := 7, tgt := { art := ⟨49, 0⟩ } },
+  { src := ⟨85, 0⟩, line := 411, tgt := { art := ⟨331, 0⟩ } },
+  { src := ⟨85, 0⟩, line := 454, tgt := { art := ⟨331, 0⟩ } },
+  { src := ⟨85, 0⟩, line := 454, tgt := { art := ⟨332, 0⟩ } },
+  { src := ⟨128, 0⟩, line := 103, tgt := { art := ⟨606, 0⟩ } },
+  { src := ⟨235, 0⟩, line := 343, tgt := { art := ⟨74, 0⟩ } },
+  { src := ⟨272, 0⟩, line := 378, tgt := { art := ⟨623, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨272, 0⟩, line := 382, tgt := { art := ⟨22, 0⟩ } },
+  { src := ⟨272, 0⟩, line := 390, tgt := { art := ⟨22, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨323, 0⟩, line := 38, tgt := { art := ⟨884, 0⟩ } },
+  { src := ⟨421, 0⟩, line := 283, tgt := { art := ⟨245, 0⟩ } },
+  { src := ⟨421, 0⟩, line := 284, tgt := { art := ⟨245, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨475, 0⟩, line := 261, tgt := { art := ⟨1268, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨475, 0⟩, line := 262, tgt := { art := ⟨1277, 0⟩ } },
+  { src := ⟨612, 0⟩, line := 298, tgt := { art := ⟨849, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨662, 0⟩, line := 354, tgt := { art := ⟨92, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨682, 0⟩, line := 267, tgt := { art := ⟨207, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨748, 0⟩, line := 504, tgt := { art := ⟨75, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve TsK.act ok_0 = true := by decide +kernel
 
