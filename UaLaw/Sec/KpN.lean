@@ -7,19 +7,16 @@ namespace UaLaw.Sec.KpN
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨37, 0⟩, line := 3632, tgt := { art := ⟨14, 0⟩ } },
-  { src := ⟨37, 0⟩, line := 3921, tgt := { art := ⟨14, 0⟩ } },
-  { src := ⟨714, 0⟩, line := 220, tgt := { art := ⟨13, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨714, 0⟩, line := 220, tgt := { art := ⟨13, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨714, 0⟩, line := 220, tgt := { art := ⟨13, 0⟩, part := ⟨5, 0⟩ } },
-  { src := ⟨845, 0⟩, line := 7, tgt := { art := ⟨39, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨881, 0⟩, line := 8, tgt := { art := ⟨16, 0⟩, part := ⟨6, 0⟩ } },
-  { src := ⟨881, 0⟩, line := 280, tgt := { art := ⟨13, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨881, 0⟩, line := 280, tgt := { art := ⟨13, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨881, 0⟩, line := 280, tgt := { art := ⟨13, 0⟩, part := ⟨5, 0⟩ } },
-  { src := ⟨881, 0⟩, line := 302, tgt := { art := ⟨13, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨881, 0⟩, line := 302, tgt := { art := ⟨13, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨881, 0⟩, line := 302, tgt := { art := ⟨13, 0⟩, part := ⟨5, 0⟩ } }
+  { src := ⟨33, 0⟩, line := 3632, tgt := { art := ⟨14, 0⟩ } },
+  { src := ⟨33, 0⟩, line := 3921, tgt := { art := ⟨14, 0⟩ } },
+  { src := ⟨746, 0⟩, line := 7, tgt := { art := ⟨39, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨777, 0⟩, line := 8, tgt := { art := ⟨16, 0⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨777, 0⟩, line := 280, tgt := { art := ⟨13, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨777, 0⟩, line := 280, tgt := { art := ⟨13, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨777, 0⟩, line := 280, tgt := { art := ⟨13, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨777, 0⟩, line := 302, tgt := { art := ⟨13, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨777, 0⟩, line := 302, tgt := { art := ⟨13, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨777, 0⟩, line := 302, tgt := { art := ⟨13, 0⟩, part := ⟨5, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve KpN.act ok_0 = true := by decide +kernel
 

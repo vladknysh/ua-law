@@ -130,8 +130,6 @@ def ok_L537160_0 : List Ref := [
   { src := ⟨73, 0⟩, line := 52, tgt := { art := ⟨56, 0⟩ } },
   { src := ⟨73, 0⟩, line := 52, tgt := { art := ⟨60, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨73, 0⟩, line := 64, tgt := { art := ⟨73, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨73, 0⟩, line := 65, tgt := { art := ⟨73, 0⟩, point := some ⟨3, 0⟩ } },
-  { src := ⟨73, 0⟩, line := 65, tgt := { art := ⟨73, 0⟩, point := some ⟨6, 0⟩ } },
   { src := ⟨73, 0⟩, line := 65, tgt := { art := ⟨73, 0⟩, part := ⟨2, 0⟩, point := some ⟨3, 0⟩ } },
   { src := ⟨73, 0⟩, line := 65, tgt := { art := ⟨73, 0⟩, part := ⟨2, 0⟩, point := some ⟨6, 0⟩ } },
   { src := ⟨73, 0⟩, line := 65, tgt := { art := ⟨73, 0⟩, part := ⟨2, 0⟩, point := some ⟨24, 0⟩ } },

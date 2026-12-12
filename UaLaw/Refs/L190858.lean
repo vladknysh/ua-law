@@ -188,6 +188,8 @@ theorem ok_L21161_0_resolve : allResolve L21161.act ok_L21161_0 = true := by dec
 /-- References from L190858 to L8999 that resolve (chunk 0). -/
 def ok_L8999_0 : List Ref := [
   { src := ⟨77, 0⟩, line := 25, tgt := { art := ⟨3, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨77, 0⟩, line := 25, tgt := { art := ⟨2, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨77, 0⟩, line := 25, tgt := { art := ⟨1, 0⟩, point := some ⟨5, 0⟩ } },
   { src := ⟨77, 0⟩, line := 25, tgt := { art := ⟨4, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨99, 0⟩, line := 3, tgt := { art := ⟨1, 0⟩, point := some ⟨5, 0⟩ } },
   { src := ⟨99, 0⟩, line := 3, tgt := { art := ⟨1, 0⟩, point := some ⟨7, 0⟩ } },

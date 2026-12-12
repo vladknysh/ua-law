@@ -10,7 +10,6 @@ open UaLaw
 def ok_L438365_0 : List Ref := [
   { src := ⟨1, 0⟩, line := 72, tgt := { art := ⟨1, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨2, 0⟩, line := 3, tgt := { art := ⟨11, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨2, 0⟩, line := 17, tgt := { art := ⟨45, 0⟩, part := ⟨1, 0⟩ } },
   { src := ⟨2, 0⟩, line := 23, tgt := { art := ⟨31, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨2, 0⟩, line := 23, tgt := { art := ⟨24, 0⟩ } },
   { src := ⟨2, 0⟩, line := 23, tgt := { art := ⟨45, 0⟩, part := ⟨2, 0⟩ } },

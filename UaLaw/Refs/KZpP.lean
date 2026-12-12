@@ -61,6 +61,7 @@ def ok_KZpP_0 : List Ref := [
   { src := ⟨41, 0⟩, line := 16, tgt := { art := ⟨43, 0⟩ } },
   { src := ⟨41, 0⟩, line := 17, tgt := { art := ⟨41, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },
   { src := ⟨41, 0⟩, line := 17, tgt := { art := ⟨41, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } },
+  { src := ⟨42, 1⟩, line := 3, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
   { src := ⟨42, 1⟩, line := 3, tgt := { art := ⟨41, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } },
   { src := ⟨42, 1⟩, line := 4, tgt := { art := ⟨42, 0⟩ } },
   { src := ⟨43, 0⟩, line := 4, tgt := { art := ⟨173, 6⟩ } },

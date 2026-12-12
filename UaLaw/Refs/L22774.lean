@@ -128,9 +128,7 @@ theorem ok_KK_0_resolve : allResolve KK.act ok_KK_0 = true := by decide +kernel
 
 /-- References from L22774 to L499296 that resolve (chunk 0). -/
 def ok_L499296_0 : List Ref := [
-  { src := ⟨9, 0⟩, line := 3, tgt := { art := ⟨36, 0⟩, part := ⟨2, 0⟩, point := some ⟨1, 0⟩ } },
-  { src := ⟨9, 0⟩, line := 7, tgt := { art := ⟨31, 0⟩, part := ⟨2, 0⟩, point := some ⟨1, 0⟩ } },
-  { src := ⟨9, 0⟩, line := 7, tgt := { art := ⟨31, 0⟩, part := ⟨2, 0⟩, point := some ⟨9, 0⟩ } }
+  { src := ⟨9, 0⟩, line := 3, tgt := { art := ⟨36, 0⟩, part := ⟨2, 0⟩, point := some ⟨1, 0⟩ } }
 ]
 
 theorem ok_L499296_0_resolve : allResolve L499296.act ok_L499296_0 = true := by decide +kernel

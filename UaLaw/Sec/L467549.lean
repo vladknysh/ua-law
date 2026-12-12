@@ -42,9 +42,9 @@ def ok_0 : List Ref := [
   { src := ⟨10, 0⟩, line := 49, tgt := { art := ⟨3, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨10, 0⟩, line := 50, tgt := { art := ⟨3, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨10, 0⟩, line := 50, tgt := { art := ⟨3, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨62, 0⟩, line := 66, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨881, 0⟩, line := 260, tgt := { art := ⟨3, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨881, 0⟩, line := 260, tgt := { art := ⟨3, 0⟩, part := ⟨6, 0⟩ } }
+  { src := ⟨56, 0⟩, line := 66, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨777, 0⟩, line := 260, tgt := { art := ⟨3, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨777, 0⟩, line := 260, tgt := { art := ⟨3, 0⟩, part := ⟨6, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L467549.act ok_0 = true := by decide +kernel
 

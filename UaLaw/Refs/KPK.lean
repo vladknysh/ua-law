@@ -1469,6 +1469,30 @@ def ok_KK_0 : List Ref := [
   { src := ⟨286, 0⟩, line := 5, tgt := { art := ⟨401, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨287, 0⟩, line := 13, tgt := { art := ⟨401, 0⟩, part := ⟨5, 0⟩ } },
   { src := ⟨288, 0⟩, line := 6, tgt := { art := ⟨401, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨191, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨191, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨191, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨191, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨146, 1⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨147, 0⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨146, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨146, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨127, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨121, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨109, 0⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨110, 0⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨110, 2⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨111, 0⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨111, 1⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨111, 2⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨112, 0⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨113, 0⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨114, 0⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨114, 1⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨114, 2⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨115, 0⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨116, 0⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨118, 0⟩ } },
   { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨209, 0⟩ } },
   { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨255, 0⟩ } },
   { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨255, 1⟩ } },
@@ -1484,7 +1508,13 @@ def ok_KK_0 : List Ref := [
   { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨258, 4⟩ } },
   { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨258, 5⟩ } },
   { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨258, 6⟩ } },
-  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨348, 0⟩ } },
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨348, 0⟩ } }
+]
+
+theorem ok_KK_0_resolve : allResolve KK.act ok_KK_0 = true := by decide +kernel
+
+/-- References from KPK to KK that resolve (chunk 1). -/
+def ok_KK_1 : List Ref := [
   { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨364, 0⟩ } },
   { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨364, 1⟩ } },
   { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨365, 0⟩ } },
@@ -1508,13 +1538,7 @@ def ok_KK_0 : List Ref := [
   { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨442, 0⟩ } },
   { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨442, 1⟩ } },
   { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨443, 0⟩ } },
-  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨444, 0⟩ } }
-]
-
-theorem ok_KK_0_resolve : allResolve KK.act ok_KK_0 = true := by decide +kernel
-
-/-- References from KPK to KK that resolve (chunk 1). -/
-def ok_KK_1 : List Ref := [
+  { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨444, 0⟩ } },
   { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨445, 0⟩ } },
   { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨446, 0⟩ } },
   { src := ⟨297, 1⟩, line := 5, tgt := { art := ⟨447, 0⟩ } },

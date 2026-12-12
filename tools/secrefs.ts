@@ -43,13 +43,14 @@ for (const spec of [...ACTS, ...lawSpecs]) {
 const titles = new Map(lawSpecs.filter((l) => targets.has(l.id)).map((l) => [l.titleKey, l.id]));
 const dates = adopted();
 const card = new Map(cards().map((c) => [c.nreg.replace(/\//g, "_"), c]));
+const titleOf = new Map(new TextDecoder("windows-1251").decode(readFileSync(`${ROOT}build/all/doc.txt`)).split("\n").map((l) => l.split("\t")).map((f) => [f[0]!, f[2] ?? ""]));
 // Adoption date of each document: the organs field "2:20030118:93" (issuer:date:number).
 const adoption = new Map(readFileSync(`${ROOT}build/all/doc.txt`, "latin1").split("\n").map((l) => l.split("\t")).map((f) => [f[0]!, f[5]?.split(":")[1] ?? ""]));
 
 type Hit = Ref1 & { doc: string; where: string; fault: Fault; basis: boolean };
 const ok = new Map<string, Ref1[]>(), bad = new Map<string, Hit[]>();
 const docs: string[] = [];
-let total = 0, flat = 0, predecessor = 0, otherNreg = 0, withRefs = 0, namesake = 0;
+let total = 0, flat = 0, predecessor = 0, otherNreg = 0, withRefs = 0, namesake = 0, amending = 0;
 const dead = deadTitles(), orgnum = orgnums();
 const files = readdirSync(SEC).filter((f) => f.endsWith(".html")).sort();
 for (const file of files) {
@@ -57,10 +58,16 @@ for (const file of files) {
   const c = card.get(nregF);
   // Cabinet acts only: the sample tools/graphdead.ts queued holds other issuers (court decisions, orders).
   if (!c || c.organ !== "2") continue;
+  // An act that only amends another ("Про внесення змін до …", often "виклавши його в редакції, що додається") holds a
+  // frozen copy of the text it changed; the live text is the amended act's own (audit 21: two copies of the Cabinet's
+  // Rules of Procedure from 2009 and 2011).
+  if (/^Про внесення змін/i.test(titleOf.get(c.dokid) ?? "")) { amending++; continue; }
   const lines = secLines(file);
   const docNo: No = { n: docs.push(c.nreg) - 1, s: 0 };
   // One pseudo-article: a resolution has numbered points, not articles; only references naming an act count.
   const art: Art = { no: docNo, file, title: "", excluded: false, numbered: false, parts: [], lines: ["# Стаття 0", ...lines.map((l) => l.text)] };
+  // Narrative, not rules: "Після прийняття Рішення Конституційного Суду … втратило чинність положення …" (audit 21).
+  art.lines = art.lines.map((t, k) => (k && /втратил[аио]? чинність|Рішенн\S* Конституційного Суду|^Після прийняття/.test(t) ? "" : t));
   const scan = scanArticle(art, "__self__", [], titles, false, true);
   const adoptedOn = adoption.get(c.dokid) ?? "";
   let any = false;
@@ -124,5 +131,5 @@ const broken = [...bad.entries()].flatMap(([tid, hs]) => hs.map((h) => ({
   doc: h.doc, where: h.where, target: `${tid} ст. ${showNo(h.tgt.art)}${h.tgt.part.n ? ` ч. ${showNo(h.tgt.part)}` : ""}${h.tgt.point ? ` п. ${showNo(h.tgt.point)}` : ""}`,
   rada: targets.get(tid)!.rada, fault: h.fault, basis: h.basis, repealedBy: repealNote(targets.get(tid)!.arts, h.tgt, h.fault), quote: h.quote,
 })));
-writeFileSync(`${ROOT}build/secrefs.json`, JSON.stringify({ resolutions: docs.length, withRefs, refs: total, flat, predecessor, otherNreg, namesake, docs, broken }, null, 1));
-console.log(`${docs.length} resolutions, ${withRefs} cite a code or law by article: ${total} references, ${broken.length} broken; ${flat} ambiguous (lost superscript), ${predecessor} predecessor, ${otherNreg} bracketed or numbered other act, ${namesake} to a title a repealed law also carried`);
+writeFileSync(`${ROOT}build/secrefs.json`, JSON.stringify({ resolutions: docs.length, amending, withRefs, refs: total, flat, predecessor, otherNreg, namesake, docs, broken }, null, 1));
+console.log(`${docs.length} resolutions (${amending} amending acts skipped), ${withRefs} cite a code or law by article: ${total} references, ${broken.length} broken; ${flat} ambiguous (lost superscript), ${predecessor} predecessor, ${otherNreg} bracketed or numbered other act, ${namesake} to a title a repealed law also carried`);

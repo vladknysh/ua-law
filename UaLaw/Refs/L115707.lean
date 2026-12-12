@@ -142,6 +142,7 @@ theorem ok_L65020_0_resolve : allResolve L65020.act ok_L65020_0 = true := by dec
 
 /-- References from L115707 to L82435 that resolve (chunk 0). -/
 def ok_L82435_0 : List Ref := [
+  { src := ⟨63, 0⟩, line := 21, tgt := { art := ⟨5, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨63, 0⟩, line := 21, tgt := { art := ⟨25, 0⟩, part := ⟨6, 0⟩ } },
   { src := ⟨63, 0⟩, line := 45, tgt := { art := ⟨25, 0⟩, part := ⟨6, 0⟩ } }
 ]

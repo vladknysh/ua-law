@@ -47,7 +47,7 @@ def ok_L374963_0 : List Ref := [
   { src := ⟨25, 0⟩, line := 3, tgt := { art := ⟨19, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨25, 0⟩, line := 3, tgt := { art := ⟨19, 0⟩, part := ⟨1, 0⟩, point := some ⟨6, 0⟩ } },
   { src := ⟨25, 0⟩, line := 3, tgt := { art := ⟨19, 0⟩, part := ⟨1, 0⟩, point := some ⟨9, 0⟩ } },
-  { src := ⟨25, 0⟩, line := 5, tgt := { art := ⟨19, 0⟩, point := some ⟨9, 0⟩ } },
+  { src := ⟨25, 0⟩, line := 5, tgt := { art := ⟨19, 0⟩ } },
   { src := ⟨25, 0⟩, line := 11, tgt := { art := ⟨25, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨26, 0⟩, line := 18, tgt := { art := ⟨26, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨26, 0⟩, line := 45, tgt := { art := ⟨36, 0⟩ } },

@@ -12,7 +12,7 @@ open UaLaw
 /-- References from L462169 to L462169 that resolve (chunk 0). -/
 def ok_L462169_0 : List Ref := [
   { src := ⟨2, 0⟩, line := 15, tgt := { art := ⟨2, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨8, 0⟩, line := 13, tgt := { art := ⟨7, 0⟩, point := some ⟨11, 0⟩ } },
+  { src := ⟨8, 0⟩, line := 13, tgt := { art := ⟨7, 0⟩ } },
   { src := ⟨8, 0⟩, line := 77, tgt := { art := ⟨7, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨11, 0⟩, line := 3, tgt := { art := ⟨13, 0⟩ } },
   { src := ⟨12, 0⟩, line := 18, tgt := { art := ⟨14, 0⟩ } },

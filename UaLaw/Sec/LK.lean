@@ -7,13 +7,11 @@ namespace UaLaw.Sec.LK
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨146, 0⟩, line := 102, tgt := { art := ⟨101, 0⟩ } },
-  { src := ⟨146, 0⟩, line := 105, tgt := { art := ⟨69, 0⟩ } },
-  { src := ⟨221, 0⟩, line := 85, tgt := { art := ⟨69, 0⟩ } },
-  { src := ⟨610, 0⟩, line := 7, tgt := { art := ⟨38, 0⟩ } },
-  { src := ⟨693, 0⟩, line := 323, tgt := { art := ⟨101, 0⟩ } },
-  { src := ⟨693, 0⟩, line := 326, tgt := { art := ⟨69, 0⟩ } },
-  { src := ⟨726, 0⟩, line := 187, tgt := { art := ⟨69, 0⟩ } }
+  { src := ⟨191, 0⟩, line := 85, tgt := { art := ⟨69, 0⟩ } },
+  { src := ⟨544, 0⟩, line := 7, tgt := { art := ⟨38, 0⟩ } },
+  { src := ⟨620, 0⟩, line := 323, tgt := { art := ⟨101, 0⟩ } },
+  { src := ⟨620, 0⟩, line := 326, tgt := { art := ⟨69, 0⟩ } },
+  { src := ⟨647, 0⟩, line := 187, tgt := { art := ⟨69, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve LK.act ok_0 = true := by decide +kernel
 
