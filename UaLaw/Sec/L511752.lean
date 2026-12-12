@@ -8,10 +8,10 @@ open UaLaw
 
 def ok_0 : List Ref := [
   { src := ⟨19, 0⟩, line := 147, tgt := { art := ⟨8, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 7, tgt := { art := ⟨9, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 7, tgt := { art := ⟨8, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 7, tgt := { art := ⟨10, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨713, 0⟩, line := 7, tgt := { art := ⟨12, 0⟩, part := ⟨4, 0⟩ } }
+  { src := ⟨84, 0⟩, line := 7, tgt := { art := ⟨9, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨84, 0⟩, line := 7, tgt := { art := ⟨8, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨84, 0⟩, line := 7, tgt := { art := ⟨10, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨748, 0⟩, line := 7, tgt := { art := ⟨12, 0⟩, part := ⟨4, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L511752.act ok_0 = true := by decide +kernel
 

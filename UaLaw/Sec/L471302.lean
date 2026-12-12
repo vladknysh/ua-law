@@ -9,8 +9,8 @@ open UaLaw
 def ok_0 : List Ref := [
   { src := ⟨22, 0⟩, line := 54, tgt := { art := ⟨5, 0⟩ } },
   { src := ⟨22, 0⟩, line := 275, tgt := { art := ⟨5, 0⟩ } },
-  { src := ⟨441, 0⟩, line := 87, tgt := { art := ⟨4, 0⟩ } },
-  { src := ⟨751, 0⟩, line := 11, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } }
+  { src := ⟨462, 0⟩, line := 87, tgt := { art := ⟨4, 0⟩ } },
+  { src := ⟨789, 0⟩, line := 11, tgt := { art := ⟨4, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L471302.act ok_0 = true := by decide +kernel
 

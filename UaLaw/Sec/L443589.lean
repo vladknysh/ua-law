@@ -7,8 +7,8 @@ namespace UaLaw.Sec.L443589
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨184, 0⟩, line := 55, tgt := { art := ⟨8, 0⟩ } },
-  { src := ⟨365, 0⟩, line := 73, tgt := { art := ⟨10, 0⟩, part := ⟨5, 0⟩ } }
+  { src := ⟨194, 0⟩, line := 55, tgt := { art := ⟨8, 0⟩ } },
+  { src := ⟨384, 0⟩, line := 73, tgt := { art := ⟨10, 0⟩, part := ⟨5, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L443589.act ok_0 = true := by decide +kernel
 

@@ -7,8 +7,8 @@ namespace UaLaw.Sec.KAS
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨237, 0⟩, line := 45, tgt := { art := ⟨371, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
-  { src := ⟨237, 0⟩, line := 45, tgt := { art := ⟨371, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } }
+  { src := ⟨251, 0⟩, line := 45, tgt := { art := ⟨371, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨251, 0⟩, line := 45, tgt := { art := ⟨371, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve KAS.act ok_0 = true := by decide +kernel
 

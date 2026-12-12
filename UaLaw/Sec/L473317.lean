@@ -15,18 +15,21 @@ def ok_0 : List Ref := [
   { src := ⟨19, 0⟩, line := 209, tgt := { art := ⟨8, 0⟩, part := ⟨2, 0⟩, point := some ⟨10, 0⟩ } },
   { src := ⟨19, 0⟩, line := 209, tgt := { art := ⟨8, 0⟩, part := ⟨2, 0⟩, point := some ⟨11, 0⟩ } },
   { src := ⟨19, 0⟩, line := 209, tgt := { art := ⟨8, 0⟩, part := ⟨2, 0⟩, point := some ⟨14, 0⟩ } },
-  { src := ⟨128, 0⟩, line := 239, tgt := { art := ⟨27, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨128, 0⟩, line := 291, tgt := { art := ⟨8, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨128, 0⟩, line := 329, tgt := { art := ⟨14, 0⟩, part := ⟨7, 0⟩ } },
-  { src := ⟨128, 0⟩, line := 330, tgt := { art := ⟨14, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨128, 0⟩, line := 370, tgt := { art := ⟨8, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨128, 0⟩, line := 377, tgt := { art := ⟨30, 0⟩ } },
-  { src := ⟨128, 0⟩, line := 411, tgt := { art := ⟨14, 0⟩, part := ⟨7, 0⟩ } },
-  { src := ⟨128, 0⟩, line := 412, tgt := { art := ⟨14, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨159, 0⟩, line := 210, tgt := { art := ⟨16, 0⟩ } },
-  { src := ⟨180, 0⟩, line := 126, tgt := { art := ⟨4, 0⟩ } },
-  { src := ⟨461, 0⟩, line := 8, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨708, 0⟩, line := 247, tgt := { art := ⟨30, 0⟩ } }
+  { src := ⟨134, 0⟩, line := 239, tgt := { art := ⟨27, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨134, 0⟩, line := 291, tgt := { art := ⟨8, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨134, 0⟩, line := 329, tgt := { art := ⟨14, 0⟩, part := ⟨7, 0⟩ } },
+  { src := ⟨134, 0⟩, line := 330, tgt := { art := ⟨14, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨134, 0⟩, line := 370, tgt := { art := ⟨8, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨134, 0⟩, line := 377, tgt := { art := ⟨30, 0⟩ } },
+  { src := ⟨134, 0⟩, line := 411, tgt := { art := ⟨14, 0⟩, part := ⟨7, 0⟩ } },
+  { src := ⟨134, 0⟩, line := 412, tgt := { art := ⟨14, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨166, 0⟩, line := 210, tgt := { art := ⟨16, 0⟩ } },
+  { src := ⟨190, 0⟩, line := 126, tgt := { art := ⟨4, 0⟩ } },
+  { src := ⟨485, 0⟩, line := 8, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨741, 0⟩, line := 247, tgt := { art := ⟨30, 0⟩ } },
+  { src := ⟨771, 0⟩, line := 85, tgt := { art := ⟨8, 0⟩, part := ⟨2, 0⟩, point := some ⟨6, 0⟩ } },
+  { src := ⟨771, 0⟩, line := 85, tgt := { art := ⟨8, 0⟩, part := ⟨2, 0⟩, point := some ⟨7, 0⟩ } },
+  { src := ⟨771, 0⟩, line := 85, tgt := { art := ⟨8, 0⟩, part := ⟨2, 0⟩, point := some ⟨8, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L473317.act ok_0 = true := by decide +kernel
 

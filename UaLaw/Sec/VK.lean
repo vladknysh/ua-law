@@ -7,7 +7,7 @@ namespace UaLaw.Sec.VK
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨678, 0⟩, line := 7, tgt := { art := ⟨21, 0⟩, part := ⟨2, 0⟩ } }
+  { src := ⟨710, 0⟩, line := 7, tgt := { art := ⟨21, 0⟩, part := ⟨2, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve VK.act ok_0 = true := by decide +kernel
 
