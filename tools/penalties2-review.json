@@ -1,0 +1,14 @@
+{
+ "PK 120: 120.3 абз.9 ← 120.3": {
+  "verdict": "dismissed",
+  "why": "The flag is the CbCR report: 1000 ПМ for not filing it (#n14009), at most 300 ПМ under абз. 9 (#n16820). But абз. 9 punishes the same report still unfiled 30 days after the deadline for paying the first fine, and comes on top of it: the total is 1000 plus up to 300 ПМ, never less than 1000."
+ },
+ "PK 120: 120.4 абз.5 ← 120.4": {
+  "verdict": "dismissed",
+  "why": "The 1000 ПМ cap of 120.4 belongs to the CbCR report (#n14015); абз. 5 covers only the clarifying controlled-transactions report, whose first fine has the same 300 ПМ cap (#n14014). And абз. 5 comes on top of that first fine."
+ },
+ "PK 120: 120.7 абз.12 ← 120.7": {
+  "verdict": "dismissed",
+  "why": "One day under абз. 12 (5 ПМ, #n16848) is below the 100 ПМ for not filing the CFC report (#n16837), so the minimum drops. But абз. 12 punishes the same report still unfiled after the first fine fell due, and comes on top of it: 100 ПМ plus 5 ПМ a day, up to 300 ПМ more."
+ }
+}

@@ -14,7 +14,7 @@ import { showNo } from "./corpus.ts";
 // Numerals. Ukrainian cardinals in any case ("двохсот", "двісті", "двомастами"), digits ("0,5", "1000").
 // Matched on text whose apostrophes are folded to "'" (one character for one, so offsets stay valid).
 
-const fold = (s: string) => s.replace(/[’ʼ`]/g, "'").replace(/\u00a0/g, " ").replace(/\bC(?=[а-яіїє])/g, "С");
+export const fold = (s: string) => s.replace(/[’ʼ`]/g, "'").replace(/\u00a0/g, " ").replace(/\bC(?=[а-яіїє])/g, "С");
 
 /** Stem → value, longest stems first so "п'ятнадцят" wins over "п'ят". */
 const STEMS: [string, number][] = ([
@@ -31,7 +31,7 @@ const STEMS: [string, number][] = ([
 
 /** A numeral: number words separated by single spaces. Validated word by word in `value`. */
 const NUMWORD = `(?:\\d+(?:,\\d+)?|тисяч[а-яіїє]*|${STEMS.map(([s]) => s).sort((a, b) => b.length - a.length).map((s) => `${s}[а-яіїє']*`).join("|")})`;
-const NUM = `${NUMWORD}(?: +${NUMWORD})*`;
+export const NUM = `${NUMWORD}(?: +${NUMWORD})*`;
 
 /** The value of one number word, or undefined when it is not one ("сторона" starts with "ст"). */
 function wordValue(w: string): number | "k" | undefined {
@@ -79,7 +79,7 @@ const hasThousand = (t: string) => / ?тисяч/.test(t);
 
 /** "від однієї до двох тисяч" is 1,000 to 2,000: a bare low end takes the high end's "тисяч" when it is smaller
  * than the count of thousands. Returns [lo, hi, elided]. */
-function range(loText: string | undefined, hiText: string): [number, number, boolean] | undefined {
+export function range(loText: string | undefined, hiText: string): [number, number, boolean] | undefined {
   const hi = value(hiText);
   if (hi === undefined) return undefined;
   if (loText === undefined) return [0, hi, false];
