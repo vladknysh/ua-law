@@ -349,7 +349,7 @@ summary{cursor:pointer;font-weight:600;margin:10px 0}
 <li>Find references that name their act: "цього Кодексу", "цієї статті", "Кримінального кодексу України", <code>Закону України "Про …"</code>. A bare "статті 40" takes the act named at the end of its list, or the code itself when its paragraph names no act; 107 in the codes stay unattributed.</li>
 <li>Emit Lean: one module per act, and theorems that every listed reference resolves and every broken one fails with its stated fault. <code>decide +kernel</code>, no <code>sorry</code>, no <code>native_decide</code>.</li>
 </ol>
-<pre>cd ~/workspace/personal/ua-law
+<pre>git clone https://github.com/vladknysh/ua-law && cd ua-law
 node tools/gen.ts                       # parse, find references, write Lean + build/findings.json (6 s)
 PATH=$HOME/.elan/bin:$PATH lake build   # about 10,000 jobs
 node tools/art.ts 4651-17 428           # print one article as parsed, next to its paragraphs</pre>
