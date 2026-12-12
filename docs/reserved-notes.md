@@ -140,3 +140,17 @@ The set grows nightly; these counts move with it.
 Law 1089-IX "Про електронні комунікації", section XIX, has two points numbered 8^3 (#n2793 by Law 4150-IX, #n2810 by
 Law 4116-IX). That is Lexifina E3 (duplicate numbering), found while reading 555-2025-п; not checked against
 tools/dupes.ts.
+
+## Audit 27 (independent, adversarial)
+
+- 490-2009-п point 19: confirmed. No act on disk gives the MVS a fee power; the C2 reading rests on Constitution art. 92
+  and the law's silence (the administrative services law 5203-VI does not cover state control). The tool missed a second
+  fee in the same resolution (#n57, "плата стягується", reversed word order).
+- 1026-2017-п points 14 and 15 (#n33, #n34): a fee for public discussion whose size a ministry sets; the law (2059-VIII)
+  makes the conclusion free (#n282) and gives the Cabinet only "порядок фінансування" (#n286). Wrongly filed as
+  delegated; now a second candidate (one reading: "порядок фінансування" could be argued to cover charging the developer).
+- Rejections of open candidates: 8 of 8 hold. Delegated bucket: right verdicts, but 3 of 6 cite the wrong paragraph
+  (rent rows: the delegation is 157-IX #n348, #n529), and 823-2019-п #n232 sits in quoted amendment text.
+- To fix in the tool: catch "плата стягується" and "Розмір плати … затверджується <ministry>"; stop treating "порядок
+  фінансування" as a power to size a fee; extend the quoted-amendment filter to multi-paragraph quotes.
+- Side finding: Law 1089-IX section XIX has two points 8^3 (#n2793 by 4150-IX, #n2810 by 4116-IX), a real duplicate.
