@@ -47,6 +47,7 @@ node tools/rules-worktime.ts          # quote check for UaLaw/Rules/WorkTime (La
 node tools/rules-election.ts          # quote check for UaLaw/Rules/Election (Electoral Code seat allocation; notes: docs/election-rules-notes.md)
 node tools/constnum.ts [--check]      # numbers the Constitution sets vs the laws that implement them (UaLaw/Rules/ConstNumbers.lean; notes: docs/constnum-notes.md)
 node tools/rules-thresholds.ts        # administrative vs criminal liability by value: gaps and overlaps (UaLaw/Rules/Thresholds.lean; notes: docs/thresholds-notes.md)
+node tools/penalties2.ts [--check]    # same ladder check for the Customs and Tax Codes (UaLaw/Rules/Penalties2.lean; notes: docs/penalties2-notes.md)
 node tools/failed.ts                  # amendments the Rada passed that the editors could not apply ("внести неможливо")
 node tools/periods.ts                 # date ladders ("з … по …") with gaps or overlaps
 PATH=$HOME/.elan/bin:$PATH lake build # prove everything (about 1 min)

@@ -22,6 +22,7 @@ import UaLaw.Rules.WorkTime
 import UaLaw.Rules.Election
 import UaLaw.Rules.ConstNumbers
 import UaLaw.Rules.Thresholds
+import UaLaw.Rules.Penalties2
 import UaLaw.Acts.Konstytutsiia
 import UaLaw.Refs.Konstytutsiia
 import UaLaw.Acts.KZpP
