@@ -45,8 +45,7 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
     Totals now: 23 acts in the main model (8,425 articles, 9,735 refs) + Tax Code (315 / 1,508) + 624 laws
     (19,951 articles, 19,577 refs). Earlier "laws" totals had wrongly included the codes. Was: The 54 old-format laws (cp1251 <pre> HTML in the archive): read them via the flattened-TXT path or
     parse the <pre>; then rerun gen and say how the counts moved.
-12. [x] a private draft (6 posts, nothing posted). Was: Draft (do not post) a short X thread for Vlad with made-up-free, public facts only: what was built,
-    3 verified findings with links, the precision numbers, the critique and how it's answered.
+12. [x] Write-up of what was built, 3 verified findings with links, the precision numbers, the critique and its answer.
 
 ## Next (added 10:46 UTC)
 13. [x] tax.ts takes [nreg] [module]; 1877-15 → UaLaw/Tax/AgroPolicy.lean: 187 provisions, 18 refs, 0 faults. Was: The second decimal act (1877-15): generalise tools/tax.ts to any decimal-numbered act; add its findings.
@@ -66,7 +65,7 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
     files labelled UTF-8 had silently dropped out; ratifications were filtered. 32 new broken refs hand-checked: 30 real.
     Parity table in the report's X section.
 18. [x] tools/lexdiff.ts: their text is faithful (33 of 133,639 lines missing); notes missing only in KPK, KK, KZpP
-    (all), TsK (395/723) and the Constitution (77/159), 0 of 11,801 in laws. Draft in a private draft, not sent.
+    (all), TsK (395/723) and the Constitution (77/159), 0 of 11,801 in laws. Kept private.
     Side find: 32 archive files labelled cp1251 are UTF-8; fixed, +157 articles. Was: Lexifina's ukraine-law corpus vs the Rada archive: which editorial notes their corpus drops (we saw
     KPK 219 part 2). Count by kind; a short note they could use. Nothing is sent without Vlad.
 
@@ -129,9 +128,8 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 37. [x] List-tail rule turned on in laws too (not the "names no act" rule): +711 refs, 1 new real fault (1058-IV art. 43
     → art. 30 part 3, repealed by 4158-IX with the art. 36 part 8 it also cites). Links: 761/763 agree.
 38. [x] (17:05 UTC) node tools/refresh.ts from scratch: 0 new, 0 gone, generated Lean byte-identical, lake build ok (9,928 jobs).
-39. [x] Report "Open" split into "your call" (Rada, Lexifina note, X thread, repo public, secondary legislation) and work;
-    X draft: 26 code faults, a deadlines post.
-40. [x] a private draft: 26 code faults, 5 deadlines, 8 code citations of dead laws, each linked. Not sent.
+39. [x] Report "Open" split into decisions and work.
+40. [x] List of 26 code faults, 5 deadlines, 8 code citations of dead laws, each linked (kept private).
 41. [x] (21:17 UTC) UaLaw/Rules/Criminal.lean: KK art. 12 gravity and art. 49 limitation, 32 quotes verified; overlapping fine ceilings,
     part 7 lowers a class when prison is added, 3,000/3,001 and 25,000/25,001 limitation jumps, disciplinary-battalion gap. lake build ok.
 42. [x] (21:56 UTC) Bug: law titles in quotes never resolved ("qtitle0" split by the tokenizer). Fixed: +2,186 references, +50 broken.
@@ -156,3 +154,4 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 52. [ ] Text gaps (D2, B3, E4, E5: textgaps.ts, Cases/TextGaps.lean) merged; audit 26 running. Known gap: 72
     paragraphs hold a "{…}" note and a rule together, and periods.ts skips them.
 53. [ ] Reserved-law check for Cabinet resolutions (C2, C4): delegated.
+54. [x] Audits 26 to 29 applied: text gaps, reserved law, double fines, whole-report consistency (27 fixes).
