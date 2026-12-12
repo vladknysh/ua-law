@@ -2,6 +2,7 @@ import UaLaw.Acts.Konstytutsiia
 import UaLaw.Acts.L21160
 import UaLaw.Acts.MK
 import UaLaw.Acts.L327584
+import UaLaw.Acts.L467549
 
 /-!
 # Fees in Cabinet resolutions: who the law lets set the amount (found 12 Dec 2026)
@@ -47,7 +48,7 @@ structure Fee where
 /-- Outside the delegation: the amount is set by someone the law did not name. -/
 def Fee.outside (f : Fee) : Bool := f.used != f.granted
 
-/-- The kept finding (C4). Resolution 490-2009-п (Порядок державної акредитації закладів, що проводять підготовку …
+/-- The kept findings (C4). Resolution 490-2009-п (Порядок державної акредитації закладів, що проводять підготовку …
 водіїв), point 19: the accreditation fee's size is left to the MVS. Law "Про дорожній рух" (3353-XII) art. 4 lists the
 Cabinet's competence and gives it "визначення розміру плати"; no article gives fee powers to the MVS. -/
 def kept : List Fee := [
@@ -55,6 +56,22 @@ def kept : List Fee := [
     quote := "За проведення державної акредитації закладу справляється плата в розмірі, встановленому МВС за погодженням з Мінфіном.",
     lawNreg := "3353-12", lawAnchor := "n42",
     lawQuote := "а також визначення розміру плати за оформлення і видачу таких погоджень та дозволів, надання відповідних послуг",
+    granted := .cabinet, used := .ministry },
+  -- One reading. Resolution 1026-2017-п (Порядок передачі документації для надання висновку з оцінки впливу на
+  -- довкілля та фінансування оцінки впливу на довкілля), points 14 and 15: a fee for the public discussion whose size a
+  -- ministry sets. Law "Про оцінку впливу на довкілля" (2059-VIII) makes the conclusion free (art. 9 part 6) and gives
+  -- the Cabinet only "порядок фінансування" (art. 9 part 11); no article mentions a fee. `granted := .cabinet` is the
+  -- reading most favourable to the resolution (financing covers charging the developer); even then the size is set
+  -- below the Cabinet. On the other reading no law provides for the fee at all (C2).
+  { doc := "1026-2017-п", anchor := "n33",
+    quote := "За проведення громадського обговорення в процесі оцінки впливу на довкілля справляється плата",
+    lawNreg := "2059-19", lawAnchor := "n282",
+    lawQuote := "Висновок з оцінки впливу на довкілля надається суб’єкту господарювання безоплатно",
+    granted := .cabinet, used := .ministry },
+  { doc := "1026-2017-п", anchor := "n34",
+    quote := "Розмір плати за проведення громадського обговорення в процесі здійснення оцінки впливу на довкілля затверджується уповноваженим центральним органом за погодженням з Мінекономіки.",
+    lawNreg := "2059-19", lawAnchor := "n286",
+    lawQuote := "порядок фінансування оцінки впливу на довкілля затверджуються Кабінетом Міністрів України",
     granted := .cabinet, used := .ministry }
 ]
 
@@ -83,11 +100,14 @@ theorem contrast_inside : contrast.all (fun f => !f.outside) = true := by decide
 
 /-- The provisions the rows rest on exist in the official text: Constitution art. 92 part 2 (the reserve), the road
 traffic law's art. 4 (the Cabinet's fee power) and art. 15 (the resolution's cited basis, accreditation procedure
-only), the Customs Code art. 247 part 8, Law 2398-VI art. 20 part 2. -/
+only), the Customs Code art. 247 part 8, Law 2398-VI art. 20 part 2, and the environmental impact assessment law's
+art. 9 parts 6 (the free conclusion) and 11 (the Cabinet's financing procedure). -/
 theorem const_92_2 : check Konstytutsiia.act { art := ⟨92, 0⟩, part := ⟨2, 0⟩ } = none := by decide +kernel
 theorem road_art4 : check L21160.act { art := ⟨4, 0⟩ } = none := by decide +kernel
 theorem road_art15 : check L21160.act { art := ⟨15, 0⟩ } = none := by decide +kernel
 theorem customs_247_8 : check MK.act { art := ⟨247, 0⟩, part := ⟨8, 0⟩ } = none := by decide +kernel
 theorem civil_status_20_2 : check L327584.act { art := ⟨20, 0⟩, part := ⟨2, 0⟩ } = none := by decide +kernel
+theorem eia_9_6 : check L467549.act { art := ⟨9, 0⟩, part := ⟨6, 0⟩ } = none := by decide +kernel
+theorem eia_9_11 : check L467549.act { art := ⟨9, 0⟩, part := ⟨11, 0⟩ } = none := by decide +kernel
 
 end UaLaw.Cases.Reserved

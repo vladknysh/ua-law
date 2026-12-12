@@ -1,11 +1,127 @@
 {
+ "1026-2017-п#n33": {
+  "verdict": "kept",
+  "why": "C4, one reading. Point 14 charges a fee for the public discussion in an environmental impact assessment. Law 2059-VIII makes the conclusion free (#n282) and gives the Cabinet only 'порядок фінансування' (#n286); point 15 (#n34) hands the fee's size to a ministry. One reading: 'порядок фінансування' could be argued to cover charging the developer, so the row rests on the narrower claim that the size is set below the Cabinet."
+ },
+ "1026-2017-п#n34": {
+  "verdict": "kept",
+  "why": "C4, one reading (see #n33): 'Розмір плати … затверджується уповноваженим центральним органом за погодженням з Мінекономіки'. No article of 2059-VIII mentions a fee (grep плат|розмір|кошт); its only Cabinet power is #n286, 'порядок фінансування'."
+ },
+ "1032-2023-п#n119": {
+  "verdict": "rejected",
+  "why": "Auction registration fee: a term of a voluntary auction run under Law 185-XVI art. 5 part 2 point 28 (#n619).",
+  "evidence": [
+   "185-16#n619"
+  ]
+ },
+ "1032-2023-п#n187": {
+  "verdict": "rejected",
+  "why": "Payment between the platform operator and the system administrator under their contract; not charged to the public.",
+  "evidence": [
+   "185-16#n619"
+  ]
+ },
+ "1032-2023-п#n199": {
+  "verdict": "rejected",
+  "why": "The price of a lot under the contract that follows the auction."
+ },
+ "1032-2023-п#n241": {
+  "verdict": "rejected",
+  "why": "Rent of 1 UAH a year for idle energy equipment: a price a lessor charges, not a fee; Law 185-XVI art. 5 part 2 point 28 (#n619).",
+  "evidence": [
+   "185-16#n619"
+  ]
+ },
+ "1032-2023-п#n243": {
+  "verdict": "rejected",
+  "why": "Rent of 1 UAH a year for housing displaced people: a price, not a fee; Law 185-XVI art. 5 part 2 point 28 (#n619).",
+  "evidence": [
+   "185-16#n619"
+  ]
+ },
+ "1032-2023-п#n41": {
+  "verdict": "rejected",
+  "why": "Rent of state enterprises' property: a price, not a fee. Law 185-XVI art. 5 part 2 point 28 (#n619) gives the Cabinet the procedure for leasing such property.",
+  "evidence": [
+   "185-16#n619"
+  ]
+ },
+ "1044-2016-п#n4042": {
+  "verdict": "rejected",
+  "why": "Detector error: a company's board approving market value when property is paid in for securities."
+ },
+ "1051-2012-п#n1742": {
+  "verdict": "rejected",
+  "why": "The law sets it: Law 3613-VI art. 41 part 2 (#n515) charges the administrative fee for cadastre information.",
+  "evidence": [
+   "3613-17#n515"
+  ]
+ },
  "1064-2007-п#n8": {
   "verdict": "rejected",
   "why": "Delegated by a law the resolution does not cite: Law 2398-VI art. 20 part 2 (#n178) \"справляється плата в розмірі та порядку, встановлених Кабінетом Міністрів України\"."
  },
+ "1081-2008-п#n255": {
+  "verdict": "rejected",
+  "why": "Weaker candidate. Fee for taking part in a bus-route competition, set by the organiser from its cost estimate under a 300 НМДГ cap. Law 2344-III provides for the fee itself (#n632, #n638: competitions are financed from it) and gives the Cabinet the competition procedure (#n617); the Cabinet capped it and tied it to cost. Arguable, not a clean defect.",
+  "evidence": [
+   "2344-14#n638",
+   "2344-14#n617"
+  ]
+ },
  "1102-2008-п#n137": {
   "verdict": "rejected",
   "why": "Information to the offender about the Code of Administrative Offences' 50 percent early payment; restates the Code."
+ },
+ "1102-2008-п#n44": {
+  "verdict": "rejected",
+  "why": "Weaker candidate. Towing and storage of a detained vehicle, priced by a joint MVS and Mineconomy order. The Code itself makes the owner pay 'вартості послуги із транспортування та/або зберігання' (#n4311, #n4876) and gives the Cabinet the procedure of detention and storage (#n4312). A service price the law provides for; whether a ministry may price it is arguable, not a clean defect.",
+  "evidence": [
+   "8073-10#n4311",
+   "8073-10#n4312"
+  ]
+ },
+ "1127-2015-п#n1044": {
+  "verdict": "rejected",
+  "why": "The law sets it: Law 1952-IV art. 34 part 7 (#n630) charges the administrative fee for register information.",
+  "evidence": [
+   "1952-15#n630"
+  ]
+ },
+ "1127-2015-п#n1045": {
+  "verdict": "rejected",
+  "why": "The law sets it: Law 1952-IV art. 34 part 7 (#n630) charges the administrative fee for register information.",
+  "evidence": [
+   "1952-15#n630"
+  ]
+ },
+ "1127-2015-п#n1046": {
+  "verdict": "rejected",
+  "why": "The law sets it: Law 1952-IV art. 34 part 7 (#n630) charges the administrative fee for register information.",
+  "evidence": [
+   "1952-15#n630"
+  ]
+ },
+ "1127-2015-п#n1068": {
+  "verdict": "rejected",
+  "why": "The law sets it: Law 1952-IV art. 34 part 7 (#n630) charges the administrative fee for register information.",
+  "evidence": [
+   "1952-15#n630"
+  ]
+ },
+ "1131-2021-п#n130": {
+  "verdict": "rejected",
+  "why": "Boarding fee at a school pansion: payment for food and lodging, sized by the founder (a council); Law 463-IX art. 20 part 6 (#n283) hands pansion living and upkeep to the Cabinet. A price for a service, not a fee.",
+  "evidence": [
+   "463-20#n283"
+  ]
+ },
+ "1131-2021-п#n133": {
+  "verdict": "rejected",
+  "why": "Boarding fee at a school pansion, 'у розмірі, визначеному засновником': payment for food and lodging; Law 463-IX art. 20 part 6 (#n283).",
+  "evidence": [
+   "463-20#n283"
+  ]
  },
  "1137-2019-п#n420": {
   "verdict": "rejected",
@@ -14,6 +130,10 @@
  "118-2017-п#n126": {
   "verdict": "rejected",
   "why": "Delegated by Decree 7-93 \"Про державне мито\" art. 3 point 6 \"д\": visas \"у розмірах, що встановлюються Кабінетом Міністрів України\" (a table row, no anchor)."
+ },
+ "118-2017-п#n127": {
+  "verdict": "rejected",
+  "why": "Double visa fee for urgent visas. Delegated by Decree 7-93 \"Про державне мито\" art. 3 point 6 \"д\": visas \"у розмірах, що встановлюються Кабінетом Міністрів України\" (a table row, no anchor)."
  },
  "118-2017-п#n129": {
   "verdict": "rejected",
@@ -31,13 +151,81 @@
   "verdict": "rejected",
   "why": "Delegated by Decree 7-93 \"Про державне мито\" art. 3 point 6 \"д\": visas \"у розмірах, що встановлюються Кабінетом Міністрів України\" (a table row, no anchor)."
  },
+ "118-2017-п#n251": {
+  "verdict": "rejected",
+  "why": "Double e-visa fee for urgent visas. Delegated by Decree 7-93 \"Про державне мито\" art. 3 point 6 \"д\" (a table row, no anchor)."
+ },
  "1225-2024-п#n416": {
   "verdict": "rejected",
   "why": "Rent norm for housing the state gives displaced people: a price for using public property, not a fee."
  },
+ "1290-2021-п#n31": {
+  "verdict": "rejected",
+  "why": "Weaker candidate. Fee for using the Unified register of special notarial blanks, sized by the Ministry of Justice, paid into the state budget (#n33). Law 3425-XII art. 34 part 3 (#n381) gives the Cabinet only the sample, description, use and reporting of the blanks. But Law 1907-IX art. 49 part 2 (#n564) lets register services outside administrative services be charged under contracts with users 'у випадках, формах та розмірі, визначених відповідно до вимог законодавства', which a ministry act may fill. Not a clean defect.",
+  "evidence": [
+   "3425-12#n381",
+   "1907-20#n564"
+  ]
+ },
  "1306-2001-п#n2083": {
   "verdict": "rejected",
   "why": "Detector error: a road sign description."
+ },
+ "1347-2023-п#n170": {
+  "verdict": "rejected",
+  "why": "Fee for special use of aquatic bioresources: Law 3677-VI art. 30 part 7 (#n958) sends payment to the Cabinet's 'порядку справляння плати … і розмірів плати за їх використання'.",
+  "evidence": [
+   "3677-17#n958"
+  ]
+ },
+ "1347-2023-п#n222": {
+  "verdict": "rejected",
+  "why": "Fee for special use of aquatic bioresources: Law 3677-VI art. 30 part 7 (#n958) sends payment to the Cabinet's 'порядку справляння плати … і розмірів плати за їх використання'.",
+  "evidence": [
+   "3677-17#n958"
+  ]
+ },
+ "1347-2023-п#n846": {
+  "verdict": "rejected",
+  "why": "Fee for special use of aquatic bioresources: Law 3677-VI art. 30 part 7 (#n958) sends payment to the Cabinet's 'порядку справляння плати … і розмірів плати за їх використання'.",
+  "evidence": [
+   "3677-17#n958"
+  ]
+ },
+ "1347-2023-п#n867": {
+  "verdict": "rejected",
+  "why": "Fee for special use of aquatic bioresources: Law 3677-VI art. 30 part 7 (#n958) sends payment to the Cabinet's 'порядку справляння плати … і розмірів плати за їх використання'.",
+  "evidence": [
+   "3677-17#n958"
+  ]
+ },
+ "1347-2023-п#n870": {
+  "verdict": "rejected",
+  "why": "Detector error: account details for paying the fee whose size the Cabinet sets (Law 3677-VI #n958).",
+  "evidence": [
+   "3677-17#n958"
+  ]
+ },
+ "1347-2023-п#n878": {
+  "verdict": "rejected",
+  "why": "Fee for special use of aquatic bioresources: Law 3677-VI art. 30 part 7 (#n958) sends payment to the Cabinet's 'порядку справляння плати … і розмірів плати за їх використання'.",
+  "evidence": [
+   "3677-17#n958"
+  ]
+ },
+ "1347-2023-п#n880": {
+  "verdict": "rejected",
+  "why": "Fee for special use of aquatic bioresources: Law 3677-VI art. 30 part 7 (#n958) sends payment to the Cabinet's 'порядку справляння плати … і розмірів плати за їх використання'.",
+  "evidence": [
+   "3677-17#n958"
+  ]
+ },
+ "1347-2023-п#n953": {
+  "verdict": "rejected",
+  "why": "Fee for special use of aquatic bioresources: Law 3677-VI art. 30 part 7 (#n958) sends payment to the Cabinet's 'порядку справляння плати … і розмірів плати за їх використання'.",
+  "evidence": [
+   "3677-17#n958"
+  ]
  },
  "1348-2011-п#n16": {
   "verdict": "rejected",
@@ -47,9 +235,13 @@
   "verdict": "rejected",
   "why": "The law sets it: Law 5492-VI art. 20 (#n1207) charges the administrative fee for documents accepted abroad."
  },
- "1541-2025-п#n42": {
+ "1541-2025-п#n140": {
   "verdict": "rejected",
   "why": "Voluntary programme (\"є добровільною та здійснюється на платній основі\"): a premium, not a mandatory payment."
+ },
+ "1541-2025-п#n255": {
+  "verdict": "rejected",
+  "why": "Contribution to a voluntary compensation programme (participation is voluntary, see #n42)."
  },
  "1541-2025-п#n256": {
   "verdict": "rejected",
@@ -59,7 +251,7 @@
   "verdict": "rejected",
   "why": "Voluntary programme (\"є добровільною та здійснюється на платній основі\"): a premium, not a mandatory payment."
  },
- "1541-2025-п#n140": {
+ "1541-2025-п#n42": {
   "verdict": "rejected",
   "why": "Voluntary programme (\"є добровільною та здійснюється на платній основі\"): a premium, not a mandatory payment."
  },
@@ -75,6 +267,32 @@
   "verdict": "rejected",
   "why": "How to pay and appeal fines that Law 2344-III art. 60 sets: procedure, not liability."
  },
+ "1569-2002-п#n92": {
+  "verdict": "rejected",
+  "why": "The law sets the rates: Law 1212-XIV art. 2 (#n10) 'Ставки єдиного збору встановлюються цим Законом' and leaves the collection procedure to the Cabinet (#n12).",
+  "evidence": [
+   "1212-14#n10",
+   "1212-14#n12"
+  ]
+ },
+ "1569-2002-п#n93": {
+  "verdict": "rejected",
+  "why": "Who pays the single border fee: procedure, which Law 1212-XIV art. 2 (#n12) gives the Cabinet; the rates are in the law (#n10).",
+  "evidence": [
+   "1212-14#n12"
+  ]
+ },
+ "1569-2002-п#n94": {
+  "verdict": "rejected",
+  "why": "Payment form for the single border fee: procedure under Law 1212-XIV art. 2 (#n12).",
+  "evidence": [
+   "1212-14#n12"
+  ]
+ },
+ "157-2025-п#n36": {
+  "verdict": "rejected",
+  "why": "Detector error: distribution of budget funds by the Pension Fund."
+ },
  "166-2016-п#n837": {
   "verdict": "rejected",
   "why": "Sanctions in the contract between the procurement system administrator and platform operators; Law 922-VIII art. 12 part 7 hands platform rules to the Cabinet."
@@ -83,13 +301,24 @@
   "verdict": "rejected",
   "why": "Sanctions in the contract between the procurement system administrator and platform operators; Law 922-VIII art. 12 part 7 hands platform rules to the Cabinet."
  },
- "193-2009-п#": {
+ "178-2011-п#n98": {
+  "verdict": "rejected",
+  "why": "The state pays the single social contribution for parents on childcare leave; not a charge on them."
+ },
+ "193-2009-п#i32": {
   "verdict": "rejected",
   "why": "Mention: a tax debt certificate that lists fines and penalties."
  },
  "265-2022-п#n200": {
   "verdict": "rejected",
   "why": "The law sets the same fee itself: Law 1871-IX art. 6 part 1 (#n51 to #n54)."
+ },
+ "265-2022-п#n204": {
+  "verdict": "rejected",
+  "why": "One fee for a combined service: the residence fee is set by Law 1871-IX art. 6 (#n52); this only says it is charged once.",
+  "evidence": [
+   "1871-20#n52"
+  ]
  },
  "270-2009-п#n749": {
   "verdict": "rejected",
@@ -102,6 +331,18 @@
  "302-2015-п#n1265": {
   "verdict": "rejected",
   "why": "The law sets it: Law 5492-VI art. 20 (#n1207)."
+ },
+ "331-2022-п#n17": {
+  "verdict": "rejected",
+  "why": "Detector error: a compensation the state pays."
+ },
+ "345-2008-п#n49": {
+  "verdict": "rejected",
+  "why": "Weaker candidate. A penalty of 120 percent of the NBU rate on budget support a farm must return, written into the farm's own undertaking to the funder: a condition of state support, not public liability; no law cited (2008)."
+ },
+ "348-2023-п#n173": {
+  "verdict": "rejected",
+  "why": "Detector error: a ceiling on state aid ('становить до 1 млн. євро'), not a fee."
  },
  "367-2019-п#n417": {
   "verdict": "rejected",
@@ -123,15 +364,19 @@
   "verdict": "rejected",
   "why": "Voluntary service (\"які виявили бажання\"): a service price."
  },
+ "423-2024-п#n44": {
+  "verdict": "rejected",
+  "why": "Price for bulk electronic copies through Diia, paid only by recipients who choose it ('які виявили бажання', #n43): a voluntary service."
+ },
+ "423-2024-п#n45": {
+  "verdict": "rejected",
+  "why": "Size of the voluntary Diia copy service set by its technical administrator; voluntary (see #n43, #n44). Weak."
+ },
  "483-2020-п#n280": {
   "verdict": "rejected",
   "why": "Lease auction deposits and rent: Law 157-IX art. 5 part 2 hands the lease procedure to the Cabinet; a price of state property, not a fee."
  },
  "483-2020-п#n340": {
-  "verdict": "rejected",
-  "why": "Lease auction deposits and rent: Law 157-IX art. 5 part 2 hands the lease procedure to the Cabinet; a price of state property, not a fee."
- },
- "483-2020-п#n881": {
   "verdict": "rejected",
   "why": "Lease auction deposits and rent: Law 157-IX art. 5 part 2 hands the lease procedure to the Cabinet; a price of state property, not a fee."
  },
@@ -143,6 +388,25 @@
   "verdict": "rejected",
   "why": "Lease auction deposits and rent: Law 157-IX art. 5 part 2 hands the lease procedure to the Cabinet; a price of state property, not a fee."
  },
+ "483-2020-п#n881": {
+  "verdict": "rejected",
+  "why": "Lease auction deposits and rent: Law 157-IX art. 5 part 2 hands the lease procedure to the Cabinet; a price of state property, not a fee."
+ },
+ "483-2020-п#n901": {
+  "verdict": "rejected",
+  "why": "Auction deposit for state property rent: a bidder's security; Law 157-IX art. 1 point 3 (#n19) leaves its size to the Cabinet's leasing procedure.",
+  "evidence": [
+   "157-20#n19"
+  ]
+ },
+ "490-2009-п#n111": {
+  "verdict": "rejected",
+  "why": "As #n57, for the instructors' attestation certificate: cost of the blank only. Minor."
+ },
+ "490-2009-п#n57": {
+  "verdict": "rejected",
+  "why": "Same resolution as the kept #n80: a duplicate certificate costs 'лише в розмірі вартості бланка'. No law provides for it either, but the charge is the cost of the blank and no body sizes it. Minor, listed with the kept finding, not kept on its own."
+ },
  "490-2009-п#n80": {
   "verdict": "kept",
   "why": "C4. The fee for state accreditation of driving schools is imposed here and its size handed to the MVS. Law 3353-XII gives \"визначення розміру плати за … надання відповідних послуг\" to the Cabinet (art. 4, #n42) and nothing on fees to the MVS; art. 15, the cited basis, gives the Cabinet only the procedure of accreditation (#n214) and calls accreditation state control, not a service."
@@ -151,17 +415,56 @@
   "verdict": "rejected",
   "why": "Auction commission set by the auction rules and contract."
  },
+ "499-2019-п#n188": {
+  "verdict": "rejected",
+  "why": "Auction deposits for electricity bilateral-contract auctions, set by the organiser in its rules: terms of a voluntary auction."
+ },
+ "52-2026-п#n580": {
+  "verdict": "rejected",
+  "why": "Weaker candidate, same pattern as 1290-2021-п #n31. Fees for entries in and extracts from the Inheritance Register 'у розмірах, встановлених Мін’юстом' (redaction of 14.11.2026). No law on disk mentions a fee for this register (grep of every archived act for the register's name next to плат|збір|розмір: nothing); Law 3425-XII art. 56 (#n599) gives the Cabinet only the registration procedure. But Law 1907-IX art. 49 part 2 (#n564) lets register services outside administrative services be charged 'у випадках, формах та розмірі, визначених відповідно до вимог законодавства', which a ministry act may fill. Arguable, not kept.",
+  "evidence": [
+   "3425-12#n599",
+   "1907-20#n564"
+  ]
+ },
+ "52-2026-п#n584": {
+  "verdict": "rejected",
+  "why": "Spouses' joint will is charged once: applies the fee of #n580, adds no amount."
+ },
+ "523-2026-п#n451": {
+  "verdict": "rejected",
+  "why": "The law sets it: Law 771/97-ВР art. 23 (#n1611) charges 0,17 of the minimum wage for the operating permit, word for word.",
+  "evidence": [
+   "771/97-вр#n1611"
+  ]
+ },
  "523-2026-п#n452": {
   "verdict": "rejected",
-  "why": "Inspection fees: Law 2042-VIII art. 63 part 3 (#n886) has the ministries set the amount in the Cabinet's procedure."
+  "why": "Inspection fee for an unscheduled control: Law 2042-VIII art. 63 part 3 (#n886) itself hands its size to the central body with the finance ministry, 'у порядку, встановленому Кабінетом Міністрів України'.",
+  "evidence": [
+   "2042-19#n886"
+  ]
  },
  "523-2026-п#n589": {
   "verdict": "rejected",
-  "why": "Inspection fees: Law 2042-VIII art. 63 part 3 (#n886) has the ministries set the amount in the Cabinet's procedure."
+  "why": "Re-issuing the operating permit: the law sets the fee or makes it free (Law 771/97-ВР #n1611, #n1612).",
+  "evidence": [
+   "771/97-вр#n1611"
+  ]
  },
  "523-2026-п#n704": {
   "verdict": "rejected",
-  "why": "Inspection fees: Law 2042-VIII art. 63 part 3 (#n886) has the ministries set the amount in the Cabinet's procedure."
+  "why": "Inspection fee for a livestock facility: Law 2042-VIII art. 63 part 3 (#n886) hands the size to the central body with the finance ministry.",
+  "evidence": [
+   "2042-19#n886"
+  ]
+ },
+ "541-2012-п#n138": {
+  "verdict": "rejected",
+  "why": "Penalty on a local borrower's late repayment of guarantee costs, owed under its agreement with the guarantor; Budget Code art. 74 part 8 (#n1225) gives the Cabinet the procedure for local guarantees. Contractual.",
+  "evidence": [
+   "2456-17#n1225"
+  ]
  },
  "55-2018-п#n1831": {
   "verdict": "rejected",
@@ -171,15 +474,111 @@
   "verdict": "rejected",
   "why": "Connection and technical services of the state document exchange system: a service price, though the administrator sets it. Weak."
  },
+ "555-2025-п#n44": {
+  "verdict": "rejected",
+  "why": "Charge for placing electronic communication equipment on state and communal property during martial law. Law 1089-IX section XIX point 8^3 (#n2793) gives the Cabinet the placement procedure; a price for using public property. (That section has a second point 8^3, #n2810.)",
+  "evidence": [
+   "1089-20#n2793"
+  ]
+ },
+ "595-2025-п#n81": {
+  "verdict": "rejected",
+  "why": "Registration fee for an auction selling state reserve stock: a term of a voluntary auction; Law 3310-IX art. 15 part 5 (#n187) gives the Cabinet the auction procedure.",
+  "evidence": [
+   "3310-20#n187"
+  ]
+ },
+ "595-2025-п#n82": {
+  "verdict": "rejected",
+  "why": "Auction deposit set by the organiser: a bidder's security; Law 3310-IX art. 15 part 5 (#n187).",
+  "evidence": [
+   "3310-20#n187"
+  ]
+ },
+ "608-2009-п#i115": {
+  "verdict": "rejected",
+  "why": "As #i90: spent 2009 subsoil permit order."
+ },
+ "608-2009-п#i90": {
+  "verdict": "rejected",
+  "why": "Subsoil permit fee in a one-year 2009 order; the 2009 budget law art. 5 (#p89) gives the Cabinet the procedure for granting permits. Spent: the order applied until next year's act. Not read further."
+ },
+ "630-2021-п#n73": {
+  "verdict": "rejected",
+  "why": "Rent for diplomatic missions: Law 157-IX art. 17 hands the rent methodology to the Cabinet (#n348).",
+  "evidence": [
+   "157-20#n348"
+  ]
+ },
+ "634-2022-п#n188": {
+  "verdict": "rejected",
+  "why": "Rent of state property during martial law: a price a lessor charges, not a fee. Law 157-IX hands the rent methodology to the Cabinet (art. 17 #n348) and lets it set other leasing rules under martial law (transitional 6^1, #n529).",
+  "evidence": [
+   "157-20#n348",
+   "157-20#n529"
+  ]
+ },
+ "634-2022-п#n190": {
+  "verdict": "rejected",
+  "why": "Rent of state property during martial law: a price a lessor charges, not a fee. Law 157-IX hands the rent methodology to the Cabinet (art. 17 #n348) and lets it set other leasing rules under martial law (transitional 6^1, #n529).",
+  "evidence": [
+   "157-20#n348",
+   "157-20#n529"
+  ]
+ },
+ "634-2022-п#n192": {
+  "verdict": "rejected",
+  "why": "Rent of state property during martial law: a price a lessor charges, not a fee. Law 157-IX hands the rent methodology to the Cabinet (art. 17 #n348) and lets it set other leasing rules under martial law (transitional 6^1, #n529).",
+  "evidence": [
+   "157-20#n348",
+   "157-20#n529"
+  ]
+ },
+ "634-2022-п#n194": {
+  "verdict": "rejected",
+  "why": "Rent of state property during martial law: a price a lessor charges, not a fee. Law 157-IX hands the rent methodology to the Cabinet (art. 17 #n348) and lets it set other leasing rules under martial law (transitional 6^1, #n529).",
+  "evidence": [
+   "157-20#n348",
+   "157-20#n529"
+  ]
+ },
  "634-2022-п#n200": {
   "verdict": "rejected",
   "why": "Rent of state property: Law 157-IX art. 17 hands the rent method to the Cabinet."
  },
- "70-2007-п#n94": {
+ "634-2022-п#n212": {
+  "verdict": "rejected",
+  "why": "Rent of state property during martial law: a price a lessor charges, not a fee. Law 157-IX hands the rent methodology to the Cabinet (art. 17 #n348) and lets it set other leasing rules under martial law (transitional 6^1, #n529).",
+  "evidence": [
+   "157-20#n348",
+   "157-20#n529"
+  ]
+ },
+ "634-2022-п#n227": {
+  "verdict": "rejected",
+  "why": "Rent of state property during martial law: a price a lessor charges, not a fee. Law 157-IX hands the rent methodology to the Cabinet (art. 17 #n348) and lets it set other leasing rules under martial law (transitional 6^1, #n529).",
+  "evidence": [
+   "157-20#n348",
+   "157-20#n529"
+  ]
+ },
+ "634-2022-п#n44": {
+  "verdict": "rejected",
+  "why": "Rent of state property during martial law: a price a lessor charges, not a fee. Law 157-IX hands the rent methodology to the Cabinet (art. 17 #n348) and lets it set other leasing rules under martial law (transitional 6^1, #n529).",
+  "evidence": [
+   "157-20#n348",
+   "157-20#n529"
+  ]
+ },
+ "693-2004-п#n8": {
+  "verdict": "rejected",
+  "why": "Detector error: the title of a repealed 1997 resolution in a repeal list."
+ },
+ "70-2007-п#n420": {
   "verdict": "rejected",
   "why": "Penalty at 120 percent of the NBU rate on disability-fund sanctions. Law 875-XII art. 20 now charges 0.1 percent a day on the contribution that replaced them (#n661); the old text is not in the archive, so whether 120 percent was the old law's own rate is not checked. Transitional, weak."
  },
- "70-2007-п#n420": {
+ "70-2007-п#n94": {
   "verdict": "rejected",
   "why": "Penalty at 120 percent of the NBU rate on disability-fund sanctions. Law 875-XII art. 20 now charges 0.1 percent a day on the contribution that replaced them (#n661); the old text is not in the archive, so whether 120 percent was the old law's own rate is not checked. Transitional, weak."
  },
@@ -191,9 +590,54 @@
   "verdict": "rejected",
   "why": "Fee for registering professional-development providers, its method left to the Ministry of Health, no law cited: the kept finding's pattern, but whether registration is mandatory, and so whether this is a fee, is open. Weak candidate."
  },
+ "761-2025-п#n614": {
+  "verdict": "rejected",
+  "why": "Billing terms for electronic communication services a subscriber buys: a price, not a fee."
+ },
+ "803-2007-п#n501": {
+  "verdict": "rejected",
+  "why": "Auction deposit when selling state property: a bidder's security."
+ },
+ "803-2007-п#n527": {
+  "verdict": "rejected",
+  "why": "Auction registration fee when selling state property: a term of a voluntary auction."
+ },
+ "816-2025-п#n30": {
+  "verdict": "rejected",
+  "why": "Parents' payment for meals in a preschool: a price for food, and Law 3788-IX art. 19 (#n257) gives the Cabinet 'Порядок встановлення плати за харчування вихованців'.",
+  "evidence": [
+   "3788-20#n257"
+  ]
+ },
+ "816-2025-п#n32": {
+  "verdict": "rejected",
+  "why": "Parents' payment for meals in a preschool: a price for food, and Law 3788-IX art. 19 (#n257) gives the Cabinet 'Порядок встановлення плати за харчування вихованців'.",
+  "evidence": [
+   "3788-20#n257"
+  ]
+ },
+ "816-2025-п#n34": {
+  "verdict": "rejected",
+  "why": "Parents' payment for meals in a preschool: a price for food, and Law 3788-IX art. 19 (#n257) gives the Cabinet 'Порядок встановлення плати за харчування вихованців'.",
+  "evidence": [
+   "3788-20#n257"
+  ]
+ },
+ "823-2019-п#n220": {
+  "verdict": "rejected",
+  "why": "How a labour-law fine case is heard; the fines themselves are in the Labour Code art. 265 (procedure, not liability)."
+ },
  "833-2017-п#n97": {
   "verdict": "rejected",
   "why": "Mention: a receipt for a paid fine."
+ },
+ "835-2011-п#n86": {
+  "verdict": "rejected",
+  "why": "A general rule on how administrative fees are counted in subsistence minimums; each fee is set by its own law."
+ },
+ "835-2023-п#n79": {
+  "verdict": "rejected",
+  "why": "Paying for municipal waste services with benefits: a price for a service."
  },
  "846-2026-п#n107": {
   "verdict": "rejected",
@@ -207,13 +651,24 @@
   "verdict": "rejected",
   "why": "Auction deposit for buying seized assets: a bidder's security; Law 772-VIII art. 21^6 sets the sale procedure."
  },
- "963-2004-п#": {
+ "879-2007-п#n94": {
+  "verdict": "rejected",
+  "why": "Fee for oversize and overweight vehicles on public roads: Law 3353-XII art. 4 (#n42) gives the Cabinet 'визначення розміру плати за оформлення і видачу таких погоджень та дозволів'.",
+  "evidence": [
+   "3353-12#n42"
+  ]
+ },
+ "963-2004-п#i21": {
   "verdict": "rejected",
   "why": "A ministry to approve fees for fishing-vessel registration and monitoring services, no law cited (2004). Registration fees now sit in the Merchant Shipping Code itself. Weak candidate."
  },
  "980-2019-п#n87": {
   "verdict": "rejected",
   "why": "Mention: crediting loan repayments and penalties."
+ },
+ "993-2020-п#n134": {
+  "verdict": "rejected",
+  "why": "Subsoil permit auctions: the deposit and the loss of a won lot are auction terms; Subsoil Code art. 16 part 6 hands the auction procedure to the Cabinet."
  },
  "993-2020-п#n276": {
   "verdict": "rejected",
@@ -222,13 +677,5 @@
  "993-2020-п#n278": {
   "verdict": "rejected",
   "why": "Subsoil permit auctions: the deposit and the loss of a won lot are auction terms; Subsoil Code art. 16 part 6 hands the auction procedure to the Cabinet."
- },
- "993-2020-п#n134": {
-  "verdict": "rejected",
-  "why": "Subsoil permit auctions: the deposit and the loss of a won lot are auction terms; Subsoil Code art. 16 part 6 hands the auction procedure to the Cabinet."
- },
- "823-2019-п#n220": {
-  "verdict": "rejected",
-  "why": "How a labour-law fine case is heard; the fines themselves are in the Labour Code art. 265 (procedure, not liability)."
  }
 }
