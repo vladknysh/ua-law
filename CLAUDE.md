@@ -55,6 +55,7 @@ node tools/failed.ts                  # amendments the Rada passed that the edit
 node tools/sameday.ts                 # provisions changed by two laws passed the same day (flags, unreviewed)
 node tools/periods.ts                 # date ladders ("з … по …") with gaps or overlaps
 node tools/textgaps.ts                # replaced currency (D2), past end dates (B3), spent tasks (E4), garbled text (E5); checks UaLaw/Cases/TextGaps.lean quotes (notes: docs/textgaps-notes.md)
+node tools/reserved.ts [--open]       # Cabinet resolutions that set fees or sanctions art. 92 reserves to laws: build/reserved.json, quote check for UaLaw/Cases/Reserved (hand verdicts: tools/reserved-review.json; notes: docs/reserved-notes.md)
 PATH=$HOME/.elan/bin:$PATH lake build # prove everything (about 1 min)
 pnpm typecheck
 ```

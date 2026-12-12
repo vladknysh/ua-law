@@ -109,3 +109,11 @@
   "ends in a lowercase letter" for truncated text (184 flags, all headings, table cells and list items).
 - Rejected: a broad "до <date>" scan for B3. Most such dates pick past events a rule still governs ("накладних,
   складених до 1 липня 2015 року"); a participle or past-tense verb just before the date now drops the hit.
+
+## Reserved matters: a trigger list and a hand-review file, not a corpus-wide delegation search (12 Dec 2026)
+- Chosen (tools/reserved.ts): find resolution paragraphs that set a fee or a sanction, read only the provisions the
+  paragraph and the preamble cite (whole article when the cited part is silent), and send the rest to a hand verdict in
+  tools/reserved-review.json. Kept findings become quote-checked rows in UaLaw/Cases/Reserved.lean.
+- Lost: searching every act in the archive for an uncited delegation by shared rare words and amounts. Loose thresholds
+  matched nearly everything wrongly; strict ones missed the plainest case (Decree 7-93 delegates visa fees in a table
+  whose subject and "Кабінет" clause sit in separate cells). Measured on the 58 open candidates of 12 Dec.
