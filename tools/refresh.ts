@@ -26,7 +26,7 @@ type B = { rada: string; art: string; target: string; fault: string };
 const key = (b: B) => `${b.rada} ст.${b.art} → ${b.target} (${b.fault})`;
 const prevFile = `${ROOT}build/findings.prev.json`;
 if (existsSync(`${ROOT}build/findings.json`)) copyFileSync(`${ROOT}build/findings.json`, prevFile);
-for (const args of [["secrefs.ts"], ["alignment.ts"], ["borrowed.ts"], ["chapters.ts"], ["gen.ts"], ["tax.ts"], ["tax.ts", "1877-15", "AgroPolicy"], ["taxrefs.ts"], ["deadlaws.ts"], ["rules.ts"], ["rules-benefits.ts"], ["rules-criminal.ts"], ["rules-tax.ts"], ["rules-pension.ts"], ["penalties.ts", "--check"], ["rules-deferral.ts"], ["rules-worktime.ts"], ["rules-election.ts"], ["constnum.ts", "--check"], ["rules-thresholds.ts"], ["penalties2.ts", "--check"]])
+for (const args of [["secrefs.ts"], ["alignment.ts"], ["borrowed.ts"], ["chapters.ts"], ["gen.ts"], ["tax.ts"], ["tax.ts", "1877-15", "AgroPolicy"], ["taxrefs.ts"], ["deadlaws.ts"], ["rules.ts"], ["rules-benefits.ts"], ["rules-criminal.ts"], ["rules-tax.ts"], ["rules-pension.ts"], ["penalties.ts", "--check"], ["rules-deferral.ts"], ["rules-worktime.ts"], ["rules-election.ts"], ["constnum.ts", "--check"], ["rules-thresholds.ts"], ["penalties2.ts", "--check"], ["rules-deadlines.ts"]])
   execFileSync("node", [`${ROOT}tools/${args[0]}`, ...args.slice(1)], { stdio: "inherit" });
 
 const load = (f: string) => new Set((JSON.parse(readFileSync(f, "utf8")).broken as B[]).map(key));

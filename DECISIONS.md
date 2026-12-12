@@ -74,3 +74,10 @@
 - Rejected: converting hryvnias, МЗП, ПМ and НМДГ into one scale. МЗП and ПМ are "встановленого законом на 1 січня"
   each year, and a percentage depends on the case, so any conversion picks a year and a case. Ladders with no unit in
   common are listed as not compared instead.
+
+## Deadlines: the quote lives in the Lean row, and the checker parses it (12 Dec 2026)
+- Chosen (UaLaw/Rules/Deadlines.lean, tools/rules-deadlines.ts): each number is one Lean row with its article, anchor
+  and quote; the checker reads the rows from the .lean file and requires the quote to state exactly one limit
+  (`limitsOf` from tools/terms.ts) equal to the row's. A number can't change in Lean or in the text alone.
+- Lost: the WorkTime shape (quotes in a TS list, numbers in Lean, linked only by a reader). With 84 numbers that
+  differ by code, a quote list beside the Lean would let a 20 sit next to a quote that says 30.
