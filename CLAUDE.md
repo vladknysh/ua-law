@@ -54,6 +54,7 @@ node tools/rules-ages.ts              # quote check for UaLaw/Rules/Ages (capaci
 node tools/failed.ts                  # amendments the Rada passed that the editors could not apply ("внести неможливо")
 node tools/sameday.ts                 # provisions changed by two laws passed the same day (flags, unreviewed)
 node tools/periods.ts                 # date ladders ("з … по …") with gaps or overlaps
+node tools/textgaps.ts                # replaced currency (D2), past end dates (B3), spent tasks (E4), garbled text (E5); checks UaLaw/Cases/TextGaps.lean quotes (notes: docs/textgaps-notes.md)
 PATH=$HOME/.elan/bin:$PATH lake build # prove everything (about 1 min)
 pnpm typecheck
 ```

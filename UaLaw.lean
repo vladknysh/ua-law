@@ -16,6 +16,7 @@ import UaLaw.Rules.Pension
 import UaLaw.Borrowed
 import UaLaw.Chapters
 import UaLaw.Cases.Night
+import UaLaw.Cases.TextGaps
 import UaLaw.Rules.Penalties
 import UaLaw.Rules.Deferral
 import UaLaw.Rules.WorkTime

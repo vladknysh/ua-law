@@ -97,7 +97,7 @@ async function main() {
   const index: string[][] = [];
   const numbering: Record<string, unknown>[] = [];
   const stats: Record<string, unknown>[] = [];
-  const roots = ["UaLaw.Core", "UaLaw.Rules.Brackets", "UaLaw.Rules.Leave", "UaLaw.Rules.AnnualLeave", "UaLaw.Tax.PdK", "UaLaw.Tax.AgroPolicy", "UaLaw.Tax.FromActs", "UaLaw.DeadLaws", "UaLaw.Rules.SickPay", "UaLaw.Rules.Maternity", "UaLaw.Rules.Probation", "UaLaw.Rules.Criminal", "UaLaw.Rules.SingleTax", "UaLaw.Rules.IncomeTax", "UaLaw.Rules.Pension", "UaLaw.Borrowed", "UaLaw.Chapters", "UaLaw.Cases.Night", "UaLaw.Rules.Penalties", "UaLaw.Rules.Deferral", "UaLaw.Rules.WorkTime", "UaLaw.Rules.Election", "UaLaw.Rules.ConstNumbers", "UaLaw.Rules.Thresholds", "UaLaw.Rules.Penalties2", "UaLaw.Rules.Deadlines", "UaLaw.Rules.BudgetShares", "UaLaw.Rules.Ages"];
+  const roots = ["UaLaw.Core", "UaLaw.Rules.Brackets", "UaLaw.Rules.Leave", "UaLaw.Rules.AnnualLeave", "UaLaw.Tax.PdK", "UaLaw.Tax.AgroPolicy", "UaLaw.Tax.FromActs", "UaLaw.DeadLaws", "UaLaw.Rules.SickPay", "UaLaw.Rules.Maternity", "UaLaw.Rules.Probation", "UaLaw.Rules.Criminal", "UaLaw.Rules.SingleTax", "UaLaw.Rules.IncomeTax", "UaLaw.Rules.Pension", "UaLaw.Borrowed", "UaLaw.Chapters", "UaLaw.Cases.Night", "UaLaw.Rules.Penalties", "UaLaw.Rules.Deferral", "UaLaw.Rules.WorkTime", "UaLaw.Rules.Election", "UaLaw.Rules.ConstNumbers", "UaLaw.Rules.Thresholds", "UaLaw.Rules.Penalties2", "UaLaw.Rules.Deadlines", "UaLaw.Rules.BudgetShares", "UaLaw.Rules.Ages", "UaLaw.Cases.TextGaps"];
   const whereAt = (id: string, art: No, line: number) => acts.get(id)?.whereOf.get(showNo(art))?.[line - 1];
   for (const { spec, arts } of acts.values()) {
     writeFileSync(join(ROOT, `UaLaw/Acts/${spec.id}.lean`), actModule(spec, arts));

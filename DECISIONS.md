@@ -99,3 +99,13 @@
   "exactly one" rule would have to be relaxed for half the rows.
 - Ages repeated from ConstNumbers (vote, MP, President) and Deferral (mobilisation) are kept: the interactions compare
   them with ЦК and КЗпП, and one table is easier to read than three modules.
+
+## Text gaps: detectors tuned for precision, every Lean quote checked against the text (12 Dec 2026)
+- Chosen (tools/textgaps.ts, UaLaw/Cases/TextGaps.lean): narrow detectors for D2, B3, E4, E5, each measured on a
+  random 20 read by hand (docs/textgaps-notes.md); D2 and doubled words, small enough to read whole, carry verdicts in
+  tools/textgaps-review.json and the run fails on an unreviewed one. The Lean cases are `⟨rada, anchor, quote⟩`
+  values; the tool fails if a quote is not in its paragraph or a dated row's date differs from its quote's.
+- Rejected: straight-quote parity for E5 (Ukrainian nested quotes close with one mark, so 1,767 false flags) and
+  "ends in a lowercase letter" for truncated text (184 flags, all headings, table cells and list items).
+- Rejected: a broad "до <date>" scan for B3. Most such dates pick past events a rule still governs ("накладних,
+  складених до 1 липня 2015 року"); a participle or past-tense verb just before the date now drops the hit.

@@ -1,0 +1,23 @@
+{
+  "D2 amount 2215-20#n761": { "verdict": "descriptive", "why": "Title of a USSR decree in the list of Soviet acts not applied in Ukraine; a name, not an amount." },
+  "D2 amount 2215-20#n1023": { "verdict": "descriptive", "why": "Title of a USSR decree on the rouble's commercial rate, in the same list." },
+  "D2 amount 537/96-вр#n15": { "verdict": "not_a_defect", "why": "The conversion rule itself: 1 karbovanets of savings restored as 1.05 hryvnia as of 1 Oct 1996." },
+  "D2 amount 2482-12#n44": { "verdict": "operative", "why": "Housing privatisation law: the nominal value of a housing cheque is 12 thousand karbovanets per citizen (606 bn krb of stock). Cured by the 1996 monetary reform (100,000 krb = 1 UAH), which makes it 12 kopecks; the text still states karbovanets." },
+  "D2 amount 1788-12#n639": { "verdict": "operative", "why": "Pension law art. 64: in computing average monthly earnings and the pension, a part of a karbovanets under 50 kopecks is dropped and 50 or more rounds up to a karbovanets. The rounding unit is the karbovanets, 1/1000 of a kopeck after the 1996 reform: read literally, it rounds nothing." },
+  "D2 amount 1540а-12#p8": { "verdict": "operative", "why": "Law on protection of foreign investments (1991) art. 4: transfer abroad of profits guaranteed 'in karbovanets and in foreign currency'. The national currency is now the hryvnia; cured by the monetary reform, never re-worded." },
+  "D2 amount 796-12#n529": { "verdict": "not_a_defect", "why": "Chornobyl law: the cap of 3.0 thousand karbovanets applies to wages earned in 1986-1990, paid in Soviet roubles (karbovanets in Ukrainian). The currency is the one of the wages it caps." },
+  "E5 doubled-word 2947-14#n270": { "verdict": "dismissed", "why": "Family Code art. 35: 'приєднання до свого прізвища прізвища другого з подружжя', two different roles of the noun." },
+  "E5 doubled-word 2456-17#n2971": { "verdict": "dismissed", "why": "Budget Code: 'з обласного бюджету бюджету міської територіальної громади', from one budget to another." },
+  "E5 doubled-word 396-20#n3313": { "verdict": "real", "why": "Electoral Code: 'у порядку, встановленому частиною частиною десятою цього Кодексу'. The word is doubled, and the reference names no article." },
+  "E5 doubled-word 4522-20#n5": { "verdict": "dismissed", "why": "'Продовольчої та сільськогосподарської організації Організації Об'єднаних Націй': FAO of the UN." },
+  "E5 doubled-word 3254-20#n1439": { "verdict": "dismissed", "why": "'запису про переоформлення ліцензії ліцензії, що діяли' reads as 'licence; licences that were valid' with a comma missing. Not a doubled word." },
+  "E5 doubled-word 2800-20#n159": { "verdict": "dismissed", "why": "Gallus gallus domesticus, a Latin name." },
+  "E5 doubled-word 2800-20#n312": { "verdict": "real", "why": "Spirits GI law: 'підпункту 1 частини дев'ятої статті статті 61 Закону України ...'." },
+  "E5 doubled-word 376-20#n99": { "verdict": "dismissed", "why": "'у штаті юридичної особи особи, яка отримала ...': the company's staff member." },
+  "E5 doubled-word 2704-19#n780": { "verdict": "real", "why": "Medicines law: 'виконуються до 1 квітня 2023 року року мовою оригіналу'. Also a past end date still in the text." },
+  "E5 doubled-word 2496-19#n526": { "verdict": "dismissed", "why": "'логотипом для органічної продукції продукції, що була отримана не в результаті органічного виробництва': the logo for organic products on products that are not." },
+  "E5 doubled-word 794-19#n455": { "verdict": "real", "why": "State Bureau of Investigation law: 'Керівником самостійного структурного підрозділу підрозділу центрального апарату'." },
+  "E5 doubled-word 5203-17#n230": { "verdict": "dismissed", "why": "'до Реєстру адміністративних послуг послуг, передбачених ...': services entered into the Register of services." },
+  "E5 doubled-word 2665-14#n502": { "verdict": "real", "why": "Oil and gas law: 'у вигляді припинення дії дії спеціальних дозволів'." },
+  "E5 doubled-word 330-14#n226": { "verdict": "real", "why": "Special import measures law: 'надходження в країну імпорту імпорту, який може ...'." }
+}
