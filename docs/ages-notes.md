@@ -160,3 +160,17 @@ and СК 6 all end childhood at 18, and the marriage and voting ages equal it).
 * A deed is a crime or an administrative offence, not both; the value threshold between КУпАП 51 and КК 185 is left to
   UaLaw/Rules/Thresholds.lean.
 * Registration "у рік ... виповнюється 17 років" is modelled as the age 17.
+
+## Audit 25 (independent, adversarial)
+
+1. Category T at two ages: confirmed. The Law defines no categories; the traffic rules (ПДР, 1306-2001-п) п. 2.13 #n220
+   define "Т - трамваї та тролейбуси", which the 18-year list (#n207) excludes. The tractor reading is inferred.
+2. Name change at 14: qualified. Same situation, no conflict: СК 149 ч. 2 is silent on surname and name, and СК 8
+   #n63 sends what the Family Code leaves open to the Civil Code (ЦК 295, all three). Part 3 diverges the same way
+   (ЦК #n1616 all three, СК #n1613 only the patronymic). A drafting divergence.
+3. Hiring at 14: qualified. КЗпП 188 itself has the shape "16, then exceptions for 15 and 14"; 2402-14 ст. 21 ч. 1
+   #n227 defers to labour law.
+4. КУпАП 184 ч. 4 and a 13 year old: qualified, and reframed. Inside КУпАП the word means 14 to 18 (ч. 1 says
+   "малолітніх та/або неповнолітніх"; 173^4 adds "малолітніми"). КЗпП 187 applies only in labour relations. The broad
+   meaning that matters is КПК 3 п. 12 #n402 ("неповнолітня особа - малолітня особа, а також ..."), so the ambiguity
+   sits between КУпАП and КПК.
