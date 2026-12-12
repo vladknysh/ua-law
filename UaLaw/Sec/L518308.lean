@@ -7,21 +7,26 @@ namespace UaLaw.Sec.L518308
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨353, 0⟩, line := 255, tgt := { art := ⟨88, 0⟩ } },
-  { src := ⟨353, 0⟩, line := 259, tgt := { art := ⟨107, 0⟩ } },
-  { src := ⟨353, 0⟩, line := 316, tgt := { art := ⟨89, 0⟩ } },
-  { src := ⟨353, 0⟩, line := 377, tgt := { art := ⟨119, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨353, 0⟩, line := 377, tgt := { art := ⟨121, 0⟩ } },
-  { src := ⟨353, 0⟩, line := 420, tgt := { art := ⟨76, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨353, 0⟩, line := 479, tgt := { art := ⟨89, 0⟩ } },
-  { src := ⟨353, 0⟩, line := 493, tgt := { art := ⟨89, 0⟩ } },
-  { src := ⟨353, 0⟩, line := 853, tgt := { art := ⟨89, 0⟩ } },
-  { src := ⟨799, 0⟩, line := 352, tgt := { art := ⟨119, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨799, 0⟩, line := 352, tgt := { art := ⟨121, 0⟩ } },
-  { src := ⟨799, 0⟩, line := 353, tgt := { art := ⟨119, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨799, 0⟩, line := 353, tgt := { art := ⟨121, 0⟩ } },
-  { src := ⟨799, 0⟩, line := 353, tgt := { art := ⟨132, 0⟩ } }
+  { src := ⟨386, 0⟩, line := 255, tgt := { art := ⟨88, 0⟩ } },
+  { src := ⟨386, 0⟩, line := 259, tgt := { art := ⟨107, 0⟩ } },
+  { src := ⟨386, 0⟩, line := 316, tgt := { art := ⟨89, 0⟩ } },
+  { src := ⟨386, 0⟩, line := 377, tgt := { art := ⟨119, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨386, 0⟩, line := 377, tgt := { art := ⟨121, 0⟩ } },
+  { src := ⟨386, 0⟩, line := 420, tgt := { art := ⟨76, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨386, 0⟩, line := 479, tgt := { art := ⟨89, 0⟩ } },
+  { src := ⟨386, 0⟩, line := 493, tgt := { art := ⟨89, 0⟩ } },
+  { src := ⟨386, 0⟩, line := 853, tgt := { art := ⟨89, 0⟩ } },
+  { src := ⟨890, 0⟩, line := 352, tgt := { art := ⟨119, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨890, 0⟩, line := 352, tgt := { art := ⟨121, 0⟩ } },
+  { src := ⟨890, 0⟩, line := 353, tgt := { art := ⟨119, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨890, 0⟩, line := 353, tgt := { art := ⟨121, 0⟩ } },
+  { src := ⟨890, 0⟩, line := 353, tgt := { art := ⟨132, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L518308.act ok_0 = true := by decide +kernel
+
+def broken : List (Ref × Fault) := [
+  ({ src := ⟨722, 0⟩, line := 489, tgt := { art := ⟨71, 0⟩, part := ⟨8, 0⟩ } }, .noPart)
+]
+theorem broken_fail : allFail L518308.act broken = true := by decide +kernel
 
 end UaLaw.Sec.L518308

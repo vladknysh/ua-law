@@ -7,23 +7,23 @@ namespace UaLaw.Sec.L470639
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨308, 0⟩, line := 8, tgt := { art := ⟨8, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨402, 0⟩, line := 6, tgt := { art := ⟨5, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨402, 0⟩, line := 6, tgt := { art := ⟨9, 1⟩, part := ⟨7, 0⟩ } },
-  { src := ⟨404, 0⟩, line := 46, tgt := { art := ⟨8, 0⟩, part := ⟨6, 0⟩ } },
-  { src := ⟨500, 0⟩, line := 270, tgt := { art := ⟨8, 0⟩, part := ⟨6, 0⟩ } },
-  { src := ⟨649, 0⟩, line := 32, tgt := { art := ⟨8, 0⟩, part := ⟨6, 0⟩ } },
-  { src := ⟨649, 0⟩, line := 37, tgt := { art := ⟨8, 0⟩, part := ⟨6, 0⟩ } },
-  { src := ⟨649, 0⟩, line := 89, tgt := { art := ⟨8, 0⟩, part := ⟨6, 0⟩ } },
-  { src := ⟨878, 0⟩, line := 8, tgt := { art := ⟨5, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨878, 0⟩, line := 32, tgt := { art := ⟨5, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨878, 0⟩, line := 41, tgt := { art := ⟨5, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨1372, 0⟩, line := 7, tgt := { art := ⟨4, 0⟩, part := ⟨3, 0⟩ } }
+  { src := ⟨336, 0⟩, line := 8, tgt := { art := ⟨8, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨442, 0⟩, line := 6, tgt := { art := ⟨5, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨442, 0⟩, line := 6, tgt := { art := ⟨9, 1⟩, part := ⟨7, 0⟩ } },
+  { src := ⟨445, 0⟩, line := 46, tgt := { art := ⟨8, 0⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨558, 0⟩, line := 270, tgt := { art := ⟨8, 0⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨725, 0⟩, line := 32, tgt := { art := ⟨8, 0⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨725, 0⟩, line := 37, tgt := { art := ⟨8, 0⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨725, 0⟩, line := 89, tgt := { art := ⟨8, 0⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨979, 0⟩, line := 8, tgt := { art := ⟨5, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨979, 0⟩, line := 32, tgt := { art := ⟨5, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨979, 0⟩, line := 41, tgt := { art := ⟨5, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨1530, 0⟩, line := 7, tgt := { art := ⟨4, 0⟩, part := ⟨3, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L470639.act ok_0 = true := by decide +kernel
 
 def broken : List (Ref × Fault) := [
-  ({ src := ⟨1372, 0⟩, line := 124, tgt := { art := ⟨15, 0⟩, part := ⟨4, 0⟩, point := some ⟨1, 0⟩ } }, .noPoint)
+  ({ src := ⟨1530, 0⟩, line := 124, tgt := { art := ⟨15, 0⟩, part := ⟨4, 0⟩, point := some ⟨1, 0⟩ } }, .noPoint)
 ]
 theorem broken_fail : allFail L470639.act broken = true := by decide +kernel
 

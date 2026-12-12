@@ -8,16 +8,17 @@ open UaLaw
 
 def ok_0 : List Ref := [
   { src := ⟨6, 0⟩, line := 76, tgt := { art := ⟨29, 0⟩ } },
-  { src := ⟨97, 0⟩, line := 138, tgt := { art := ⟨34, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨255, 0⟩, line := 164, tgt := { art := ⟨35, 0⟩ } },
-  { src := ⟨255, 0⟩, line := 178, tgt := { art := ⟨34, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨287, 0⟩, line := 115, tgt := { art := ⟨36, 0⟩ } },
-  { src := ⟨288, 0⟩, line := 17, tgt := { art := ⟨27, 0⟩ } },
-  { src := ⟨548, 0⟩, line := 103, tgt := { art := ⟨36, 0⟩ } },
-  { src := ⟨886, 0⟩, line := 16, tgt := { art := ⟨27, 0⟩ } },
-  { src := ⟨950, 0⟩, line := 134, tgt := { art := ⟨34, 0⟩ } },
-  { src := ⟨994, 0⟩, line := 71, tgt := { art := ⟨36, 0⟩ } },
-  { src := ⟨1175, 0⟩, line := 337, tgt := { art := ⟨36, 0⟩ } }
+  { src := ⟨104, 0⟩, line := 138, tgt := { art := ⟨34, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨278, 0⟩, line := 164, tgt := { art := ⟨35, 0⟩ } },
+  { src := ⟨278, 0⟩, line := 178, tgt := { art := ⟨34, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨315, 0⟩, line := 115, tgt := { art := ⟨36, 0⟩ } },
+  { src := ⟨316, 0⟩, line := 17, tgt := { art := ⟨27, 0⟩ } },
+  { src := ⟨498, 0⟩, line := 171, tgt := { art := ⟨34, 0⟩, part := ⟨3, 0⟩, point := some ⟨5, 0⟩ } },
+  { src := ⟨609, 0⟩, line := 103, tgt := { art := ⟨36, 0⟩ } },
+  { src := ⟨988, 0⟩, line := 16, tgt := { art := ⟨27, 0⟩ } },
+  { src := ⟨1060, 0⟩, line := 134, tgt := { art := ⟨34, 0⟩ } },
+  { src := ⟨1107, 0⟩, line := 71, tgt := { art := ⟨36, 0⟩ } },
+  { src := ⟨1306, 0⟩, line := 337, tgt := { art := ⟨36, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L511727.act ok_0 = true := by decide +kernel
 

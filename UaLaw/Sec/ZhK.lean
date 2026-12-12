@@ -7,20 +7,20 @@ namespace UaLaw.Sec.ZhK
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨414, 0⟩, line := 339, tgt := { art := ⟨39, 0⟩ } },
-  { src := ⟨501, 0⟩, line := 7, tgt := { art := ⟨48, 1⟩ } },
-  { src := ⟨501, 0⟩, line := 202, tgt := { art := ⟨47, 0⟩ } },
-  { src := ⟨501, 0⟩, line := 321, tgt := { art := ⟨47, 0⟩ } },
-  { src := ⟨514, 0⟩, line := 7, tgt := { art := ⟨48, 1⟩ } },
-  { src := ⟨514, 0⟩, line := 233, tgt := { art := ⟨47, 0⟩ } },
-  { src := ⟨514, 0⟩, line := 372, tgt := { art := ⟨47, 0⟩ } },
-  { src := ⟨607, 0⟩, line := 7, tgt := { art := ⟨48, 1⟩ } },
-  { src := ⟨607, 0⟩, line := 246, tgt := { art := ⟨47, 0⟩ } },
-  { src := ⟨607, 0⟩, line := 394, tgt := { art := ⟨47, 0⟩ } },
-  { src := ⟨1063, 0⟩, line := 65, tgt := { art := ⟨158, 0⟩ } },
-  { src := ⟨1112, 0⟩, line := 8, tgt := { art := ⟨48, 1⟩ } },
-  { src := ⟨1112, 0⟩, line := 287, tgt := { art := ⟨47, 0⟩ } },
-  { src := ⟨1112, 0⟩, line := 434, tgt := { art := ⟨47, 0⟩ } }
+  { src := ⟨455, 0⟩, line := 339, tgt := { art := ⟨39, 0⟩ } },
+  { src := ⟨559, 0⟩, line := 7, tgt := { art := ⟨48, 1⟩ } },
+  { src := ⟨559, 0⟩, line := 202, tgt := { art := ⟨47, 0⟩ } },
+  { src := ⟨559, 0⟩, line := 321, tgt := { art := ⟨47, 0⟩ } },
+  { src := ⟨573, 0⟩, line := 7, tgt := { art := ⟨48, 1⟩ } },
+  { src := ⟨573, 0⟩, line := 233, tgt := { art := ⟨47, 0⟩ } },
+  { src := ⟨573, 0⟩, line := 372, tgt := { art := ⟨47, 0⟩ } },
+  { src := ⟨677, 0⟩, line := 7, tgt := { art := ⟨48, 1⟩ } },
+  { src := ⟨677, 0⟩, line := 246, tgt := { art := ⟨47, 0⟩ } },
+  { src := ⟨677, 0⟩, line := 394, tgt := { art := ⟨47, 0⟩ } },
+  { src := ⟨1184, 0⟩, line := 65, tgt := { art := ⟨158, 0⟩ } },
+  { src := ⟨1238, 0⟩, line := 8, tgt := { art := ⟨48, 1⟩ } },
+  { src := ⟨1238, 0⟩, line := 287, tgt := { art := ⟨47, 0⟩ } },
+  { src := ⟨1238, 0⟩, line := 434, tgt := { art := ⟨47, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve ZhK.act ok_0 = true := by decide +kernel
 

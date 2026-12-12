@@ -42,16 +42,16 @@ def ok_0 : List Ref := [
   { src := ⟨15, 0⟩, line := 49, tgt := { art := ⟨3, 0⟩, part := ⟨3, 0⟩ } },
   { src := ⟨15, 0⟩, line := 50, tgt := { art := ⟨3, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨15, 0⟩, line := 50, tgt := { art := ⟨3, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨25, 0⟩, line := 7, tgt := { art := ⟨4, 0⟩, part := ⟨10, 0⟩ } },
-  { src := ⟨25, 0⟩, line := 7, tgt := { art := ⟨9, 0⟩, part := ⟨10, 0⟩ } },
-  { src := ⟨91, 0⟩, line := 66, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨279, 0⟩, line := 34, tgt := { art := ⟨3, 0⟩, part := ⟨3, 0⟩, point := some ⟨14, 0⟩ } },
-  { src := ⟨1175, 0⟩, line := 139, tgt := { art := ⟨3, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨1175, 0⟩, line := 139, tgt := { art := ⟨3, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨1175, 0⟩, line := 159, tgt := { art := ⟨3, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨1175, 0⟩, line := 159, tgt := { art := ⟨3, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨1431, 0⟩, line := 260, tgt := { art := ⟨3, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨1431, 0⟩, line := 260, tgt := { art := ⟨3, 0⟩, part := ⟨6, 0⟩ } }
+  { src := ⟨27, 0⟩, line := 7, tgt := { art := ⟨4, 0⟩, part := ⟨10, 0⟩ } },
+  { src := ⟨27, 0⟩, line := 7, tgt := { art := ⟨9, 0⟩, part := ⟨10, 0⟩ } },
+  { src := ⟨98, 0⟩, line := 66, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨306, 0⟩, line := 34, tgt := { art := ⟨3, 0⟩, part := ⟨3, 0⟩, point := some ⟨14, 0⟩ } },
+  { src := ⟨1306, 0⟩, line := 139, tgt := { art := ⟨3, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨1306, 0⟩, line := 139, tgt := { art := ⟨3, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨1306, 0⟩, line := 159, tgt := { art := ⟨3, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨1306, 0⟩, line := 159, tgt := { art := ⟨3, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨1594, 0⟩, line := 260, tgt := { art := ⟨3, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨1594, 0⟩, line := 260, tgt := { art := ⟨3, 0⟩, part := ⟨6, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L467549.act ok_0 = true := by decide +kernel
 

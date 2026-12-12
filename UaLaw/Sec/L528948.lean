@@ -7,11 +7,11 @@ namespace UaLaw.Sec.L528948
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨946, 0⟩, line := 7, tgt := { art := ⟨23, 0⟩, part := ⟨6, 0⟩ } },
-  { src := ⟨946, 0⟩, line := 7, tgt := { art := ⟨22, 0⟩, part := ⟨7, 0⟩ } },
-  { src := ⟨946, 0⟩, line := 7, tgt := { art := ⟨21, 0⟩, part := ⟨5, 0⟩ } },
-  { src := ⟨946, 0⟩, line := 7, tgt := { art := ⟨24, 0⟩, part := ⟨5, 0⟩ } },
-  { src := ⟨946, 0⟩, line := 168, tgt := { art := ⟨21, 0⟩, part := ⟨1, 0⟩ } }
+  { src := ⟨1056, 0⟩, line := 7, tgt := { art := ⟨23, 0⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨1056, 0⟩, line := 7, tgt := { art := ⟨22, 0⟩, part := ⟨7, 0⟩ } },
+  { src := ⟨1056, 0⟩, line := 7, tgt := { art := ⟨21, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨1056, 0⟩, line := 7, tgt := { art := ⟨24, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨1056, 0⟩, line := 168, tgt := { art := ⟨21, 0⟩, part := ⟨1, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L528948.act ok_0 = true := by decide +kernel
 

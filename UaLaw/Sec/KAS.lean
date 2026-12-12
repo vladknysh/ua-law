@@ -7,15 +7,15 @@ namespace UaLaw.Sec.KAS
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨354, 0⟩, line := 81, tgt := { art := ⟨122, 0⟩ } },
-  { src := ⟨393, 0⟩, line := 92, tgt := { art := ⟨122, 0⟩ } },
-  { src := ⟨395, 0⟩, line := 116, tgt := { art := ⟨255, 0⟩ } },
-  { src := ⟨417, 0⟩, line := 45, tgt := { art := ⟨371, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
-  { src := ⟨417, 0⟩, line := 45, tgt := { art := ⟨371, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
-  { src := ⟨1247, 0⟩, line := 96, tgt := { art := ⟨122, 0⟩ } },
-  { src := ⟨1247, 0⟩, line := 106, tgt := { art := ⟨122, 0⟩ } },
-  { src := ⟨1247, 0⟩, line := 153, tgt := { art := ⟨122, 0⟩ } },
-  { src := ⟨1247, 0⟩, line := 160, tgt := { art := ⟨122, 0⟩ } }
+  { src := ⟨387, 0⟩, line := 81, tgt := { art := ⟨122, 0⟩ } },
+  { src := ⟨431, 0⟩, line := 92, tgt := { art := ⟨122, 0⟩ } },
+  { src := ⟨433, 0⟩, line := 116, tgt := { art := ⟨255, 0⟩ } },
+  { src := ⟨459, 0⟩, line := 45, tgt := { art := ⟨371, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨459, 0⟩, line := 45, tgt := { art := ⟨371, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨1386, 0⟩, line := 96, tgt := { art := ⟨122, 0⟩ } },
+  { src := ⟨1386, 0⟩, line := 106, tgt := { art := ⟨122, 0⟩ } },
+  { src := ⟨1386, 0⟩, line := 153, tgt := { art := ⟨122, 0⟩ } },
+  { src := ⟨1386, 0⟩, line := 160, tgt := { art := ⟨122, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve KAS.act ok_0 = true := by decide +kernel
 
