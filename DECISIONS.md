@@ -90,3 +90,12 @@
 - Lost: restating the 2026 numbers as a second table (they could drift from the base), and treating ст. 29 ч. 1
   ("the state gets the rest") as closing every gap (it would make every sum 100% by construction and hide the
   places where the Code names no share or no fund).
+
+## Ages: one table, bands as two-age rows, ages parsed from the quote (12 Dec 2026)
+- Chosen (UaLaw/Rules/Ages.lean, tools/rules-ages.ts): the Deadlines shape, with a row either one age (`r`) or a band
+  "від N до M" (`r2`). The checker's `agesOf` reads every age in the quote (digits or words, "двадцяти одного року",
+  "шістнадцятирічного віку") and requires exactly the row's list, so a band can't be entered as one end.
+- Lost: one row per band end, each quoting the same "від N до M" text. Each quote would then state two ages and the
+  "exactly one" rule would have to be relaxed for half the rows.
+- Ages repeated from ConstNumbers (vote, MP, President) and Deferral (mobilisation) are kept: the interactions compare
+  them with ЦК and КЗпП, and one table is easier to read than three modules.
