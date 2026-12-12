@@ -51,6 +51,7 @@ node tools/penalties2.ts [--check]    # same ladder check for the Customs and Ta
 node tools/rules-deadlines.ts         # quote check for UaLaw/Rules/Deadlines (appeal, cassation, review terms in TsPK/HPK/KAS/KPK/KUpAP; notes: docs/deadlines-notes.md)
 node tools/rules-budgetshares.ts      # quote check for UaLaw/Rules/BudgetShares (Budget Code: each tax's split between state and local budgets; notes: docs/budgetshares-notes.md)
 node tools/rules-ages.ts              # quote check for UaLaw/Rules/Ages (capacity and duty ages across ЦК, СК, КК, КУпАП, КЗпП, military, elections, road; notes: docs/ages-notes.md)
+node tools/rules-double.ts             # quote check for UaLaw/Rules/DoubleSanction (one act fined by КУпАП or МК and by ПК, 265/95-вр or 3817-IX; notes: docs/double-notes.md)
 node tools/failed.ts                  # amendments the Rada passed that the editors could not apply ("внести неможливо")
 node tools/sameday.ts                 # provisions changed by two laws passed the same day (flags, unreviewed)
 node tools/periods.ts                 # date ladders ("з … по …") with gaps or overlaps

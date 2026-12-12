@@ -27,6 +27,7 @@ import UaLaw.Rules.Penalties2
 import UaLaw.Rules.Deadlines
 import UaLaw.Rules.BudgetShares
 import UaLaw.Rules.Ages
+import UaLaw.Rules.DoubleSanction
 import UaLaw.Cases.Reserved
 import UaLaw.Cases.RepealGap
 import UaLaw.Acts.Konstytutsiia
