@@ -49,6 +49,7 @@ node tools/constnum.ts [--check]      # numbers the Constitution sets vs the law
 node tools/rules-thresholds.ts        # administrative vs criminal liability by value: gaps and overlaps (UaLaw/Rules/Thresholds.lean; notes: docs/thresholds-notes.md)
 node tools/penalties2.ts [--check]    # same ladder check for the Customs and Tax Codes (UaLaw/Rules/Penalties2.lean; notes: docs/penalties2-notes.md)
 node tools/rules-deadlines.ts         # quote check for UaLaw/Rules/Deadlines (appeal, cassation, review terms in TsPK/HPK/KAS/KPK/KUpAP; notes: docs/deadlines-notes.md)
+node tools/rules-budgetshares.ts      # quote check for UaLaw/Rules/BudgetShares (Budget Code: each tax's split between state and local budgets; notes: docs/budgetshares-notes.md)
 node tools/failed.ts                  # amendments the Rada passed that the editors could not apply ("внести неможливо")
 node tools/sameday.ts                 # provisions changed by two laws passed the same day (flags, unreviewed)
 node tools/periods.ts                 # date ladders ("з … по …") with gaps or overlaps

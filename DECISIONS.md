@@ -81,3 +81,12 @@
   (`limitsOf` from tools/terms.ts) equal to the row's. A number can't change in Lean or in the text alone.
 - Lost: the WorkTime shape (quotes in a TS list, numbers in Lean, linked only by a reader). With 84 numbers that
   differ by code, a quote list beside the Lean would let a 20 sit next to a quote that says 30.
+
+## Budget shares: remainders are a row kind, gaps are listed (12 Dec 2026)
+- Chosen (UaLaw/Rules/BudgetShares.lean, tools/rules-budgetshares.ts): shares in basis points, one row per stated share
+  with its quote, as in Deadlines. A share the Code gives only as "the tax, except what ст. 64 takes" is a `.rest` row
+  whose quote must state no number; a source that falls short of 100% is listed in `gaps` with the exact amount, and
+  one theorem proves every other source is exactly 100%. Temporary rules of розділ VI are functions on the base rows.
+- Lost: restating the 2026 numbers as a second table (they could drift from the base), and treating ст. 29 ч. 1
+  ("the state gets the rest") as closing every gap (it would make every sum 100% by construction and hide the
+  places where the Code names no share or no fund).
