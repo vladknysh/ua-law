@@ -7,8 +7,8 @@ namespace UaLaw.Sec.TsPK
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨209, 0⟩, line := 178, tgt := { art := ⟨290, 0⟩ } },
-  { src := ⟨713, 0⟩, line := 663, tgt := { art := ⟨290, 0⟩ } }
+  { src := ⟨284, 0⟩, line := 178, tgt := { art := ⟨290, 0⟩ } },
+  { src := ⟨957, 0⟩, line := 663, tgt := { art := ⟨290, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve TsPK.act ok_0 = true := by decide +kernel
 

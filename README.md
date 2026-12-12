@@ -1,6 +1,6 @@
 # ua-law: Ukrainian law in Lean 4
 
-Every law in force in Ukraine (2,477 acts from the Rada's register: the Constitution, all 23 codes, every law and ratification) parsed into Lean 4 values. Lean's kernel checks every cross-reference the parser can attribute to an act (38,030 of them) and proves which ones point at an article, part or point that was repealed or never existed.
+Every law in force in Ukraine (2,477 acts from the Rada's register: the Constitution, all 23 codes, every law and ratification) parsed into Lean 4 values. Lean's kernel checks every cross-reference the parser can attribute to an act (38,045 of them) and proves which ones point at an article, part or point that was repealed or never existed.
 
 Inspired by Lexifina's "US federal law in Lean" and the projects for other countries that followed it.
 

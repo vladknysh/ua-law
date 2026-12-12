@@ -7,6 +7,7 @@ import UaLaw.Acts.ZK
 import UaLaw.Acts.L27212
 import UaLaw.Acts.L386260
 import UaLaw.Acts.L23331
+import UaLaw.Acts.KTsZ
 
 set_option maxRecDepth 100000
 
@@ -83,6 +84,7 @@ def ok_L345848_0 : List Ref := [
   { src := ⟨29, 0⟩, line := 49, tgt := { art := ⟨31, 0⟩, part := ⟨10, 0⟩ } },
   { src := ⟨31, 0⟩, line := 14, tgt := { art := ⟨31, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨31, 0⟩, line := 16, tgt := { art := ⟨31, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨31, 0⟩, line := 70, tgt := { art := ⟨31, 0⟩, part := ⟨2, 0⟩ } },
   { src := ⟨31, 1⟩, line := 18, tgt := { art := ⟨31, 1⟩, part := ⟨10, 0⟩ } },
   { src := ⟨31, 1⟩, line := 21, tgt := { art := ⟨31, 1⟩, part := ⟨9, 0⟩ } },
   { src := ⟨32, 0⟩, line := 32, tgt := { art := ⟨32, 0⟩, part := ⟨5, 0⟩ } },
@@ -167,5 +169,12 @@ def ok_L23331_0 : List Ref := [
 ]
 
 theorem ok_L23331_0_resolve : allResolve L23331.act ok_L23331_0 = true := by decide +kernel
+
+/-- References from L345848 to KTsZ that resolve (chunk 0). -/
+def ok_KTsZ_0 : List Ref := [
+  { src := ⟨31, 0⟩, line := 55, tgt := { art := ⟨32, 0⟩, part := ⟨3, 0⟩, point := some ⟨1, 0⟩ } }
+]
+
+theorem ok_KTsZ_0_resolve : allResolve KTsZ.act ok_KTsZ_0 = true := by decide +kernel
 
 end UaLaw.Refs.L345848

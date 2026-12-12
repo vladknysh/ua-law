@@ -7,23 +7,23 @@ namespace UaLaw.Sec.KPK
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨97, 0⟩, line := 7, tgt := { art := ⟨168, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨97, 0⟩, line := 7, tgt := { art := ⟨149, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨97, 0⟩, line := 7, tgt := { art := ⟨123, 0⟩ } },
-  { src := ⟨97, 0⟩, line := 7, tgt := { art := ⟨119, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨97, 0⟩, line := 7, tgt := { art := ⟨100, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨97, 0⟩, line := 7, tgt := { art := ⟨100, 0⟩, part := ⟨8, 0⟩ } },
-  { src := ⟨97, 0⟩, line := 7, tgt := { art := ⟨298, 3⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨617, 0⟩, line := 277, tgt := { art := ⟨294, 0⟩ } },
-  { src := ⟨617, 0⟩, line := 291, tgt := { art := ⟨382, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨617, 0⟩, line := 291, tgt := { art := ⟨349, 0⟩ } },
-  { src := ⟨734, 0⟩, line := 357, tgt := { art := ⟨276, 0⟩ } },
-  { src := ⟨734, 0⟩, line := 357, tgt := { art := ⟨277, 0⟩ } },
-  { src := ⟨734, 0⟩, line := 357, tgt := { art := ⟨278, 0⟩ } },
-  { src := ⟨734, 0⟩, line := 357, tgt := { art := ⟨279, 0⟩ } },
-  { src := ⟨822, 0⟩, line := 43, tgt := { art := ⟨50, 0⟩ } },
-  { src := ⟨931, 0⟩, line := 203, tgt := { art := ⟨100, 0⟩, part := ⟨10, 0⟩ } },
-  { src := ⟨1011, 0⟩, line := 1741, tgt := { art := ⟨100, 0⟩, part := ⟨3, 0⟩ } }
+  { src := ⟨123, 0⟩, line := 7, tgt := { art := ⟨168, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨123, 0⟩, line := 7, tgt := { art := ⟨149, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨123, 0⟩, line := 7, tgt := { art := ⟨123, 0⟩ } },
+  { src := ⟨123, 0⟩, line := 7, tgt := { art := ⟨119, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨123, 0⟩, line := 7, tgt := { art := ⟨100, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨123, 0⟩, line := 7, tgt := { art := ⟨100, 0⟩, part := ⟨8, 0⟩ } },
+  { src := ⟨123, 0⟩, line := 7, tgt := { art := ⟨298, 3⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨828, 0⟩, line := 277, tgt := { art := ⟨294, 0⟩ } },
+  { src := ⟨828, 0⟩, line := 291, tgt := { art := ⟨382, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨828, 0⟩, line := 291, tgt := { art := ⟨349, 0⟩ } },
+  { src := ⟨986, 0⟩, line := 357, tgt := { art := ⟨276, 0⟩ } },
+  { src := ⟨986, 0⟩, line := 357, tgt := { art := ⟨277, 0⟩ } },
+  { src := ⟨986, 0⟩, line := 357, tgt := { art := ⟨278, 0⟩ } },
+  { src := ⟨986, 0⟩, line := 357, tgt := { art := ⟨279, 0⟩ } },
+  { src := ⟨1115, 0⟩, line := 43, tgt := { art := ⟨50, 0⟩ } },
+  { src := ⟨1271, 0⟩, line := 203, tgt := { art := ⟨100, 0⟩, part := ⟨10, 0⟩ } },
+  { src := ⟨1379, 0⟩, line := 1741, tgt := { art := ⟨100, 0⟩, part := ⟨3, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve KPK.act ok_0 = true := by decide +kernel
 

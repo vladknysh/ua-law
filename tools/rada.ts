@@ -29,7 +29,9 @@ export async function fetchAct(id: string): Promise<string> {
  * Structural headings (book, section, chapter, paragraph) end the article before them. So does a line that
  * opens with a quote: amending text of another act ("Стаття 1. …" inside quotes), which isn't this act's structure.
  */
-const STRUCT = /^["«“„](?:Стаття|Розділ|РОЗДІЛ|Глава|ГЛАВА|\d+(?:\^\d+)?[.)] )|^(Книга|КНИГА|Розділ|РОЗДІЛ|Глава|ГЛАВА|Підрозділ|ПІДРОЗДІЛ|Параграф|§)\s|^[А-ЯІЇЄҐ0-9 ,.'"«»()-]{12,}$|^[IVXLC]+\.\s+[А-ЯІЇЄҐ][а-яіїєґ'’]+\s/;
+// A heading word must be followed by its number (digit, Roman numeral, capitalised word or ordinal): "Розділ
+// інженерно-технічних заходів" inside a paragraph is text, not a heading (audit 30).
+const STRUCT = /^["«“„](?:Стаття|Розділ|РОЗДІЛ|Глава|ГЛАВА|\d+(?:\^\d+)?[.)] )|^(Книга|КНИГА|Розділ|РОЗДІЛ|Глава|ГЛАВА|Підрозділ|ПІДРОЗДІЛ|Параграф|§)\s+(?:[\dIVXLCІХ]|[А-ЯІЇЄҐ'’]+(?:\s|$|\.)|(?:перш|друг|трет|четверт|п[’']ят|шост|сьом|восьм|дев[’']ят|десят)[а-яіїєґ]*)|^[А-ЯІЇЄҐ0-9 ,.'"«»()-]{12,}$|^[IVXLC]+\.\s+[А-ЯІЇЄҐ][а-яіїєґ'’]+\s/;
 // HTML: "Стаття 297^1." (exact). TXT: "Стаття 2971." (flattened) or "Стаття 9610-1." (96¹⁰⁻¹).
 // Also "I. Стаття 1." (a heading after a section number on the same line).
 const HEAD = /^(?:[IVXLC]+\.\s+)?Стаття (\d+(?:\^[\d.]+)?)(?:-(\d+))?\.\s*(.*)$/;

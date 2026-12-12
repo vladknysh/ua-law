@@ -7,9 +7,9 @@ namespace UaLaw.Sec.L87106
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨267, 0⟩, line := 6, tgt := { art := ⟨9, 0⟩ } },
-  { src := ⟨355, 0⟩, line := 99, tgt := { art := ⟨13, 0⟩ } },
-  { src := ⟨491, 0⟩, line := 285, tgt := { art := ⟨9, 0⟩ } }
+  { src := ⟨361, 0⟩, line := 6, tgt := { art := ⟨9, 0⟩ } },
+  { src := ⟨477, 0⟩, line := 99, tgt := { art := ⟨13, 0⟩ } },
+  { src := ⟨667, 0⟩, line := 285, tgt := { art := ⟨9, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L87106.act ok_0 = true := by decide +kernel
 

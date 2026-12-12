@@ -16,7 +16,6 @@ import UaLaw.Rules.Pension
 import UaLaw.Borrowed
 import UaLaw.Chapters
 import UaLaw.Cases.Night
-import UaLaw.Cases.TextGaps
 import UaLaw.Rules.Penalties
 import UaLaw.Rules.Deferral
 import UaLaw.Rules.WorkTime
@@ -28,6 +27,7 @@ import UaLaw.Rules.Deadlines
 import UaLaw.Rules.BudgetShares
 import UaLaw.Rules.Ages
 import UaLaw.Rules.DoubleSanction
+import UaLaw.Cases.TextGaps
 import UaLaw.Cases.Reserved
 import UaLaw.Cases.RepealGap
 import UaLaw.Acts.Konstytutsiia

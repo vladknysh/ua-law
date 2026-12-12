@@ -7,19 +7,7 @@ namespace UaLaw.Sec.HPK
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨82, 0⟩, line := 27, tgt := { art := ⟨1, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 45, tgt := { art := ⟨1, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 45, tgt := { art := ⟨2, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 45, tgt := { art := ⟨5, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 45, tgt := { art := ⟨21, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 45, tgt := { art := ⟨22, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 45, tgt := { art := ⟨78, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 45, tgt := { art := ⟨123, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 60, tgt := { art := ⟨1, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 61, tgt := { art := ⟨28, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 62, tgt := { art := ⟨1, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 62, tgt := { art := ⟨21, 0⟩ } },
-  { src := ⟨82, 0⟩, line := 62, tgt := { art := ⟨28, 0⟩ } }
+  { src := ⟨953, 0⟩, line := 8, tgt := { art := ⟨128, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve HPK.act ok_0 = true := by decide +kernel
 

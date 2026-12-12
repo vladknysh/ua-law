@@ -63,7 +63,7 @@ for (const file of files) {
   // An act that only amends another ("Про внесення змін до …", often "виклавши його в редакції, що додається") holds a
   // frozen copy of the text it changed; the live text is the amended act's own (audit 21: two copies of the Cabinet's
   // Rules of Procedure from 2009 and 2011).
-  if (/^Про внесення змін/i.test(titleOf.get(c.dokid) ?? "")) { amending++; continue; }
+  if (/^Про внесення (?:[^.]*\s)?змін/i.test(titleOf.get(c.dokid) ?? "")) { amending++; continue; }
   const lines = secLines(file);
   // The editors' links per paragraph anchor: <a href="/go/2232-12">статті 10 - 1</a>.
   const linksAt = new Map<string, { nreg: string; text: string }[]>();

@@ -7,7 +7,7 @@ namespace UaLaw.Sec.KTM
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨286, 0⟩, line := 7, tgt := { art := ⟨51, 0⟩ } }
+  { src := ⟨385, 0⟩, line := 7, tgt := { art := ⟨51, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve KTM.act ok_0 = true := by decide +kernel
 

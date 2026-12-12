@@ -7,16 +7,18 @@ namespace UaLaw.Sec.L21160
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨151, 0⟩, line := 7, tgt := { art := ⟨30, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨218, 0⟩, line := 10, tgt := { art := ⟨52, 3⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨235, 0⟩, line := 11, tgt := { art := ⟨35, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨235, 0⟩, line := 11, tgt := { art := ⟨35, 0⟩, part := ⟨10, 0⟩ } },
-  { src := ⟨316, 0⟩, line := 9, tgt := { art := ⟨34, 0⟩ } },
-  { src := ⟨633, 0⟩, line := 9, tgt := { art := ⟨15, 0⟩ } },
-  { src := ⟨633, 0⟩, line := 66, tgt := { art := ⟨15, 0⟩ } },
-  { src := ⟨636, 0⟩, line := 7, tgt := { art := ⟨15, 0⟩ } },
-  { src := ⟨689, 0⟩, line := 7, tgt := { art := ⟨34, 0⟩ } },
-  { src := ⟨921, 0⟩, line := 7, tgt := { art := ⟨4, 0⟩ } }
+  { src := ⟨165, 0⟩, line := 7, tgt := { art := ⟨4, 0⟩ } },
+  { src := ⟨202, 0⟩, line := 7, tgt := { art := ⟨30, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨295, 0⟩, line := 10, tgt := { art := ⟨52, 3⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨319, 0⟩, line := 11, tgt := { art := ⟨35, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨319, 0⟩, line := 11, tgt := { art := ⟨35, 0⟩, part := ⟨10, 0⟩ } },
+  { src := ⟨428, 0⟩, line := 9, tgt := { art := ⟨34, 0⟩ } },
+  { src := ⟨539, 0⟩, line := 7, tgt := { art := ⟨4, 0⟩ } },
+  { src := ⟨849, 0⟩, line := 9, tgt := { art := ⟨15, 0⟩ } },
+  { src := ⟨849, 0⟩, line := 66, tgt := { art := ⟨15, 0⟩ } },
+  { src := ⟨852, 0⟩, line := 7, tgt := { art := ⟨15, 0⟩ } },
+  { src := ⟨922, 0⟩, line := 7, tgt := { art := ⟨34, 0⟩ } },
+  { src := ⟨1259, 0⟩, line := 7, tgt := { art := ⟨4, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L21160.act ok_0 = true := by decide +kernel
 

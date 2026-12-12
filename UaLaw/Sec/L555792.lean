@@ -7,7 +7,7 @@ namespace UaLaw.Sec.L555792
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨148, 0⟩, line := 57, tgt := { art := ⟨1, 0⟩ } }
+  { src := ⟨199, 0⟩, line := 57, tgt := { art := ⟨1, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L555792.act ok_0 = true := by decide +kernel
 

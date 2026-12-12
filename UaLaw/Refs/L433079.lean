@@ -15,6 +15,11 @@ open UaLaw
 /-- References from L433079 to L433079 that resolve (chunk 0). -/
 def ok_L433079_0 : List Ref := [
   { src := ⟨7, 0⟩, line := 17, tgt := { art := ⟨8, 1⟩ } },
+  { src := ⟨8, 1⟩, line := 9, tgt := { art := ⟨45, 0⟩ } },
+  { src := ⟨8, 1⟩, line := 46, tgt := { art := ⟨29, 1⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨8, 1⟩, line := 61, tgt := { art := ⟨51, 0⟩, part := ⟨3, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨8, 1⟩, line := 61, tgt := { art := ⟨61, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨8, 1⟩, line := 63, tgt := { art := ⟨8, 1⟩, part := ⟨10, 0⟩ } },
   { src := ⟨15, 0⟩, line := 54, tgt := { art := ⟨33, 3⟩ } },
   { src := ⟨23, 0⟩, line := 5, tgt := { art := ⟨23, 0⟩, part := ⟨4, 0⟩ } },
   { src := ⟨23, 0⟩, line := 7, tgt := { art := ⟨23, 0⟩, part := ⟨4, 0⟩ } },
