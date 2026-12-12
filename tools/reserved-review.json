@@ -352,6 +352,14 @@
   "verdict": "rejected",
   "why": "Postal tariffs the operator sets: a service price."
  },
+ "273-2008-п#i100": {
+  "verdict": "rejected",
+  "why": "Subsoil permit fee in a one-year 2008 order (\"Порядок надання у 2008 році\"), the 2008 twin of 608-2009-п #i90. The size is set by the Cabinet itself (annex 2 and its own Methodology 1374-2004-п), not handed down; the 2008 budget law 107-VI art. 5 gives the Cabinet the procedure for granting permits and art. 2 point 37 books the \"збору за видачу таких дозволів\" as revenue (archive text, no anchors). Spent."
+ },
+ "273-2008-п#i132": {
+  "verdict": "rejected",
+  "why": "As #i100: renewal fee 'у розмірі, визначеному згідно з додатком 2' in the spent 2008 subsoil permit order; sized by the Cabinet's own annex."
+ },
  "285-2017-п#n173": {
   "verdict": "rejected",
   "why": "The law provides the fee: Law 5492-VI art. 20 part 1 (#n207) 'за проведення таких дій за кордоном - консульський збір', which 'справляється у порядку та розмірах, визначених законодавством' (#n849). The paragraph sets no amount; it only rules out the double rate, which lightens the charge.",
@@ -411,6 +419,10 @@
  "348-2023-п#n173": {
   "verdict": "rejected",
   "why": "Detector error: a ceiling on state aid ('становить до 1 млн. євро'), not a fee."
+ },
+ "352-2007-п#n57": {
+  "verdict": "rejected",
+  "why": "Weaker candidate, same pattern as 345-2008-п #n49. A penalty of 120 percent of the NBU rate written into a breeder's own undertaking to return budget support obtained unlawfully: a condition of state support, not public liability; no law cited."
  },
  "359-2024-п#n102": {
   "verdict": "rejected",
@@ -726,6 +738,10 @@
  "846-2026-п#n116": {
   "verdict": "rejected",
   "why": "Auction deposit for buying seized assets: a bidder's security; Law 772-VIII art. 21^6 sets the sale procedure."
+ },
+ "85-2020-п#n40": {
+  "verdict": "rejected",
+  "why": "Weaker candidate. Consular fee for consular registration 'у порядку та розмірі, встановленому МЗС' (point 7 as amended by No. 1059 of 26.08.2026). The cited basis (Law 1382-IV art. 11) is repealed; Law 1871-IX art. 4 part 3 point 1 (#n35) gives the Cabinet only the registration procedure. But Decree 7-93 art. 3 point 6 'о' (law-level, table row, no anchor) charges consular actions 'за тарифами консульських зборів України', so the size was never a Cabinet power to pass down; who approves the tariffs is not on disk. Arguable, not kept."
  },
  "879-2007-п#n94": {
   "verdict": "rejected",
