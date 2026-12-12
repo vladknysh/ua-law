@@ -149,3 +149,10 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
 48. [x] Audit 22 (whole-report consistency, 26 problems): every headline number recomputed from one snapshot (38,030 refs,
     35,680 articles, 13,803 in codes), repeal table rebuilt from blame (47 acts, 114 refs), p-anchors labelled, C1 = 2. Report v65.
 49. [x] Procedural deadlines (UaLaw/Rules/Deadlines, 24 theorems, 84 quoted numbers). Audit 23: 2 confirmed, 3 qualified, 0 refuted. In report and rada-list s. 7.
+50. [x] Repo public at github.com/vladknysh/ua-law (12 Dec, Vlad's request): history rewritten to the noreply email,
+    drafts/ and the copy of Lexifina's taxonomy removed from history, README + MIT license. Privacy scan by an
+    independent agent: one blocker (the taxonomy copy), fixed before the push.
+51. [x] Budget Code tax splits (BudgetShares, audit 24), legal ages (Ages, audit 25) merged and in the report.
+52. [ ] Text gaps (D2, B3, E4, E5: textgaps.ts, Cases/TextGaps.lean) merged; audit 26 running. Known gap: 72
+    paragraphs hold a "{…}" note and a rule together, and periods.ts skips them.
+53. [ ] Reserved-law check for Cabinet resolutions (C2, C4): delegated.
