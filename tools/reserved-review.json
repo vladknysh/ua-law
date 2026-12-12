@@ -167,6 +167,30 @@
    "1907-20#n564"
   ]
  },
+ "1297-2026-п#n264": {
+  "verdict": "rejected",
+  "why": "Delegated, as #n98: art. 16 part 1 (#n183) charges for registering assignments, changes and annulments 'в розмірі та порядку, встановлених порядком ведення Реєстру', which the Cabinet approves (art. 11 part 2, #n94). Sizes are in the Cabinet's annex. Part 5 point 5 (#n110) has the holder collect the fee.",
+  "evidence": [
+   "4466-20#n183",
+   "4466-20#n94"
+  ]
+ },
+ "1297-2026-п#n268": {
+  "verdict": "rejected",
+  "why": "The annex note: fees are fractions (0.05 or 0.10) of the subsistence minimum set by the state budget law, rounded to 10 UAH. The Cabinet sizes them itself, as art. 16 part 1 (#n183) and art. 11 part 2 (#n94) allow; filed open-subdelegated only because #n266 leaves the terms and procedure of paying ('Умови, порядок справляння плати') to the user's contract with the administrator. The size is not handed down.",
+  "evidence": [
+   "4466-20#n183",
+   "4466-20#n94"
+  ]
+ },
+ "1297-2026-п#n98": {
+  "verdict": "rejected",
+  "why": "Delegated. Law 4466-IX 'Про факторинг' art. 16 part 1 (#n183): for registration in the electronic factoring system 'справляється плата в розмірі та порядку, встановлених порядком ведення Реєстру', and art. 11 part 2 (#n94): 'Порядок ведення Реєстру затверджується Кабінетом Міністрів України'. The size is in the Cabinet's own annex (0.10 of the subsistence minimum).",
+  "evidence": [
+   "4466-20#n183",
+   "4466-20#n94"
+  ]
+ },
  "1306-2001-п#n2083": {
   "verdict": "rejected",
   "why": "Detector error: a road sign description."
@@ -328,6 +352,14 @@
   "verdict": "rejected",
   "why": "Postal tariffs the operator sets: a service price."
  },
+ "285-2017-п#n173": {
+  "verdict": "rejected",
+  "why": "The law provides the fee: Law 5492-VI art. 20 part 1 (#n207) 'за проведення таких дій за кордоном - консульський збір', which 'справляється у порядку та розмірах, визначених законодавством' (#n849). The paragraph sets no amount; it only rules out the double rate, which lightens the charge.",
+  "evidence": [
+   "5492-17#n207",
+   "5492-17#n849"
+  ]
+ },
  "302-2015-п#n1265": {
   "verdict": "rejected",
   "why": "The law sets it: Law 5492-VI art. 20 (#n1207)."
@@ -340,9 +372,53 @@
   "verdict": "rejected",
   "why": "Weaker candidate. A penalty of 120 percent of the NBU rate on budget support a farm must return, written into the farm's own undertaking to the funder: a condition of state support, not public liability; no law cited (2008)."
  },
+ "348-2007-п#i107": {
+  "verdict": "rejected",
+  "why": "Same pattern as 345-2008-п #n49 (weaker, not kept). Point 20, special subsidy for growth of the cow herd. A penalty of 120 percent of the NBU rate on budget support a farm must return, written into the farm's own undertaking to the funder: a condition of state support, not public liability; no law cited. Spent besides: the Порядок governs the 2008 budget (title 'Порядок використання у 2008 році коштів …', last edition 10.09.2008)."
+ },
+ "348-2007-п#i137": {
+  "verdict": "rejected",
+  "why": "Same pattern as 345-2008-п #n49 (weaker, not kept). Special subsidy per cow. A penalty of 120 percent of the NBU rate on budget support a farm must return, written into the farm's own undertaking to the funder: a condition of state support, not public liability; no law cited. Spent besides: the Порядок governs the 2008 budget (title 'Порядок використання у 2008 році коштів …', last edition 10.09.2008)."
+ },
+ "348-2007-п#i156": {
+  "verdict": "rejected",
+  "why": "Same pattern as 345-2008-п #n49 (weaker, not kept). Subsidy for pedigree bee colonies. A penalty of 120 percent of the NBU rate on budget support a farm must return, written into the farm's own undertaking to the funder: a condition of state support, not public liability; no law cited. Spent besides: the Порядок governs the 2008 budget (title 'Порядок використання у 2008 році коштів …', last edition 10.09.2008)."
+ },
+ "348-2007-п#i177": {
+  "verdict": "rejected",
+  "why": "Same pattern as 345-2008-п #n49 (weaker, not kept). Subsidy for ewes and ewe lambs. A penalty of 120 percent of the NBU rate on budget support a farm must return, written into the farm's own undertaking to the funder: a condition of state support, not public liability; no law cited. Spent besides: the Порядок governs the 2008 budget (title 'Порядок використання у 2008 році коштів …', last edition 10.09.2008)."
+ },
+ "348-2007-п#i206": {
+  "verdict": "rejected",
+  "why": "Same pattern as 345-2008-п #n49 (weaker, not kept). Special subsidy per heifer. A penalty of 120 percent of the NBU rate on budget support a farm must return, written into the farm's own undertaking to the funder: a condition of state support, not public liability; no law cited. Spent besides: the Порядок governs the 2008 budget (title 'Порядок використання у 2008 році коштів …', last edition 10.09.2008)."
+ },
+ "348-2007-п#i222": {
+  "verdict": "rejected",
+  "why": "Same pattern as 345-2008-п #n49 (weaker, not kept). Subsidy paperwork (annex 17 register of acceptance acts). A penalty of 120 percent of the NBU rate on budget support a farm must return, written into the farm's own undertaking to the funder: a condition of state support, not public liability; no law cited. Spent besides: the Порядок governs the 2008 budget (title 'Порядок використання у 2008 році коштів …', last edition 10.09.2008)."
+ },
+ "348-2007-п#i57": {
+  "verdict": "rejected",
+  "why": "Same pattern as 345-2008-п #n49 (weaker, not kept). Point 10, subsidy for cattle and poultry sold for slaughter. A penalty of 120 percent of the NBU rate on budget support a farm must return, written into the farm's own undertaking to the funder: a condition of state support, not public liability; no law cited. Spent besides: the Порядок governs the 2008 budget (title 'Порядок використання у 2008 році коштів …', last edition 10.09.2008)."
+ },
+ "348-2007-п#i78": {
+  "verdict": "rejected",
+  "why": "Same pattern as 345-2008-п #n49 (weaker, not kept). Subsidy paperwork for young cattle (annex 1-1 register). A penalty of 120 percent of the NBU rate on budget support a farm must return, written into the farm's own undertaking to the funder: a condition of state support, not public liability; no law cited. Spent besides: the Порядок governs the 2008 budget (title 'Порядок використання у 2008 році коштів …', last edition 10.09.2008)."
+ },
+ "348-2007-п#i918": {
+  "verdict": "rejected",
+  "why": "Same pattern as 345-2008-п #n49 (weaker, not kept). The undertaking text itself. A penalty of 120 percent of the NBU rate on budget support a farm must return, written into the farm's own undertaking to the funder: a condition of state support, not public liability; no law cited. Spent besides: the Порядок governs the 2008 budget (title 'Порядок використання у 2008 році коштів …', last edition 10.09.2008)."
+ },
  "348-2023-п#n173": {
   "verdict": "rejected",
   "why": "Detector error: a ceiling on state aid ('становить до 1 млн. євро'), not a fee."
+ },
+ "359-2024-п#n102": {
+  "verdict": "rejected",
+  "why": "Cost of paper copies, not a fee. Law 2939-VI 'Про доступ до публічної інформації' art. 21 part 2 (#n177) makes the requester reimburse actual copying and printing costs, and part 3 (#n178) has the information holder size them 'в межах граничних норм, встановлених Кабінетом Міністрів України'. The register holder sizing it is what the law says. Law 3354-IX art. 56 part 12 (#n647) keeps the register's information itself free.",
+  "evidence": [
+   "2939-17#n178",
+   "2939-17#n177"
+  ]
  },
  "367-2019-п#n417": {
   "verdict": "rejected",
