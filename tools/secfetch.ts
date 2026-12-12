@@ -1,7 +1,8 @@
 // Overnight fetcher for secondary legislation (Cabinet resolutions first).
 // Reads build/all/doc.txt (cards of every document) and build/all/links.csv (the Rada's own link graph),
 // picks Cabinet of Ministers resolutions in force, most cited first, and saves each act's HTML to build/sec/<nreg>.html.
-// Resumable: skips files already saved. One request every 6 s with User-Agent "OpenData", as the portal asks.
+// Resumable: skips files already saved. One request every 10 s (the portal asks for at least 6; it answered 429 at 6),
+// User-Agent "OpenData"; after a 429, five minutes off.
 //   node tools/secfetch.ts [limit]
 import { existsSync, readdirSync, readFileSync, renameSync, statSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -89,9 +90,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       } catch (e) {
         console.log(`fail ${c.nreg} (try ${attempt + 1}): ${(e as Error).message}`);
         if (attempt === 2) fails++;
-        await sleep(30_000 * (attempt + 1));
+        // HTTP 429: the portal asks us to slow down; wait five minutes before trying again.
+        await sleep(/HTTP 429/.test((e as Error).message) ? 300_000 : 30_000 * (attempt + 1));
       } finally {
-        await sleep(6000);
+        await sleep(10_000);
       }
     }
     if (fails > 50 && fails > n / 5) { console.log("too many failures, stopping"); break; }
