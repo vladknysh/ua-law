@@ -7,11 +7,12 @@ namespace UaLaw.Sec.L450665
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨56, 0⟩, line := 605, tgt := { art := ⟨25, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨111, 0⟩, line := 357, tgt := { art := ⟨19, 0⟩ } },
-  { src := ⟨111, 0⟩, line := 357, tgt := { art := ⟨21, 0⟩ } },
-  { src := ⟨111, 0⟩, line := 375, tgt := { art := ⟨19, 0⟩ } },
-  { src := ⟨111, 0⟩, line := 375, tgt := { art := ⟨21, 0⟩ } }
+  { src := ⟨105, 0⟩, line := 605, tgt := { art := ⟨25, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨205, 0⟩, line := 357, tgt := { art := ⟨19, 0⟩ } },
+  { src := ⟨205, 0⟩, line := 357, tgt := { art := ⟨21, 0⟩ } },
+  { src := ⟨205, 0⟩, line := 375, tgt := { art := ⟨19, 0⟩ } },
+  { src := ⟨205, 0⟩, line := 375, tgt := { art := ⟨21, 0⟩ } },
+  { src := ⟨758, 0⟩, line := 271, tgt := { art := ⟨21, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L450665.act ok_0 = true := by decide +kernel
 

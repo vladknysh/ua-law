@@ -7,21 +7,21 @@ namespace UaLaw.Sec.L491157
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨60, 0⟩, line := 49, tgt := { art := ⟨4, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨60, 0⟩, line := 145, tgt := { art := ⟨16, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨60, 0⟩, line := 503, tgt := { art := ⟨15, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨304, 0⟩, line := 8, tgt := { art := ⟨5, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨304, 0⟩, line := 1103, tgt := { art := ⟨15, 0⟩ } },
-  { src := ⟨304, 0⟩, line := 1194, tgt := { art := ⟨18, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨304, 0⟩, line := 1205, tgt := { art := ⟨15, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨304, 0⟩, line := 1256, tgt := { art := ⟨15, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨304, 0⟩, line := 1257, tgt := { art := ⟨15, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨350, 0⟩, line := 7, tgt := { art := ⟨17, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨350, 0⟩, line := 17, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨353, 0⟩, line := 39, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨353, 0⟩, line := 49, tgt := { art := ⟨19, 0⟩ } },
-  { src := ⟨353, 0⟩, line := 163, tgt := { art := ⟨6, 0⟩ } },
-  { src := ⟨353, 0⟩, line := 173, tgt := { art := ⟨7, 0⟩, part := ⟨1, 0⟩ } }
+  { src := ⟨118, 0⟩, line := 49, tgt := { art := ⟨4, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨118, 0⟩, line := 145, tgt := { art := ⟨16, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨118, 0⟩, line := 503, tgt := { art := ⟨15, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨533, 0⟩, line := 8, tgt := { art := ⟨5, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨533, 0⟩, line := 1103, tgt := { art := ⟨15, 0⟩ } },
+  { src := ⟨533, 0⟩, line := 1194, tgt := { art := ⟨18, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨533, 0⟩, line := 1205, tgt := { art := ⟨15, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨533, 0⟩, line := 1256, tgt := { art := ⟨15, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨533, 0⟩, line := 1257, tgt := { art := ⟨15, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨626, 0⟩, line := 7, tgt := { art := ⟨17, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨626, 0⟩, line := 17, tgt := { art := ⟨3, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨629, 0⟩, line := 39, tgt := { art := ⟨15, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨629, 0⟩, line := 49, tgt := { art := ⟨19, 0⟩ } },
+  { src := ⟨629, 0⟩, line := 163, tgt := { art := ⟨6, 0⟩ } },
+  { src := ⟨629, 0⟩, line := 173, tgt := { art := ⟨7, 0⟩, part := ⟨1, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L491157.act ok_0 = true := by decide +kernel
 
