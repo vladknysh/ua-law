@@ -7,23 +7,23 @@ namespace UaLaw.Sec.L44052
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨264, 0⟩, line := 26, tgt := { art := ⟨31, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨264, 0⟩, line := 26, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨270, 0⟩, line := 171, tgt := { art := ⟨11, 0⟩ } },
-  { src := ⟨278, 0⟩, line := 169, tgt := { art := ⟨11, 0⟩ } },
-  { src := ⟨283, 0⟩, line := 26, tgt := { art := ⟨31, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨283, 0⟩, line := 26, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨377, 0⟩, line := 45, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨8, 0⟩ } },
-  { src := ⟨377, 0⟩, line := 47, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨8, 0⟩ } },
-  { src := ⟨377, 0⟩, line := 52, tgt := { art := ⟨41, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨415, 0⟩, line := 7, tgt := { art := ⟨30, 0⟩ } },
-  { src := ⟨415, 0⟩, line := 21, tgt := { art := ⟨29, 0⟩, part := ⟨1, 0⟩ } }
+  { src := ⟨324, 0⟩, line := 26, tgt := { art := ⟨31, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨324, 0⟩, line := 26, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨334, 0⟩, line := 171, tgt := { art := ⟨11, 0⟩ } },
+  { src := ⟨345, 0⟩, line := 169, tgt := { art := ⟨11, 0⟩ } },
+  { src := ⟨351, 0⟩, line := 26, tgt := { art := ⟨31, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨351, 0⟩, line := 26, tgt := { art := ⟨36, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨461, 0⟩, line := 45, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨8, 0⟩ } },
+  { src := ⟨461, 0⟩, line := 47, tgt := { art := ⟨40, 0⟩, part := ⟨1, 0⟩, point := some ⟨8, 0⟩ } },
+  { src := ⟨461, 0⟩, line := 52, tgt := { art := ⟨41, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨506, 0⟩, line := 7, tgt := { art := ⟨30, 0⟩ } },
+  { src := ⟨506, 0⟩, line := 21, tgt := { art := ⟨29, 0⟩, part := ⟨1, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L44052.act ok_0 = true := by decide +kernel
 
 def broken : List (Ref × Fault) := [
-  ({ src := ⟨405, 0⟩, line := 65, tgt := { art := ⟨24, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 0⟩ } }, .noPoint),
-  ({ src := ⟨405, 0⟩, line := 79, tgt := { art := ⟨24, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 0⟩ } }, .noPoint)
+  ({ src := ⟨494, 0⟩, line := 65, tgt := { art := ⟨24, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 0⟩ } }, .noPoint),
+  ({ src := ⟨494, 0⟩, line := 79, tgt := { art := ⟨24, 0⟩, part := ⟨1, 0⟩, point := some ⟨5, 0⟩ } }, .noPoint)
 ]
 theorem broken_fail : allFail L44052.act broken = true := by decide +kernel
 
