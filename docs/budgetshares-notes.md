@@ -117,8 +117,10 @@ Code does leave open:
    #n1023, #n4696: "що зараховуються до міських бюджетів міст Києва та Севастополя"). For oil and gas the oblast's 2%
    and 1% (ст. 66 п. 4^1 #n3020, #n4700) and for production sharing the oblast's 5% and 2.5% ("до бюджету Автономної
    Республіки Крим або обласного бюджету", ст. 71 #n1986, #n4701) have no Kyiv twin. On Kyiv territory these sources
-   sum to 98%, 99%, 95% and 97.5%. Ст. 71 even states the local total ("10 відсотків", "5 відсотків") that Kyiv cannot
-   reach (`umbrellas_check`). By ст. 29 ч. 1 #n572 the remainder falls to the state budget, in a fund the Code does not
+   sum to 98%, 99%, 95% and 97.5%. Audit 24 qualified the production-sharing half: ст. 71 first sends the whole local total ("10 відсотків",
+   "5 відсотків") "між місцевими бюджетами адміністративно-територіальних одиниць, на території яких розташована
+   відповідна ділянка надр", and Kyiv, with no oblast above it, could take all of it (one reading; `umbrellas_check`
+   models the other). The oil and gas rent gap (ст. 66) holds on every reading. By ст. 29 ч. 1 #n572 the remainder falls to the state budget, in a fund the Code does not
    name (inferred). Practical weight: likely none, since no oil, gas or production-sharing field is known inside the
    city (guess); it is a drafting asymmetry, not lost money.
 2. **Three kinds of fines and one fee are stated only in part** (measured, `fines_residual`). Automatically recorded
@@ -164,3 +166,12 @@ Code does leave open:
   excise, ПДФО on deposit interest, and the rest of ст. 29, 64, 64^1 and 66); the split of precious-metal scrap money
   between the institution and its budget (ст. 29 #n627, 64 #n2174, 64^1 #n3752, 66 #n2229), which is not a split
   between budgets; spending splits (ст. 24^1, 24^2, 30, 103^1); equalisation (ст. 98, 99).
+
+## Audit 24 (independent, adversarial)
+
+No claim refuted. Kyiv gap: qualified (oil and gas rent real; production sharing depends on the reading of ст. 71).
+Fines stated in part: confirmed; the Code uses "визначених пунктом N" both for a portion (ст. 30 #n3258) and for a
+kind, so neither reading wins. ID-document fee: confirmed; Law 3278-IX (2023) split the Interior Ministry fee 30/70 and
+excluded both from п. 24, while Law 4225-IX (2025) added п. 13^12 with no complement (oversight, inferred). Not yet
+modelled: ст. 29 ч. 3 п. 10 (#n643), 50% of rent for other property of state-funded institutions, excluded from the
+catch-all ч. 2 п. 34 (#n607): the same reading question as the fines.
