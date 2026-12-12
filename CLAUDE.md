@@ -44,6 +44,7 @@ node tools/chapters.ts                # references to chapters and sections ("г
 node tools/penalties.ts [--check]     # KUpAP and KK: graver forms never punished more lightly (UaLaw/Rules/Penalties.lean; notes: docs/penalties-notes.md)
 node tools/rules-deferral.ts          # quote check for UaLaw/Rules/Deferral (mobilisation deferrals; notes: docs/deferral-rules-notes.md)
 node tools/rules-worktime.ts          # quote check for UaLaw/Rules/WorkTime (Labour Code vs the martial-law regime; notes: docs/worktime-rules-notes.md)
+node tools/rules-election.ts          # quote check for UaLaw/Rules/Election (Electoral Code seat allocation; notes: docs/election-rules-notes.md)
 node tools/failed.ts                  # amendments the Rada passed that the editors could not apply ("внести неможливо")
 node tools/periods.ts                 # date ladders ("з … по …") with gaps or overlaps
 PATH=$HOME/.elan/bin:$PATH lake build # prove everything (about 1 min)

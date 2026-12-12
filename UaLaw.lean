@@ -19,6 +19,7 @@ import UaLaw.Cases.Night
 import UaLaw.Rules.Penalties
 import UaLaw.Rules.Deferral
 import UaLaw.Rules.WorkTime
+import UaLaw.Rules.Election
 import UaLaw.Acts.Konstytutsiia
 import UaLaw.Refs.Konstytutsiia
 import UaLaw.Acts.KZpP
