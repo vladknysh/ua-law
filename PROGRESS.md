@@ -147,3 +147,6 @@ Each run: pick the first open item, do it, commit, tick it here with one line of
     failed amendments (13), date ladders (1788-XII art. 55 overlap), dead fine (advertising law art. 27), Lexifina taxonomy table,
     named theorems in UaLaw/Cases/Night.lean. Audit 14: 5/5.
 47. [ ] Resolutions: fetch running overnight; alignment.ts shows 6 of 7 Cabinet alignment deadlines past (560-2024 deferral).
+48. [x] Audit 22 (whole-report consistency, 26 problems): every headline number recomputed from one snapshot (38,030 refs,
+    35,680 articles, 13,803 in codes), repeal table rebuilt from blame (47 acts, 114 refs), p-anchors labelled, C1 = 2. Report v65.
+49. [ ] Procedural deadlines across ЦПК, ГПК, КАС, КПК, KUpAP: delegated (worktree), to merge after audit.
