@@ -7,16 +7,33 @@ namespace UaLaw.Sec.L279536
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨535, 0⟩, line := 4, tgt := { art := ⟨53, 0⟩ } },
-  { src := ⟨535, 0⟩, line := 6, tgt := { art := ⟨53, 0⟩ } },
-  { src := ⟨535, 0⟩, line := 14, tgt := { art := ⟨6, 0⟩, point := some ⟨41, 0⟩ } },
-  { src := ⟨535, 0⟩, line := 42, tgt := { art := ⟨53, 0⟩ } },
-  { src := ⟨535, 0⟩, line := 61, tgt := { art := ⟨53, 0⟩ } },
-  { src := ⟨920, 0⟩, line := 6, tgt := { art := ⟨76, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨920, 0⟩, line := 12, tgt := { art := ⟨76, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
-  { src := ⟨927, 0⟩, line := 6, tgt := { art := ⟨76, 0⟩, part := ⟨1, 0⟩, point := some ⟨7, 0⟩ } },
-  { src := ⟨927, 0⟩, line := 13, tgt := { art := ⟨76, 0⟩, part := ⟨1, 0⟩, point := some ⟨7, 0⟩ } },
-  { src := ⟨1087, 0⟩, line := 6, tgt := { art := ⟨5, 0⟩ } }
+  { src := ⟨363, 0⟩, line := 6, tgt := { art := ⟨76, 0⟩ } },
+  { src := ⟨363, 0⟩, line := 7, tgt := { art := ⟨76, 0⟩, part := ⟨1, 0⟩, point := some ⟨22, 0⟩ } },
+  { src := ⟨363, 0⟩, line := 21, tgt := { art := ⟨76, 0⟩, part := ⟨1, 0⟩, point := some ⟨22, 0⟩ } },
+  { src := ⟨560, 0⟩, line := 16, tgt := { art := ⟨55, 0⟩ } },
+  { src := ⟨900, 0⟩, line := 6, tgt := { art := ⟨76, 0⟩, point := some ⟨21, 0⟩ } },
+  { src := ⟨1130, 0⟩, line := 4, tgt := { art := ⟨53, 0⟩ } },
+  { src := ⟨1130, 0⟩, line := 6, tgt := { art := ⟨53, 0⟩ } },
+  { src := ⟨1130, 0⟩, line := 14, tgt := { art := ⟨6, 0⟩, point := some ⟨41, 0⟩ } },
+  { src := ⟨1130, 0⟩, line := 42, tgt := { art := ⟨53, 0⟩ } },
+  { src := ⟨1130, 0⟩, line := 61, tgt := { art := ⟨53, 0⟩ } },
+  { src := ⟨1272, 0⟩, line := 22, tgt := { art := ⟨6, 0⟩ } },
+  { src := ⟨1530, 0⟩, line := 6, tgt := { art := ⟨76, 0⟩, part := ⟨1, 0⟩, point := some ⟨4, 0⟩ } },
+  { src := ⟨1597, 0⟩, line := 5, tgt := { art := ⟨70, 0⟩ } },
+  { src := ⟨1755, 0⟩, line := 5, tgt := { art := ⟨76, 0⟩ } },
+  { src := ⟨1755, 0⟩, line := 11, tgt := { art := ⟨76, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨1922, 0⟩, line := 6, tgt := { art := ⟨76, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨1922, 0⟩, line := 12, tgt := { art := ⟨76, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨1940, 0⟩, line := 6, tgt := { art := ⟨76, 0⟩, part := ⟨1, 0⟩, point := some ⟨7, 0⟩ } },
+  { src := ⟨1940, 0⟩, line := 13, tgt := { art := ⟨76, 0⟩, part := ⟨1, 0⟩, point := some ⟨7, 0⟩ } },
+  { src := ⟨1947, 0⟩, line := 5, tgt := { art := ⟨76, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨1947, 0⟩, line := 11, tgt := { art := ⟨76, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨2290, 0⟩, line := 6, tgt := { art := ⟨5, 0⟩ } },
+  { src := ⟨2329, 0⟩, line := 12, tgt := { art := ⟨76, 0⟩, part := ⟨1, 0⟩, point := some ⟨1, 0⟩ } },
+  { src := ⟨2502, 0⟩, line := 6, tgt := { art := ⟨76, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨2502, 0⟩, line := 12, tgt := { art := ⟨76, 0⟩, part := ⟨1, 0⟩, point := some ⟨14, 0⟩ } },
+  { src := ⟨2953, 0⟩, line := 6, tgt := { art := ⟨76, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨2953, 0⟩, line := 7, tgt := { art := ⟨76, 0⟩, part := ⟨1, 0⟩, point := some ⟨16, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L279536.act ok_0 = true := by decide +kernel
 

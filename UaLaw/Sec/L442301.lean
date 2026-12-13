@@ -7,9 +7,9 @@ namespace UaLaw.Sec.L442301
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨1122, 0⟩, line := 7, tgt := { art := ⟨20, 1⟩, part := ⟨25, 0⟩ } },
-  { src := ⟨1122, 0⟩, line := 7, tgt := { art := ⟨20, 2⟩, part := ⟨12, 0⟩ } },
-  { src := ⟨1122, 0⟩, line := 103, tgt := { art := ⟨20, 1⟩ } }
+  { src := ⟨2363, 0⟩, line := 7, tgt := { art := ⟨20, 1⟩, part := ⟨25, 0⟩ } },
+  { src := ⟨2363, 0⟩, line := 7, tgt := { art := ⟨20, 2⟩, part := ⟨12, 0⟩ } },
+  { src := ⟨2363, 0⟩, line := 103, tgt := { art := ⟨20, 1⟩ } }
 ]
 theorem ok_0_resolve : allResolve L442301.act ok_0 = true := by decide +kernel
 

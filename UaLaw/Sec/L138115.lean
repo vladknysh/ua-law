@@ -7,7 +7,7 @@ namespace UaLaw.Sec.L138115
 open UaLaw
 
 def broken : List (Ref × Fault) := [
-  ({ src := ⟨1415, 0⟩, line := 7, tgt := { art := ⟨11, 0⟩, part := ⟨4, 0⟩ } }, .articleRepealed)
+  ({ src := ⟨2899, 0⟩, line := 7, tgt := { art := ⟨11, 0⟩, part := ⟨4, 0⟩ } }, .articleRepealed)
 ]
 theorem broken_fail : allFail L138115.act broken = true := by decide +kernel
 

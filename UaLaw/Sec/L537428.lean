@@ -7,8 +7,11 @@ namespace UaLaw.Sec.L537428
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨15, 0⟩, line := 42, tgt := { art := ⟨21, 0⟩, part := ⟨3, 0⟩ } },
-  { src := ⟨708, 0⟩, line := 51, tgt := { art := ⟨7, 0⟩, part := ⟨3, 0⟩ } }
+  { src := ⟨31, 0⟩, line := 42, tgt := { art := ⟨21, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨311, 0⟩, line := 6, tgt := { art := ⟨26, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨311, 0⟩, line := 57, tgt := { art := ⟨7, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨1465, 0⟩, line := 51, tgt := { art := ⟨7, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨2984, 0⟩, line := 7, tgt := { art := ⟨10, 0⟩, part := ⟨4, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L537428.act ok_0 = true := by decide +kernel
 

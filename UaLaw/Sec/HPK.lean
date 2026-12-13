@@ -7,7 +7,7 @@ namespace UaLaw.Sec.HPK
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨1063, 0⟩, line := 8, tgt := { art := ⟨128, 0⟩ } }
+  { src := ⟨2243, 0⟩, line := 8, tgt := { art := ⟨128, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve HPK.act ok_0 = true := by decide +kernel
 

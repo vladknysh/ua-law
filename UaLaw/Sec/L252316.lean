@@ -7,7 +7,15 @@ namespace UaLaw.Sec.L252316
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨1193, 0⟩, line := 6, tgt := { art := ⟨42, 1⟩ } }
+  { src := ⟨23, 0⟩, line := 9, tgt := { art := ⟨25, 0⟩ } },
+  { src := ⟨1852, 0⟩, line := 4, tgt := { art := ⟨54, 0⟩ } },
+  { src := ⟨1852, 0⟩, line := 6, tgt := { art := ⟨54, 0⟩ } },
+  { src := ⟨1852, 0⟩, line := 12, tgt := { art := ⟨54, 0⟩ } },
+  { src := ⟨1852, 0⟩, line := 34, tgt := { art := ⟨54, 0⟩ } },
+  { src := ⟨1852, 0⟩, line := 34, tgt := { art := ⟨54, 0⟩ } },
+  { src := ⟨1878, 0⟩, line := 8, tgt := { art := ⟨74, 0⟩ } },
+  { src := ⟨1926, 0⟩, line := 6, tgt := { art := ⟨49, 0⟩ } },
+  { src := ⟨2484, 0⟩, line := 6, tgt := { art := ⟨42, 1⟩ } }
 ]
 theorem ok_0_resolve : allResolve L252316.act ok_0 = true := by decide +kernel
 

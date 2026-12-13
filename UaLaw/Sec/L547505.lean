@@ -7,8 +7,10 @@ namespace UaLaw.Sec.L547505
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨545, 0⟩, line := 7, tgt := { art := ⟨5, 0⟩, part := ⟨5, 0⟩ } },
-  { src := ⟨545, 0⟩, line := 7, tgt := { art := ⟨6, 0⟩, part := ⟨3, 0⟩ } }
+  { src := ⟨1148, 0⟩, line := 7, tgt := { art := ⟨5, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨1148, 0⟩, line := 7, tgt := { art := ⟨6, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨1990, 0⟩, line := 6, tgt := { art := ⟨17, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨1990, 0⟩, line := 21, tgt := { art := ⟨17, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L547505.act ok_0 = true := by decide +kernel
 

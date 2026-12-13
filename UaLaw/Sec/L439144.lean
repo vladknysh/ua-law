@@ -7,11 +7,25 @@ namespace UaLaw.Sec.L439144
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨711, 0⟩, line := 7, tgt := { art := ⟨24, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨711, 0⟩, line := 7, tgt := { art := ⟨26, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨711, 0⟩, line := 22, tgt := { art := ⟨7, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨711, 0⟩, line := 545, tgt := { art := ⟨26, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨987, 0⟩, line := 7, tgt := { art := ⟨23, 0⟩, part := ⟨5, 0⟩ } }
+  { src := ⟨1471, 0⟩, line := 7, tgt := { art := ⟨24, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨1471, 0⟩, line := 7, tgt := { art := ⟨26, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨1471, 0⟩, line := 22, tgt := { art := ⟨7, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨1471, 0⟩, line := 545, tgt := { art := ⟨26, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨2081, 0⟩, line := 7, tgt := { art := ⟨23, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨2559, 0⟩, line := 7, tgt := { art := ⟨18, 0⟩ } },
+  { src := ⟨2604, 0⟩, line := 7, tgt := { art := ⟨11, 3⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨2604, 0⟩, line := 7, tgt := { art := ⟨11, 3⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨2604, 0⟩, line := 7, tgt := { art := ⟨11, 3⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨2604, 0⟩, line := 7, tgt := { art := ⟨12, 0⟩, part := ⟨1, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨2604, 0⟩, line := 7, tgt := { art := ⟨12, 0⟩, part := ⟨1, 0⟩, point := some ⟨3, 0⟩ } },
+  { src := ⟨2809, 0⟩, line := 7, tgt := { art := ⟨11, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨2809, 0⟩, line := 7, tgt := { art := ⟨10, 0⟩, part := ⟨5, 0⟩ } },
+  { src := ⟨2809, 0⟩, line := 7, tgt := { art := ⟨10, 0⟩, part := ⟨7, 0⟩ } },
+  { src := ⟨2809, 0⟩, line := 7, tgt := { art := ⟨24, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨2812, 0⟩, line := 7, tgt := { art := ⟨9, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨2812, 0⟩, line := 7, tgt := { art := ⟨9, 0⟩, part := ⟨3, 0⟩ } },
+  { src := ⟨2812, 0⟩, line := 7, tgt := { art := ⟨8, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨2812, 0⟩, line := 7, tgt := { art := ⟨24, 0⟩, part := ⟨4, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L439144.act ok_0 = true := by decide +kernel
 

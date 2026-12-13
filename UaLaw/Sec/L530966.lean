@@ -7,7 +7,20 @@ namespace UaLaw.Sec.L530966
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨415, 0⟩, line := 9, tgt := { art := ⟨24, 0⟩ } }
+  { src := ⟨875, 0⟩, line := 9, tgt := { art := ⟨24, 0⟩ } },
+  { src := ⟨949, 0⟩, line := 27, tgt := { art := ⟨12, 0⟩, point := some ⟨8, 0⟩ } },
+  { src := ⟨949, 0⟩, line := 27, tgt := { art := ⟨12, 0⟩, point := some ⟨9, 0⟩ } },
+  { src := ⟨949, 0⟩, line := 32, tgt := { art := ⟨12, 0⟩, point := some ⟨8, 0⟩ } },
+  { src := ⟨949, 0⟩, line := 32, tgt := { art := ⟨12, 0⟩, point := some ⟨9, 0⟩ } },
+  { src := ⟨1146, 0⟩, line := 5, tgt := { art := ⟨36, 0⟩, point := some ⟨2, 0⟩ } },
+  { src := ⟨1146, 0⟩, line := 7, tgt := { art := ⟨12, 0⟩, point := some ⟨8, 0⟩ } },
+  { src := ⟨1146, 0⟩, line := 7, tgt := { art := ⟨12, 0⟩, point := some ⟨9, 0⟩ } },
+  { src := ⟨1146, 0⟩, line := 15, tgt := { art := ⟨12, 0⟩, point := some ⟨8, 0⟩ } },
+  { src := ⟨1146, 0⟩, line := 15, tgt := { art := ⟨12, 0⟩, point := some ⟨9, 0⟩ } },
+  { src := ⟨1301, 0⟩, line := 8, tgt := { art := ⟨11, 0⟩, point := some ⟨8, 0⟩ } },
+  { src := ⟨1301, 0⟩, line := 8, tgt := { art := ⟨12, 0⟩, point := some ⟨5, 0⟩ } },
+  { src := ⟨1631, 0⟩, line := 6, tgt := { art := ⟨40, 0⟩ } },
+  { src := ⟨1631, 0⟩, line := 38, tgt := { art := ⟨40, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L530966.act ok_0 = true := by decide +kernel
 

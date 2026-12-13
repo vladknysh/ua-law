@@ -7,7 +7,7 @@ namespace UaLaw.Sec.KPB
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨1437, 0⟩, line := 8, tgt := { art := ⟨68, 0⟩ } }
+  { src := ⟨2932, 0⟩, line := 8, tgt := { art := ⟨68, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve KPB.act ok_0 = true := by decide +kernel
 

@@ -7,13 +7,14 @@ namespace UaLaw.Sec.VyK
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨1190, 0⟩, line := 7, tgt := { art := ⟨212, 0⟩ } },
-  { src := ⟨1276, 0⟩, line := 7, tgt := { art := ⟨210, 0⟩, part := ⟨7, 0⟩ } },
-  { src := ⟨1413, 0⟩, line := 7, tgt := { art := ⟨149, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨1413, 0⟩, line := 15, tgt := { art := ⟨149, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨1559, 0⟩, line := 8, tgt := { art := ⟨149, 0⟩, part := ⟨2, 0⟩ } },
-  { src := ⟨1559, 0⟩, line := 8, tgt := { art := ⟨92, 0⟩, part := ⟨1, 0⟩ } },
-  { src := ⟨1559, 0⟩, line := 8, tgt := { art := ⟨212, 0⟩, part := ⟨2, 0⟩ } }
+  { src := ⟨2479, 0⟩, line := 7, tgt := { art := ⟨212, 0⟩ } },
+  { src := ⟨2643, 0⟩, line := 7, tgt := { art := ⟨210, 0⟩, part := ⟨7, 0⟩ } },
+  { src := ⟨2667, 0⟩, line := 6, tgt := { art := ⟨210, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨2895, 0⟩, line := 7, tgt := { art := ⟨149, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨2895, 0⟩, line := 15, tgt := { art := ⟨149, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨3183, 0⟩, line := 8, tgt := { art := ⟨149, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨3183, 0⟩, line := 8, tgt := { art := ⟨92, 0⟩, part := ⟨1, 0⟩ } },
+  { src := ⟨3183, 0⟩, line := 8, tgt := { art := ⟨212, 0⟩, part := ⟨2, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve VyK.act ok_0 = true := by decide +kernel
 

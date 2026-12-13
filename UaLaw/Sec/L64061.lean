@@ -7,15 +7,17 @@ namespace UaLaw.Sec.L64061
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨944, 0⟩, line := 243, tgt := { art := ⟨24, 0⟩ } },
-  { src := ⟨944, 0⟩, line := 895, tgt := { art := ⟨18, 0⟩ } },
-  { src := ⟨944, 0⟩, line := 908, tgt := { art := ⟨18, 0⟩ } },
-  { src := ⟨944, 0⟩, line := 917, tgt := { art := ⟨26, 0⟩ } },
-  { src := ⟨1114, 0⟩, line := 433, tgt := { art := ⟨18, 0⟩ } },
-  { src := ⟨1114, 0⟩, line := 445, tgt := { art := ⟨18, 0⟩ } },
-  { src := ⟨1114, 0⟩, line := 452, tgt := { art := ⟨26, 0⟩ } },
-  { src := ⟨1183, 0⟩, line := 56, tgt := { art := ⟨13, 0⟩, part := ⟨4, 0⟩ } },
-  { src := ⟨1463, 0⟩, line := 258, tgt := { art := ⟨13, 0⟩, part := ⟨4, 0⟩ } }
+  { src := ⟨873, 0⟩, line := 6, tgt := { art := ⟨33, 4⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨1976, 0⟩, line := 243, tgt := { art := ⟨24, 0⟩ } },
+  { src := ⟨1976, 0⟩, line := 895, tgt := { art := ⟨18, 0⟩ } },
+  { src := ⟨1976, 0⟩, line := 908, tgt := { art := ⟨18, 0⟩ } },
+  { src := ⟨1976, 0⟩, line := 917, tgt := { art := ⟨26, 0⟩ } },
+  { src := ⟨2344, 0⟩, line := 433, tgt := { art := ⟨18, 0⟩ } },
+  { src := ⟨2344, 0⟩, line := 445, tgt := { art := ⟨18, 0⟩ } },
+  { src := ⟨2344, 0⟩, line := 452, tgt := { art := ⟨26, 0⟩ } },
+  { src := ⟨2471, 0⟩, line := 56, tgt := { art := ⟨13, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨2635, 0⟩, line := 31, tgt := { art := ⟨32, 0⟩, part := ⟨2, 0⟩ } },
+  { src := ⟨2985, 0⟩, line := 258, tgt := { art := ⟨13, 0⟩, part := ⟨4, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L64061.act ok_0 = true := by decide +kernel
 

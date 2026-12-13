@@ -7,12 +7,23 @@ namespace UaLaw.Sec.L78246
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨439, 0⟩, line := 365, tgt := { art := ⟨7, 0⟩ } },
-  { src := ⟨705, 0⟩, line := 256, tgt := { art := ⟨7, 0⟩ } },
-  { src := ⟨705, 0⟩, line := 325, tgt := { art := ⟨7, 0⟩ } },
-  { src := ⟨705, 0⟩, line := 470, tgt := { art := ⟨6, 0⟩ } },
-  { src := ⟨705, 0⟩, line := 544, tgt := { art := ⟨6, 0⟩ } }
+  { src := ⟨318, 0⟩, line := 8, tgt := { art := ⟨9, 0⟩, part := ⟨9, 0⟩ } },
+  { src := ⟨318, 0⟩, line := 18, tgt := { art := ⟨9, 0⟩, part := ⟨9, 0⟩ } },
+  { src := ⟨922, 0⟩, line := 365, tgt := { art := ⟨7, 0⟩ } },
+  { src := ⟨1040, 0⟩, line := 83, tgt := { art := ⟨7, 0⟩ } },
+  { src := ⟨1040, 0⟩, line := 402, tgt := { art := ⟨7, 0⟩ } },
+  { src := ⟨1461, 0⟩, line := 256, tgt := { art := ⟨7, 0⟩ } },
+  { src := ⟨1461, 0⟩, line := 325, tgt := { art := ⟨7, 0⟩ } },
+  { src := ⟨1461, 0⟩, line := 470, tgt := { art := ⟨6, 0⟩ } },
+  { src := ⟨1461, 0⟩, line := 544, tgt := { art := ⟨6, 0⟩ } },
+  { src := ⟨2355, 0⟩, line := 45, tgt := { art := ⟨5, 0⟩ } },
+  { src := ⟨2456, 0⟩, line := 31, tgt := { art := ⟨7, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L78246.act ok_0 = true := by decide +kernel
+
+def broken : List (Ref × Fault) := [
+  ({ src := ⟨2318, 0⟩, line := 6, tgt := { art := ⟨9, 0⟩, part := ⟨2, 0⟩, point := some ⟨1, 1⟩ } }, .noPoint)
+]
+theorem broken_fail : allFail L78246.act broken = true := by decide +kernel
 
 end UaLaw.Sec.L78246

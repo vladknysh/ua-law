@@ -7,10 +7,26 @@ namespace UaLaw.Sec.L136780
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨552, 0⟩, line := 6, tgt := { art := ⟨12, 0⟩ } },
-  { src := ⟨552, 0⟩, line := 62, tgt := { art := ⟨12, 0⟩ } },
-  { src := ⟨552, 0⟩, line := 116, tgt := { art := ⟨12, 0⟩ } }
+  { src := ⟨56, 0⟩, line := 7, tgt := { art := ⟨80, 0⟩ } },
+  { src := ⟨284, 0⟩, line := 5, tgt := { art := ⟨26, 0⟩ } },
+  { src := ⟨284, 0⟩, line := 8, tgt := { art := ⟨26, 0⟩ } },
+  { src := ⟨284, 0⟩, line := 14, tgt := { art := ⟨26, 0⟩ } },
+  { src := ⟨284, 0⟩, line := 15, tgt := { art := ⟨26, 0⟩ } },
+  { src := ⟨284, 0⟩, line := 38, tgt := { art := ⟨25, 0⟩ } },
+  { src := ⟨284, 0⟩, line := 41, tgt := { art := ⟨26, 0⟩ } },
+  { src := ⟨1162, 0⟩, line := 6, tgt := { art := ⟨12, 0⟩ } },
+  { src := ⟨1162, 0⟩, line := 62, tgt := { art := ⟨12, 0⟩ } },
+  { src := ⟨1162, 0⟩, line := 116, tgt := { art := ⟨12, 0⟩ } },
+  { src := ⟨1972, 0⟩, line := 5, tgt := { art := ⟨58, 0⟩, part := ⟨4, 0⟩ } },
+  { src := ⟨2018, 0⟩, line := 17, tgt := { art := ⟨72, 0⟩ } },
+  { src := ⟨2018, 0⟩, line := 19, tgt := { art := ⟨72, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L136780.act ok_0 = true := by decide +kernel
+
+def broken : List (Ref × Fault) := [
+  ({ src := ⟨284, 0⟩, line := 10, tgt := { art := ⟨109, 3⟩ } }, .noArticle),
+  ({ src := ⟨284, 0⟩, line := 19, tgt := { art := ⟨109, 3⟩ } }, .noArticle)
+]
+theorem broken_fail : allFail L136780.act broken = true := by decide +kernel
 
 end UaLaw.Sec.L136780

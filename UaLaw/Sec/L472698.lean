@@ -7,11 +7,13 @@ namespace UaLaw.Sec.L472698
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨386, 0⟩, line := 286, tgt := { art := ⟨29, 0⟩ } },
-  { src := ⟨722, 0⟩, line := 447, tgt := { art := ⟨29, 0⟩ } },
-  { src := ⟨890, 0⟩, line := 220, tgt := { art := ⟨29, 0⟩ } },
-  { src := ⟨1070, 0⟩, line := 393, tgt := { art := ⟨29, 0⟩ } },
-  { src := ⟨1138, 0⟩, line := 207, tgt := { art := ⟨29, 0⟩ } }
+  { src := ⟨810, 0⟩, line := 286, tgt := { art := ⟨29, 0⟩ } },
+  { src := ⟨903, 0⟩, line := 392, tgt := { art := ⟨29, 0⟩ } },
+  { src := ⟨1489, 0⟩, line := 447, tgt := { art := ⟨29, 0⟩ } },
+  { src := ⟨1859, 0⟩, line := 220, tgt := { art := ⟨29, 0⟩ } },
+  { src := ⟨2234, 0⟩, line := 100, tgt := { art := ⟨29, 0⟩ } },
+  { src := ⟨2257, 0⟩, line := 393, tgt := { art := ⟨29, 0⟩ } },
+  { src := ⟨2390, 0⟩, line := 207, tgt := { art := ⟨29, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L472698.act ok_0 = true := by decide +kernel
 

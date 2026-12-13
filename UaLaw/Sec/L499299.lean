@@ -7,9 +7,15 @@ namespace UaLaw.Sec.L499299
 open UaLaw
 
 def ok_0 : List Ref := [
-  { src := ⟨633, 0⟩, line := 7, tgt := { art := ⟨22, 0⟩, part := ⟨6, 0⟩ } },
-  { src := ⟨633, 0⟩, line := 7, tgt := { art := ⟨22, 0⟩, part := ⟨9, 0⟩ } }
+  { src := ⟨1318, 0⟩, line := 7, tgt := { art := ⟨22, 0⟩, part := ⟨6, 0⟩ } },
+  { src := ⟨1318, 0⟩, line := 7, tgt := { art := ⟨22, 0⟩, part := ⟨9, 0⟩ } }
 ]
 theorem ok_0_resolve : allResolve L499299.act ok_0 = true := by decide +kernel
+
+def broken : List (Ref × Fault) := [
+  ({ src := ⟨516, 0⟩, line := 7, tgt := { art := ⟨6, 0⟩, part := ⟨1, 0⟩, point := some ⟨9, 0⟩ } }, .pointRepealed),
+  ({ src := ⟨516, 0⟩, line := 7, tgt := { art := ⟨17, 0⟩, part := ⟨2, 0⟩ } }, .noPart)
+]
+theorem broken_fail : allFail L499299.act broken = true := by decide +kernel
 
 end UaLaw.Sec.L499299
