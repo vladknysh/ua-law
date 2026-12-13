@@ -46,6 +46,13 @@
    "185-16#n619"
   ]
  },
+ "104-2011-п#i28": {
+  "verdict": "rejected",
+  "why": "Penalty in the borrower's reimbursement contract with the Ministry of Finance for 2011 state guarantees ('У договорі передбачаються зобов'язання позичальника'): contractual, and the Budget Code now sets the same 120 percent rate itself (art. 17 part 3, #n359). Spent one-year guarantee act.",
+  "evidence": [
+   "2456-17#n359"
+  ]
+ },
  "1044-2016-п#n4042": {
   "verdict": "rejected",
   "why": "Detector error: a company's board approving market value when property is paid in for securities."
@@ -80,6 +87,38 @@
    "8073-10#n4311",
    "8073-10#n4312"
   ]
+ },
+ "1124-2026-п#n119": {
+  "verdict": "rejected",
+  "why": "Form of the notice (#n55); see #n5."
+ },
+ "1124-2026-п#n18": {
+  "verdict": "rejected",
+  "why": "Treasury statements for the budget code that receives these sanctions; see #n5."
+ },
+ "1124-2026-п#n39": {
+  "verdict": "rejected",
+  "why": "As #n5: administration of disability-quota sanctions and penalties accrued under the law in force before 1 January 2026; no amount set."
+ },
+ "1124-2026-п#n5": {
+  "verdict": "rejected",
+  "why": "Procedure for collecting disability-quota sanctions and penalties accrued under the law in force before 1 January 2026 (old art. 20 of Law 875-XII, repealed by Law 4219-IX, #n168). The Order itself says it 'не є підставою для повторного нарахування адміністративно-господарських санкцій або пені, зміни їх розміру' (#n10): administration, not liability. Law 4219-IX, which the preamble cites, is not in the archive."
+ },
+ "1124-2026-п#n55": {
+  "verdict": "rejected",
+  "why": "Notice to the employer of the state of its old sanctions;  administration of disability-quota sanctions and penalties accrued under the law in force before 1 January 2026; no amount set."
+ },
+ "1124-2026-п#n58": {
+  "verdict": "rejected",
+  "why": "Contents of the notice (#n55);  administration of disability-quota sanctions and penalties accrued under the law in force before 1 January 2026; no amount set."
+ },
+ "1124-2026-п#n8": {
+  "verdict": "rejected",
+  "why": "Title of the Order; see #n5."
+ },
+ "1124-2026-п#n82": {
+  "verdict": "rejected",
+  "why": "Refund of overpaid sanctions;  administration of disability-quota sanctions and penalties accrued under the law in force before 1 January 2026; no amount set."
  },
  "1127-2015-п#n1044": {
   "verdict": "rejected",
@@ -127,6 +166,26 @@
   "verdict": "rejected",
   "why": "Detector error: a list of Diia services, no payment set."
  },
+ "1139-2019-п#n103": {
+  "verdict": "rejected",
+  "why": "Operator's commission (5 percent of the lot price) deducted from the winner's deposit in an experimental auction for the right to use aquatic bioresources: a term of a voluntary auction."
+ },
+ "1151-2020-п#n70": {
+  "verdict": "rejected",
+  "why": "Penalty on a borrower's overdue bank loan after the state paid under a 2020 portfolio guarantee, collected by the bank 'відповідно до внутрішніх правил і процедур банку-кредитора' (#n68): a term of the loan and the guarantee deal, whose content (liability, repayment to the state) Budget Code art. 17 part 3 (#n3819) leaves to the deal. Same 120 percent rate as the Code's own (#n359).",
+  "evidence": [
+   "2456-17#n3819",
+   "2456-17#n359"
+  ]
+ },
+ "118-2010-п#i42": {
+  "verdict": "rejected",
+  "why": "Registration fee for auctions selling movable military property, set by the organiser under a cap: a term of a voluntary auction."
+ },
+ "118-2010-п#i43": {
+  "verdict": "rejected",
+  "why": "Auction deposit (20 to 30 percent of the starting price) when selling military property: a bidder's security."
+ },
  "118-2017-п#n126": {
   "verdict": "rejected",
   "why": "Delegated by Decree 7-93 \"Про державне мито\" art. 3 point 6 \"д\": visas \"у розмірах, що встановлюються Кабінетом Міністрів України\" (a table row, no anchor)."
@@ -155,9 +214,34 @@
   "verdict": "rejected",
   "why": "Double e-visa fee for urgent visas. Delegated by Decree 7-93 \"Про державне мито\" art. 3 point 6 \"д\" (a table row, no anchor)."
  },
+ "1191-2022-п#n117": {
+  "verdict": "rejected",
+  "why": "Auction deposit (20 percent of the starting price) in an experimental auction for leasing sea water areas: a bidder's security."
+ },
  "1225-2024-п#n416": {
   "verdict": "rejected",
   "why": "Rent norm for housing the state gives displaced people: a price for using public property, not a fee."
+ },
+ "126-2008-п#i65": {
+  "verdict": "rejected",
+  "why": "Same pattern as 345-2008-п #n49 (weaker, not kept). A penalty of 120 percent of the NBU rate written into the recipient's own undertaking to return budget support obtained unlawfully or misused: a condition of state support, not public liability; no law cited. Spent one-year support order."
+ },
+ "1282-2025-п#n40": {
+  "verdict": "rejected",
+  "why": "E-divorce through Diia, an experimental and optional channel. State duty 'у розмірі, визначеному законом' is Law 2398-VI art. 20 part 1 (#n177); paid services of civil registry offices are provided by part 3 (#n179), whose second sentence hands their procedure to the Ministry of Justice (#n180), the order cited here.",
+  "evidence": [
+   "2398-17#n177",
+   "2398-17#n179",
+   "2398-17#n180"
+  ]
+ },
+ "1288-2024-п#n180": {
+  "verdict": "rejected",
+  "why": "Ceiling on the penalty interest rate in bank loans that qualify for state interest support (point 20 table): a term of the borrower's loan contract, not public liability."
+ },
+ "1288-2024-п#n197": {
+  "verdict": "rejected",
+  "why": "As #n180, for leasing: a ceiling on the lessor's penalty fee in leases that qualify for state support; contractual."
  },
  "1290-2021-п#n31": {
   "verdict": "rejected",
@@ -255,6 +339,10 @@
   "verdict": "rejected",
   "why": "A ministry to set the amounts of paid services (plant protection, veterinary, plant varieties). Law 3116-XII art. 6 (#n835) gives plant-variety fee sizes to the Cabinet, so part of this is the kept finding's pattern; but these are budget institutions' paid services, partly voluntary. Weak candidate."
  },
+ "145-2018-п#n160": {
+  "verdict": "rejected",
+  "why": "Detector error: a company's board approving market value when property is paid in for securities (as 1044-2016-п #n4042)."
+ },
  "152-2014-п#n1298": {
   "verdict": "rejected",
   "why": "The law sets it: Law 5492-VI art. 20 (#n1207) charges the administrative fee for documents accepted abroad."
@@ -313,6 +401,22 @@
    "1212-14#n12"
   ]
  },
+ "1569-2004-п#i46": {
+  "verdict": "rejected",
+  "why": "Weaker candidate, same pattern as 1290-2021-п #n31. Fee for entries in the grain warehouse register, 'розміри якої встановлюються держателем реєстру' (the Ministry of Agrarian Policy, #i17). Law 37-IV makes warehouses keep the register and gives the Cabinet only its requirements and procedure (art. 45, #n334; art. 36, #n271); no article mentions a fee for it. Not kept: the warehouse registers under a contract with the register administrator (#i23), and Law 1907-IX art. 49 part 2 (#n564) lets register services be charged under such contracts 'у випадках, формах та розмірі, визначених відповідно до вимог законодавства'. Who pays whom is not clear from the text.",
+  "evidence": [
+   "37-15#n334",
+   "1907-20#n564"
+  ]
+ },
+ "1569-2004-п#i50": {
+  "verdict": "rejected",
+  "why": "As #i46: connection to the grain register database and extracts, priced by the register holder; access is by contract with the administrator (#i48), and state bodies are exempt. Law 1907-IX art. 49 part 2 (#n564).",
+  "evidence": [
+   "37-15#n334",
+   "1907-20#n564"
+  ]
+ },
  "157-2025-п#n36": {
   "verdict": "rejected",
   "why": "Detector error: distribution of budget funds by the Pension Fund."
@@ -325,6 +429,29 @@
   "verdict": "rejected",
   "why": "Sanctions in the contract between the procurement system administrator and platform operators; Law 922-VIII art. 12 part 7 hands platform rules to the Cabinet."
  },
+ "1668-2025-п#n38": {
+  "verdict": "rejected",
+  "why": "Restates liability, names no penalty: failing to give the cyber-protection inspectors documents 'тягне за собою накладення … адміністративного стягнення'. The Code of Administrative Offences punishes obstructing the State Special Communications Service's officers ('створення інших перешкод для виконання покладених на них обов'язків', art. 188^31, #n2061), so the offence is in a law. Weak: whether withholding documents counts as 'створення інших перешкод' is a court's call.",
+  "evidence": [
+   "8073-10#n2061"
+  ]
+ },
+ "1709-2025-п#n41": {
+  "verdict": "rejected",
+  "why": "The law sets it: a first passport is free (Law 5492-VI art. 20, #n876), so a first passport issued with a passport for travel abroad costs only the latter's fee (#n854).",
+  "evidence": [
+   "5492-17#n876",
+   "5492-17#n854"
+  ]
+ },
+ "174-2011-п#i43": {
+  "verdict": "rejected",
+  "why": "Mention: the order in which a debtor's payments are credited (penalties among them); sets no penalty."
+ },
+ "174-2011-п#i60": {
+  "verdict": "rejected",
+  "why": "Mention: reporting the debt and the penalty accrued on it to the Treasury."
+ },
  "178-2011-п#n98": {
   "verdict": "rejected",
   "why": "The state pays the single social contribution for parents on childcare leave; not a charge on them."
@@ -332,6 +459,24 @@
  "193-2009-п#i32": {
   "verdict": "rejected",
   "why": "Mention: a tax debt certificate that lists fines and penalties."
+ },
+ "256-2007-п#i44": {
+  "verdict": "rejected",
+  "why": "Same pattern as 345-2008-п #n49 (weaker, not kept). A penalty of 120 percent of the NBU rate written into the recipient's own undertaking to return budget support obtained unlawfully or misused: a condition of state support, not public liability; no law cited. Spent one-year support order."
+ },
+ "260-2016-п#n28": {
+  "verdict": "rejected",
+  "why": "Delegated, sized by the Cabinet itself (its resolution No. 795 of 2007, cited by name): Law 3353-XII art. 4 (#n42) gives the Cabinet 'визначення розміру плати за … надання відповідних послуг'. The open-subdelegated verdict came from 'Міністерства внутрішніх справ' in No. 795's title.",
+  "evidence": [
+   "3353-12#n42"
+  ]
+ },
+ "260-2016-п#n49": {
+  "verdict": "rejected",
+  "why": "As #n28: register information by VIN for a fee sized in the Cabinet's own resolution No. 795; Law 3353-XII art. 4 (#n42).",
+  "evidence": [
+   "3353-12#n42"
+  ]
  },
  "265-2022-п#n200": {
   "verdict": "rejected",
@@ -342,6 +487,13 @@
   "why": "One fee for a combined service: the residence fee is set by Law 1871-IX art. 6 (#n52); this only says it is charged once.",
   "evidence": [
    "1871-20#n52"
+  ]
+ },
+ "27-2024-п#n95": {
+  "verdict": "rejected",
+  "why": "The law sets it: Law 771/97-ВР art. 23 (#n1611) charges 0,17 of the minimum wage for the operating permit, word for word.",
+  "evidence": [
+   "771/97-вр#n1611"
   ]
  },
  "270-2009-п#n749": {
@@ -368,6 +520,10 @@
    "5492-17#n849"
   ]
  },
+ "295-2021-п#n395": {
+  "verdict": "rejected",
+  "why": "Detector error: a company's board approving market value when property is paid in for securities (as 1044-2016-п #n4042)."
+ },
  "302-2015-п#n1265": {
   "verdict": "rejected",
   "why": "The law sets it: Law 5492-VI art. 20 (#n1207)."
@@ -376,9 +532,29 @@
   "verdict": "rejected",
   "why": "Detector error: a compensation the state pays."
  },
+ "335-2011-п#i69": {
+  "verdict": "rejected",
+  "why": "Fee for a state guarantee (0,000000001 percent): Budget Code art. 17 part 5 (#n364) has the borrower pay 'плату за їх отримання у розмірі, встановленому Кабінетом Міністрів України'. Delegated, and near zero.",
+  "evidence": [
+   "2456-17#n364"
+  ]
+ },
+ "337-2007-п#i32": {
+  "verdict": "rejected",
+  "why": "Same pattern as 345-2008-п #n49 (weaker, not kept). A penalty of 120 percent of the NBU rate written into the recipient's own undertaking to return budget support obtained unlawfully or misused: a condition of state support, not public liability; no law cited. Spent one-year support order."
+ },
  "345-2008-п#n49": {
   "verdict": "rejected",
   "why": "Weaker candidate. A penalty of 120 percent of the NBU rate on budget support a farm must return, written into the farm's own undertaking to the funder: a condition of state support, not public liability; no law cited (2008)."
+ },
+ "345-2024-п#n45": {
+  "verdict": "rejected",
+  "why": "E-marriage through Diia, an optional experimental channel: state duty under Law 2398-VI art. 20 part 1 (#n177) and civil registry paid services under part 3 (#n179, #n180), as 1282-2025-п #n40.",
+  "evidence": [
+   "2398-17#n177",
+   "2398-17#n179",
+   "2398-17#n180"
+  ]
  },
  "348-2007-п#i107": {
   "verdict": "rejected",
@@ -416,6 +592,14 @@
   "verdict": "rejected",
   "why": "Same pattern as 345-2008-п #n49 (weaker, not kept). The undertaking text itself. A penalty of 120 percent of the NBU rate on budget support a farm must return, written into the farm's own undertaking to the funder: a condition of state support, not public liability; no law cited. Spent besides: the Порядок governs the 2008 budget (title 'Порядок використання у 2008 році коштів …', last edition 10.09.2008)."
  },
+ "348-2009-п#i57": {
+  "verdict": "rejected",
+  "why": "Registration fee for auctions selling immovable military property in 2009, set by the organiser under a cap: a term of a voluntary auction. Spent one-year order."
+ },
+ "348-2009-п#i58": {
+  "verdict": "rejected",
+  "why": "Auction deposit (10 to 50 percent of the starting price), 2009 military property sales: a bidder's security. Spent."
+ },
  "348-2023-п#n173": {
   "verdict": "rejected",
   "why": "Detector error: a ceiling on state aid ('становить до 1 млн. євро'), not a fee."
@@ -440,6 +624,10 @@
   "verdict": "rejected",
   "why": "Copying costs capped by the Cabinet's norms under the access to public information law."
  },
+ "396-98-п#i14": {
+  "verdict": "rejected",
+  "why": "Spent. Payment dates for the Chornobyl fund levy. Law 386/97-ВР sets the second half of the month (#p36) and reserves the payment term to the law (art. 7, #p45); the resolution's 'не пізніше 25 числа' backstop is not in it, so this was arguably a C2 defect while the levy lived. The law lost force in 2006 (3582-IV), and the levy with it."
+ },
  "413-2022-п#n190": {
   "verdict": "rejected",
   "why": "Prisoner-of-war discipline (a fine of up to 50 percent of pay for 30 days; escape punished only by discipline). Appears to follow Geneva Convention III, a treaty binding on Ukraine (Constitution art. 9); from memory, the treaty is not in the archive, not checked."
@@ -447,6 +635,14 @@
  "413-2022-п#n196": {
   "verdict": "rejected",
   "why": "Prisoner-of-war discipline (a fine of up to 50 percent of pay for 30 days; escape punished only by discipline). Appears to follow Geneva Convention III, a treaty binding on Ukraine (Constitution art. 9); from memory, the treaty is not in the archive, not checked."
+ },
+ "421-2008-п#i13": {
+  "verdict": "rejected",
+  "why": "Spent 2008 one-off: a deferral of penalties and fines Naftogaz already owed. Relief, not a sanction."
+ },
+ "421-2008-п#i5": {
+  "verdict": "rejected",
+  "why": "Spent 2008 one-off for Naftogaz: customs clearance of gas imported in 2006 with penalties and fines paid on terms of points 7 and 8. Relief on an existing debt (zero-rate customs fee, deferral), not a new charge."
  },
  "423-2024-п#n43": {
   "verdict": "rejected",
@@ -459,6 +655,28 @@
  "423-2024-п#n45": {
   "verdict": "rejected",
   "why": "Size of the voluntary Diia copy service set by its technical administrator; voluntary (see #n43, #n44). Weak."
+ },
+ "436-2013-п#n64": {
+  "verdict": "rejected",
+  "why": "Registration fee for auctions selling defence land: a term of a voluntary auction. Stale: Land Code art. 137 part 7 (#n1270) now sets the land auction fee itself (0,1 of the minimum wage), and the Code prevails.",
+  "evidence": [
+   "2768-14#n1270"
+  ]
+ },
+ "436-2013-п#n65": {
+  "verdict": "rejected",
+  "why": "Auction deposit (5 percent) for defence land: a bidder's security. Stale against Land Code art. 137 part 7 (#n1270), which now sets 30 percent.",
+  "evidence": [
+   "2768-14#n1270"
+  ]
+ },
+ "441-2015-п#n199": {
+  "verdict": "rejected",
+  "why": "The law sets it: Law 5492-VI art. 20 part 1 (#n207) charges the administrative fee for documents, and part 3 point 11 (#n866) sizes it for the seafarer's identity document.",
+  "evidence": [
+   "5492-17#n207",
+   "5492-17#n866"
+  ]
  },
  "483-2020-п#n280": {
   "verdict": "rejected",
@@ -569,6 +787,17 @@
    "1089-20#n2793"
   ]
  },
+ "587-2025-п#n197": {
+  "verdict": "rejected",
+  "why": "Detector error: a company's board approving market value when property is paid in for securities (as 1044-2016-п #n4042)."
+ },
+ "591-2011-п#n5": {
+  "verdict": "rejected",
+  "why": "Delegated: Law 1370-XIV 'Про дозвільну діяльність у сфері використання ядерної енергії' (#n138): 'Розмір плати за проведення дозвільних процедур … встановлюються Кабінетом Міністрів України'. The annex is the Cabinet's own table.",
+  "evidence": [
+   "1370-14#n138"
+  ]
+ },
  "595-2025-п#n81": {
   "verdict": "rejected",
   "why": "Registration fee for an auction selling state reserve stock: a term of a voluntary auction; Law 3310-IX art. 15 part 5 (#n187) gives the Cabinet the auction procedure.",
@@ -583,6 +812,14 @@
    "3310-20#n187"
   ]
  },
+ "596-2010-п#i130": {
+  "verdict": "rejected",
+  "why": "As #i99: renewal and duplicate fee by annex 2 in the spent 2010 subsoil permit order."
+ },
+ "596-2010-п#i99": {
+  "verdict": "rejected",
+  "why": "Subsoil permit fee in a one-year 2010 order ('Порядок надання у 2010 році'), the 2010 twin of 608-2009-п #i90 and 273-2008-п #i100; sized by the Cabinet's own annex 2 and Methodology. Spent."
+ },
  "608-2009-п#i115": {
   "verdict": "rejected",
   "why": "As #i90: spent 2009 subsoil permit order."
@@ -590,6 +827,14 @@
  "608-2009-п#i90": {
   "verdict": "rejected",
   "why": "Subsoil permit fee in a one-year 2009 order; the 2009 budget law art. 5 (#p89) gives the Cabinet the procedure for granting permits. Spent: the order applied until next year's act. Not read further."
+ },
+ "622-2014-п#n354": {
+  "verdict": "rejected",
+  "why": "The law sets it: Law 5492-VI art. 20 part 1 (#n207) and part 3 point 12 (#n869) size the administrative fee for the aircrew member certificate.",
+  "evidence": [
+   "5492-17#n207",
+   "5492-17#n869"
+  ]
  },
  "630-2021-п#n73": {
   "verdict": "rejected",
@@ -670,6 +915,10 @@
   "verdict": "rejected",
   "why": "Penalty at 120 percent of the NBU rate on disability-fund sanctions. Law 875-XII art. 20 now charges 0.1 percent a day on the contribution that replaced them (#n661); the old text is not in the archive, so whether 120 percent was the old law's own rate is not checked. Transitional, weak."
  },
+ "705-2006-п#i22": {
+  "verdict": "rejected",
+  "why": "Mention: a tax debt certificate that includes fines (as 193-2009-п #i32)."
+ },
  "723-2021-п#n248": {
   "verdict": "rejected",
   "why": "Penalty on recourse debt to the budget: the Budget Code sets the same 120 percent rate (#n359)."
@@ -678,9 +927,27 @@
   "verdict": "rejected",
   "why": "Fee for registering professional-development providers, its method left to the Ministry of Health, no law cited: the kept finding's pattern, but whether registration is mandatory, and so whether this is a fee, is open. Weak candidate."
  },
+ "746-2007-п#i24": {
+  "verdict": "rejected",
+  "why": "Detector error: a duty to tell border bodies who is barred. The ban itself (point 5) applies a UN Security Council resolution (No. 1718) to foreigners the sanctions committee names; a treaty rule, not a new restriction on a constitutional freedom."
+ },
  "761-2025-п#n614": {
   "verdict": "rejected",
   "why": "Billing terms for electronic communication services a subscriber buys: a price, not a fee."
+ },
+ "766-2010-п#i29": {
+  "verdict": "rejected",
+  "why": "As 104-2011-п #i28: penalty in the borrower's reimbursement contract for 2010 state guarantees; contractual, and the Budget Code now sets the same rate (#n359). Spent.",
+  "evidence": [
+   "2456-17#n359"
+  ]
+ },
+ "766-2010-п#i32": {
+  "verdict": "rejected",
+  "why": "Fee for a state guarantee, near zero: Budget Code art. 17 part 5 (#n364) leaves its size to the Cabinet. As 335-2011-п #i69.",
+  "evidence": [
+   "2456-17#n364"
+  ]
  },
  "803-2007-п#n501": {
   "verdict": "rejected",
@@ -714,6 +981,10 @@
  "823-2019-п#n220": {
   "verdict": "rejected",
   "why": "How a labour-law fine case is heard; the fines themselves are in the Labour Code art. 265 (procedure, not liability)."
+ },
+ "828-2026-п#n57": {
+  "verdict": "rejected",
+  "why": "Price of a technical integration service Diia's technical administrator sells under contract to a telecom operator receiving a ported number, 'на підставі економічно обґрунтованих витрат': a business-to-business service price, not charged to the public. Weak, as 423-2024-п #n45."
  },
  "833-2017-п#n97": {
   "verdict": "rejected",
@@ -750,9 +1021,47 @@
    "3353-12#n42"
   ]
  },
+ "884-2019-п#n121": {
+  "verdict": "rejected",
+  "why": "Auction deposit (10 percent of the starting price) when selling state property: a bidder's security."
+ },
+ "884-2019-п#n147": {
+  "verdict": "rejected",
+  "why": "Registration fee the platform operator charges auction participants when selling state property: a term of a voluntary auction."
+ },
  "963-2004-п#i21": {
   "verdict": "rejected",
   "why": "A ministry to approve fees for fishing-vessel registration and monitoring services, no law cited (2004). Registration fees now sit in the Merchant Shipping Code itself. Weak candidate."
+ },
+ "963-2006-п#i33": {
+  "verdict": "rejected",
+  "why": "Detector error: a duty to pass on the sanctions committee's list. The ban itself (point 6) applies UN Security Council resolutions on the Congo to listed persons 'за винятком громадян України'; a treaty rule, not a new restriction on a constitutional freedom."
+ },
+ "972-2025-п#n234": {
+  "verdict": "rejected",
+  "why": "Subscription to the register's API, priced by the administrator in a contract with the user: a voluntary service; Law 1907-IX art. 49 part 2 (#n564).",
+  "evidence": [
+   "1907-20#n564"
+  ]
+ },
+ "972-2025-п#n235": {
+  "verdict": "rejected",
+  "why": "Weaker candidate, same pattern as 52-2026-п #n580 and changed by the same resolution No. 1453 of 14.11.2026. Fees for registering powers of attorney and for extracts from the Unified register of powers of attorney 'у розмірах, встановлених Мін’юстом', no law cited. The notariat law makes a notary check powers of attorney in the register (#n493) and makes duplicates subject to mandatory registration (#n2596), but no law on disk mentions a fee for it. Not kept, for the same reason as #n580: Law 1907-IX art. 49 part 2 (#n564) lets non-administrative register services be charged by contract 'у … розмірі, визначених відповідно до вимог законодавства'.",
+  "evidence": [
+   "1907-20#n564",
+   "3425-12#n2596"
+  ]
+ },
+ "972-2025-п#n237": {
+  "verdict": "rejected",
+  "why": "A power of attorney from several people is charged once: applies the fee of #n235, adds no amount (as 52-2026-п #n584)."
+ },
+ "978-2023-п#n152": {
+  "verdict": "rejected",
+  "why": "Delegated, and voluntary: Law 2391-IX art. 6 part 8 (#n57) gives the Cabinet 'розмір плати за надання послуг з добровільної державної реєстрації геномної інформації людини'; the size is in the Cabinet's own resolution No. 795.",
+  "evidence": [
+   "2391-20#n57"
+  ]
  },
  "980-2019-п#n87": {
   "verdict": "rejected",
@@ -769,5 +1078,22 @@
  "993-2020-п#n278": {
   "verdict": "rejected",
   "why": "Subsoil permit auctions: the deposit and the loss of a won lot are auction terms; Subsoil Code art. 16 part 6 hands the auction procedure to the Cabinet."
+ },
+ "994-2017-п#n14": {
+  "verdict": "rejected",
+  "why": "Annex to #n5: the list of debts written off, penalties included."
+ },
+ "994-2017-п#n5": {
+  "verdict": "rejected",
+  "why": "Debt write-off: the state forgives old loans with their penalties and fines; nothing is charged."
+ },
+ "994-2026-п#n41": {
+  "verdict": "rejected",
+  "why": "E-marriage through Diia, an optional experimental channel: state duty under Law 2398-VI art. 20 part 1 (#n177) and civil registry paid services (a video ceremony, delivery) under part 3 (#n179, #n180), as 1282-2025-п #n40.",
+  "evidence": [
+   "2398-17#n177",
+   "2398-17#n179",
+   "2398-17#n180"
+  ]
  }
 }
